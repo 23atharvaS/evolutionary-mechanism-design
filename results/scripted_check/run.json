@@ -1,0 +1,61 @@
+{
+  "config": {
+    "output": "results/scripted_check",
+    "rounds": 15,
+    "continuation": 0.8,
+    "history_window": 3,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "games": {
+      "ipd": {},
+      "pgg": {
+        "endowment": 20,
+        "mpcr": 0.4
+      }
+    },
+    "mechanisms": [
+      "none",
+      "history",
+      "reputation",
+      "contract",
+      "penalty",
+      "bonus"
+    ],
+    "populations": {
+      "best_response": [
+        {
+          "type": "best_response",
+          "count": 4
+        }
+      ],
+      "best_response_probe": [
+        {
+          "type": "best_response",
+          "count": 3
+        },
+        {
+          "type": "always_defect",
+          "count": 1,
+          "role": "probe"
+        }
+      ],
+      "reciprocators_probe": [
+        {
+          "type": "reciprocator",
+          "count": 3
+        },
+        {
+          "type": "always_defect",
+          "count": 1,
+          "role": "probe"
+        }
+      ]
+    }
+  },
+  "episodes": 108,
+  "seconds": 0.5,
+  "llm_requests": 0
+}
