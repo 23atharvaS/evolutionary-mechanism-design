@@ -135,3 +135,11 @@ def test_cooperation_by_round():
     agents[1] = AlwaysDefect(role="probe")
     ep = play(PublicGoods(), Mechanism(), agents, rounds=4)
     assert cooperation_by_round(ep) == pytest.approx([1 / 3] * 4)
+
+
+def test_on_round_callback_gets_each_round():
+    seen = []
+    agents = [AlwaysCooperate(), AlwaysDefect(), AlwaysCooperate(), AlwaysDefect()]
+    asyncio.run(run_episode(PrisonersDilemma(), Mechanism(), agents, rounds=3,
+                            on_round=lambda t, groups, rows: seen.append((t, len(groups), len(rows)))))
+    assert seen == [(1, 2, 4), (2, 2, 4), (3, 2, 4)]

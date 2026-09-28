@@ -28,8 +28,12 @@ def visible_co_player(j, mechanism, reputation, actions_so_far, window):
     return CoPlayer(agent_id=j, reputation=reputation[j], recent_actions=recent)
 
 
-async def run_episode(game, mechanism, agents, rounds=15, continuation=0.8, seed=0, history_window=3):
-    """Play one episode. The LLM (or script) only picks actions; everything else happens here."""
+async def run_episode(game, mechanism, agents, rounds=15, continuation=0.8, seed=0, history_window=3,
+                      on_round=None):
+    """Play one episode. The LLM (or script) only picks actions; everything else happens here.
+
+    `on_round(t, groups, rows)` is called after every round, e.g. to print a live view.
+    """
     if history_window < 1:
         raise ValueError("history_window must be at least 1")
     rng = random.Random(seed)
@@ -85,4 +89,6 @@ async def run_episode(game, mechanism, agents, rounds=15, continuation=0.8, seed
             played[i].append(actions[i])
             episode.rows.append({"agent_id": i, "agent": agents[i].name, "role": agents[i].role,
                                  **entry, **choices[i].info})
+        if on_round:
+            on_round(t, groups, episode.rows[-len(ids):])
     return episode

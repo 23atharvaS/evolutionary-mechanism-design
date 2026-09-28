@@ -68,7 +68,13 @@ python -m evomech run configs/pilot_reasoning.yaml  # smaller grid with a reason
 python scripts/analyze_pilot.py results/pilot --reference results/scripted_check
 python scripts/analyze_pilot.py results/pilot_reasoning
 python scripts/benchmark_throughput.py              # decisions per second per model
+python scripts/live_demo.py                         # live game: no mechanism vs a fine for defecting
 ```
+
+`scripts/live_demo.py` plays one game with four copies of a model twice, first
+without a mechanism and then with one, and prints every round as it happens
+(`--game pgg`, `--model`, `--mechanism`, `--rounds`, `--show-prompt` to see
+what player 1 is told).
 
 Each run writes `episodes.csv` (one row of metrics per episode), `rounds.jsonl`
 (cooperation per round), `decisions.jsonl` (every decision, including the raw
