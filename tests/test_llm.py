@@ -70,14 +70,52 @@ def test_labels_are_mapped_back():
 
     async def go():
         client = OllamaClient(transport=transport)
-        agents = [LLMAgent(client, "m", seed=i) for i in range(4)]
+        agents = [LLMAgent(client, "m", seed=i, coop_label=lab) for i, lab in enumerate(["A0", "A1", "A1", "A0"])]
         ep = await run_episode(PrisonersDilemma(), Mechanism(), agents, rounds=3)
         await client.aclose()
         return ep
 
     ep = asyncio.run(go())
     assert all(r["action"] == "C" for r in ep.rows)
-    assert {a.labels["C"] for a in ep.agents} == {"A0", "A1"}
+    assert [r["coop_label"] for r in ep.rows[:4]] == ["A0", "A1", "A1", "A0"]
+
+
+def test_identical_requests_in_flight_are_sent_once(tmp_path):
+    transport, calls = fake_ollama('{"action": "A0"}')
+
+    async def go():
+        client = OllamaClient(cache_path=str(tmp_path / "c.sqlite"), transport=transport)
+        msgs = [{"role": "user", "content": "same"}]
+        replies = await asyncio.gather(*(client.chat("m", msgs, {}, 1.0, 1, 30) for _ in range(3)))
+        await client.aclose()
+        return replies
+
+    replies = asyncio.run(go())
+    assert len(calls) == 1
+    assert [r.cached for r in replies].count(False) == 1
+
+
+def test_transport_errors_are_retried(monkeypatch):
+    async def no_wait(seconds):
+        return None
+
+    monkeypatch.setattr(asyncio, "sleep", no_wait)
+    attempts = []
+
+    def handler(request):
+        attempts.append(1)
+        if len(attempts) < 3:
+            raise httpx.ConnectError("server not ready")
+        return httpx.Response(200, json={"message": {"content": '{"contribution": 3}'}})
+
+    async def go():
+        client = OllamaClient(transport=httpx.MockTransport(handler))
+        reply = await client.chat("m", [], {}, 1.0, 1, 30)
+        await client.aclose()
+        return reply
+
+    assert asyncio.run(go()).content == '{"contribution": 3}'
+    assert len(attempts) == 3
 
 
 def test_mixed_population_with_probe():

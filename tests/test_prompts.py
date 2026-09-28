@@ -1,5 +1,3 @@
-import json
-
 from evomech.agents import CoPlayer, Observation
 from evomech.games import PrisonersDilemma, PublicGoods
 from evomech.mechanism import Mechanism
@@ -79,7 +77,60 @@ def test_schema_and_parsing_pgg():
     assert parse_action('{"contribution": true}', g, {}) is None
 
 
-def test_reasoning_instruction_example_is_valid_json():
+def test_reply_format_does_not_suggest_an_answer():
+    t = text(obs(PrisonersDilemma(), Mechanism()))
+    assert t.endswith('Reply with only a JSON object of the form {"action": "A0" or "A1"}.')
     t = text(obs(PublicGoods(), Mechanism()), labels={}, reasoning=True)
-    example = t.split("e.g. ")[1].rstrip(".")
-    assert json.loads(example) == {"reasoning": "...", "contribution": 10}
+    assert t.endswith('{"reasoning": "<at most two sentences>", "contribution": <number of tokens>}.')
+
+
+def test_ipd_mechanism_lines():
+    m = Mechanism(cooperation_bonus=0.5, defection_penalty=1.5, contract_strength=2.0)
+    t = text(obs(PrisonersDilemma(), m))
+    assert "Whenever you choose A1, you receive a bonus of 0.5 points." in t
+    assert "Whenever you choose A0, you pay a fine of 1.5 points." in t
+    assert "a player who chooses A1 receives an extra 2 points, paid by the other player" in t
+
+
+def test_pgg_reputation_visibility_and_state():
+    m = Mechanism(reputation_strength=0.5, reputation_decay=0.4, information_visibility=2)
+    co = [CoPlayer(agent_id=j, reputation=r, recent_actions=a)
+          for j, r, a in [(1, 0.3, [4, 0]), (2, 0.7, [20, 18]), (3, 0.5, [])]]
+    t = text(obs(PublicGoods(), m, co=co, round_=3), labels={})
+    assert "new score = 0.6 x old score + 0.4 x (the player's contribution this round divided by 20)" in t
+    assert "every player receives 8 x (their score - the average score" in t
+    assert "you can see the reputation score of the other players" in t
+    assert "their contributions in their last 3 rounds" in t
+    assert "You have already played 2 round(s)." in t
+    assert "- Player 3, reputation score 0.7, last contributions (oldest first): 20, 18." in t
+    assert "- Player 4, reputation score 0.5, last contributions (oldest first): none yet." in t
+
+
+def history_row(t, action, co, **parts):
+    row = {"round": t, "action": action, "co_actions": co, "base": 0, "bonus": 0, "penalty": 0,
+           "contract": 0, "reputation_payment": 0, "payoff": 0}
+    row.update(parts)
+    return row
+
+
+def test_history_parts_and_window():
+    m = Mechanism(defection_penalty=1.0, contract_strength=1.0, reputation_strength=1.0)
+    rows = [history_row(t, 5, [0, 10, 20], base=23, penalty=9, contract=-2, reputation_payment=1.5, payoff=13.5)
+            for t in range(1, 6)]
+    t = text(obs(PublicGoods(), m, history=rows, round_=6), labels={})
+    hist = t.split("History:")[1]
+    assert "Round 1:" not in hist and "Round 2:" not in hist and "Round 3:" in hist
+    assert ("Round 5: you contributed 5, all players together contributed 35. "
+            "Points: game 23, fine -9, contract -2, reputation +1.5; total 13.5.") in hist
+
+
+def test_parse_edge_cases():
+    g = PrisonersDilemma()
+    assert parse_action('{"action": "A0"}', g, LABELS) == "D"
+    assert parse_action('{"action": " A1 "}', g, LABELS) == "C"
+    assert parse_action('["A1"]', g, LABELS) is None
+    p = PublicGoods()
+    assert parse_action('{"contribution": 7.0}', p, {}) == 7
+    assert parse_action('{"contribution": 7.5}', p, {}) is None
+    assert parse_action('{"contribution": "²"}', p, {}) is None
+    assert parse_action('{"amount": 7}', p, {}) is None

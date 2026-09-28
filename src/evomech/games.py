@@ -53,7 +53,7 @@ class PrisonersDilemma:
         }
         return list(table[(a, b)])
 
-    def unit(self, group_size=2):
+    def unit(self):
         # largest one-round gain from switching C -> D
         return max(self.temptation - self.reward, self.punishment - self.sucker)
 
@@ -100,7 +100,7 @@ class PublicGoods:
         pool = sum(actions)
         return [self.endowment - c + self.mpcr * pool for c in actions]
 
-    def unit(self, group_size):
+    def unit(self):
         return self.endowment * (1 - self.mpcr)
 
     def welfare_range(self, group_size):

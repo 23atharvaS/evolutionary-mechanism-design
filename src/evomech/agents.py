@@ -32,8 +32,6 @@ class Choice:
 
 
 class ScriptedAgent:
-    kind = "scripted"
-
     def __init__(self, role="player"):
         self.role = role
 

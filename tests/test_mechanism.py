@@ -122,3 +122,21 @@ def test_active_rules():
 def test_resolve():
     assert resolve("penalty") is BASELINES["penalty"]
     assert resolve({"contract_strength": 0.5}).contract_strength == 0.5
+
+
+def test_pd_payments_with_two_pairs_by_hand():
+    g = PrisonersDilemma()
+    m = Mechanism(cooperation_bonus=0.5, defection_penalty=1.0, contract_strength=1.0, reputation_strength=1.0)
+    levels = {0: 1.0, 1: 0.0, 2: 1.0, 3: 1.0}
+    # pair means differ (0.7 and 0.3) from the population mean (0.5), so a
+    # pair-local reputation average would give different numbers
+    rep = {0: 0.9, 1: 0.5, 2: 0.3, 3: 0.3}
+    out = settle(m, g, [[0, 1], [2, 3]], levels, rep)
+    s = 4 / 3
+    assert out[0].contract == pytest.approx(1) and out[1].contract == pytest.approx(-1)
+    assert out[2].contract == 0 and out[3].contract == 0
+    assert out[1].reputation == pytest.approx(0)
+    assert out[2].reputation == pytest.approx(s * -0.2)
+    assert [out[i].total for i in range(4)] == pytest.approx(
+        [0.5 + 1 + s * 0.4, -1 - 1, 0.5 + s * -0.2, 0.5 + s * -0.2]
+    )

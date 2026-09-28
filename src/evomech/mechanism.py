@@ -1,4 +1,4 @@
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 
 # Order matters: this is the genome layout NSGA-II will work on.
 GENES = (
@@ -26,8 +26,9 @@ INITIAL_REPUTATION = 0.5
 class Mechanism:
     """One candidate set of cooperation rules.
 
-    Bonus, penalty and the two strengths are in units of the game's temptation
-    (see Game.unit), so a value of 1 cancels the one-round gain from defecting.
+    Bonus, penalty and the two strengths are in units of the game's incentive
+    unit u (see unit() in games.py), so a value of 1 cancels the one-round gain
+    from defecting.
     """
 
     cooperation_bonus: float = 0.0
@@ -57,9 +58,6 @@ class Mechanism:
 
     def to_vector(self):
         return [float(getattr(self, gene)) for gene in GENES]
-
-    def as_dict(self):
-        return asdict(self)
 
     @property
     def uses_reputation(self):
@@ -121,10 +119,11 @@ def settle(mechanism, game, groups, levels, reputation):
     n = len(levels)
     mean_rep = sum(reputation.values()) / n
 
+    u = game.unit()
+    k = mechanism.contract_strength * u
+    s = mechanism.reputation_strength * u * n / (n - 1) if n > 1 else 0.0
     for group in groups:
         m = len(group)
-        u = game.unit(m)
-        k = mechanism.contract_strength * u
         for i in group:
             x = levels[i]
             out[i].bonus = mechanism.cooperation_bonus * u * x
@@ -134,7 +133,6 @@ def settle(mechanism, game, groups, levels, reputation):
                 # drawn equally from the other members of its group
                 paid_to_others = sum(k * levels[j] for j in group if j != i) / (m - 1)
                 out[i].contract = k * x - paid_to_others
-            if mechanism.reputation_strength and n > 1:
-                s = mechanism.reputation_strength * u * n / (n - 1)
+            if s:
                 out[i].reputation = s * (reputation[i] - mean_rep)
     return out

@@ -30,6 +30,8 @@ def visible_co_player(j, mechanism, reputation, actions_so_far, window):
 
 async def run_episode(game, mechanism, agents, rounds=15, continuation=0.8, seed=0, history_window=3):
     """Play one episode. The LLM (or script) only picks actions; everything else happens here."""
+    if history_window < 1:
+        raise ValueError("history_window must be at least 1")
     rng = random.Random(seed)
     ids = list(range(len(agents)))
     reputation = {i: INITIAL_REPUTATION for i in ids}

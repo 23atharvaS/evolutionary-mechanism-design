@@ -24,15 +24,21 @@ def load_config(path):
 
 def build_agents(spec, seed, client, llm_cfg):
     agents = []
+    n_llm = 0
+    balanced = llm_cfg.get("balance_labels", True)
     for entry in spec:
         for _ in range(entry.get("count", 1)):
             role = entry.get("role", "player")
             if entry["type"] == "llm":
+                # half the LLM agents see A0 as the cooperative label and half A1;
+                # with an odd count the extra one alternates with the seed
+                coop = "A0" if not balanced or (seed + n_llm) % 2 == 0 else "A1"
+                n_llm += 1
                 agents.append(LLMAgent(
                     client, entry["model"], seed=seed * 100 + len(agents),
                     temperature=llm_cfg.get("temperature", 1.0),
                     reasoning=llm_cfg.get("reasoning", False),
-                    shuffle_labels=llm_cfg.get("shuffle_labels", True),
+                    coop_label=coop,
                     role=role,
                 ))
             else:
@@ -53,14 +59,6 @@ def episode_grid(cfg):
             "mechanism": mech_name, "mechanism_spec": mech_spec,
             "population": pop_name, "population_spec": pop, "seed": seed,
         }
-
-
-def jsonable(x):
-    if isinstance(x, dict):
-        return {k: jsonable(v) for k, v in x.items()}
-    if isinstance(x, (list, tuple)):
-        return [jsonable(v) for v in x]
-    return x
 
 
 async def run_grid(cfg, out_dir, log=print):
@@ -99,7 +97,7 @@ async def run_grid(cfg, out_dir, log=print):
             )
         key = {k: job[k] for k in ("game", "mechanism", "population", "seed")}
         for row in ep.rows:
-            decisions.write(json.dumps({**key, **jsonable(row)}) + "\n")
+            decisions.write(json.dumps({**key, **row}) + "\n")
         rounds_file.write(json.dumps({**key, "cooperation": cooperation_by_round(ep)}) + "\n")
         summary = {**key, **summarize(ep)}
         summaries.append(summary)

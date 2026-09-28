@@ -36,7 +36,7 @@ def summarize(episode):
     game, mech = episode.game, episode.mechanism
     n = len(episode.agents)
     group = game.group_size or n
-    u = game.unit(group)
+    u = game.unit()
     w = round_weights(episode.rounds, episode.continuation)
 
     level = per_agent_round(episode, "level")

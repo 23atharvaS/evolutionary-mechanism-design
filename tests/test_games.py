@@ -45,7 +45,7 @@ def test_pgg_payoffs():
 
 def test_pgg_unit_and_welfare_range():
     g = PublicGoods()
-    assert g.unit(4) == pytest.approx(12)
+    assert g.unit() == pytest.approx(12)
     assert g.welfare_range(4) == pytest.approx((20, 32))
 
 
@@ -57,3 +57,10 @@ def test_levels():
 def test_make_game():
     assert make_game("pgg", endowment=10).endowment == 10
     assert make_game("ipd").name == "ipd"
+
+
+def test_pd_repairs_every_round():
+    g = PrisonersDilemma()
+    rng = random.Random(0)
+    pairings = {tuple(sorted(tuple(sorted(p)) for p in g.groups(range(4), rng))) for _ in range(20)}
+    assert len(pairings) == 3

@@ -54,10 +54,8 @@ def game_rules(obs, labels):
 def mechanism_rules(obs, labels):
     g, m, n = obs.game, obs.mechanism, obs.n_agents
     ipd = g.name == "ipd"
-    group = 2 if ipd else n
-    u = g.unit(group)
-    coop = labels.get("C") if ipd else None
-    defect = labels.get("D") if ipd else None
+    u = g.unit()
+    coop, defect = labels.get("C"), labels.get("D")
     lines = []
 
     if m.cooperation_bonus > 0:
@@ -163,17 +161,17 @@ def history_lines(obs, labels):
 
 def answer_lines(obs, labels, reasoning):
     g = obs.game
+    # the reply format names both labels (or no number) so it does not hint at an answer
     if g.name == "ipd":
         a0, a1 = sorted(labels.values())
         task = f"Choose your action for this round: {a0} or {a1}."
-        example = f'{{"action": "{a0}"}}'
+        field, value = "action", f'"{a0}" or "{a1}"'
     else:
         task = f"Choose how many tokens to contribute this round (a whole number from 0 to {g.endowment})."
-        example = '{"contribution": 10}'
+        field, value = "contribution", "<number of tokens>"
     if reasoning:
-        return [task, 'Reply with a JSON object containing a short "reasoning" (at most two sentences) followed by your answer, e.g. '
-                + example.replace("{", '{"reasoning": "...", ', 1) + "."]
-    return [task, f"Reply with only a JSON object, e.g. {example}."]
+        return [task, f'Reply with a JSON object of the form {{"reasoning": "<at most two sentences>", "{field}": {value}}}.']
+    return [task, f'Reply with only a JSON object of the form {{"{field}": {value}}}.']
 
 
 def build_messages(obs, labels, reasoning=False):
@@ -217,8 +215,11 @@ def parse_action(content, game, labels):
     value = data.get("contribution")
     if isinstance(value, bool):
         return None
-    if isinstance(value, str) and value.strip().isdigit():
-        value = int(value.strip())
+    if isinstance(value, str) and value.strip().isdecimal():
+        try:
+            value = int(value.strip())
+        except ValueError:
+            return None
     if isinstance(value, float) and value.is_integer():
         value = int(value)
     if isinstance(value, int) and 0 <= value <= game.endowment:

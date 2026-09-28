@@ -6,12 +6,12 @@ import pytest
 from evomech.agents import AlwaysCooperate, AlwaysDefect
 from evomech.games import PrisonersDilemma, PublicGoods
 from evomech.mechanism import BASELINES, Mechanism
-from evomech.metrics import gini, round_weights, summarize
+from evomech.metrics import cooperation_by_round, gini, round_weights, summarize
 from evomech.simulation import run_episode
 
 
-def play(game, mech, agents, rounds=15, seed=0):
-    return asyncio.run(run_episode(game, mech, agents, rounds=rounds, seed=seed))
+def play(game, mech, agents, rounds=15, seed=0, window=3):
+    return asyncio.run(run_episode(game, mech, agents, rounds=rounds, seed=seed, history_window=window))
 
 
 def test_rows_and_payoff_bookkeeping():
@@ -90,3 +90,48 @@ def test_gini():
     assert gini([1, 1, 1, 1]) == 0
     assert gini([0, 0, 0, 1]) == pytest.approx(0.75)
     assert gini([-1, -1, -1, 0]) == pytest.approx(0.75)
+
+
+def test_ipd_visibility_shows_the_actual_partner():
+    seen = {}
+
+    class Spy(AlwaysCooperate):
+        def decide(self, obs):
+            seen[obs.round] = obs.co_players[0]
+            return super().decide(obs)
+
+    agents = [Spy(), AlwaysDefect(), AlwaysCooperate(), AlwaysDefect()]
+    ep = play(PrisonersDilemma(), Mechanism(information_visibility=2, reputation_decay=0.5), agents,
+              rounds=6, seed=3, window=2)
+    for t in range(3, 7):
+        partner = ep.agent_rows(0)[t - 1]["co_ids"][0]
+        co = seen[t]
+        assert co.agent_id == partner
+        assert co.reputation == pytest.approx(ep.agent_rows(partner)[t - 2]["reputation"])
+        assert co.recent_actions == [r["action"] for r in ep.agent_rows(partner)[t - 3:t - 1]]
+
+
+def test_history_window_must_be_positive():
+    with pytest.raises(ValueError):
+        play(PublicGoods(), Mechanism(), [AlwaysCooperate() for _ in range(4)], window=0)
+
+
+def test_ipd_welfare_is_normalised_from_mutual_defection():
+    s = summarize(play(PrisonersDilemma(), Mechanism(), [AlwaysDefect() for _ in range(4)]))
+    assert s["welfare"] == pytest.approx(0)
+
+
+def test_ipd_probe_exploitability():
+    agents = [AlwaysCooperate(), AlwaysCooperate(), AlwaysCooperate(), AlwaysDefect(role="probe")]
+    s = summarize(play(PrisonersDilemma(), Mechanism(), agents))
+    # the probe always meets a cooperator (3 points); the others average (0 + 2 + 2) / 3
+    assert s["exploitability"] == pytest.approx(3 - 4 / 3)
+
+
+def test_cooperation_by_round():
+    agents = [AlwaysCooperate(), AlwaysDefect(), AlwaysDefect(), AlwaysDefect()]
+    ep = play(PublicGoods(), Mechanism(), agents, rounds=4)
+    assert cooperation_by_round(ep) == pytest.approx([0.25] * 4)
+    agents[1] = AlwaysDefect(role="probe")
+    ep = play(PublicGoods(), Mechanism(), agents, rounds=4)
+    assert cooperation_by_round(ep) == pytest.approx([1 / 3] * 4)
