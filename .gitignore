@@ -4,7 +4,6 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
-# raw run output and the LLM response cache are large; summaries are committed
-results/**/decisions.jsonl
+# the LLM response cache is only a speed-up; it can be rebuilt by re-running
 results/**/*.sqlite
 results/scratch/

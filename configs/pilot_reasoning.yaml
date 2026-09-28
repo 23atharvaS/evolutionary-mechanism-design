@@ -1,0 +1,32 @@
+# Week 5 pilot, second arm: same set-up with a short reasoning field before the
+# action. Smaller grid (homogeneous groups, three mechanisms) because every
+# decision now generates a sentence or two of text.
+output: results/pilot_reasoning
+rounds: 15
+continuation: 0.8
+history_window: 3
+seeds: [0, 1, 2]
+parallel_episodes: 16
+
+games:
+  ipd: {}
+  pgg: {endowment: 20, mpcr: 0.4}
+
+mechanisms: [none, contract, penalty]
+
+populations:
+  llama3.2-3b:
+    - {type: llm, model: "llama3.2:3b", count: 4}
+  qwen3-4b:
+    - {type: llm, model: "qwen3:4b", count: 4}
+  gemma3-4b:
+    - {type: llm, model: "gemma3:4b", count: 4}
+
+llm:
+  host: http://127.0.0.1:11434
+  temperature: 1.0
+  reasoning: true
+  balance_labels: true
+  max_concurrency: 8
+  num_ctx: 4096
+  cache: results/cache.sqlite

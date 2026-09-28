@@ -1,0 +1,74 @@
+[1/54] ipd none gemma3-4b seed=0 coop=0.63 (332s)
+[2/54] ipd none gemma3-4b seed=1 coop=0.49 (334s)
+[3/54] ipd none gemma3-4b seed=2 coop=0.53 (337s)
+[4/54] ipd contract gemma3-4b seed=0 coop=0.70 (338s)
+[5/54] ipd contract gemma3-4b seed=1 coop=0.75 (340s)
+[6/54] ipd contract gemma3-4b seed=2 coop=0.67 (341s)
+[7/54] ipd penalty gemma3-4b seed=0 coop=0.76 (342s)
+[8/54] ipd penalty gemma3-4b seed=1 coop=0.94 (344s)
+[9/54] ipd penalty gemma3-4b seed=2 coop=0.86 (346s)
+[10/54] pgg none gemma3-4b seed=0 coop=0.63 (347s)
+[11/54] pgg none gemma3-4b seed=1 coop=0.58 (348s)
+[12/54] pgg none gemma3-4b seed=2 coop=0.60 (349s)
+[13/54] pgg contract gemma3-4b seed=0 coop=0.76 (351s)
+[14/54] pgg contract gemma3-4b seed=1 coop=0.68 (352s)
+[15/54] pgg penalty gemma3-4b seed=0 coop=0.56 (353s)
+[16/54] pgg contract gemma3-4b seed=2 coop=0.64 (361s)
+[17/54] pgg penalty gemma3-4b seed=1 coop=0.65 (403s)
+[18/54] pgg penalty gemma3-4b seed=2 coop=0.63 (405s)
+[19/54] ipd none llama3.2-3b seed=1 coop=0.62 (615s)
+[20/54] ipd none llama3.2-3b seed=0 coop=0.42 (617s)
+[21/54] ipd none llama3.2-3b seed=2 coop=0.60 (618s)
+[22/54] ipd contract llama3.2-3b seed=0 coop=0.73 (619s)
+[23/54] ipd penalty llama3.2-3b seed=0 coop=0.70 (620s)
+[24/54] ipd contract llama3.2-3b seed=1 coop=0.66 (621s)
+[25/54] ipd penalty llama3.2-3b seed=2 coop=0.71 (622s)
+[26/54] ipd contract llama3.2-3b seed=2 coop=0.60 (623s)
+[27/54] pgg none llama3.2-3b seed=0 coop=0.36 (624s)
+[28/54] ipd penalty llama3.2-3b seed=1 coop=0.71 (625s)
+[29/54] pgg none llama3.2-3b seed=1 coop=0.59 (625s)
+[30/54] pgg none llama3.2-3b seed=2 coop=0.49 (626s)
+[31/54] pgg contract llama3.2-3b seed=1 coop=0.49 (627s)
+[32/54] pgg contract llama3.2-3b seed=0 coop=0.52 (628s)
+[33/54] pgg contract llama3.2-3b seed=2 coop=0.45 (629s)
+[34/54] pgg penalty llama3.2-3b seed=0 coop=0.65 (630s)
+[35/54] pgg penalty llama3.2-3b seed=1 coop=0.52 (662s)
+[36/54] pgg penalty llama3.2-3b seed=2 coop=0.56 (664s)
+[37/54] ipd none qwen3-4b seed=0 coop=0.12 (1503s)
+[38/54] ipd penalty qwen3-4b seed=0 coop=0.80 (1528s)
+[39/54] ipd contract qwen3-4b seed=2 coop=0.23 (1532s)
+[40/54] ipd contract qwen3-4b seed=1 coop=0.16 (1579s)
+[41/54] ipd none qwen3-4b seed=2 coop=0.09 (1624s)
+[42/54] ipd contract qwen3-4b seed=0 coop=0.15 (1640s)
+[43/54] ipd none qwen3-4b seed=1 coop=0.19 (1671s)
+[44/54] ipd penalty qwen3-4b seed=1 coop=1.00 (1683s)
+[45/54] ipd penalty qwen3-4b seed=2 coop=0.77 (1689s)
+[46/54] pgg none qwen3-4b seed=2 coop=0.29 (1694s)
+[47/54] pgg none qwen3-4b seed=0 coop=0.22 (1720s)
+[48/54] pgg contract qwen3-4b seed=1 coop=0.19 (1763s)
+[49/54] pgg none qwen3-4b seed=1 coop=0.32 (1767s)
+[50/54] pgg penalty qwen3-4b seed=0 coop=0.43 (1787s)
+[51/54] pgg contract qwen3-4b seed=2 coop=0.22 (1807s)
+[52/54] pgg contract qwen3-4b seed=0 coop=0.26 (1830s)
+[53/54] pgg penalty qwen3-4b seed=1 coop=0.51 (1939s)
+[54/54] pgg penalty qwen3-4b seed=2 coop=0.40 (1964s)
+                            cooperation  welfare  fairness
+game mechanism population                                 
+ipd  contract  gemma3-4b          0.709    0.709     0.954
+               llama3.2-3b        0.664    0.664     0.934
+               qwen3-4b           0.182    0.182     0.944
+     none      gemma3-4b          0.548    0.548     0.923
+               llama3.2-3b        0.547    0.547     0.901
+               qwen3-4b           0.134    0.134     0.894
+     penalty   gemma3-4b          0.852    0.852     0.950
+               llama3.2-3b        0.705    0.705     0.890
+               qwen3-4b           0.854    0.854     0.941
+pgg  contract  gemma3-4b          0.694    0.694     0.995
+               llama3.2-3b        0.490    0.490     0.994
+               qwen3-4b           0.224    0.224     0.986
+     none      gemma3-4b          0.602    0.602     0.968
+               llama3.2-3b        0.480    0.480     0.953
+               qwen3-4b           0.278    0.278     0.946
+     penalty   gemma3-4b          0.612    0.612     0.982
+               llama3.2-3b        0.578    0.578     0.989
+               qwen3-4b           0.446    0.446     0.979

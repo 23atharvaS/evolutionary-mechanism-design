@@ -1,0 +1,15 @@
+Recorded 2026-09-28 on the machine used for the week 5 runs.
+
+ollama: ollama version is 0.34.4
+gpu: NVIDIA GeForce RTX 4070 Laptop GPU, 8188 MiB, 596.08
+python: Python 3.12.7
+server started with OLLAMA_NUM_PARALLEL=8 OLLAMA_MAX_LOADED_MODELS=1
+
+models:
+  qwen3:4b  359d7dd4bcda  2.5 GB
+  gemma3:4b  a2af6cc3eb7f  3.3 GB
+  qwen3.5:4b  2a654d98e6fb  3.4 GB
+  llama3.2:3b  a80c4f17acd5  2.0 GB
+
+server log line for qwen3.5:4b:
+  time=2026-09-27T23:49:07.484-04:00 level=WARN source=sched.go:514 msg="model architecture does not currently support parallel requests" architecture=qwen35

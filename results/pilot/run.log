@@ -1,0 +1,290 @@
+[1/216] ipd none gemma3-4b+probe seed=1 coop=0.70 (168s)
+[2/216] ipd none gemma3-4b seed=1 coop=0.58 (168s)
+[3/216] ipd none gemma3-4b seed=0 coop=0.55 (169s)
+[4/216] ipd none gemma3-4b+probe seed=0 coop=0.41 (170s)
+[5/216] ipd none gemma3-4b+probe seed=2 coop=0.55 (170s)
+[6/216] ipd none gemma3-4b seed=2 coop=0.74 (171s)
+[7/216] ipd history gemma3-4b seed=0 coop=0.82 (172s)
+[8/216] ipd history gemma3-4b+probe seed=0 coop=0.63 (173s)
+[9/216] ipd history gemma3-4b+probe seed=1 coop=0.61 (174s)
+[10/216] ipd history gemma3-4b seed=1 coop=0.76 (174s)
+[11/216] ipd history gemma3-4b seed=2 coop=0.82 (176s)
+[12/216] ipd history gemma3-4b+probe seed=2 coop=0.60 (176s)
+[13/216] ipd reputation gemma3-4b+probe seed=0 coop=0.63 (177s)
+[14/216] ipd reputation gemma3-4b seed=0 coop=0.86 (178s)
+[15/216] ipd reputation gemma3-4b seed=2 coop=0.87 (179s)
+[16/216] ipd reputation gemma3-4b seed=1 coop=0.83 (180s)
+[17/216] ipd reputation gemma3-4b+probe seed=1 coop=0.58 (294s)
+[18/216] ipd reputation gemma3-4b+probe seed=2 coop=0.54 (303s)
+[19/216] ipd contract gemma3-4b seed=0 coop=0.84 (314s)
+[20/216] ipd contract gemma3-4b+probe seed=1 coop=0.69 (315s)
+[21/216] ipd contract gemma3-4b+probe seed=0 coop=0.62 (315s)
+[22/216] ipd contract gemma3-4b seed=1 coop=0.84 (316s)
+[23/216] ipd contract gemma3-4b seed=2 coop=0.84 (316s)
+[24/216] ipd contract gemma3-4b+probe seed=2 coop=0.63 (317s)
+[25/216] ipd penalty gemma3-4b+probe seed=0 coop=0.65 (318s)
+[26/216] ipd penalty gemma3-4b seed=0 coop=0.92 (318s)
+[27/216] ipd penalty gemma3-4b+probe seed=1 coop=0.65 (319s)
+[28/216] ipd penalty gemma3-4b seed=1 coop=0.90 (319s)
+[29/216] ipd penalty gemma3-4b+probe seed=2 coop=0.75 (320s)
+[30/216] ipd penalty gemma3-4b seed=2 coop=0.88 (320s)
+[31/216] ipd bonus gemma3-4b seed=0 coop=1.00 (321s)
+[32/216] ipd bonus gemma3-4b seed=1 coop=1.00 (322s)
+[33/216] ipd bonus gemma3-4b+probe seed=0 coop=0.75 (432s)
+[34/216] ipd bonus gemma3-4b seed=2 coop=1.00 (433s)
+[35/216] ipd bonus gemma3-4b+probe seed=1 coop=0.75 (443s)
+[36/216] ipd bonus gemma3-4b+probe seed=2 coop=0.75 (444s)
+[37/216] pgg none gemma3-4b seed=0 coop=0.50 (455s)
+[38/216] pgg none gemma3-4b+probe seed=0 coop=0.38 (456s)
+[39/216] pgg none gemma3-4b seed=1 coop=0.50 (456s)
+[40/216] pgg none gemma3-4b+probe seed=1 coop=0.38 (457s)
+[41/216] pgg none gemma3-4b+probe seed=2 coop=0.38 (457s)
+[42/216] pgg none gemma3-4b seed=2 coop=0.50 (458s)
+[43/216] pgg history gemma3-4b+probe seed=0 coop=0.38 (459s)
+[44/216] pgg history gemma3-4b seed=0 coop=0.50 (460s)
+[45/216] pgg history gemma3-4b seed=1 coop=0.50 (460s)
+[46/216] pgg history gemma3-4b+probe seed=1 coop=0.38 (461s)
+[47/216] pgg history gemma3-4b+probe seed=2 coop=0.38 (462s)
+[48/216] pgg history gemma3-4b seed=2 coop=0.50 (462s)
+[49/216] pgg reputation gemma3-4b seed=0 coop=0.50 (583s)
+[50/216] pgg reputation gemma3-4b seed=1 coop=0.50 (584s)
+[51/216] pgg reputation gemma3-4b+probe seed=0 coop=0.38 (585s)
+[52/216] pgg reputation gemma3-4b seed=2 coop=0.50 (594s)
+[53/216] pgg reputation gemma3-4b+probe seed=1 coop=0.38 (596s)
+[54/216] pgg reputation gemma3-4b+probe seed=2 coop=0.38 (597s)
+[55/216] pgg contract gemma3-4b+probe seed=0 coop=0.38 (606s)
+[56/216] pgg contract gemma3-4b seed=0 coop=0.63 (607s)
+[57/216] pgg contract gemma3-4b+probe seed=1 coop=0.40 (607s)
+[58/216] pgg contract gemma3-4b seed=1 coop=0.56 (608s)
+[59/216] pgg contract gemma3-4b seed=2 coop=0.58 (609s)
+[60/216] pgg contract gemma3-4b+probe seed=2 coop=0.38 (609s)
+[61/216] pgg penalty gemma3-4b+probe seed=0 coop=0.38 (610s)
+[62/216] pgg penalty gemma3-4b seed=0 coop=0.50 (611s)
+[63/216] pgg penalty gemma3-4b seed=1 coop=0.50 (611s)
+[64/216] pgg penalty gemma3-4b seed=2 coop=0.50 (612s)
+[65/216] pgg penalty gemma3-4b+probe seed=1 coop=0.38 (659s)
+[66/216] pgg penalty gemma3-4b+probe seed=2 coop=0.38 (660s)
+[67/216] pgg bonus gemma3-4b seed=0 coop=0.50 (664s)
+[68/216] pgg bonus gemma3-4b+probe seed=0 coop=0.38 (665s)
+[69/216] pgg bonus gemma3-4b seed=1 coop=0.53 (667s)
+[70/216] pgg bonus gemma3-4b seed=2 coop=0.50 (667s)
+[71/216] pgg bonus gemma3-4b+probe seed=1 coop=0.40 (667s)
+[72/216] pgg bonus gemma3-4b+probe seed=2 coop=0.38 (667s)
+[73/216] ipd none llama3.2-3b seed=1 coop=0.44 (724s)
+[74/216] ipd none llama3.2-3b+probe seed=2 coop=0.26 (725s)
+[75/216] ipd none llama3.2-3b+probe seed=1 coop=0.43 (725s)
+[76/216] ipd none llama3.2-3b+probe seed=0 coop=0.13 (725s)
+[77/216] ipd none llama3.2-3b seed=0 coop=0.44 (725s)
+[78/216] ipd history llama3.2-3b+probe seed=0 coop=0.25 (725s)
+[79/216] ipd history llama3.2-3b+probe seed=1 coop=0.40 (726s)
+[80/216] ipd history llama3.2-3b seed=0 coop=0.52 (726s)
+[81/216] ipd none llama3.2-3b seed=2 coop=0.51 (726s)
+[82/216] ipd history llama3.2-3b+probe seed=2 coop=0.43 (726s)
+[83/216] ipd history llama3.2-3b seed=1 coop=0.44 (726s)
+[84/216] ipd history llama3.2-3b seed=2 coop=0.55 (727s)
+[85/216] ipd reputation llama3.2-3b+probe seed=0 coop=0.21 (727s)
+[86/216] ipd reputation llama3.2-3b seed=0 coop=0.46 (727s)
+[87/216] ipd reputation llama3.2-3b seed=1 coop=0.48 (728s)
+[88/216] ipd reputation llama3.2-3b seed=2 coop=0.53 (728s)
+[89/216] ipd reputation llama3.2-3b+probe seed=1 coop=0.46 (753s)
+[90/216] ipd reputation llama3.2-3b+probe seed=2 coop=0.34 (771s)
+[91/216] ipd contract llama3.2-3b+probe seed=1 coop=0.44 (775s)
+[92/216] ipd contract llama3.2-3b+probe seed=2 coop=0.44 (775s)
+[93/216] ipd contract llama3.2-3b seed=1 coop=0.46 (776s)
+[94/216] ipd contract llama3.2-3b+probe seed=0 coop=0.48 (776s)
+[95/216] ipd contract llama3.2-3b seed=0 coop=0.73 (777s)
+[96/216] ipd penalty llama3.2-3b seed=0 coop=0.70 (777s)
+[97/216] ipd penalty llama3.2-3b+probe seed=2 coop=0.65 (777s)
+[98/216] ipd penalty llama3.2-3b+probe seed=1 coop=0.61 (777s)
+[99/216] ipd penalty llama3.2-3b seed=1 coop=0.71 (778s)
+[100/216] ipd penalty llama3.2-3b+probe seed=0 coop=0.53 (778s)
+[101/216] ipd contract llama3.2-3b seed=2 coop=0.74 (778s)
+[102/216] ipd penalty llama3.2-3b seed=2 coop=0.88 (778s)
+[103/216] ipd bonus llama3.2-3b seed=0 coop=0.74 (778s)
+[104/216] ipd bonus llama3.2-3b seed=1 coop=0.74 (780s)
+[105/216] ipd bonus llama3.2-3b seed=2 coop=0.76 (809s)
+[106/216] ipd bonus llama3.2-3b+probe seed=1 coop=0.65 (814s)
+[107/216] ipd bonus llama3.2-3b+probe seed=0 coop=0.52 (828s)
+[108/216] ipd bonus llama3.2-3b+probe seed=2 coop=0.56 (831s)
+[109/216] pgg none llama3.2-3b seed=0 coop=0.56 (837s)
+[110/216] pgg none llama3.2-3b+probe seed=0 coop=0.42 (837s)
+[111/216] pgg none llama3.2-3b+probe seed=1 coop=0.38 (837s)
+[112/216] pgg none llama3.2-3b seed=1 coop=0.44 (838s)
+[113/216] pgg none llama3.2-3b+probe seed=2 coop=0.37 (838s)
+[114/216] pgg history llama3.2-3b+probe seed=1 coop=0.35 (838s)
+[115/216] pgg none llama3.2-3b seed=2 coop=0.52 (838s)
+[116/216] pgg history llama3.2-3b seed=0 coop=0.61 (838s)
+[117/216] pgg history llama3.2-3b+probe seed=0 coop=0.40 (839s)
+[118/216] pgg history llama3.2-3b seed=1 coop=0.46 (839s)
+[119/216] pgg history llama3.2-3b seed=2 coop=0.52 (840s)
+[120/216] pgg history llama3.2-3b+probe seed=2 coop=0.41 (840s)
+[121/216] pgg reputation llama3.2-3b seed=0 coop=0.55 (872s)
+[122/216] pgg reputation llama3.2-3b seed=1 coop=0.44 (878s)
+[123/216] pgg reputation llama3.2-3b+probe seed=0 coop=0.45 (890s)
+[124/216] pgg reputation llama3.2-3b seed=2 coop=0.47 (890s)
+[125/216] pgg reputation llama3.2-3b+probe seed=1 coop=0.35 (894s)
+[126/216] pgg reputation llama3.2-3b+probe seed=2 coop=0.37 (895s)
+[127/216] pgg contract llama3.2-3b+probe seed=0 coop=0.42 (899s)
+[128/216] pgg contract llama3.2-3b seed=0 coop=0.58 (899s)
+[129/216] pgg contract llama3.2-3b seed=1 coop=0.50 (899s)
+[130/216] pgg contract llama3.2-3b seed=2 coop=0.50 (900s)
+[131/216] pgg contract llama3.2-3b+probe seed=2 coop=0.35 (900s)
+[132/216] pgg contract llama3.2-3b+probe seed=1 coop=0.42 (900s)
+[133/216] pgg penalty llama3.2-3b+probe seed=0 coop=0.44 (900s)
+[134/216] pgg penalty llama3.2-3b seed=0 coop=0.57 (901s)
+[135/216] pgg penalty llama3.2-3b seed=1 coop=0.49 (901s)
+[136/216] pgg penalty llama3.2-3b seed=2 coop=0.58 (901s)
+[137/216] pgg penalty llama3.2-3b+probe seed=1 coop=0.37 (913s)
+[138/216] pgg penalty llama3.2-3b+probe seed=2 coop=0.43 (917s)
+[139/216] pgg bonus llama3.2-3b seed=0 coop=0.58 (923s)
+[140/216] pgg bonus llama3.2-3b seed=1 coop=0.59 (923s)
+[141/216] pgg bonus llama3.2-3b+probe seed=0 coop=0.40 (923s)
+[142/216] pgg bonus llama3.2-3b+probe seed=2 coop=0.36 (924s)
+[143/216] pgg bonus llama3.2-3b+probe seed=1 coop=0.45 (924s)
+[144/216] pgg bonus llama3.2-3b seed=2 coop=0.53 (924s)
+[145/216] ipd none qwen3-4b+probe seed=0 coop=0.20 (1082s)
+[146/216] ipd none qwen3-4b+probe seed=1 coop=0.28 (1083s)
+[147/216] ipd none qwen3-4b seed=0 coop=0.20 (1083s)
+[148/216] ipd none qwen3-4b seed=1 coop=0.35 (1084s)
+[149/216] ipd none qwen3-4b+probe seed=2 coop=0.29 (1085s)
+[150/216] ipd none qwen3-4b seed=2 coop=0.31 (1086s)
+[151/216] ipd history qwen3-4b+probe seed=0 coop=0.41 (1087s)
+[152/216] ipd history qwen3-4b seed=0 coop=0.42 (1087s)
+[153/216] ipd history qwen3-4b+probe seed=1 coop=0.29 (1088s)
+[154/216] ipd history qwen3-4b seed=1 coop=0.51 (1089s)
+[155/216] ipd history qwen3-4b+probe seed=2 coop=0.38 (1091s)
+[156/216] ipd history qwen3-4b seed=2 coop=0.39 (1091s)
+[157/216] ipd reputation qwen3-4b+probe seed=0 coop=0.27 (1092s)
+[158/216] ipd reputation qwen3-4b seed=0 coop=0.27 (1092s)
+[159/216] ipd reputation qwen3-4b seed=1 coop=0.43 (1093s)
+[160/216] ipd reputation qwen3-4b seed=2 coop=0.22 (1094s)
+[161/216] ipd reputation qwen3-4b+probe seed=2 coop=0.19 (1207s)
+[162/216] ipd reputation qwen3-4b+probe seed=1 coop=0.24 (1227s)
+[163/216] ipd contract qwen3-4b+probe seed=0 coop=0.22 (1253s)
+[164/216] ipd contract qwen3-4b seed=0 coop=0.22 (1255s)
+[165/216] ipd contract qwen3-4b+probe seed=1 coop=0.22 (1255s)
+[166/216] ipd contract qwen3-4b seed=1 coop=0.28 (1256s)
+[167/216] ipd contract qwen3-4b+probe seed=2 coop=0.29 (1257s)
+[168/216] ipd contract qwen3-4b seed=2 coop=0.30 (1258s)
+[169/216] ipd penalty qwen3-4b+probe seed=0 coop=0.56 (1258s)
+[170/216] ipd penalty qwen3-4b seed=0 coop=0.64 (1259s)
+[171/216] ipd penalty qwen3-4b+probe seed=1 coop=0.41 (1260s)
+[172/216] ipd penalty qwen3-4b seed=1 coop=0.75 (1260s)
+[173/216] ipd penalty qwen3-4b+probe seed=2 coop=0.60 (1261s)
+[174/216] ipd penalty qwen3-4b seed=2 coop=0.66 (1262s)
+[175/216] ipd bonus qwen3-4b seed=0 coop=0.53 (1263s)
+[176/216] ipd bonus qwen3-4b seed=1 coop=0.46 (1264s)
+[177/216] ipd bonus qwen3-4b+probe seed=0 coop=0.48 (1347s)
+[178/216] ipd bonus qwen3-4b+probe seed=2 coop=0.38 (1372s)
+[179/216] ipd bonus qwen3-4b seed=2 coop=0.37 (1373s)
+[180/216] ipd bonus qwen3-4b+probe seed=1 coop=0.38 (1395s)
+[181/216] pgg none qwen3-4b+probe seed=0 coop=0.00 (1422s)
+[182/216] pgg none qwen3-4b seed=0 coop=0.00 (1422s)
+[183/216] pgg none qwen3-4b+probe seed=1 coop=0.00 (1422s)
+[184/216] pgg none qwen3-4b seed=1 coop=0.00 (1422s)
+[185/216] pgg none qwen3-4b+probe seed=2 coop=0.03 (1424s)
+[186/216] pgg none qwen3-4b seed=2 coop=0.03 (1424s)
+[187/216] pgg history qwen3-4b+probe seed=0 coop=0.02 (1425s)
+[188/216] pgg history qwen3-4b seed=0 coop=0.02 (1425s)
+[189/216] pgg history qwen3-4b+probe seed=1 coop=0.07 (1426s)
+[190/216] pgg history qwen3-4b seed=1 coop=0.19 (1427s)
+[191/216] pgg history qwen3-4b+probe seed=2 coop=0.24 (1428s)
+[192/216] pgg history qwen3-4b seed=2 coop=0.35 (1429s)
+[193/216] pgg reputation qwen3-4b+probe seed=0 coop=0.07 (1518s)
+[194/216] pgg reputation qwen3-4b seed=0 coop=0.07 (1519s)
+[195/216] pgg reputation qwen3-4b seed=1 coop=0.16 (1543s)
+[196/216] pgg reputation qwen3-4b+probe seed=2 coop=0.20 (1544s)
+[197/216] pgg reputation qwen3-4b seed=2 coop=0.22 (1545s)
+[198/216] pgg reputation qwen3-4b+probe seed=1 coop=0.12 (1580s)
+[199/216] pgg contract qwen3-4b+probe seed=0 coop=0.01 (1591s)
+[200/216] pgg contract qwen3-4b seed=0 coop=0.01 (1591s)
+[201/216] pgg contract qwen3-4b+probe seed=1 coop=0.00 (1592s)
+[202/216] pgg contract qwen3-4b seed=1 coop=0.00 (1592s)
+[203/216] pgg contract qwen3-4b+probe seed=2 coop=0.09 (1592s)
+[204/216] pgg contract qwen3-4b seed=2 coop=0.10 (1594s)
+[205/216] pgg penalty qwen3-4b+probe seed=0 coop=0.35 (1594s)
+[206/216] pgg penalty qwen3-4b seed=0 coop=0.42 (1596s)
+[207/216] pgg penalty qwen3-4b+probe seed=1 coop=0.09 (1596s)
+[208/216] pgg penalty qwen3-4b seed=1 coop=0.09 (1596s)
+[209/216] pgg penalty qwen3-4b seed=2 coop=0.33 (1598s)
+[210/216] pgg penalty qwen3-4b+probe seed=2 coop=0.22 (1625s)
+[211/216] pgg bonus qwen3-4b+probe seed=0 coop=0.01 (1640s)
+[212/216] pgg bonus qwen3-4b seed=0 coop=0.01 (1640s)
+[213/216] pgg bonus qwen3-4b seed=1 coop=0.22 (1641s)
+[214/216] pgg bonus qwen3-4b+probe seed=2 coop=0.14 (1642s)
+[215/216] pgg bonus qwen3-4b seed=2 coop=0.14 (1642s)
+[216/216] pgg bonus qwen3-4b+probe seed=1 coop=0.00 (1644s)
+                                   cooperation  welfare  fairness  exploitability
+game mechanism  population                                                       
+ipd  bonus      gemma3-4b                1.000    1.000     1.000             NaN
+                gemma3-4b+probe          0.750    0.750     0.922           0.667
+                llama3.2-3b              0.743    0.743     0.932             NaN
+                llama3.2-3b+probe        0.579    0.579     0.886           0.868
+                qwen3-4b                 0.453    0.453     0.938             NaN
+                qwen3-4b+probe           0.414    0.414     0.936          -0.101
+     contract   gemma3-4b                0.837    0.837     0.962             NaN
+                gemma3-4b+probe          0.647    0.647     0.930           0.379
+                llama3.2-3b              0.644    0.644     0.971             NaN
+                llama3.2-3b+probe        0.452    0.452     0.932           0.252
+                qwen3-4b                 0.267    0.267     0.956             NaN
+                qwen3-4b+probe           0.244    0.244     0.964           0.086
+     history    gemma3-4b                0.800    0.800     0.898             NaN
+                gemma3-4b+probe          0.612    0.612     0.756           1.483
+                llama3.2-3b              0.503    0.503     0.820             NaN
+                llama3.2-3b+probe        0.357    0.357     0.794           0.789
+                qwen3-4b                 0.441    0.441     0.895             NaN
+                qwen3-4b+probe           0.360    0.360     0.870           0.447
+     none       gemma3-4b                0.623    0.623     0.771             NaN
+                gemma3-4b+probe          0.553    0.553     0.706           1.475
+                llama3.2-3b              0.465    0.465     0.809             NaN
+                llama3.2-3b+probe        0.274    0.274     0.766           0.814
+                qwen3-4b                 0.287    0.287     0.827             NaN
+                qwen3-4b+probe           0.256    0.256     0.822           0.444
+     penalty    gemma3-4b                0.900    0.900     0.957             NaN
+                gemma3-4b+probe          0.683    0.683     0.848           0.729
+                llama3.2-3b              0.765    0.765     0.886             NaN
+                llama3.2-3b+probe        0.594    0.594     0.803           0.509
+                qwen3-4b                 0.681    0.681     0.927             NaN
+                qwen3-4b+probe           0.526    0.526     0.849           0.217
+     reputation gemma3-4b                0.854    0.854     0.940             NaN
+                gemma3-4b+probe          0.582    0.582     0.885           0.569
+                llama3.2-3b              0.490    0.490     0.937             NaN
+                llama3.2-3b+probe        0.335    0.335     0.909           0.296
+                qwen3-4b                 0.309    0.309     0.898             NaN
+                qwen3-4b+probe           0.236    0.236     0.890          -0.141
+pgg  bonus      gemma3-4b                0.508    0.508     0.998             NaN
+                gemma3-4b+probe          0.383    0.383     0.973           0.341
+                llama3.2-3b              0.566    0.566     0.992             NaN
+                llama3.2-3b+probe        0.402    0.402     0.970           0.357
+                qwen3-4b                 0.124    0.124     0.977             NaN
+                qwen3-4b+probe           0.050    0.050     0.990           0.045
+     contract   gemma3-4b                0.592    0.592     0.994             NaN
+                gemma3-4b+probe          0.383    0.383     0.984           0.170
+                llama3.2-3b              0.526    0.526     0.995             NaN
+                llama3.2-3b+probe        0.398    0.398     0.981           0.177
+                qwen3-4b                 0.035    0.035     0.997             NaN
+                qwen3-4b+probe           0.034    0.034     0.997           0.015
+     history    gemma3-4b                0.500    0.500     1.000             NaN
+                gemma3-4b+probe          0.375    0.375     0.923           0.833
+                llama3.2-3b              0.532    0.532     0.978             NaN
+                llama3.2-3b+probe        0.390    0.390     0.911           0.866
+                qwen3-4b                 0.186    0.186     0.969             NaN
+                qwen3-4b+probe           0.108    0.108     0.956           0.241
+     none       gemma3-4b                0.500    0.500     1.000             NaN
+                gemma3-4b+probe          0.375    0.375     0.923           0.833
+                llama3.2-3b              0.510    0.510     0.971             NaN
+                llama3.2-3b+probe        0.391    0.391     0.908           0.870
+                qwen3-4b                 0.009    0.009     0.994             NaN
+                qwen3-4b+probe           0.009    0.009     0.994           0.019
+     penalty    gemma3-4b                0.500    0.500     1.000             NaN
+                gemma3-4b+probe          0.375    0.375     0.956           0.333
+                llama3.2-3b              0.547    0.547     0.992             NaN
+                llama3.2-3b+probe        0.413    0.413     0.947           0.367
+                qwen3-4b                 0.284    0.284     0.964             NaN
+                qwen3-4b+probe           0.218    0.218     0.954           0.194
+     reputation gemma3-4b                0.500    0.500     1.000             NaN
+                gemma3-4b+probe          0.375    0.375     0.974           0.282
+                llama3.2-3b              0.487    0.487     0.990             NaN
+                llama3.2-3b+probe        0.388    0.388     0.970           0.292
+                qwen3-4b                 0.153    0.153     0.987             NaN
+                qwen3-4b+probe           0.131    0.131     0.980           0.100
