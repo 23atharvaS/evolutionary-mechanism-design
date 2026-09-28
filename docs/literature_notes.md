@@ -40,8 +40,9 @@ What they do:
 - Main results (normalised mean payoff, LLM average): no mechanism 0.072,
   Repetition 0.587, Reputation- 0.321, Reputation+ 0.227, Mediation 0.695,
   Contracting 0.801 (Table 2). Modern models defect almost always without a
-  mechanism. Contract did not solve Stag Hunt for the two weakest models, which
-  the authors read as contracts possibly being too complex for small models.
+  mechanism. Contract was the only mechanism that did not solve Stag Hunt for
+  the two weakest models (GPT-4o and Qwen-30B); the authors say this might mean
+  contracts are too complicated for less capable models.
 
 What I take:
 - PD payoffs, neutral labels, k=3, delta=0.8 with T=15 and delta-weighted
@@ -123,8 +124,9 @@ pp. 1515-1522, DOI 10.1109/CEC.2013.6557742.
   rate, disproportionality rate) estimated by Monte Carlo.
 - Modified NSGA-II: mutation only, population 50, 200 generations, 10 runs.
   Noisy fitness, so final solutions are re-evaluated on one common sample.
-- Found lower-envy mechanisms than the hand-designed baselines for n=5 and 8
-  at a cost in welfare. The point of the paper is exposing trade-offs, not
+- Found lower-envy mechanisms than the two state-of-the-art baselines
+  (Cavallo's hand-designed RM_C and Guo and Conitzer's LP-derived RM_GC) for
+  n=5 and 8, at a cost in welfare. The point of the paper is exposing trade-offs, not
   claiming one best mechanism.
 
 What I take: a parameter-vector genome evaluated by simulation, keeping

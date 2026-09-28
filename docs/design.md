@@ -64,16 +64,20 @@ Decisions taken from CoopEval: neutral labels A0/A1 with no game names,
 temperature 1, k = 3.
 
 My own decisions:
-- Which of A0/A1 means cooperate is randomised per agent (seeded), so a model's
-  bias toward the first label cannot look like cooperation.
+- Which of A0/A1 means cooperate is counterbalanced: in every episode half of
+  the LLM agents see A0 as the cooperative label and half see A1 (with three
+  LLM agents the extra one alternates with the seed). A model's bias toward one
+  label then cannot look like cooperation, and the label each agent had is
+  logged so the bias can be measured. The reply format names both labels and
+  gives no example number, so it does not hint at an answer.
 - Output is forced to a JSON schema through Ollama's structured outputs:
   `{"action": "A0"|"A1"}` or `{"contribution": 0..20}`. A reply that still fails
   to parse is retried twice with a new seed and then replaced by a random
   action. Retries and fallbacks are logged.
 - A `reasoning` switch adds a short free-text field before the action. It is off
-  by default because the proposal has the LLM return only the action; it exists
-  so the pilot can check whether a missing reasoning step is the reason small
-  models ignore the rules.
+  by default because the proposal has the LLM return only the action. The pilot
+  has a smaller second run with it switched on, to check whether a missing
+  reasoning step is why small models ignore the rules.
 
 ## 4. Mechanism genome
 
@@ -127,7 +131,11 @@ Per episode, with round weights w_t proportional to delta^(t-1):
 - **Exploitability**: measured in separate episodes where one agent is replaced
   by a scripted always-defect agent (the "probe"). Exploitability is the probe's
   weighted payoff per round minus the mean of the other agents, in units of u.
-  Positive means defecting against this mechanism pays.
+  Positive means the defector out-earns the agents it plays with. This is a
+  relative advantage, not the probe's own gain from defecting: it also counts
+  the loss the defector causes the others, so against full cooperators it is
+  still +2/3 u at the strength-1 penalty or bonus (+1/3 u for the contract,
+  which compensates the victim) and reaches 0 only at a penalty of 5/3.
 - **Simplicity**: number of active rules (bonus, penalty, contract, reputation
   payments, visibility > 0), between 0 and 5. Lower is simpler.
 - **Designer cost** (logged, not an objective in the proposal): weighted mean
@@ -148,9 +156,10 @@ Manually designed mechanisms, mostly CoopEval's families mapped onto the genome:
 | penalty | p = 1 | textbook fine at the dominance threshold |
 | bonus | b = 1 | textbook subsidy at the dominance threshold |
 
-For the evolution phase (weeks 6-9) two search baselines are added: random
-search with the same number of evaluations, and a single-objective GA on a
-weighted sum, to check whether the multi-objective search itself adds value.
+For the evolution and evaluation phases (weeks 6-11) two search baselines are
+added: random search with the same number of evaluations, and a
+single-objective GA on a weighted sum, to check whether the multi-objective
+search itself adds value.
 
 ## 7. Models
 
