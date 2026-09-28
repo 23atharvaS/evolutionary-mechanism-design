@@ -3,7 +3,9 @@
 Sends realistic game prompts (round 6 of a PGG / IPD episode with a mechanism
 active) at several concurrency levels. The cache is off so every call is real.
 
-    python scripts/benchmark_throughput.py --models llama3.2:3b qwen3.5:4b gemma3:4b
+    python scripts/benchmark_throughput.py
+
+The defaults reproduce results/benchmark/throughput.csv.
 """
 
 import argparse
@@ -80,9 +82,9 @@ async def main(args, prompts):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--models", nargs="+", default=["llama3.2:3b", "qwen3.5:4b", "gemma3:4b"])
+    p.add_argument("--models", nargs="+", default=["llama3.2:3b", "qwen3:4b", "qwen3.5:4b", "gemma3:4b"])
     p.add_argument("--concurrency", nargs="+", type=int, default=[1, 4, 8])
-    p.add_argument("--calls", type=int, default=48)
+    p.add_argument("--calls", type=int, default=96)
     p.add_argument("--out", default="results/benchmark/throughput.csv")
     args = p.parse_args()
     asyncio.run(main(args, sample_prompts()))
