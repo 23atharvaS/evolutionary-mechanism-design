@@ -131,11 +131,12 @@ Per episode, with round weights w_t proportional to delta^(t-1):
 - **Exploitability**: measured in separate episodes where one agent is replaced
   by a scripted always-defect agent (the "probe"). Exploitability is the probe's
   weighted payoff per round minus the mean of the other agents, in units of u.
-  Positive means the defector out-earns the agents it plays with. This is a
+  Positive means the defector out-earns the other agents on average. This is a
   relative advantage, not the probe's own gain from defecting: it also counts
   the loss the defector causes the others, so against full cooperators it is
   still +2/3 u at the strength-1 penalty or bonus (+1/3 u for the contract,
-  which compensates the victim) and reaches 0 only at a penalty of 5/3.
+  which compensates the victim). It reaches 0 at a penalty or bonus of 5/3, or
+  a contract of 5/4.
 - **Simplicity**: number of active rules (bonus, penalty, contract, reputation
   payments, visibility > 0), between 0 and 5. Lower is simpler.
 - **Designer cost** (logged, not an objective in the proposal): weighted mean
