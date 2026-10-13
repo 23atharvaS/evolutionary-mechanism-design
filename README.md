@@ -70,6 +70,7 @@ python scripts/analyze_pilot.py results/pilot_reasoning
 python scripts/benchmark_throughput.py              # decisions per second per model
 python scripts/live_demo.py                         # live game: no mechanism vs a fine for defecting
 python scripts/visual_demo.py                       # same in the browser at localhost:8000, one round per click
+python scripts/evolve_demo.py                       # small NSGA-II preview: evolved vs hand-picked rules, about 10 min
 ```
 
 `scripts/live_demo.py` plays one game with four copies of a model twice, first
