@@ -256,7 +256,7 @@
       let reply;
       try { reply = JSON.parse(p.raw); } catch { reply = null; }
       bubble.textContent = reply && reply.action ? `"${reply.reasoning}"
-Answer: ${reply.action}` : p.raw;
+Answer: ${reply.action} (= ${reply.action === p.coopLabel ? "share" : "keep"} for P${p.id + 1})` : p.raw;
     }
     await sleep(1500);
     for (const [el, p] of seats) {
