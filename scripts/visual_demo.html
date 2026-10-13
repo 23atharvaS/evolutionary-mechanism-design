@@ -95,7 +95,7 @@
       <div class="sub">Four copies of a language model on this laptop play the same game twice: first with no rules, then with a rule.</div>
     </div>
     <div class="controls">
-      <label>Rule in game 2 <select id="mechanism">
+      <label>Rule to test <select id="mechanism">
         <option value="penalty">Fine for keeping</option>
         <option value="contract">Contract (keeper pays sharer back)</option>
         <option value="bonus">Reward for sharing</option>
@@ -152,12 +152,15 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const RULES = {
-    penalty: { name: "Fine for keeping", extra: "Rule: keeping costs a fine of 1 point." },
-    contract: { name: "Contract", extra: "Rule: a keeper pays 1 point to a partner who shared." },
-    bonus: { name: "Reward for sharing", extra: "Rule: sharing earns a bonus of 1 point." },
+    penalty: { name: "Fine for keeping", extra: "Rule: whoever keeps pays a fine of 1 point." },
+    contract: { name: "Contract", extra: "Rule: if one shares and the other keeps, the keeper pays the sharer 1 point." },
+    bonus: { name: "Reward for sharing", extra: "Rule: whoever shares gets a bonus of 1 point." },
   };
   const ROUNDS = 10;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const preview = () => { $("ruleExtra").textContent = "Game 1 has no rule. Game 2 adds: " + RULES[$("mechanism").value].extra.slice(6); };
+  $("mechanism").addEventListener("change", preview);
+  preview();
 
   // resolves when the presenter presses the button or the right arrow key
   function waitForNext(label) {
@@ -305,6 +308,7 @@
     } finally {
       $("start").disabled = false;
       $("mechanism").disabled = false;
+      preview();
       $("next").disabled = true;
       $("next").textContent = "Next round";
     }
