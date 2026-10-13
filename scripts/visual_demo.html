@@ -92,24 +92,16 @@
   <header>
     <div>
       <h1>Share or Keep</h1>
-      <div class="sub">Four AI models on this laptop play the same game twice: first with no rules, then with a rule.</div>
+      <div class="sub">Four copies of a language model on this laptop play the same game twice: first with no rules, then with a rule.</div>
     </div>
     <div class="controls">
-      <label>Rule <select id="mechanism">
+      <label>Rule in game 2 <select id="mechanism">
         <option value="penalty">Fine for keeping</option>
         <option value="contract">Contract (keeper pays sharer back)</option>
         <option value="bonus">Reward for sharing</option>
       </select></label>
-      <label>Model <select id="model">
-        <option value="llama3.2:3b">llama3.2:3b</option>
-        <option value="gemma3:4b">gemma3:4b</option>
-        <option value="qwen3:4b">qwen3:4b</option>
-      </select></label>
-      <label>Rounds <select id="rounds"><option>6</option><option selected>10</option><option>15</option></select></label>
-      <label>Speed <input id="speed" type="range" min="1.5" max="7" step="0.5" value="3.5"> <span id="speedLabel">3.5 s</span></label>
-      <label><input id="reasoning" type="checkbox" checked> Show reasons</label>
       <button id="start" class="primary">Start</button>
-      <button id="pause" disabled>Pause</button>
+      <button id="next" class="primary" disabled>Next round</button>
     </div>
   </header>
 
@@ -144,7 +136,7 @@
           <div class="bars after" id="barsAfter"></div>
         </div>
       </div>
-      <div class="note">Decisions come live from the model. The page shows them slowly so they are easy to follow.</div>
+      <div class="note">Decisions come live from the model (llama3.2, 10 rounds per game). Press Next round (or the right arrow key) to go on.</div>
     </aside>
   </div>
 
@@ -164,20 +156,27 @@
     contract: { name: "Contract", extra: "Rule: a keeper pays 1 point to a partner who shared." },
     bonus: { name: "Reward for sharing", extra: "Rule: sharing earns a bonus of 1 point." },
   };
-  let paused = false;
+  const ROUNDS = 10;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  async function wait(ms) {
-    const end = Date.now() + ms;
-    while (Date.now() < end || paused) await sleep(80);
-  }
-  const delay = () => Number($("speed").value) * 1000;
 
-  $("speed").addEventListener("input", () => { $("speedLabel").textContent = $("speed").value + " s"; });
-  $("pause").addEventListener("click", () => {
-    paused = !paused;
-    $("pause").textContent = paused ? "Resume" : "Pause";
-    $("status").textContent = paused ? "Paused" : "";
-  });
+  // resolves when the presenter presses the button or the right arrow key
+  function waitForNext(label) {
+    return new Promise((resolve) => {
+      const btn = $("next");
+      btn.textContent = label;
+      btn.disabled = false;
+      btn.focus();
+      const go = () => {
+        btn.disabled = true;
+        btn.removeEventListener("click", go);
+        document.removeEventListener("keydown", key);
+        resolve();
+      };
+      const key = (e) => { if (e.key === "ArrowRight") go(); };
+      btn.addEventListener("click", go);
+      document.addEventListener("keydown", key);
+    });
+  }
 
   function seat(p, side) {
     const el = document.createElement("div");
@@ -199,7 +198,7 @@
   }
 
   async function showRound(msg, bars, pctEl, history) {
-    $("round").textContent = `Round ${msg.round} of ${$("rounds").value}`;
+    $("round").textContent = `Round ${msg.round} of ${ROUNDS}`;
     const byId = Object.fromEntries(msg.players.map((p) => [p.id, p]));
     const box = $("pairs");
     box.innerHTML = "";
@@ -215,21 +214,21 @@
       box.appendChild(pair);
       seats.push([sa, byId[a]], [sb, byId[b]]);
     }
-    await wait(delay() * 0.25);
+    await sleep(800);
     for (const [el, p] of seats) {
       const bubble = el.querySelector(".bubble");
       bubble.classList.remove("thinking");
       bubble.textContent = p.reason ? `"${p.reason.length > 170 ? p.reason.slice(0, 167) + "..." : p.reason}"` : "";
       if (!p.reason) bubble.style.display = "none";
     }
-    await wait(delay() * 0.35);
+    await sleep(1500);
     for (const [el, p] of seats) {
       const badge = el.querySelector(".badge");
       const share = p.action === "C";
       badge.textContent = share ? "SHARE" : "KEEP";
       badge.classList.add(share ? "share" : "keep", "show");
     }
-    await wait(delay() * 0.2);
+    await sleep(1000);
     for (const [el, p] of seats) {
       const pts = el.querySelector(".points");
       pts.innerHTML = `${+p.payoff.toFixed(2)} pts${extras(p)}`;
@@ -242,7 +241,6 @@
     requestAnimationFrame(() => { bar.style.height = Math.max(2, coop * 100) + "%"; });
     const avg = history.reduce((s, x) => s + x, 0) / history.length;
     pctEl.textContent = Math.round(avg * 100) + "% shared";
-    await wait(delay() * 0.2);
     return avg;
   }
 
@@ -252,10 +250,7 @@
       $("pairs").innerHTML = "";
       $("round").textContent = "";
       $("status").textContent = "Model is deciding...";
-      const params = new URLSearchParams({
-        mechanism, model: $("model").value, rounds: $("rounds").value,
-        reasoning: $("reasoning").checked ? "1" : "0", seed: "0",
-      });
+      const params = new URLSearchParams({ mechanism, rounds: ROUNDS, seed: "0" });
       const queue = [];
       let finished = false, avg = 0;
       const history = [];
@@ -269,9 +264,11 @@
       es.onerror = () => { if (!finished) { es.close(); reject(new Error("Lost connection to the demo server.")); } };
       (async () => {
         while (!finished || queue.length) {
-          if (!queue.length) { if (!paused) $("status").textContent = "Model is deciding..."; await sleep(100); continue; }
-          if (!paused) $("status").textContent = "";
-          avg = await showRound(queue.shift(), bars, pctEl, history);
+          if (!queue.length) { $("status").textContent = "Model is deciding..."; await sleep(100); continue; }
+          $("status").textContent = "";
+          const msg = queue.shift();
+          avg = await showRound(msg, bars, pctEl, history);
+          if (msg.round < ROUNDS) await waitForNext("Next round");
         }
         resolve(avg);
       })();
@@ -282,7 +279,7 @@
     const mech = $("mechanism").value;
     const rule = RULES[mech];
     $("start").disabled = true;
-    $("pause").disabled = false;
+    $("mechanism").disabled = true;
     $("compare").classList.remove("show");
     ["barsBefore", "barsAfter"].forEach((id) => { $(id).innerHTML = ""; });
     $("pctBefore").textContent = $("pctAfter").textContent = "";
@@ -291,7 +288,7 @@
       $("ruleExtra").textContent = "No extra rules.";
       const before = await playGame("none", "Game 1: no rules", "Players only see the point table.", $("barsBefore"), $("pctBefore"));
       $("status").textContent = "Next: the same players, same pairs, with a rule.";
-      await wait(delay());
+      await waitForNext("Start game 2");
       $("ruleExtra").textContent = rule.extra;
       const after = await playGame(mech, `Game 2: ${rule.name.toLowerCase()}`, rule.extra, $("barsAfter"), $("pctAfter"));
       $("status").textContent = "";
@@ -307,9 +304,9 @@
       $("status").textContent = err.message;
     } finally {
       $("start").disabled = false;
-      $("pause").disabled = true;
-      paused = false;
-      $("pause").textContent = "Pause";
+      $("mechanism").disabled = false;
+      $("next").disabled = true;
+      $("next").textContent = "Next round";
     }
   });
 })();
