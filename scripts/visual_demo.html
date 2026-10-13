@@ -54,7 +54,7 @@
   .who { display: flex; align-items: center; gap: 10px; }
   .avatar { width: 40px; height: 40px; border-radius: 50%; background: #e7e9ee; display: grid; place-items: center; font-weight: 700; flex: none; }
   .label-note { font-size: 13px; color: var(--muted); }
-  .bubble { position: relative; background: #eef1f6; border-radius: 10px; padding: 8px 11px; font-size: 15px; min-height: 44px; color: #333a42; }
+  .bubble { white-space: pre-line; position: relative; background: #eef1f6; border-radius: 10px; padding: 8px 11px; font-size: 15px; min-height: 44px; color: #333a42; }
   .bubble.thinking { color: var(--muted); font-style: italic; }
   details.read summary { cursor: pointer; font-size: 13px; color: var(--accent); }
   details.read pre { white-space: pre-wrap; font: 14px/1.45 Consolas, monospace; background: #f3f4f1; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; margin: 6px 0 0; max-height: 320px; overflow: auto; }
@@ -252,8 +252,11 @@
     for (const [el, p] of seats) {
       const bubble = el.querySelector(".bubble");
       bubble.classList.remove("thinking");
-      bubble.textContent = p.reason ? `"${p.reason.length > 170 ? p.reason.slice(0, 167) + "..." : p.reason}"` : "";
-      if (!p.reason) bubble.style.display = "none";
+      // the model's whole reply, untrimmed; shown as raw text if it is not the expected JSON
+      let reply;
+      try { reply = JSON.parse(p.raw); } catch { reply = null; }
+      bubble.textContent = reply && reply.action ? `"${reply.reasoning}"
+Answer: ${reply.action}` : p.raw;
     }
     await sleep(1500);
     for (const [el, p] of seats) {

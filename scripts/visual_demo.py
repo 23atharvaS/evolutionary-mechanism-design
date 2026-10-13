@@ -29,13 +29,6 @@ OLLAMA = "http://127.0.0.1:11434"
 MODELS = {"llama3.2:3b", "qwen3:4b", "gemma3:4b"}
 
 
-def reason_of(raw):
-    try:
-        return json.loads(raw).get("reasoning", "")
-    except (TypeError, ValueError, AttributeError):
-        return ""
-
-
 class KeepPrompt:
     """Wraps an agent and stores the text it was given, so the page can show it."""
 
@@ -91,7 +84,7 @@ class Handler(BaseHTTPRequestHandler):
             self.event({"type": "round", "round": t, "groups": groups, "players": [{
                 "id": r["agent_id"], "action": r["action"], "payoff": r["payoff"], "base": r["base"],
                 "fine": r["penalty"], "bonus": r["bonus"], "contract": r["contract"],
-                "coopLabel": r.get("coop_label"), "reason": reason_of(r.get("raw")), "prompt": r.get("prompt", ""),
+                "coopLabel": r.get("coop_label"), "raw": r.get("raw", ""), "prompt": r.get("prompt", ""),
             } for r in rows]})
 
         async def play():
