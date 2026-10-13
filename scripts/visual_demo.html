@@ -78,6 +78,10 @@
   .bars span { flex: 1; background: var(--share); border-radius: 3px 3px 0 0; min-height: 2px; transition: height .4s; }
   .bars.after span { background: var(--accent); }
 
+  .totals { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .totals th { text-align: right; font-weight: 600; color: var(--muted); font-size: 13px; padding: 2px 6px; }
+  .totals td { text-align: right; padding: 3px 6px; border-top: 1px solid var(--rule); }
+  .totals th:first-child, .totals td:first-child { text-align: left; font-weight: 700; }
   .compare { display: none; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; gap: 14px; flex-direction: column; }
   .compare.show { display: flex; }
   .compare h2 { margin: 0; font-size: 22px; }
@@ -130,6 +134,13 @@
           <div>Both keep: <b>1</b> each</div>
           <div id="ruleExtra" class="note"></div>
         </div>
+      </div>
+      <div class="panel">
+        <h2>Total points so far</h2>
+        <table class="totals">
+          <thead><tr><th></th><th>Game 1</th><th>Game 2</th></tr></thead>
+          <tbody id="totals"></tbody>
+        </table>
       </div>
       <div class="panel">
         <h2>How many shared, each round</h2>
@@ -212,7 +223,15 @@
     return parts.length ? ` <small>(game ${+p.base.toFixed(2)}, ${parts.join(", ")})</small>` : "";
   }
 
-  async function showRound(msg, bars, pctEl, history) {
+  // totals[game][player id] = points so far
+  const totals = [{}, {}];
+  function drawTotals() {
+    $("totals").innerHTML = [0, 1, 2, 3].map((i) => `<tr><td>P${i + 1}</td>` +
+      totals.map((g) => `<td>${i in g ? +g[i].toFixed(2) : ""}</td>`).join("") + "</tr>").join("");
+  }
+  drawTotals();
+
+  async function showRound(msg, bars, pctEl, history, game) {
     $("round").textContent = `Round ${msg.round} of ${ROUNDS}`;
     const byId = Object.fromEntries(msg.players.map((p) => [p.id, p]));
     const box = $("pairs");
@@ -248,7 +267,9 @@
       const pts = el.querySelector(".points");
       pts.innerHTML = `${+p.payoff.toFixed(2)} pts${extras(p)}`;
       pts.classList.add("show");
+      totals[game][p.id] = (totals[game][p.id] || 0) + p.payoff;
     }
+    drawTotals();
     const coop = msg.players.filter((p) => p.action === "C").length / msg.players.length;
     history.push(coop);
     const bar = document.createElement("span");
@@ -259,7 +280,7 @@
     return avg;
   }
 
-  function playGame(mechanism, title, subtitle, bars, pctEl) {
+  function playGame(mechanism, title, subtitle, bars, pctEl, game) {
     return new Promise((resolve, reject) => {
       $("phase").innerHTML = `${title}<small>${subtitle}</small>`;
       $("pairs").innerHTML = "";
@@ -282,7 +303,7 @@
           if (!queue.length) { $("status").textContent = "Model is deciding..."; await sleep(100); continue; }
           $("status").textContent = "";
           const msg = queue.shift();
-          avg = await showRound(msg, bars, pctEl, history);
+          avg = await showRound(msg, bars, pctEl, history, game);
           if (msg.round < ROUNDS) await waitForNext("Next round");
         }
         resolve(avg);
@@ -297,15 +318,17 @@
     $("mechanism").disabled = $("model").disabled = true;
     $("compare").classList.remove("show");
     ["barsBefore", "barsAfter"].forEach((id) => { $(id).innerHTML = ""; });
+    totals[0] = {}; totals[1] = {};
+    drawTotals();
     $("pctBefore").textContent = $("pctAfter").textContent = "";
     $("afterName").textContent = $("cmpAfterName").textContent = rule.name;
     try {
       $("ruleExtra").textContent = "No extra rules.";
-      const before = await playGame("none", "Game 1: no rules", "Players only see the point table.", $("barsBefore"), $("pctBefore"));
+      const before = await playGame("none", "Game 1: no rules", "Players only see the point table.", $("barsBefore"), $("pctBefore"), 0);
       $("status").textContent = "Next: the same players, same pairs, with a rule.";
       await waitForNext("Start game 2");
       $("ruleExtra").textContent = rule.extra;
-      const after = await playGame(mech, `Game 2: ${rule.name.toLowerCase()}`, rule.extra, $("barsAfter"), $("pctAfter"));
+      const after = await playGame(mech, `Game 2: ${rule.name.toLowerCase()}`, rule.extra, $("barsAfter"), $("pctAfter"), 1);
       $("status").textContent = "";
       $("compare").classList.add("show");
       $("numBefore").textContent = Math.round(before * 100) + "%";
