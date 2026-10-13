@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Share or Keep</title>
+<title>Share or Keep Simulation</title>
 <style>
   :root {
     --paper: #f6f4ee;
@@ -24,6 +24,7 @@
   .sc { font-variant: small-caps; letter-spacing: .05em; color: var(--soft); }
 
   header { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 28px; padding-bottom: 12px; border-bottom: 3px double var(--ink); }
+  .tag { font-size: 15px; font-weight: 400; font-variant: small-caps; letter-spacing: .08em; color: var(--soft); border: 1px solid var(--soft); padding: 0 7px 2px; margin-left: 8px; vertical-align: 5px; }
   h1 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
   .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; margin-left: auto; }
   .controls label { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
@@ -97,7 +98,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Share or Keep</h1>
+    <h1>Share or Keep <span class="tag">simulation</span></h1>
     <div class="controls">
       <label><span class="sc">rule to test</span> <select id="mechanism">
         <option value="penalty">Fine for keeping</option>
