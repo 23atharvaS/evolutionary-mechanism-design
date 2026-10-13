@@ -30,6 +30,10 @@
   .controls label { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
   select, button { font: inherit; font-size: 16px; color: var(--ink); background: var(--sheet); border: 1px solid var(--ink); border-radius: 0; padding: 6px 10px; }
   select { min-width: 190px; cursor: pointer; }
+  input[type=number] { font: inherit; font-size: 16px; width: 5.5em; color: var(--ink); background: var(--sheet); border: 1px solid var(--ink); border-radius: 0; padding: 6px 8px; }
+  input[type=number]:disabled { color: #9a968d; border-color: #b9b4a8; background: transparent; }
+  input[type=number]:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  input[type=number].bad { border-color: var(--keep); outline: 2px solid var(--keep); }
   button { cursor: pointer; padding: 7px 18px; }
   button.go { background: var(--ink); color: var(--sheet); }
   button:disabled, select:disabled { color: #9a968d; border-color: #b9b4a8; background: transparent; cursor: default; }
@@ -105,6 +109,7 @@
         <option value="contract">Contract (keeper pays sharer)</option>
         <option value="bonus">Reward for sharing</option>
       </select></label>
+      <label><span class="sc">points</span> <input id="points" type="number" min="0" max="2" step="0.5" value="2" inputmode="decimal"></label>
       <label><span class="sc">model</span> <select id="model">
         <option value="llama3.2:3b">Llama 3.2 (fastest)</option>
         <option value="gemma3:4b">Gemma 3</option>
@@ -169,16 +174,29 @@
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
+  const pts = (n) => `${n} point${n === 1 ? "" : "s"}`;
   const RULES = {
-    penalty: { name: "Fine for keeping", extra: "Rule: whoever keeps pays a fine of 2 points." },
-    contract: { name: "Contract", extra: "Rule: if one shares and the other keeps, the keeper pays the sharer 1 point." },
-    bonus: { name: "Reward for sharing", extra: "Rule: whoever shares gets a bonus of 1 point." },
+    penalty: { name: "Fine for keeping", start: 2, extra: (n) => `whoever keeps pays a fine of ${pts(n)}.` },
+    contract: { name: "Contract", start: 1, extra: (n) => `if one shares and the other keeps, the keeper pays the sharer ${pts(n)}.` },
+    bonus: { name: "Reward for sharing", start: 1, extra: (n) => `whoever shares gets a bonus of ${pts(n)}.` },
   };
+  // the server accepts 0 to 2 points (the search range in mechanism.py)
+  function points() {
+    const n = Number($("points").value);
+    const ok = $("points").value !== "" && n >= 0 && n <= 2;
+    $("points").classList.toggle("bad", !ok);
+    return ok ? n : null;
+  }
   const ROUNDS = 10;
   const openReads = new Set();
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const preview = () => { $("ruleExtra").textContent = "Game 1 has no rule. Game 2 adds: " + RULES[$("mechanism").value].extra.slice(6); };
-  $("mechanism").addEventListener("change", preview);
+  const preview = () => {
+    const n = points();
+    $("ruleExtra").textContent = n === null ? "Points must be a number from 0 to 2."
+      : "Game 1 has no rule. Game 2 adds: " + RULES[$("mechanism").value].extra(n);
+  };
+  $("mechanism").addEventListener("change", () => { $("points").value = RULES[$("mechanism").value].start; preview(); });
+  $("points").addEventListener("input", preview);
   preview();
 
   // resolves when the presenter presses the button or the right arrow key
@@ -284,13 +302,13 @@ Answer: ${reply.action} (= ${reply.action === p.coopLabel ? "share" : "keep"} fo
     return avg;
   }
 
-  function playGame(mechanism, title, subtitle, bars, pctEl, game) {
+  function playGame(mechanism, n, title, subtitle, bars, pctEl, game) {
     return new Promise((resolve, reject) => {
       $("phase").innerHTML = `${title}<small>${subtitle}</small>`;
       $("pairs").innerHTML = "";
       $("round").textContent = "";
       $("status").textContent = "The model is deciding…";
-      const params = new URLSearchParams({ mechanism, model: $("model").value, rounds: ROUNDS, seed: "0" });
+      const params = new URLSearchParams({ mechanism, points: n, model: $("model").value, rounds: ROUNDS, seed: "0" });
       const queue = [];
       let finished = false, avg = 0;
       const history = [];
@@ -318,22 +336,25 @@ Answer: ${reply.action} (= ${reply.action === p.coopLabel ? "share" : "keep"} fo
   $("start").addEventListener("click", async () => {
     const mech = $("mechanism").value;
     const rule = RULES[mech];
+    const n = points();
+    if (n === null) { $("points").focus(); return; }
+    const extra = "Rule: " + rule.extra(n);
     $("start").disabled = true;
-    $("mechanism").disabled = $("model").disabled = true;
+    $("mechanism").disabled = $("model").disabled = $("points").disabled = true;
     $("compare").classList.remove("show");
     ["barsBefore", "barsAfter"].forEach((id) => { $(id).innerHTML = ""; });
     totals[0] = {}; totals[1] = {};
     drawTotals();
     $("pctBefore").textContent = $("pctAfter").textContent = "";
-    $("afterName").textContent = rule.name.toLowerCase();
-    $("cmpAfterName").textContent = rule.name;
+    $("afterName").textContent = `${rule.name.toLowerCase()} (${pts(n)})`;
+    $("cmpAfterName").textContent = `${rule.name} (${pts(n)})`;
     try {
       $("ruleExtra").textContent = "Game 1: no extra rule.";
-      const before = await playGame("none", "Game 1 · no rule", "The players see only the points table.", $("barsBefore"), $("pctBefore"), 0);
+      const before = await playGame("none", 0, "Game 1 · no rule", "The players see only the points table.", $("barsBefore"), $("pctBefore"), 0);
       $("status").textContent = "Next: the same players, same pairs, with a rule.";
       await waitForNext("Start game 2");
-      $("ruleExtra").textContent = "Game 2: " + rule.extra.slice(6);
-      const after = await playGame(mech, `Game 2 · ${rule.name.toLowerCase()}`, rule.extra, $("barsAfter"), $("pctAfter"), 1);
+      $("ruleExtra").textContent = "Game 2: " + rule.extra(n);
+      const after = await playGame(mech, n, `Game 2 · ${rule.name.toLowerCase()} (${pts(n)})`, extra, $("barsAfter"), $("pctAfter"), 1);
       $("status").textContent = "";
       $("compare").classList.add("show");
       $("numBefore").textContent = Math.round(before * 100) + "%";
@@ -347,7 +368,7 @@ Answer: ${reply.action} (= ${reply.action === p.coopLabel ? "share" : "keep"} fo
       $("status").textContent = err.message;
     } finally {
       $("start").disabled = false;
-      $("mechanism").disabled = $("model").disabled = false;
+      $("mechanism").disabled = $("model").disabled = $("points").disabled = false;
       preview();
       $("next").disabled = true;
       $("next").textContent = "Next round";

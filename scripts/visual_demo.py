@@ -20,15 +20,15 @@ import httpx
 from evomech.experiment import build_agents
 from evomech.games import make_game
 from evomech.llm import OllamaClient
-from evomech.mechanism import BASELINES, Mechanism
+from evomech.mechanism import BOUNDS, Mechanism
 from evomech.prompts import build_messages
 from evomech.simulation import run_episode
 
 PAGE = Path(__file__).with_name("visual_demo.html")
 OLLAMA = "http://127.0.0.1:11434"
 MODELS = {"llama3.2:3b", "qwen3:4b", "gemma3:4b"}
-# demo only: a fine of 2 makes sharing strictly better (at the baseline strength of 1 it is a tie)
-RULES = {**BASELINES, "penalty": Mechanism(defection_penalty=2.0)}
+# rule name on the page -> gene it sets; the page sends the strength in points
+RULES = {"penalty": "defection_penalty", "contract": "contract_strength", "bonus": "cooperation_bonus"}
 
 
 class KeepPrompt:
@@ -70,9 +70,19 @@ class Handler(BaseHTTPRequestHandler):
     def run_game(self, q):
         mech = q.get("mechanism", ["none"])[0]
         model = q.get("model", ["llama3.2:3b"])[0]
-        if mech not in RULES or model not in MODELS:
+        if (mech != "none" and mech not in RULES) or model not in MODELS:
             self.send_error(400)
             return
+        if mech == "none":
+            mechanism = Mechanism()
+        else:
+            try:
+                points = float(q.get("points", ["1"])[0])
+                mechanism = Mechanism(**{RULES[mech]: points})
+            except ValueError:
+                lo, hi = BOUNDS[RULES[mech]]
+                self.send_error(400, f"points must be a number from {lo:g} to {hi:g}")
+                return
         reasoning = q.get("reasoning", ["1"])[0] == "1"
         rounds = max(1, min(15, int(q.get("rounds", ["10"])[0])))
         seed = int(q.get("seed", ["0"])[0])
@@ -96,7 +106,7 @@ class Handler(BaseHTTPRequestHandler):
                 agents = build_agents([{"type": "llm", "model": model, "count": 4}], seed, client,
                                       {"temperature": 1.0, "reasoning": reasoning})
                 agents = [KeepPrompt(a) for a in agents]
-                await run_episode(make_game("ipd"), RULES[mech], agents, rounds=rounds, seed=seed,
+                await run_episode(make_game("ipd"), mechanism, agents, rounds=rounds, seed=seed,
                                   on_round=on_round)
             finally:
                 await client.aclose()
