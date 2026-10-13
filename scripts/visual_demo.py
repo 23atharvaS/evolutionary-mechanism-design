@@ -8,6 +8,7 @@ own short reason, its choice and the points. Decisions are real model calls.
 """
 
 import asyncio
+import csv
 import json
 import sys
 import webbrowser
@@ -25,6 +26,7 @@ from evomech.prompts import build_messages
 from evomech.simulation import run_episode
 
 PAGE = Path(__file__).with_name("visual_demo.html")
+SEARCH = Path(__file__).resolve().parents[1] / "results" / "evolve_demo"
 OLLAMA = "http://127.0.0.1:11434"
 MODELS = {"llama3.2:3b", "qwen3:4b", "gemma3:4b"}
 # demo only: a fine of 2 makes sharing strictly better (at the baseline strength of 1 it is a tie)
@@ -60,12 +62,31 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(body)
         elif url.path == "/run":
             self.run_game(parse_qs(url.query))
+        elif url.path == "/search":
+            self.search_results()
         else:
             self.send_error(404)
 
     def event(self, data):
         self.wfile.write(f"data: {json.dumps(data)}\n\n".encode())
         self.wfile.flush()
+
+    def search_results(self):
+        # results of scripts/evolve_demo.py; the page only shows them
+        try:
+            with open(SEARCH / "check.csv", newline="") as f:
+                rows = list(csv.DictReader(f))
+            with open(SEARCH / "evaluated.csv", newline="") as f:
+                tried = sum(1 for r in csv.DictReader(f) if r["source"] == "nsga2")
+        except FileNotFoundError:
+            self.send_error(404, "Run scripts/evolve_demo.py first")
+            return
+        body = json.dumps({"rows": rows, "tried": tried}).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
     def run_game(self, q):
         mech = q.get("mechanism", ["none"])[0]

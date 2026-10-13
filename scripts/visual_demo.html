@@ -84,6 +84,28 @@
   .bars span { flex: 1; max-width: 26px; background: var(--g1); min-height: 1px; transition: height .4s; }
   .bars.after span { background: var(--g2); }
 
+  .tabs { display: flex; gap: 4px; margin-top: 8px; border-bottom: 1px solid var(--hair); }
+  .tab { border: none; border-bottom: 2px solid transparent; background: none; padding: 6px 12px; color: var(--soft); }
+  .tab.on { color: var(--ink); border-bottom-color: var(--ink); font-weight: 700; }
+  [hidden] { display: none !important; }
+  .search-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 28px; margin-top: 18px; }
+  @media (max-width: 960px) { .search-grid { grid-template-columns: 1fr; } }
+  #chart { width: 100%; height: auto; background: var(--sheet); border: 1px solid var(--hair); }
+  #chart text { font-family: var(--serif); font-size: 13px; fill: var(--soft); }
+  #chart .lab { fill: var(--keep); font-size: 12px; }
+  .legend { font-size: 14px; color: var(--soft); margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+  .key { display: inline-block; width: 11px; height: 11px; margin-left: 10px; }
+  .key.hp { background: var(--keep); }
+  .key.ev { background: var(--ink); border-radius: 50%; }
+  .sh { margin: 0 0 8px; font-size: 15px; font-weight: 400; font-variant: small-caps; letter-spacing: .08em; color: var(--soft); border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
+  .steps { margin: 0; padding-left: 20px; font-size: 16px; }
+  .steps li { margin-bottom: 6px; }
+  .results { margin-top: 24px; }
+  .results th { font-weight: 400; font-size: 14px; color: var(--soft); text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--ink); }
+  .results td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--hair); font-size: 17px; }
+  .results th:nth-child(-n+2), .results td:nth-child(-n+2) { text-align: left; }
+  .results td.kind { font-variant: small-caps; letter-spacing: .05em; color: var(--soft); font-size: 15px; }
+  .results tr.ev td:first-child { font-weight: 700; }
   .compare { display: none; margin-top: 34px; border-top: 3px double var(--ink); padding-top: 14px; }
   .compare.show { display: block; }
   .compare h2 { margin: 0 0 12px; font-size: 23px; }
@@ -99,7 +121,7 @@
 <div class="wrap">
   <header>
     <h1>Share or Keep <span class="tag">simulation</span></h1>
-    <div class="controls">
+    <div class="controls" id="gameControls">
       <label><span class="sc">rule to test</span> <select id="mechanism">
         <option value="penalty">Fine for keeping</option>
         <option value="contract">Contract (keeper pays sharer)</option>
@@ -114,7 +136,12 @@
       <button id="next" class="go" disabled>Next round</button>
     </div>
   </header>
+  <nav class="tabs">
+      <button id="tabGame" class="tab on">Live game</button>
+      <button id="tabSearch" class="tab">Rule search</button>
+    </nav>
 
+  <div id="viewGame">
   <div class="stage">
     <section class="board">
       <div class="board-head">
@@ -164,6 +191,35 @@
     <div class="cmp-row"><span>No rule</span><div class="cmp-bar"><span id="cmpBefore" style="background:var(--g1)"></span></div><span class="num" id="numBefore"></span></div>
     <div class="cmp-row"><span id="cmpAfterName">With the rule</span><div class="cmp-bar"><span id="cmpAfter" style="background:var(--g2)"></span></div><span class="num" id="numAfter"></span></div>
   </section>
+  </div>
+
+  <div id="viewSearch" hidden>
+    <div class="board-head">
+      <div class="phase">Searching for better rules with NSGA-II<small id="searchSub">Loading…</small></div>
+    </div>
+    <div class="search-grid">
+      <div>
+        <svg id="chart" viewBox="0 0 560 380" role="img" aria-label="Sharing against rule size for hand-picked and evolved rules"></svg>
+        <div class="legend"><span class="key hp"></span> hand-picked rule <span class="key ev"></span> evolved rule</div>
+      </div>
+      <div>
+        <h2 class="sh">how it works</h2>
+        <ol class="steps">
+          <li>A rule is three numbers: fine, reward and contract, each 0 to 2 points.</li>
+          <li>Start with the hand-picked rules plus random ones.</li>
+          <li>Each rule is played by four Llama players and scored on two goals: more sharing, smaller rule.</li>
+          <li>Keep the best trade-offs, mix and change them, repeat for 6 generations.</li>
+          <li>Play the winners and the hand-picked rules again on 4 new games.</li>
+        </ol>
+      </div>
+    </div>
+    <table class="results">
+      <thead><tr><th>Rule</th><th></th><th>Rule size</th><th>Sharing</th><th>Abuser's edge</th></tr></thead>
+      <tbody id="searchRows"></tbody>
+    </table>
+    <div class="note">Results from playing each rule again on 4 new games. Rule size = fine + reward + contract.
+      Abuser's edge = points per round an always-keep player earns above the others (below zero means the abuser loses).</div>
+  </div>
 </div>
 
 <script>
@@ -314,6 +370,74 @@ Answer: ${reply.action} (= ${reply.action === p.coopLabel ? "share" : "keep"} fo
       })();
     });
   }
+
+  // Rule search tab: shows the saved results of scripts/evolve_demo.py
+  const NAMES = { none: "No rule", penalty: "Fine 1", contract: "Contract 1", bonus: "Reward 1" };
+  function ruleName(r) {
+    if (r.source.startsWith("hand-picked:")) return NAMES[r.source.split(":")[1]];
+    const parts = [["defection_penalty", "fine"], ["cooperation_bonus", "reward"], ["contract_strength", "contract"]]
+      .filter(([k]) => +r[k] > 0).map(([k, n]) => `${n} ${(+r[k]).toFixed(2)}`);
+    const s = parts.join(" + ") || "no rule";
+    return s[0].toUpperCase() + s.slice(1);
+  }
+  function drawChart(rows) {
+    const W = 560, H = 380, L = 56, R = 16, T = 16, B = 46;
+    const maxX = Math.max(...rows.map((r) => +r.rule_size)) * 1.08;
+    const x = (v) => L + (v / maxX) * (W - L - R);
+    const y = (v) => T + (1 - v) * (H - T - B);
+    const svg = [];
+    for (let v = 0; v <= 1.001; v += 0.25) {
+      svg.push(`<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e1d5"/>`,
+        `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${Math.round(v * 100)}%</text>`);
+    }
+    for (let v = 0; v <= maxX; v += 0.5) svg.push(`<text x="${x(v)}" y="${H - B + 18}" text-anchor="middle">${v}</text>`);
+    svg.push(`<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="#1c1b19"/>`,
+      `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">rule size (smaller is simpler and cheaper)</text>`,
+      `<text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">how often players shared</text>`);
+    const ev = rows.filter((r) => r.source === "evolved").sort((a, b) => a.rule_size - b.rule_size);
+    svg.push(`<polyline fill="none" stroke="#1c1b19" stroke-width="1.5" points="${ev.map((r) => `${x(+r.rule_size)},${y(+r.cooperation)}`).join(" ")}"/>`);
+    for (const r of ev) svg.push(`<circle cx="${x(+r.rule_size)}" cy="${y(+r.cooperation)}" r="4.5" fill="#1c1b19"><title>${ruleName(r)}</title></circle>`);
+    for (const r of rows.filter((r) => r.source !== "evolved")) {
+      const cx = x(+r.rule_size), cy = y(+r.cooperation);
+      // fine 1 and reward 1 often land on the same spot, so their labels go left and right
+      const left = r.source.endsWith("penalty");
+      svg.push(`<rect x="${cx - 5}" y="${cy - 5}" width="10" height="10" fill="#9e2a20"/>`,
+        `<text class="lab" x="${left ? cx - 9 : cx + 9}" y="${cy + (r.source.endsWith("bonus") || left ? 18 : 4)}" text-anchor="${left ? "end" : "start"}">${ruleName(r)}</text>`);
+    }
+    $("chart").innerHTML = svg.join("");
+  }
+  let searchLoaded = false;
+  async function loadSearch() {
+    if (searchLoaded) return;
+    try {
+      const res = await fetch("/search");
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      const rows = data.rows;
+      $("searchSub").textContent = `${data.tried} rules tried over 6 generations with Llama 3.2. Hand-picked rules in red, evolved rules in black.`;
+      drawChart(rows);
+      const sorted = [...rows.filter((r) => r.source !== "evolved"), ...rows.filter((r) => r.source === "evolved")];
+      $("searchRows").innerHTML = sorted.map((r) => {
+        const ev = r.source === "evolved", e = +r.exploitability;
+        return `<tr class="${ev ? "ev" : ""}"><td>${ruleName(r)}</td><td class="kind">${ev ? "evolved" : "hand-picked"}</td>` +
+          `<td>${(+r.rule_size).toFixed(2)}</td><td>${Math.round(r.cooperation * 100)}%</td>` +
+          `<td>${e > 0 ? "+" : "−"}${Math.abs(e).toFixed(2)}</td></tr>`;
+      }).join("");
+      searchLoaded = true;
+    } catch {
+      $("searchSub").textContent = "No search results yet. Run scripts/evolve_demo.py first.";
+    }
+  }
+  function showTab(search) {
+    $("viewGame").hidden = search;
+    $("gameControls").hidden = search;
+    $("viewSearch").hidden = !search;
+    $("tabGame").classList.toggle("on", !search);
+    $("tabSearch").classList.toggle("on", search);
+    if (search) loadSearch();
+  }
+  $("tabGame").addEventListener("click", () => showTab(false));
+  $("tabSearch").addEventListener("click", () => showTab(true));
 
   $("start").addEventListener("click", async () => {
     const mech = $("mechanism").value;
