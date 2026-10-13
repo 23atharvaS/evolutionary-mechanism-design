@@ -67,11 +67,11 @@
   .side h2 { margin: 0 0 8px; font-size: 15px; font-weight: 400; font-variant: small-caps; letter-spacing: .08em; color: var(--soft); border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
   table { width: 100%; border-collapse: collapse; }
   .matrix th, .matrix td { padding: 6px 8px; text-align: center; }
-  .matrix thead th { font-weight: 400; font-size: 14px; color: var(--soft); border-bottom: 1px solid var(--ink); }
-  .matrix tbody th { text-align: left; font-weight: 400; font-size: 14px; color: var(--soft); }
-  .matrix td { font-size: 20px; font-weight: 700; border-bottom: 1px solid var(--hair); }
-  .matrix td.s { color: var(--share); }
-  .matrix td.k { color: var(--keep); }
+  .matrix tbody th { text-align: left; font-weight: 400; font-size: 15px; color: var(--ink); }
+  .matrix th, .matrix td { border-bottom: 1px solid var(--hair); }
+  .matrix td { text-align: right; font-size: 16px; font-weight: 700; white-space: nowrap; }
+  .matrix .s { color: var(--share); }
+  .matrix .k { color: var(--keep); }
   .matrix-note { font-size: 13px; color: var(--soft); margin-top: 6px; }
   #ruleExtra { margin-top: 8px; font-style: italic; font-size: 15px; }
   .totals th { font-weight: 400; font-size: 14px; color: var(--soft); text-align: right; padding: 3px 8px; border-bottom: 1px solid var(--ink); }
@@ -128,13 +128,13 @@
       <div>
         <h2>points for one round</h2>
         <table class="matrix">
-          <thead><tr><th></th><th>partner shares</th><th>partner keeps</th></tr></thead>
           <tbody>
-            <tr><th>you share</th><td class="s">2</td><td class="s">0</td></tr>
-            <tr><th>you keep</th><td class="k">3</td><td class="k">1</td></tr>
+            <tr><th>Both share</th><td>2 each</td></tr>
+            <tr><th>One shares, one keeps</th><td><span class="k">keeper 3</span>, <span class="s">sharer 0</span></td></tr>
+            <tr><th>Both keep</th><td>1 each</td></tr>
           </tbody>
         </table>
-        <div class="matrix-note">Numbers are your points, before any rule.</div>
+        <div class="matrix-note">Points each player gets, before any rule.</div>
         <div id="ruleExtra"></div>
       </div>
       <div>
