@@ -56,6 +56,8 @@
   .label-note { font-size: 13px; color: var(--muted); }
   .bubble { position: relative; background: #eef1f6; border-radius: 10px; padding: 8px 11px; font-size: 15px; min-height: 44px; color: #333a42; }
   .bubble.thinking { color: var(--muted); font-style: italic; }
+  details.read summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+  details.read pre { white-space: pre-wrap; font: 14px/1.45 Consolas, monospace; background: #f3f4f1; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; margin: 6px 0 0; max-height: 320px; overflow: auto; }
   .choice { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 38px; }
   .badge { font-weight: 700; letter-spacing: .04em; padding: 5px 12px; border-radius: 999px; font-size: 15px; opacity: 0; transform: scale(.9); transition: opacity .35s, transform .35s; }
   .badge.show { opacity: 1; transform: none; }
@@ -157,6 +159,7 @@
     bonus: { name: "Reward for sharing", extra: "Rule: whoever shares gets a bonus of 1 point." },
   };
   const ROUNDS = 10;
+  const openReads = new Set();
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const preview = () => { $("ruleExtra").textContent = "Game 1 has no rule. Game 2 adds: " + RULES[$("mechanism").value].extra.slice(6); };
   $("mechanism").addEventListener("change", preview);
@@ -187,8 +190,14 @@
     el.innerHTML =
       `<div class="who"><div class="avatar">P${p.id + 1}</div>` +
       `<div class="label-note">${p.coopLabel ? `sees "${p.coopLabel}" as share` : ""}</div></div>` +
+      `<details class="read"><summary>What P${p.id + 1} read this round</summary><pre></pre></details>` +
       `<div class="bubble thinking">deciding...</div>` +
       `<div class="choice"><span class="badge"></span><span class="points"></span></div>`;
+    el.querySelector("pre").textContent = p.prompt;
+    // keep a player's text open from round to round once the presenter opens it
+    const d = el.querySelector("details");
+    d.open = openReads.has(p.id);
+    d.querySelector("summary").addEventListener("click", () => { d.open ? openReads.delete(p.id) : openReads.add(p.id); });
     return el;
   }
 

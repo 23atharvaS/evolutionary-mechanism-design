@@ -21,6 +21,7 @@ from evomech.experiment import build_agents
 from evomech.games import make_game
 from evomech.llm import OllamaClient
 from evomech.mechanism import BASELINES
+from evomech.prompts import build_messages
 from evomech.simulation import run_episode
 
 PAGE = Path(__file__).with_name("visual_demo.html")
@@ -33,6 +34,20 @@ def reason_of(raw):
         return json.loads(raw).get("reasoning", "")
     except (TypeError, ValueError, AttributeError):
         return ""
+
+
+class KeepPrompt:
+    """Wraps an agent and stores the text it was given, so the page can show it."""
+
+    def __init__(self, agent):
+        self.agent = agent
+        self.name, self.role = agent.name, agent.role
+
+    async def act(self, obs):
+        choice = await self.agent.act(obs)
+        system, user = build_messages(obs, self.agent.labels, self.agent.reasoning)
+        choice.info["prompt"] = system["content"] + "\n\n" + user["content"]
+        return choice
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -76,7 +91,7 @@ class Handler(BaseHTTPRequestHandler):
             self.event({"type": "round", "round": t, "groups": groups, "players": [{
                 "id": r["agent_id"], "action": r["action"], "payoff": r["payoff"], "base": r["base"],
                 "fine": r["penalty"], "bonus": r["bonus"], "contract": r["contract"],
-                "coopLabel": r.get("coop_label"), "reason": reason_of(r.get("raw")),
+                "coopLabel": r.get("coop_label"), "reason": reason_of(r.get("raw")), "prompt": r.get("prompt", ""),
             } for r in rows]})
 
         async def play():
@@ -85,6 +100,7 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 agents = build_agents([{"type": "llm", "model": model, "count": 4}], seed, client,
                                       {"temperature": 1.0, "reasoning": reasoning})
+                agents = [KeepPrompt(a) for a in agents]
                 await run_episode(make_game("ipd"), BASELINES[mech], agents, rounds=rounds, seed=seed,
                                   on_round=on_round)
             finally:
