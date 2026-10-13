@@ -102,6 +102,11 @@
         <option value="contract">Contract (keeper pays sharer back)</option>
         <option value="bonus">Reward for sharing</option>
       </select></label>
+      <label>Model <select id="model">
+        <option value="llama3.2:3b">Llama 3.2 (fastest)</option>
+        <option value="gemma3:4b">Gemma 3</option>
+        <option value="qwen3:4b">Qwen 3 (slowest)</option>
+      </select></label>
       <button id="start" class="primary">Start</button>
       <button id="next" class="primary" disabled>Next round</button>
     </div>
@@ -138,7 +143,7 @@
           <div class="bars after" id="barsAfter"></div>
         </div>
       </div>
-      <div class="note">Decisions come live from the model (llama3.2, 10 rounds per game). Press Next round (or the right arrow key) to go on.</div>
+      <div class="note">Decisions come live from the model (all four players are the same model, 10 rounds per game). Press Next round (or the right arrow key) to go on.</div>
     </aside>
   </div>
 
@@ -262,7 +267,7 @@
       $("pairs").innerHTML = "";
       $("round").textContent = "";
       $("status").textContent = "Model is deciding...";
-      const params = new URLSearchParams({ mechanism, rounds: ROUNDS, seed: "0" });
+      const params = new URLSearchParams({ mechanism, model: $("model").value, rounds: ROUNDS, seed: "0" });
       const queue = [];
       let finished = false, avg = 0;
       const history = [];
@@ -291,7 +296,7 @@
     const mech = $("mechanism").value;
     const rule = RULES[mech];
     $("start").disabled = true;
-    $("mechanism").disabled = true;
+    $("mechanism").disabled = $("model").disabled = true;
     $("compare").classList.remove("show");
     ["barsBefore", "barsAfter"].forEach((id) => { $(id).innerHTML = ""; });
     $("pctBefore").textContent = $("pctAfter").textContent = "";
@@ -316,7 +321,7 @@
       $("status").textContent = err.message;
     } finally {
       $("start").disabled = false;
-      $("mechanism").disabled = false;
+      $("mechanism").disabled = $("model").disabled = false;
       preview();
       $("next").disabled = true;
       $("next").textContent = "Next round";
