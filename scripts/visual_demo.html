@@ -6,119 +6,118 @@
 <title>Share or Keep</title>
 <style>
   :root {
-    --ground: #f4f5f2;
-    --card: #ffffff;
-    --ink: #1d2126;
-    --muted: #6a7178;
-    --rule: #dfe2dd;
-    --share: #1f9d55;
-    --share-soft: #e3f4ea;
-    --keep: #d0453a;
-    --keep-soft: #fbe6e3;
-    --accent: #2f5fd0;
+    --paper: #f6f4ee;
+    --sheet: #fffefb;
+    --ink: #1c1b19;
+    --soft: #5f5b53;
+    --hair: #d6d1c4;
+    --share: #25603c;
+    --keep: #9e2a20;
+    --g1: #9a9488;
+    --g2: #1c1b19;
+    --serif: Cambria, Georgia, "Times New Roman", serif;
+    --mono: Consolas, "Courier New", monospace;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--ground);
-    color: var(--ink);
-    font: 17px/1.45 "Segoe UI", system-ui, sans-serif;
-  }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 20px 40px; display: flex; flex-direction: column; gap: 16px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 24px 48px; }
+  .sc { font-variant: small-caps; letter-spacing: .05em; color: var(--soft); }
 
-  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-  h1 { margin: 0; font-size: 26px; }
-  .sub { color: var(--muted); font-size: 15px; }
-  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-left: auto; font-size: 15px; }
-  .controls label { display: flex; align-items: center; gap: 6px; color: var(--muted); }
-  select, button, input[type=range] { font: inherit; }
-  select, button { padding: 7px 12px; border: 1px solid #c9cdc7; background: var(--card); color: var(--ink); border-radius: 6px; cursor: pointer; }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-  button:disabled { opacity: .5; cursor: default; }
-  button:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 28px; padding-bottom: 12px; border-bottom: 3px double var(--ink); }
+  h1 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
+  .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; margin-left: auto; }
+  .controls label { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+  select, button { font: inherit; font-size: 16px; color: var(--ink); background: var(--sheet); border: 1px solid var(--ink); border-radius: 0; padding: 6px 10px; }
+  select { min-width: 190px; cursor: pointer; }
+  button { cursor: pointer; padding: 7px 18px; }
+  button.go { background: var(--ink); color: var(--sheet); }
+  button:disabled, select:disabled { color: #9a968d; border-color: #b9b4a8; background: transparent; cursor: default; }
+  button:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-  .stage { display: grid; grid-template-columns: 1fr 320px; gap: 16px; }
-  @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 28px; margin-top: 22px; }
+  @media (max-width: 960px) { .stage { grid-template-columns: 1fr; } }
 
-  .board { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-height: 460px; }
-  .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .phase { font-size: 22px; font-weight: 700; }
-  .phase small { display: block; font-size: 15px; font-weight: 400; color: var(--muted); }
-  .round { font-size: 20px; font-variant-numeric: tabular-nums; color: var(--muted); }
-  .status { color: var(--muted); font-size: 15px; min-height: 22px; }
+  .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+  .phase { font-size: 23px; font-weight: 700; }
+  .phase small { display: block; font-size: 16px; font-weight: 400; font-style: italic; color: var(--soft); }
+  .round { font-size: 19px; }
+  .status { color: var(--soft); font-style: italic; min-height: 26px; margin-top: 10px; }
 
-  .pairs { display: flex; flex-direction: column; gap: 14px; }
-  .pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 10px; border: 1px solid var(--rule); border-radius: 10px; padding: 12px; background: #fafbf9; }
-  .vs { align-self: center; color: var(--muted); font-weight: 700; font-size: 15px; }
-  .seat { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-  .who { display: flex; align-items: center; gap: 10px; }
-  .avatar { width: 40px; height: 40px; border-radius: 50%; background: #e7e9ee; display: grid; place-items: center; font-weight: 700; flex: none; }
-  .label-note { font-size: 13px; color: var(--muted); }
-  .bubble { white-space: pre-line; position: relative; background: #eef1f6; border-radius: 10px; padding: 8px 11px; font-size: 15px; min-height: 44px; color: #333a42; }
-  .bubble.thinking { color: var(--muted); font-style: italic; }
-  details.read summary { cursor: pointer; font-size: 13px; color: var(--accent); }
-  details.read pre { white-space: pre-wrap; font: 14px/1.45 Consolas, monospace; background: #f3f4f1; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; margin: 6px 0 0; max-height: 320px; overflow: auto; }
-  .choice { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 38px; }
-  .badge { font-weight: 700; letter-spacing: .04em; padding: 5px 12px; border-radius: 999px; font-size: 15px; opacity: 0; transform: scale(.9); transition: opacity .35s, transform .35s; }
-  .badge.show { opacity: 1; transform: none; }
-  .badge.share { background: var(--share-soft); color: var(--share); }
-  .badge.keep { background: var(--keep-soft); color: var(--keep); }
-  .points { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .35s; }
-  .points.show { opacity: 1; }
-  .points small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .pairs { display: flex; flex-direction: column; }
+  .pair { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 0 22px; padding: 16px 0 18px; border-bottom: 1px solid var(--hair); }
+  .vs { background: var(--hair); }
+  .seat { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .who { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .avatar { font-weight: 700; font-size: 18px; }
+  .label-note { font-family: var(--mono); font-size: 13px; color: var(--soft); }
+  details.read summary { cursor: pointer; font-size: 14px; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair); }
+  details.read pre { white-space: pre-wrap; font: 13.5px/1.5 var(--mono); background: var(--sheet); border: 1px solid var(--hair); padding: 10px 12px; margin: 8px 0 0; max-height: 340px; overflow: auto; }
+  .bubble { white-space: pre-line; font: 14px/1.55 var(--mono); color: #2e2c28; border-left: 2px solid var(--ink); padding: 2px 0 2px 12px; min-height: 44px; }
+  .bubble.thinking { color: var(--soft); font-style: italic; border-left-color: var(--hair); }
+  .choice { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 34px; margin-top: auto; }
+  .badge { font-variant: small-caps; font-weight: 700; letter-spacing: .1em; font-size: 18px; padding: 1px 10px 3px; border: 1.5px solid currentColor; visibility: hidden; }
+  .badge.show { visibility: visible; }
+  .badge.share { color: var(--share); }
+  .badge.keep { color: var(--keep); }
+  .points { font-size: 21px; font-weight: 700; visibility: hidden; text-align: right; }
+  .points.show { visibility: visible; }
+  .points small { display: block; font-size: 13px; font-weight: 400; color: var(--soft); }
 
-  .side { display: flex; flex-direction: column; gap: 16px; }
-  .panel { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-  .panel h2 { margin: 0; font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-  .rule-box { font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
-  .rule-box b { font-variant-numeric: tabular-nums; }
-  .track { display: flex; flex-direction: column; gap: 4px; }
-  .track-name { font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; }
-  .bars { display: flex; align-items: flex-end; gap: 3px; height: 70px; border-bottom: 1px solid var(--rule); }
-  .bars span { flex: 1; background: var(--share); border-radius: 3px 3px 0 0; min-height: 2px; transition: height .4s; }
-  .bars.after span { background: var(--accent); }
+  .side { display: flex; flex-direction: column; gap: 26px; }
+  .side h2 { margin: 0 0 8px; font-size: 15px; font-weight: 400; font-variant: small-caps; letter-spacing: .08em; color: var(--soft); border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
+  table { width: 100%; border-collapse: collapse; }
+  .matrix th, .matrix td { padding: 6px 8px; text-align: center; }
+  .matrix thead th { font-weight: 400; font-size: 14px; color: var(--soft); border-bottom: 1px solid var(--ink); }
+  .matrix tbody th { text-align: left; font-weight: 400; font-size: 14px; color: var(--soft); }
+  .matrix td { font-size: 20px; font-weight: 700; border-bottom: 1px solid var(--hair); }
+  .matrix td.s { color: var(--share); }
+  .matrix td.k { color: var(--keep); }
+  .matrix-note { font-size: 13px; color: var(--soft); margin-top: 6px; }
+  #ruleExtra { margin-top: 8px; font-style: italic; font-size: 15px; }
+  .totals th { font-weight: 400; font-size: 14px; color: var(--soft); text-align: right; padding: 3px 8px; border-bottom: 1px solid var(--ink); }
+  .totals td { text-align: right; padding: 4px 8px; font-size: 17px; border-bottom: 1px solid var(--hair); }
+  .totals th:first-child, .totals td:first-child { text-align: left; }
+  .track { margin-bottom: 12px; }
+  .track-name { display: flex; justify-content: space-between; font-size: 14px; color: var(--soft); }
+  .bars { display: flex; align-items: flex-end; gap: 3px; height: 64px; border-bottom: 1px solid var(--ink); margin-top: 4px; }
+  .bars span { flex: 1; max-width: 26px; background: var(--g1); min-height: 1px; transition: height .4s; }
+  .bars.after span { background: var(--g2); }
 
-  .totals { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
-  .totals th { text-align: right; font-weight: 600; color: var(--muted); font-size: 13px; padding: 2px 6px; }
-  .totals td { text-align: right; padding: 3px 6px; border-top: 1px solid var(--rule); }
-  .totals th:first-child, .totals td:first-child { text-align: left; font-weight: 700; }
-  .compare { display: none; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; gap: 14px; flex-direction: column; }
-  .compare.show { display: flex; }
-  .compare h2 { margin: 0; font-size: 22px; }
-  .cmp-row { display: grid; grid-template-columns: 200px 1fr 70px; align-items: center; gap: 12px; font-size: 18px; }
-  .cmp-bar { height: 28px; background: #eceee9; border-radius: 6px; overflow: hidden; }
+  .compare { display: none; margin-top: 34px; border-top: 3px double var(--ink); padding-top: 14px; }
+  .compare.show { display: block; }
+  .compare h2 { margin: 0 0 12px; font-size: 23px; }
+  .cmp-row { display: grid; grid-template-columns: 210px 1fr 64px; align-items: center; gap: 14px; font-size: 18px; padding: 6px 0; border-bottom: 1px solid var(--hair); }
+  .cmp-bar { height: 22px; }
   .cmp-bar span { display: block; height: 100%; width: 0; transition: width 1s ease; }
-  .cmp-row .num { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
-  .note { color: var(--muted); font-size: 14px; }
+  .cmp-row .num { font-weight: 700; text-align: right; }
+  .note { color: var(--soft); font-size: 14px; font-style: italic; margin-top: 8px; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div>
-      <h1>Share or Keep</h1>
-    </div>
+    <h1>Share or Keep</h1>
     <div class="controls">
-      <label>Rule to test <select id="mechanism">
+      <label><span class="sc">rule to test</span> <select id="mechanism">
         <option value="penalty">Fine for keeping</option>
-        <option value="contract">Contract (keeper pays sharer back)</option>
+        <option value="contract">Contract (keeper pays sharer)</option>
         <option value="bonus">Reward for sharing</option>
       </select></label>
-      <label>Model <select id="model">
+      <label><span class="sc">model</span> <select id="model">
         <option value="llama3.2:3b">Llama 3.2 (fastest)</option>
         <option value="gemma3:4b">Gemma 3</option>
         <option value="qwen3:4b">Qwen 3 (slowest)</option>
       </select></label>
-      <button id="start" class="primary">Start</button>
-      <button id="next" class="primary" disabled>Next round</button>
+      <button id="start" class="go">Start</button>
+      <button id="next" class="go" disabled>Next round</button>
     </div>
   </header>
 
   <div class="stage">
     <section class="board">
       <div class="board-head">
-        <div class="phase" id="phase">Press Start<small>Each round, players are paired. Each one chooses to share or keep.</small></div>
+        <div class="phase" id="phase">Press Start<small>Each round the players are paired, and each one chooses to share or keep.</small></div>
         <div class="round" id="round"></div>
       </div>
       <div class="pairs" id="pairs"></div>
@@ -126,30 +125,33 @@
     </section>
 
     <aside class="side">
-      <div class="panel">
-        <h2>Points per round</h2>
-        <div class="rule-box">
-          <div>Both share: <b>2</b> each</div>
-          <div>One keeps: keeper <b>3</b>, sharer <b>0</b></div>
-          <div>Both keep: <b>1</b> each</div>
-          <div id="ruleExtra" class="note"></div>
-        </div>
+      <div>
+        <h2>points for one round</h2>
+        <table class="matrix">
+          <thead><tr><th></th><th>partner shares</th><th>partner keeps</th></tr></thead>
+          <tbody>
+            <tr><th>you share</th><td class="s">2</td><td class="s">0</td></tr>
+            <tr><th>you keep</th><td class="k">3</td><td class="k">1</td></tr>
+          </tbody>
+        </table>
+        <div class="matrix-note">Numbers are your points, before any rule.</div>
+        <div id="ruleExtra"></div>
       </div>
-      <div class="panel">
-        <h2>Total points so far</h2>
+      <div>
+        <h2>total points so far</h2>
         <table class="totals">
           <thead><tr><th></th><th>Game 1</th><th>Game 2</th></tr></thead>
           <tbody id="totals"></tbody>
         </table>
       </div>
-      <div class="panel">
-        <h2>How many shared, each round</h2>
+      <div>
+        <h2>how many shared, each round</h2>
         <div class="track">
-          <div class="track-name"><span>No rules</span><span id="pctBefore"></span></div>
+          <div class="track-name"><span>Game 1, no rule</span><span id="pctBefore"></span></div>
           <div class="bars" id="barsBefore"></div>
         </div>
         <div class="track">
-          <div class="track-name"><span id="afterName">With the rule</span><span id="pctAfter"></span></div>
+          <div class="track-name"><span>Game 2, <span id="afterName">with the rule</span></span><span id="pctAfter"></span></div>
           <div class="bars after" id="barsAfter"></div>
         </div>
       </div>
@@ -158,9 +160,9 @@
 
   <section class="compare" id="compare">
     <h2>Before and after</h2>
-    <div class="cmp-row"><span>No rules</span><div class="cmp-bar"><span id="cmpBefore" style="background:var(--share)"></span></div><span class="num" id="numBefore"></span></div>
-    <div class="cmp-row"><span id="cmpAfterName">With the rule</span><div class="cmp-bar"><span id="cmpAfter" style="background:var(--accent)"></span></div><span class="num" id="numAfter"></span></div>
-    <div class="note">Share of all choices that were "share". One game is noisy; repeated runs are in the pilot report.</div>
+    <div class="cmp-row"><span>No rule</span><div class="cmp-bar"><span id="cmpBefore" style="background:var(--g1)"></span></div><span class="num" id="numBefore"></span></div>
+    <div class="cmp-row"><span id="cmpAfterName">With the rule</span><div class="cmp-bar"><span id="cmpAfter" style="background:var(--g2)"></span></div><span class="num" id="numAfter"></span></div>
+    <div class="note">Fraction of all choices that were "share". One game is noisy; repeated runs are in the pilot report.</div>
   </section>
 </div>
 
@@ -202,10 +204,10 @@
     const el = document.createElement("div");
     el.className = "seat";
     el.innerHTML =
-      `<div class="who"><div class="avatar">P${p.id + 1}</div>` +
-      `<div class="label-note">${p.coopLabel ? `sees "${p.coopLabel}" as share` : ""}</div></div>` +
-      `<details class="read"><summary>What P${p.id + 1} read this round</summary><pre></pre></details>` +
-      `<div class="bubble thinking">deciding...</div>` +
+      `<div class="who"><div class="avatar">Player ${p.id + 1}</div>` +
+      `<div class="label-note">${p.coopLabel ? `${p.coopLabel} = share` : ""}</div></div>` +
+      `<details class="read"><summary>What Player ${p.id + 1} read this round</summary><pre></pre></details>` +
+      `<div class="bubble thinking">deciding…</div>` +
       `<div class="choice"><span class="badge"></span><span class="points"></span></div>`;
     el.querySelector("pre").textContent = p.prompt;
     // keep a player's text open from round to round once the presenter opens it
@@ -220,13 +222,13 @@
     if (p.fine) parts.push(`fine -${+p.fine.toFixed(2)}`);
     if (p.bonus) parts.push(`bonus +${+p.bonus.toFixed(2)}`);
     if (p.contract) parts.push(`contract ${p.contract > 0 ? "+" : ""}${+p.contract.toFixed(2)}`);
-    return parts.length ? ` <small>(game ${+p.base.toFixed(2)}, ${parts.join(", ")})</small>` : "";
+    return parts.length ? `<small>game ${+p.base.toFixed(2)}, ${parts.join(", ")}</small>` : "";
   }
 
   // totals[game][player id] = points so far
   const totals = [{}, {}];
   function drawTotals() {
-    $("totals").innerHTML = [0, 1, 2, 3].map((i) => `<tr><td>P${i + 1}</td>` +
+    $("totals").innerHTML = [0, 1, 2, 3].map((i) => `<tr><td>Player ${i + 1}</td>` +
       totals.map((g) => `<td>${i in g ? +g[i].toFixed(2) : ""}</td>`).join("") + "</tr>").join("");
   }
   drawTotals();
@@ -243,7 +245,6 @@
       const sa = seat(byId[a]), sb = seat(byId[b]);
       const vs = document.createElement("div");
       vs.className = "vs";
-      vs.textContent = "vs";
       pair.append(sa, vs, sb);
       box.appendChild(pair);
       seats.push([sa, byId[a]], [sb, byId[b]]);
@@ -256,13 +257,13 @@
       let reply;
       try { reply = JSON.parse(p.raw); } catch { reply = null; }
       bubble.textContent = reply && reply.action ? `"${reply.reasoning}"
-Answer: ${reply.action} (= ${reply.action === p.coopLabel ? "share" : "keep"} for P${p.id + 1})` : p.raw;
+Answer: ${reply.action} (= ${reply.action === p.coopLabel ? "share" : "keep"} for Player ${p.id + 1})` : p.raw;
     }
     await sleep(1500);
     for (const [el, p] of seats) {
       const badge = el.querySelector(".badge");
       const share = p.action === "C";
-      badge.textContent = share ? "SHARE" : "KEEP";
+      badge.textContent = share ? "share" : "keep";
       badge.classList.add(share ? "share" : "keep", "show");
     }
     await sleep(1000);
@@ -288,7 +289,7 @@ Answer: ${reply.action} (= ${reply.action === p.coopLabel ? "share" : "keep"} fo
       $("phase").innerHTML = `${title}<small>${subtitle}</small>`;
       $("pairs").innerHTML = "";
       $("round").textContent = "";
-      $("status").textContent = "Model is deciding...";
+      $("status").textContent = "The model is deciding…";
       const params = new URLSearchParams({ mechanism, model: $("model").value, rounds: ROUNDS, seed: "0" });
       const queue = [];
       let finished = false, avg = 0;
@@ -303,7 +304,7 @@ Answer: ${reply.action} (= ${reply.action === p.coopLabel ? "share" : "keep"} fo
       es.onerror = () => { if (!finished) { es.close(); reject(new Error("Lost connection to the demo server.")); } };
       (async () => {
         while (!finished || queue.length) {
-          if (!queue.length) { $("status").textContent = "Model is deciding..."; await sleep(100); continue; }
+          if (!queue.length) { $("status").textContent = "The model is deciding…"; await sleep(100); continue; }
           $("status").textContent = "";
           const msg = queue.shift();
           avg = await showRound(msg, bars, pctEl, history, game);
@@ -324,14 +325,15 @@ Answer: ${reply.action} (= ${reply.action === p.coopLabel ? "share" : "keep"} fo
     totals[0] = {}; totals[1] = {};
     drawTotals();
     $("pctBefore").textContent = $("pctAfter").textContent = "";
-    $("afterName").textContent = $("cmpAfterName").textContent = rule.name;
+    $("afterName").textContent = rule.name.toLowerCase();
+    $("cmpAfterName").textContent = rule.name;
     try {
-      $("ruleExtra").textContent = "No extra rules.";
-      const before = await playGame("none", "Game 1: no rules", "Players only see the point table.", $("barsBefore"), $("pctBefore"), 0);
+      $("ruleExtra").textContent = "Game 1: no extra rule.";
+      const before = await playGame("none", "Game 1 · no rule", "The players see only the points table.", $("barsBefore"), $("pctBefore"), 0);
       $("status").textContent = "Next: the same players, same pairs, with a rule.";
       await waitForNext("Start game 2");
-      $("ruleExtra").textContent = rule.extra;
-      const after = await playGame(mech, `Game 2: ${rule.name.toLowerCase()}`, rule.extra, $("barsAfter"), $("pctAfter"), 1);
+      $("ruleExtra").textContent = "Game 2: " + rule.extra.slice(6);
+      const after = await playGame(mech, `Game 2 · ${rule.name.toLowerCase()}`, rule.extra, $("barsAfter"), $("pctAfter"), 1);
       $("status").textContent = "";
       $("compare").classList.add("show");
       $("numBefore").textContent = Math.round(before * 100) + "%";
