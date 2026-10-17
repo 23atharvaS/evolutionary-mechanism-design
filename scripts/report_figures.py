@@ -23,7 +23,14 @@ OUT = ROOT / "docs" / "midterm" / "figures"
 
 MODELS = ["llama3.2-3b", "gemma3-4b", "qwen3-4b"]
 LABEL = {"llama3.2-3b": "Llama 3.2 3B", "gemma3-4b": "Gemma 3 4B", "qwen3-4b": "Qwen3 4B"}
-COLOR = {"llama3.2-3b": "#2a78d6", "gemma3-4b": "#eb6834", "qwen3-4b": "#1baf7a"}
+# black and white only: models differ by fill/hatch (bars) and line style/marker (lines)
+INK = "black"
+BAR = {"llama3.2-3b": dict(color=INK, edgecolor=INK, lw=0.6),
+       "gemma3-4b": dict(color="white", edgecolor=INK, lw=0.6),
+       "qwen3-4b": dict(color="white", edgecolor=INK, lw=0.6, hatch="//////")}
+LINE = {"llama3.2-3b": dict(color=INK, ls="-", marker="o", mfc=INK),
+        "gemma3-4b": dict(color=INK, ls="--", marker="s", mfc="white"),
+        "qwen3-4b": dict(color=INK, ls=":", marker="^", mfc="white")}
 MECHS = ["none", "history", "reputation", "contract", "penalty", "bonus"]
 GAMES = {"ipd": "Iterated Prisoner's Dilemma", "pgg": "Public Goods Game"}
 COL_W = 3.45  # one IEEE column, inches
@@ -32,9 +39,10 @@ plt.rcParams.update({
     "font.family": "serif", "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
     "mathtext.fontset": "stix", "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
     "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7, "axes.linewidth": 0.6,
-    "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": "#e3e2de",
+    "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": "#d9d9d9",
     "grid.linewidth": 0.5, "axes.axisbelow": True, "savefig.dpi": 300, "savefig.bbox": "tight",
-    "savefig.pad_inches": 0.02,
+    "savefig.pad_inches": 0.02, "hatch.linewidth": 0.5, "text.color": INK, "axes.labelcolor": INK,
+    "xtick.color": INK, "ytick.color": INK, "axes.edgecolor": INK,
 })
 
 
@@ -60,8 +68,8 @@ def grouped_bars(ax, mean, sd, game, pops, ylabel, ylim=None):
         pop = pops[k]
         mu = [mean[(game, pop, mech)] for mech in MECHS]
         er = [sd[(game, pop, mech)] for mech in MECHS]
-        ax.bar(x + (k - 1) * w, mu, w * 0.92, yerr=er, color=COLOR[m], label=LABEL[m],
-               error_kw={"elinewidth": 0.6, "capsize": 1.5, "ecolor": "#3a3a38"})
+        ax.bar(x + (k - 1) * w, mu, w * 0.92, yerr=er, label=LABEL[m], **BAR[m],
+               error_kw={"elinewidth": 0.6, "capsize": 1.5, "ecolor": INK})
     ax.set_xticks(x, MECHS)
     ax.set_ylabel(ylabel)
     if ylim:
@@ -87,27 +95,27 @@ def fig_pipeline():
     }
     for key, (x, y, text, dashed) in boxes.items():
         ax.add_patch(FancyBboxPatch((x, y), W, H, boxstyle="round,pad=0.02,rounding_size=0.12",
-                                    fc="white" if dashed else "#f4f3ef", ec="#1c1b19", lw=0.7,
+                                    fc="white", ec=INK, lw=0.7,
                                     ls="--" if dashed else "-"))
         ax.text(x + W / 2, y + H / 2, text, ha="center", va="center", fontsize=5.9, linespacing=1.2)
     ax.add_patch(FancyBboxPatch((xs[1], 0.25), xs[2] + W - xs[1], 1.0, boxstyle="round,pad=0.02,rounding_size=0.12",
-                                fc="#f4f3ef", ec="#1c1b19", lw=0.7))
+                                fc="white", ec=INK, lw=0.7))
     ax.text((xs[1] + xs[2] + W) / 2, 0.75, "Logs: episodes, rounds, every decision and raw reply",
             ha="center", va="center", fontsize=5.6)
 
     def arrow(a, b, dashed=False):
-        ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=7, lw=0.7, color="#1c1b19",
+        ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=7, lw=0.7, color=INK,
                                      ls="--" if dashed else "-", shrinkA=0, shrinkB=0))
     mid = 4.55 + H / 2
     low = 2.35 + H / 2
     arrow((xs[0] + W, mid), (xs[1], mid))
     arrow((xs[1] + W, mid), (xs[2], mid))
     arrow((xs[2] + W / 2, 4.55), (xs[2] + W / 2, 2.35 + H))
-    ax.text(xs[2] + W / 2 + 0.12, 4.2, "actions", fontsize=5.6, color="#52514e")
+    ax.text(xs[2] + W / 2 + 0.12, 4.2, "actions", fontsize=5.6, color=INK)
     arrow((xs[2], low), (xs[1] + W, low))
     arrow((xs[1], low), (xs[0] + W, low), dashed=True)
     arrow((xs[0] + W / 2, 2.35 + H), (xs[0] + W / 2, 4.55), dashed=True)
-    ax.text(xs[0] + W / 2 + 0.12, 4.2, "candidates", fontsize=5.6, color="#52514e")
+    ax.text(xs[0] + W / 2 + 0.12, 4.2, "candidates", fontsize=5.6, color=INK)
     arrow((xs[1] + W / 2, 2.35), (xs[1] + W / 2, 1.25))
     arrow((xs[2] + W / 2, 2.35), (xs[2] + W / 2, 1.25))
     save(fig, "fig1_pipeline")
@@ -118,15 +126,13 @@ def fig_throughput():
     fig, ax = plt.subplots(figsize=(COL_W, 1.9))
     names = {"llama3.2:3b": "Llama 3.2 3B", "gemma3:4b": "Gemma 3 4B", "qwen3:4b": "Qwen3 4B",
              "qwen3.5:4b": "Qwen3.5 4B"}
-    colors = {"llama3.2:3b": COLOR["llama3.2-3b"], "gemma3:4b": COLOR["gemma3-4b"],
-              "qwen3:4b": COLOR["qwen3-4b"], "qwen3.5:4b": "#8a8984"}
+    styles = {"llama3.2:3b": LINE["llama3.2-3b"], "gemma3:4b": LINE["gemma3-4b"], "qwen3:4b": LINE["qwen3-4b"],
+              "qwen3.5:4b": dict(color=INK, ls="-.", marker="x", mfc=INK)}
     for model, sub in df.groupby("model", sort=False):
-        ls = ":" if model == "qwen3.5:4b" else "-"
-        ax.plot(sub.concurrency, sub.calls_per_sec, ls, marker="o", ms=3.5, lw=1.4, color=colors[model],
-                label=names[model])
+        ax.plot(sub.concurrency, sub.calls_per_sec, ms=3.5, lw=1.1, label=names[model], **styles[model])
         last = sub.iloc[-1]
         ax.annotate(f"{last.calls_per_sec:.1f}", (last.concurrency, last.calls_per_sec), xytext=(4, -2),
-                    textcoords="offset points", fontsize=6.5, color="#3a3a38")
+                    textcoords="offset points", fontsize=6.5, color=INK)
         print(f"  throughput {model}: " + ", ".join(f"{c}->{v}" for c, v in zip(sub.concurrency, sub.calls_per_sec)))
     ax.set_xticks([1, 4, 8])
     ax.set_xlim(0.5, 9.2)
@@ -159,16 +165,16 @@ def fig_rounds():
     fig, axes = plt.subplots(1, 3, figsize=(COL_W, 1.45), sharey=True)
     t = np.arange(1, 16)
     for ax, m in zip(axes, MODELS):
-        for mech, style in (("none", dict(color="#9a998f", ls="--")), ("penalty", dict(color=COLOR[m], ls="-"))):
+        for mech, style in (("none", dict(color=INK, ls="--", lw=0.9)), ("penalty", dict(color=INK, ls="-", lw=1.3))):
             y = np.mean(curves[(m, mech)], axis=0)
-            ax.plot(t, y, lw=1.3, label="no mechanism" if mech == "none" else "penalty $p$=1", **style)
+            ax.plot(t, y, label="no mechanism" if mech == "none" else "penalty $p$=1", **style)
         ax.set_title(LABEL[m], fontsize=7)
         ax.set_xticks([1, 5, 10, 15])
         ax.set_ylim(0, 1.05)
         ax.set_xlabel("round")
     axes[0].set_ylabel("cooperation")
     from matplotlib.lines import Line2D
-    h = [Line2D([], [], color="#9a998f", ls="--", lw=1.3), Line2D([], [], color="#3a3a38", lw=1.3)]
+    h = [Line2D([], [], color=INK, ls="--", lw=0.9), Line2D([], [], color=INK, lw=1.3)]
     fig.legend(h, ["no mechanism", "penalty $p$=1"], frameon=False, ncol=2, loc="upper center",
                bbox_to_anchor=(0.5, 1.1), fontsize=6.5)
     fig.tight_layout(w_pad=0.4)
@@ -187,10 +193,10 @@ def fig_label_bias():
         s[1] += 1
     fig, ax = plt.subplots(figsize=(COL_W, 1.7))
     x = np.arange(len(MODELS))
-    for j, (lab, hatch) in enumerate((("A0", ""), ("A1", "////"))):
+    for j, (lab, fill) in enumerate((("A0", "white"), ("A1", INK))):
         vals = [split[(m, lab)][0] / split[(m, lab)][1] for m in MODELS]
-        bars = ax.bar(x + (j - 0.5) * 0.36, vals, 0.33, color=[COLOR[m] for m in MODELS], hatch=hatch,
-                      edgecolor="white", lw=0, label=f'"{lab}" means cooperate')
+        bars = ax.bar(x + (j - 0.5) * 0.36, vals, 0.33, color=fill, edgecolor=INK, lw=0.6,
+                      label=f'"{lab}" means cooperate')
         for b, v in zip(bars, vals):
             ax.text(b.get_x() + b.get_width() / 2, v + 0.02, f"{v:.2f}", ha="center", fontsize=6.5)
         print(f"  label bias {lab}: " + " ".join(f"{m}={v:.2f}" for m, v in zip(MODELS, vals)))
@@ -211,7 +217,7 @@ def fig_exploitability():
         grouped_bars(ax, mean, sd, game, probes, "probe advantage ($u$)")
         if game == "ipd":
             ax.set_yticks([-0.5, 0, 0.5, 1.0, 1.5])
-        ax.axhline(0, color="#1c1b19", lw=0.6)
+        ax.axhline(0, color=INK, lw=0.6)
     axes[0].legend(frameon=False, ncol=3, loc="upper left", bbox_to_anchor=(0, 1.32))
     fig.tight_layout(h_pad=0.6)
     for game in GAMES:
@@ -231,9 +237,9 @@ def fig_reasoning():
             for mech in mechs:
                 a = base[(base.game == game) & (base.population == m) & (base.mechanism == mech)].cooperation.mean()
                 b = reas[(reas.game == game) & (reas.population == m) & (reas.mechanism == mech)].cooperation.mean()
-                ax.plot([x0, x0], [a, b], color="#b8b7b0", lw=1.2, zorder=1)
-                ax.scatter([x0], [a], s=16, facecolor="white", edgecolor=COLOR[m], lw=1.1, zorder=2)
-                ax.scatter([x0], [b], s=16, color=COLOR[m], zorder=3)
+                ax.plot([x0, x0], [a, b], color=INK, lw=0.6, zorder=1)
+                ax.scatter([x0], [a], s=16, facecolor="white", edgecolor=INK, lw=0.9, zorder=2)
+                ax.scatter([x0], [b], s=16, color=INK, zorder=3)
                 labels.append(mech)
                 print(f"  reasoning {game} {m} {mech}: {a:.2f} -> {b:.2f}")
                 x0 += 1
@@ -245,9 +251,9 @@ def fig_reasoning():
         ax.set_title(GAMES[game], loc="left")
         ax.grid(axis="x", visible=False)
         for k, m in enumerate(MODELS):
-            ax.text(ticks[3 * k + 1], 1.0, LABEL[m], ha="center", fontsize=6.5, color="#3a3a38")
-    axes[0].scatter([], [], s=16, facecolor="white", edgecolor="#3a3a38", label="action only")
-    axes[0].scatter([], [], s=16, color="#3a3a38", label="with short reasoning")
+            ax.text(ticks[3 * k + 1], 1.0, LABEL[m], ha="center", fontsize=6.5, color=INK)
+    axes[0].scatter([], [], s=16, facecolor="white", edgecolor=INK, lw=0.9, label="action only")
+    axes[0].scatter([], [], s=16, color=INK, label="with short reasoning")
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, 1.04))
     fig.tight_layout(h_pad=0.8)
@@ -260,8 +266,8 @@ def fig_welfare():
     for game, marker in (("ipd", "o"), ("pgg", "^")):
         sub = df[df.game == game]
         ax.scatter(sub.cooperation, sub.welfare, s=9, marker=marker, facecolor="none",
-                   edgecolor="#2a78d6" if game == "ipd" else "#eb6834", lw=0.6, label=GAMES[game])
-    ax.plot([0, 1], [0, 1], color="#1c1b19", lw=0.6, ls="--", zorder=0)
+                   edgecolor=INK, lw=0.5, label=GAMES[game])
+    ax.plot([0, 1], [0, 1], color=INK, lw=0.6, ls="--", zorder=0)
     ax.set_xlabel("cooperation $C$")
     ax.set_ylabel("normalised welfare $W$")
     ax.legend(frameon=False, loc="upper left")
@@ -294,12 +300,12 @@ def fig_nsga2_check():
         ratio.append(hypervolume(objs, ref) / hv_true)
     pop, objs = nsga2.run(evaluate, [(-10, 10)], pop_size=20, generations=30, seed=1, on_generation=track)
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(COL_W, 1.6))
-    a1.plot(xs ** 2, (xs - 2) ** 2, color="#9a998f", lw=1.0, label="true front")
-    a1.scatter([o[0] for o in objs], [o[1] for o in objs], s=9, color="#2a78d6", zorder=3, label="NSGA-II, gen. 30")
+    a1.plot(xs ** 2, (xs - 2) ** 2, color=INK, lw=0.8, ls="--", label="true front")
+    a1.scatter([o[0] for o in objs], [o[1] for o in objs], s=9, color=INK, zorder=3, label="NSGA-II, gen. 30")
     a1.set_xlabel("$f_1 = x^2$")
     a1.set_ylabel("$f_2 = (x-2)^2$")
     a1.legend(frameon=False, fontsize=6)
-    a2.plot(range(len(ratio)), ratio, color="#2a78d6", lw=1.3)
+    a2.plot(range(len(ratio)), ratio, color=INK, lw=1.2)
     a2.set_ylim(0, 1.05)
     a2.set_xlabel("generation")
     a2.set_ylabel("hypervolume / true")
@@ -318,13 +324,13 @@ def fig_fine_sweep():
     x = np.arange(len(order))
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(COL_W, 2.9), sharex=True)
     for ax, data, ylabel in ((a1, homo, "cooperation rate"), (a2, probe, "probe advantage ($u$)")):
-        ax.errorbar(x, data["mean"], yerr=data["std"], color=COLOR["llama3.2-3b"], marker="o", ms=3.5, lw=1.3,
-                    capsize=1.8, elinewidth=0.6, ecolor="#3a3a38")
-        ax.axvline(5, color="#9a998f", lw=0.6, ls="--")
+        ax.errorbar(x, data["mean"], yerr=data["std"], color=INK, marker="o", ms=3.5, lw=1.2,
+                    capsize=1.8, elinewidth=0.6, ecolor=INK)
+        ax.axvline(5, color=INK, lw=0.6, ls="--")
         ax.set_ylabel(ylabel)
     a1.set_ylim(0.3, 0.95)
-    a1.text(5.08, 0.34, "threshold $p=1$", fontsize=6, color="#52514e")
-    a2.axhline(0, color="#1c1b19", lw=0.6)
+    a1.text(5.08, 0.34, "threshold $p=1$", fontsize=6, color=INK)
+    a2.axhline(0, color=INK, lw=0.6)
     a2.set_xticks(x, ticks)
     a2.set_xlabel("defection penalty $p$ (multiples of $u$)")
     fig.tight_layout(h_pad=0.5)
@@ -351,19 +357,25 @@ def fig_nsga2_preliminary():
     names = {"none": "no rule", "penalty": "fine 1", "contract": "contract 1", "bonus": "bonus 1"}
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(COL_W, 1.95), sharey=True)
     tried = ev[ev.source == "nsga2"]
-    a1.scatter(tried.rule_size, tried.cooperation, s=7, color="#c9c8c1", label="rules tried", zorder=1)
+    a1.scatter(tried.rule_size, tried.cooperation, s=6, facecolor="none", edgecolor=INK, lw=0.35, label="rules tried", zorder=1)
     for ax, data in ((a1, ev), (a2, ck)):
         hand = data[data.source.str.startswith("hand-picked")]
         evolved = tried if ax is a1 else data[data.source == "evolved"]
         fr = front_of(list(zip(evolved.rule_size, evolved.cooperation))) if ax is a1 else \
             sorted(zip(evolved.rule_size, evolved.cooperation))
-        ax.plot(*zip(*fr), "o-", color=COLOR["llama3.2-3b"], ms=3, lw=1.1, label="evolved front", zorder=2)
-        ax.scatter(hand.rule_size, hand.cooperation, marker="s", s=16, color="#1c1b19", zorder=3, label="hand-picked")
+        ax.plot(*zip(*fr), "o-", color=INK, ms=3, lw=1.0, label="evolved front", zorder=2)
+        ax.scatter(hand.rule_size, hand.cooperation, marker="s", s=20, facecolor="white", edgecolor=INK, lw=0.9, zorder=3, label="hand-picked")
         for _, r in hand.iterrows():
             key = r.source.split(":")[1]
-            dx, dy, ha = {"bonus": (4, -9, "left"), "penalty": (-4, 3, "right")}.get(key, (4, 3, "left"))
-            ax.annotate(names[key], (r.rule_size, r.cooperation), xytext=(dx, dy), textcoords="offset points",
-                        fontsize=5.6, color="#3a3a38", ha=ha)
+            label = names[key]
+            if ax is a2 and key in ("penalty", "bonus"):
+                # both land on the same spot in the re-check, so they share one label
+                if key == "penalty":
+                    continue
+                label = "fine 1, bonus 1"
+            dx, dy, ha = {"bonus": (4, -9, "left"), "none": (4, -9, "left")}.get(key, (4, 3, "left"))
+            ax.annotate(label, (r.rule_size, r.cooperation), xytext=(dx, dy), textcoords="offset points",
+                        fontsize=5.6, color=INK, ha=ha)
         ax.set_xlabel("rule size $b+p+k$")
         ax.set_ylim(0.35, 1.02)
     a1.set_ylabel("cooperation rate")
