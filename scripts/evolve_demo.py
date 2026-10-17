@@ -10,8 +10,8 @@ Exploitability (what an always-defect player earns over 3 LLM players) is
 measured and reported for every rule but not optimised here.
 
 A rule below 0.1 u counts as switched off. In a first run the search found that
-a fine of about 0 (stated to the models as "a fine of 0 points") already raised
-cooperation, so it was exploiting the wording rather than the payoffs.
+fines of a few hundredths of a point already raised cooperation, so it was
+exploiting the wording rather than the payoffs (see configs/fine_sweep.yaml).
 
 The hand-picked baselines are scored the same way and put in the first
 population, so the search starts from them. At the end the final front and the

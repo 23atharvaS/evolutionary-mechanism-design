@@ -1,0 +1,39 @@
+# Fine-strength sweep (IPD, llama3.2:3b): does cooperation follow the size of the
+# defection penalty, or mainly whether a fine is mentioned at all? p = 0.01 is
+# stated to the models as "a fine of 0.01 points" but barely changes payoffs;
+# p = 1 is the dominance threshold (same as the pilot's penalty baseline).
+output: results/fine_sweep
+rounds: 15
+continuation: 0.8
+history_window: 3
+seeds: [0, 1, 2, 3, 4]
+parallel_episodes: 16
+
+games:
+  ipd: {}
+
+mechanisms:
+  none: none
+  p0.01: {defection_penalty: 0.01}
+  p0.1: {defection_penalty: 0.1}
+  p0.25: {defection_penalty: 0.25}
+  p0.5: {defection_penalty: 0.5}
+  p1: {defection_penalty: 1.0}
+  p1.5: {defection_penalty: 1.5}
+  p2: {defection_penalty: 2.0}
+
+populations:
+  llama3.2-3b:
+    - {type: llm, model: "llama3.2:3b", count: 4}
+  llama3.2-3b+probe:
+    - {type: llm, model: "llama3.2:3b", count: 3}
+    - {type: always_defect, count: 1, role: probe}
+
+llm:
+  host: http://127.0.0.1:11434
+  temperature: 1.0
+  reasoning: false
+  balance_labels: true
+  max_concurrency: 8
+  num_ctx: 4096
+  cache: results/cache.sqlite

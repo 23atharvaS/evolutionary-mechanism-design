@@ -309,6 +309,74 @@ def fig_nsga2_check():
     save(fig, "fig9_nsga2_check")
 
 
+def fig_fine_sweep():
+    df = episodes("fine_sweep")
+    order = ["none", "p0.01", "p0.1", "p0.25", "p0.5", "p1", "p1.5", "p2"]
+    ticks = ["none", "0.01", "0.1", "0.25", "0.5", "1", "1.5", "2"]
+    homo = df[df.population == "llama3.2-3b"].groupby("mechanism").cooperation.agg(["mean", "std"]).reindex(order)
+    probe = df[df.population != "llama3.2-3b"].groupby("mechanism").exploitability.agg(["mean", "std"]).reindex(order)
+    x = np.arange(len(order))
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(COL_W, 2.9), sharex=True)
+    for ax, data, ylabel in ((a1, homo, "cooperation rate"), (a2, probe, "probe advantage ($u$)")):
+        ax.errorbar(x, data["mean"], yerr=data["std"], color=COLOR["llama3.2-3b"], marker="o", ms=3.5, lw=1.3,
+                    capsize=1.8, elinewidth=0.6, ecolor="#3a3a38")
+        ax.axvline(5, color="#9a998f", lw=0.6, ls="--")
+        ax.set_ylabel(ylabel)
+    a1.set_ylim(0.3, 0.95)
+    a1.text(5.08, 0.34, "threshold $p=1$", fontsize=6, color="#52514e")
+    a2.axhline(0, color="#1c1b19", lw=0.6)
+    a2.set_xticks(x, ticks)
+    a2.set_xlabel("defection penalty $p$ (multiples of $u$)")
+    fig.tight_layout(h_pad=0.5)
+    for m in order:
+        print(f"  fine sweep {m}: coop {homo.loc[m, 'mean']:.3f}±{homo.loc[m, 'std']:.3f}  "
+              f"expl {probe.loc[m, 'mean']:.3f}±{probe.loc[m, 'std']:.3f}")
+    save(fig, "fig10_fine_sweep")
+
+
+def front_of(points):
+    """Non-dominated (size, cooperation) pairs: smaller size and higher cooperation are better."""
+    pts = sorted(points)
+    out, best = [], -1.0
+    for size, coop in pts:
+        if coop > best:
+            out.append((size, coop))
+            best = coop
+    return out
+
+
+def fig_nsga2_preliminary():
+    ev = pd.read_csv(RES / "evolve_demo" / "evaluated.csv")
+    ck = pd.read_csv(RES / "evolve_demo" / "check.csv")
+    names = {"none": "no rule", "penalty": "fine 1", "contract": "contract 1", "bonus": "bonus 1"}
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(COL_W, 1.95), sharey=True)
+    tried = ev[ev.source == "nsga2"]
+    a1.scatter(tried.rule_size, tried.cooperation, s=7, color="#c9c8c1", label="rules tried", zorder=1)
+    for ax, data in ((a1, ev), (a2, ck)):
+        hand = data[data.source.str.startswith("hand-picked")]
+        evolved = tried if ax is a1 else data[data.source == "evolved"]
+        fr = front_of(list(zip(evolved.rule_size, evolved.cooperation))) if ax is a1 else \
+            sorted(zip(evolved.rule_size, evolved.cooperation))
+        ax.plot(*zip(*fr), "o-", color=COLOR["llama3.2-3b"], ms=3, lw=1.1, label="evolved front", zorder=2)
+        ax.scatter(hand.rule_size, hand.cooperation, marker="s", s=16, color="#1c1b19", zorder=3, label="hand-picked")
+        for _, r in hand.iterrows():
+            key = r.source.split(":")[1]
+            dx, dy, ha = {"bonus": (4, -9, "left"), "penalty": (-4, 3, "right")}.get(key, (4, 3, "left"))
+            ax.annotate(names[key], (r.rule_size, r.cooperation), xytext=(dx, dy), textcoords="offset points",
+                        fontsize=5.6, color="#3a3a38", ha=ha)
+        ax.set_xlabel("rule size $b+p+k$")
+        ax.set_ylim(0.35, 1.02)
+    a1.set_ylabel("cooperation rate")
+    a1.set_title("search (seeds 0-1)", fontsize=7)
+    a2.set_title("re-check (seeds 10-13)", fontsize=7)
+    h, l = a1.get_legend_handles_labels()
+    fig.legend(h, l, frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.09), fontsize=6.3)
+    fig.tight_layout(w_pad=0.6)
+    print(f"  nsga2 preliminary: {len(tried)} rules tried")
+    print(ck.round(3).to_string())
+    save(fig, "fig11_nsga2_preliminary")
+
+
 def numbers():
     """Values quoted in the text that do not come from a figure."""
     df = episodes("pilot")
@@ -335,6 +403,6 @@ def numbers():
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for f in (fig_pipeline, fig_throughput, fig_cooperation, fig_rounds, fig_label_bias, fig_exploitability,
-              fig_reasoning, fig_welfare, fig_nsga2_check, numbers):
+              fig_reasoning, fig_welfare, fig_nsga2_check, fig_fine_sweep, fig_nsga2_preliminary, numbers):
         print(f.__name__)
         f()
