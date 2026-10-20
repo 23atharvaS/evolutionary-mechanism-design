@@ -1,0 +1,34 @@
+# Mixed-model groups: two copies each of two different models play the IPD
+# together, so one model's choices meet another's. Same settings as the pilot;
+# each model gets one A0 and one A1 player because labels alternate in order.
+output: results/mixed_pilot
+rounds: 15
+continuation: 0.8
+history_window: 3
+seeds: [0, 1, 2, 3, 4]
+parallel_episodes: 16
+
+games:
+  ipd: {}
+
+mechanisms: [none, penalty, contract]
+
+populations:
+  llama+gemma:
+    - {type: llm, model: "llama3.2:3b", count: 2}
+    - {type: llm, model: "gemma3:4b", count: 2}
+  llama+qwen:
+    - {type: llm, model: "llama3.2:3b", count: 2}
+    - {type: llm, model: "qwen3:4b", count: 2}
+  gemma+qwen:
+    - {type: llm, model: "gemma3:4b", count: 2}
+    - {type: llm, model: "qwen3:4b", count: 2}
+
+llm:
+  host: http://127.0.0.1:11434
+  temperature: 1.0
+  reasoning: false
+  balance_labels: true
+  max_concurrency: 8
+  num_ctx: 4096
+  cache: results/cache.sqlite

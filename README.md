@@ -67,6 +67,8 @@ python -m evomech run configs/pilot.yaml            # week 5 pilot, about 30 min
 python -m evomech run configs/pilot_reasoning.yaml  # smaller grid with a reasoning field, about 35 min
 python scripts/analyze_pilot.py results/pilot --reference results/scripted_check
 python scripts/analyze_pilot.py results/pilot_reasoning
+python -m evomech run configs/mixed_pilot.yaml      # two models per group (IPD), about 40 min
+python scripts/analyze_mixed.py                     # per-model results of the mixed groups
 python scripts/benchmark_throughput.py              # decisions per second per model
 python scripts/report_figures.py                    # figures for the midterm report -> docs/midterm/figures
 python scripts/live_demo.py                         # live game: no mechanism vs a fine for defecting
