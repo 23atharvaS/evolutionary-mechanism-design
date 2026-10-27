@@ -14,7 +14,7 @@ exploitability and simplicity.
 |---|---|---|
 | 1-2 | Literature and design | done: `docs/literature_notes.md`, `docs/design.md` |
 | 3-5 | Simulation framework | done: `src/evomech`, tests, benchmark and pilot (`docs/pilot_report.md`) |
-| 6-8 | Evolution layer (NSGA-II) | next |
+| 6-8 | Evolution layer (NSGA-II) | in progress: `scripts/evolve.py`, IPD run started |
 | 9-11 | Evaluation | |
 | 12-14 | Analysis and write-up | |
 
@@ -32,7 +32,7 @@ src/evomech/
   experiment.py   runs a grid of episodes from a YAML config
 configs/          experiment configs
 scripts/          throughput benchmark, pilot analysis
-docs/             literature notes, design document, pilot report
+docs/             literature notes, design document, pilot report, progress log
 results/          run outputs: per-episode metrics, per-decision logs, figures
 ```
 
@@ -74,6 +74,7 @@ python scripts/report_figures.py                    # figures for the midterm re
 python scripts/live_demo.py                         # live game: no mechanism vs a fine for defecting
 python scripts/visual_demo.py                       # same in the browser at localhost:8000, one round per click
 python scripts/evolve_demo.py                       # small NSGA-II preview: evolved vs hand-picked rules, about 10 min
+python scripts/evolve.py --game ipd                 # full search: 6 genes, 4 objectives, about 5 h per game
 ```
 
 `scripts/live_demo.py` plays one game with four copies of a model twice, first

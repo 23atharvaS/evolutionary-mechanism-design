@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 # Order matters: this is the genome layout NSGA-II will work on.
 GENES = (
@@ -72,6 +72,23 @@ class Mechanism:
             self.reputation_strength > 0,
             self.information_visibility > 0,
         ])
+
+
+OFF_BELOW = 0.1
+SWITCHES = ("cooperation_bonus", "defection_penalty", "reputation_strength", "contract_strength")
+
+
+def tidy(values):
+    """Clean a genome before it is played, so that rules that act the same look the same.
+
+    Strengths below OFF_BELOW are switched off (tiny fines worked through their
+    wording, not their payoffs, see configs/fine_sweep.yaml), visibility becomes
+    a whole level, and decay goes back to its default when there is no reputation.
+    """
+    m = Mechanism.from_vector([0.0 if g in SWITCHES and v < OFF_BELOW else v for g, v in zip(GENES, values)])
+    if not m.uses_reputation:
+        m = replace(m, reputation_decay=Mechanism.reputation_decay)
+    return m.to_vector()
 
 
 BASELINES = {

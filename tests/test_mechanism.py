@@ -140,3 +140,9 @@ def test_pd_payments_with_two_pairs_by_hand():
     assert [out[i].total for i in range(4)] == pytest.approx(
         [0.5 + 1 + s * 0.4, -1 - 1, 0.5 + s * -0.2, 0.5 + s * -0.2]
     )
+
+
+def test_tidy():
+    from evomech.mechanism import tidy
+    assert tidy([0.05, 1.2, 0.0, 0.9, 0.4, 0.3]) == [0.0, 1.2, 0.0, 0.5, 0.0, 0.3]
+    assert tidy([0.0, 0.0, 0.5, 0.9, 1.6, 0.0]) == [0.0, 0.0, 0.5, 0.9, 2.0, 0.0]
