@@ -93,14 +93,42 @@ fairness, exploitability and simplicity.
   - The 6 hand-picked rules are in the first population.
   - The final front is rechecked on 5 new seeds.
   - Restartable from the reply cache.
-- Full IPD run launched (about 5 hours expected).
-  Output: `results/evolve_ipd/` and `results/evolve_ipd.log`.
+- Full IPD run (26-27 Oct):
+  - The first try was stopped after generation 2 because the laptop ran low
+    on memory. It was restarted in a separate terminal and the finished part
+    replayed from the cache.
+  - 744 rules played in about 4.8 h. Output is in `results/evolve_ipd/`
+    (`run.log`, `evaluated.csv`, `front.csv`, `check.csv`).
+- IPD results on 5 new seeds (`check.csv`):
+
+  | Rule | Rules on | Coop. | Exploit. |
+  |---|---|---|---|
+  | no rule (hand-picked) | 0 | 0.46 | +1.14 |
+  | best hand-picked (bonus 1) | 1 | 0.80 | +0.60 |
+  | fine 1 (hand-picked) | 1 | 0.77 | +0.60 |
+  | contract 1.72 (evolved) | 1 | 0.78 | -0.49 |
+  | fine 0.30, contract 1.29 (evolved) | 2 | 0.85 | -0.34 |
+  | bonus 1.44, fine 0.85, reputation 0.82 (evolved) | 3 | 0.91 | -1.55 |
+  | bonus 1.99, fine 2, contract 1.02, reputation 1.91, visibility 1 (evolved) | 5 | 0.95 | -6.03 |
+
+- What this shows:
+  - 24 of the 31 evolved rules beat every hand-picked rule on cooperation,
+    and 25 of 31 leave the always-defect agent worse off than the LLM
+    players, while every hand-picked rule lets it gain (+0.25 to +1.14).
+  - With one rule, cooperation is about the same as the best hand-picked
+    rule, but a stronger contract (1.7 instead of 1) turns a selfish gain
+    into a loss.
+  - Fine plus contract with 2 rules already reaches 0.85.
+  - The top rules use big bonuses (close to 2). They work partly by paying
+    agents to cooperate, which is why the bonus budget limit still matters.
+  - Noise: bonus 1.02 (evolved) and bonus 1.00 (hand-picked) are almost the
+    same rule but got 0.85 and 0.80, so differences below about 0.05 should
+    not be read as real.
 
 ## Pending
 
 ### Weeks 6-8: evolution
-- [ ] Finish the IPD run and look at the front: which rules survive, and how
-      they compare with the hand-picked rules on the new seeds.
+- [x] Finish the IPD run and look at the front (27 Oct, see above).
 - [ ] Run the same search on the PGG (`--game pgg`).
 - [ ] Decide on a budget limit for the bonus. It is still open in `design.md`.
       For now the designer cost is only logged.
