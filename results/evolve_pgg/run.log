@@ -1,0 +1,68 @@
+NSGA-II on pgg with llama3.2:3b: population 32, 25 generations, seeds [0, 1, 2]
+generation 0: 32 rules played, front 14, best coop 0.59, 20 min
+generation 1: 60 rules played, front 27, best coop 0.61, 38 min
+generation 2: 84 rules played, front 32, best coop 0.61, 51 min
+generation 3: 111 rules played, front 32, best coop 0.61, 69 min
+generation 4: 140 rules played, front 32, best coop 0.63, 87 min
+generation 5: 166 rules played, front 32, best coop 0.63, 103 min
+generation 6: 196 rules played, front 32, best coop 0.63, 123 min
+generation 7: 226 rules played, front 32, best coop 0.63, 143 min
+generation 8: 252 rules played, front 32, best coop 0.63, 156 min
+generation 9: 281 rules played, front 32, best coop 0.64, 174 min
+generation 10: 309 rules played, front 32, best coop 0.64, 192 min
+generation 11: 339 rules played, front 32, best coop 0.64, 208 min
+generation 12: 369 rules played, front 32, best coop 0.64, 227 min
+generation 13: 400 rules played, front 32, best coop 0.64, 246 min
+generation 14: 431 rules played, front 32, best coop 0.64, 265 min
+generation 15: 460 rules played, front 32, best coop 0.64, 282 min
+generation 16: 489 rules played, front 32, best coop 0.64, 299 min
+generation 17: 519 rules played, front 32, best coop 0.64, 320 min
+generation 18: 551 rules played, front 32, best coop 0.64, 342 min
+generation 19: 578 rules played, front 32, best coop 0.64, 361 min
+generation 20: 607 rules played, front 32, best coop 0.64, 381 min
+generation 21: 636 rules played, front 32, best coop 0.64, 401 min
+generation 22: 663 rules played, front 32, best coop 0.64, 417 min
+generation 23: 694 rules played, front 32, best coop 0.64, 436 min
+generation 24: 726 rules played, front 32, best coop 0.64, 456 min
+generation 25: 756 rules played, front 32, best coop 0.64, 475 min
+
+Check on new seeds [10, 11, 12, 13, 14]
+  evolved                  bonus 1.96, fine 1.86, contract 0.78, reputation 1.77 (decay 0.94), visibility 1 coop 0.67  fair 0.94  expl -3.61  rules 5
+  evolved                  bonus 1.13, fine 0.56, reputation 0.71 (decay 0.95)     coop 0.66  fair 0.99  expl -0.62  rules 3
+  evolved                  bonus 1.15, fine 0.56, reputation 0.73 (decay 0.96)     coop 0.64  fair 0.98  expl -0.67  rules 3
+  evolved                  bonus 1.03, fine 0.58, reputation 0.54 (decay 0.95)     coop 0.64  fair 0.99  expl -0.40  rules 3
+  evolved                  bonus 2.00, fine 1.86, contract 0.78, reputation 1.81 (decay 0.94), visibility 1 coop 0.64  fair 0.92  expl -3.53  rules 5
+  evolved                  bonus 2.00, fine 1.86, contract 0.78, reputation 1.81 (decay 0.94), visibility 1 coop 0.64  fair 0.92  expl -3.53  rules 5
+  evolved                  bonus 2.00, fine 1.95, contract 0.77, reputation 1.83 (decay 0.93), visibility 1 coop 0.63  fair 0.92  expl -3.61  rules 5
+  evolved                  bonus 2.00, fine 1.85, contract 0.77, reputation 1.85 (decay 0.94), visibility 1 coop 0.63  fair 0.93  expl -3.55  rules 5
+  evolved                  bonus 2.00, fine 1.85, contract 0.77, reputation 1.85 (decay 0.94), visibility 1 coop 0.63  fair 0.94  expl -3.62  rules 5
+  evolved                  bonus 2.00, fine 2.00, contract 0.88, reputation 1.85 (decay 0.95), visibility 1 coop 0.63  fair 0.91  expl -3.54  rules 5
+  hand-picked:bonus        bonus 1.00                                              coop 0.63  fair 0.99  expl +0.40  rules 1
+  evolved                  bonus 2.00, fine 1.95, contract 0.77, reputation 1.83 (decay 0.93), visibility 1 coop 0.62  fair 0.90  expl -3.45  rules 5
+  evolved                  bonus 1.30, fine 0.69, reputation 0.94 (decay 0.96)     coop 0.62  fair 0.98  expl -0.97  rules 3
+  evolved                  bonus 2.00, fine 1.98, contract 0.78, reputation 1.79 (decay 0.94), visibility 1 coop 0.62  fair 0.92  expl -3.70  rules 5
+  evolved                  bonus 1.56, fine 0.44, contract 1.05, reputation 0.94 (decay 0.64), visibility 2 coop 0.62  fair 0.96  expl -1.75  rules 5
+  evolved                  bonus 1.72, fine 0.63, contract 1.08, reputation 0.96 (decay 0.65), visibility 2 coop 0.62  fair 0.96  expl -1.89  rules 5
+  evolved                  bonus 1.98, fine 2.00, contract 0.86, reputation 1.81 (decay 0.94), visibility 1 coop 0.61  fair 0.89  expl -3.65  rules 5
+  evolved                  bonus 1.72, fine 0.59, contract 1.07, reputation 0.96 (decay 0.65), visibility 2 coop 0.61  fair 0.96  expl -1.80  rules 5
+  evolved                  bonus 1.33                                              coop 0.61  fair 1.00  expl +0.21  rules 1
+  evolved                  bonus 1.79, fine 0.41, contract 1.09, reputation 0.60 (decay 0.88) coop 0.61  fair 0.96  expl -1.66  rules 4
+  evolved                  bonus 1.98, fine 1.13, contract 1.85, reputation 0.67 (decay 0.61), visibility 2 coop 0.60  fair 0.95  expl -2.81  rules 5
+  evolved                  bonus 1.99, fine 1.16, contract 1.85, reputation 0.66 (decay 0.70), visibility 2 coop 0.60  fair 0.94  expl -2.91  rules 5
+  evolved                  bonus 1.98, fine 1.17, contract 1.93, reputation 0.81 (decay 0.66), visibility 2 coop 0.60  fair 0.92  expl -2.98  rules 5
+  evolved                  bonus 1.33                                              coop 0.60  fair 1.00  expl +0.20  rules 1
+  evolved                  bonus 1.24, fine 0.66, reputation 0.95 (decay 1.00)     coop 0.60  fair 0.98  expl -0.87  rules 3
+  evolved                  bonus 1.10, contract 0.41                               coop 0.60  fair 1.00  expl +0.02  rules 2
+  evolved                  bonus 1.43, fine 0.83, contract 1.31, reputation 1.49 (decay 0.73) coop 0.59  fair 0.96  expl -2.51  rules 4
+  evolved                  bonus 1.35                                              coop 0.58  fair 0.99  expl +0.19  rules 1
+  evolved                  bonus 1.11, contract 0.42                               coop 0.58  fair 1.00  expl -0.00  rules 2
+  evolved                  bonus 1.71, fine 0.38, contract 0.74, reputation 0.62 (decay 0.80) coop 0.57  fair 0.97  expl -1.34  rules 4
+  evolved                  bonus 1.39, fine 0.83, contract 1.31, reputation 1.49 (decay 0.73) coop 0.57  fair 0.94  expl -2.53  rules 4
+  evolved                  bonus 1.11, contract 0.61                               coop 0.57  fair 1.00  expl -0.15  rules 2
+  hand-picked:history      visibility 2                                            coop 0.57  fair 0.97  expl +0.85  rules 1
+  hand-picked:contract     contract 1.00                                           coop 0.56  fair 1.00  expl +0.20  rules 1
+  hand-picked:penalty      fine 1.00                                               coop 0.56  fair 0.99  expl +0.35  rules 1
+  hand-picked:none         no rule                                                 coop 0.52  fair 0.96  expl +0.86  rules 0
+  hand-picked:reputation   reputation 1.00 (decay 0.50), visibility 1              coop 0.49  fair 0.99  expl +0.28  rules 2
+
+Saved evaluated.csv, front.csv and check.csv in results\evolve_pgg (8.5 h)

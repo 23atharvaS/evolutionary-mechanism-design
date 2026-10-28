@@ -125,11 +125,38 @@ fairness, exploitability and simplicity.
     same rule but got 0.85 and 0.80, so differences below about 0.05 should
     not be read as real.
 
+### Week 6-7: full search on the PGG (27 Oct)
+- Same settings as the IPD run. 756 rules played in about 8.5 h. Output is in
+  `results/evolve_pgg/`. Best cooperation stopped rising after generation 9
+  (0.64).
+- PGG results on 5 new seeds (`check.csv`):
+
+  | Rule | Rules on | Coop. | Exploit. |
+  |---|---|---|---|
+  | no rule (hand-picked) | 0 | 0.52 | +0.86 |
+  | best hand-picked (bonus 1) | 1 | 0.63 | +0.40 |
+  | fine 1 (hand-picked) | 1 | 0.56 | +0.35 |
+  | bonus 1.11, contract 0.42 (evolved) | 2 | 0.58 | -0.00 |
+  | bonus 1.13, fine 0.56, reputation 0.71 (evolved) | 3 | 0.66 | -0.62 |
+  | bonus 1.96, fine 1.86, contract 0.78, reputation 1.77, visibility 1 (evolved) | 5 | 0.67 | -3.61 |
+
+- What this shows:
+  - Cooperation in the PGG hardly moves. The best evolved rule reached 0.67
+    against 0.63 for bonus 1, which is inside the noise. Only 10 of the 31
+    evolved rules beat the best hand-picked one at all.
+  - The gain is in protection from selfish agents: 27 of 31 evolved rules
+    leave the always-defect agent worse off, while every hand-picked rule
+    lets it gain (+0.20 to +0.86).
+  - A 3-rule mix (bonus about 1.1, fine about 0.56, slow reputation) is as
+    cooperative as the 5-rule ones, keeps fairness at 0.99, and is much
+    weaker, so it is the most useful PGG result.
+  - The same pattern as the IPD: the strongest rules use bonuses close to 2.
+
 ## Pending
 
 ### Weeks 6-8: evolution
 - [x] Finish the IPD run and look at the front (27 Oct, see above).
-- [ ] Run the same search on the PGG (`--game pgg`).
+- [x] Run the same search on the PGG (27 Oct, see above).
 - [ ] Decide on a budget limit for the bonus. It is still open in `design.md`.
       For now the designer cost is only logged.
 - [ ] Figures for the fronts (4 objectives, so pairwise plots or a table).

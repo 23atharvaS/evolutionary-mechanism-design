@@ -14,7 +14,7 @@ exploitability and simplicity.
 |---|---|---|
 | 1-2 | Literature and design | done: `docs/literature_notes.md`, `docs/design.md` |
 | 3-5 | Simulation framework | done: `src/evomech`, tests, benchmark and pilot (`docs/pilot_report.md`) |
-| 6-8 | Evolution layer (NSGA-II) | in progress: `scripts/evolve.py`, IPD run started |
+| 6-8 | Evolution layer (NSGA-II) | IPD and PGG searches done (`results/evolve_ipd`, `results/evolve_pgg`); figures and bonus budget left |
 | 9-11 | Evaluation | |
 | 12-14 | Analysis and write-up | |
 
