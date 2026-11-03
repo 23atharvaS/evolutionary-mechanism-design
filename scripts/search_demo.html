@@ -128,7 +128,7 @@
   .formulas > h2 { margin: 0 0 4px; font-size: 23px; }
   .formulas > p { margin: 0 0 14px; color: var(--soft); font-style: italic; }
   .fgroup { margin: 22px 0 8px; font-size: 15px; font-variant: small-caps; letter-spacing: .08em; color: var(--soft); border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
-  .fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
+  .fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(500px, 1fr)); gap: 14px; }
   .f { background: var(--sheet); border: 1px solid var(--hair); padding: 12px 14px; }
   .f h3 { margin: 0 0 6px; font-size: 17px; }
   .eq { font: italic 19px/1.6 var(--serif); padding: 6px 0 8px; }
@@ -208,7 +208,7 @@
           <div class="track-name"><span>Quality of the kept set, each generation</span><span id="hvNow"></span></div>
           <div class="bars hv" id="hvBars"></div>
         </div>
-        <div class="matrix-note">Measured with the hypervolume (see the formulas below). Higher means a better set of rules.</div>
+        <div class="matrix-note">Measured with the hypervolume: how much of the score space the kept rules beat. Higher means a better set of rules.</div>
       </div>
 
       <div id="gameSide" class="hidden">
@@ -241,50 +241,16 @@
   </section>
 
   <section class="formulas">
-    <h2>How everything is calculated</h2>
-    <p>Here x is 1 when a player shares and 0 when it keeps. All the rule strengths are in units of u, the extra points from keeping once (u = 1 in this game).</p>
-
-    <div class="fgroup">the rules the search can change</div>
+    <h2>The main formulas</h2>
+    <p>Here x is 1 when a player shares and 0 when it keeps. Rule strengths are in units of u, the extra points from keeping once (u = 1 in this game).</p>
     <div class="fgrid">
-      <div class="f"><h3>Bonus</h3>
-        <div class="eq">bonus<sub>i</sub> = b · u · x<sub>i</sub></div>
-        <dl><dt>b</dt><dd>bonus strength, 0 to 2</dd><dt>x<sub>i</sub></dt><dd>1 if player i shared</dd></dl>
-        <div class="use"><b>used for:</b> the extra points a sharer gets each round.</div></div>
-      <div class="f"><h3>Fine</h3>
-        <div class="eq">fine<sub>i</sub> = − p · u · (1 − x<sub>i</sub>)</div>
-        <dl><dt>p</dt><dd>fine strength, 0 to 2</dd><dt>1 − x<sub>i</sub></dt><dd>1 if player i kept</dd></dl>
-        <div class="use"><b>used for:</b> the points a keeper loses each round.</div></div>
       <div class="f"><h3>Contract</h3>
         <div class="eq">contract<sub>i</sub> = k · u · ( x<sub>i</sub> − <span class="up">average of</span> x<sub>j</sub> <span class="up">of the others</span> )</div>
         <dl><dt>k</dt><dd>contract strength, 0 to 2</dd><dt>x<sub>j</sub></dt><dd>what the other player in the pair did</dd></dl>
         <div class="use"><b>used for:</b> moving points from a keeper to the sharer it was paired with. It adds up to zero.</div></div>
-      <div class="f"><h3>Reputation score</h3>
-        <div class="eq">r<sub>i</sub> ← (1 − λ) · r<sub>i</sub> + λ · x<sub>i</sub></div>
-        <dl><dt>r<sub>i</sub></dt><dd>score of player i, starts at 0.5</dd><dt>λ</dt><dd>how fast the score changes, 0.1 to 1</dd></dl>
-        <div class="use"><b>used for:</b> remembering who shared lately. Updated after every round.</div></div>
-      <div class="f"><h3>Reputation payment</h3>
-        <div class="eq">rep<sub>i</sub> = s · u · <span class="up">n/(n−1)</span> · ( r<sub>i</sub> − r̄ )</div>
-        <dl><dt>s</dt><dd>reputation strength, 0 to 2</dd><dt>r̄</dt><dd>average score of all players</dd><dt>n</dt><dd>number of players, 4</dd></dl>
-        <div class="use"><b>used for:</b> paying players above the average score, taken from those below it.</div></div>
-      <div class="f"><h3>Visibility</h3>
-        <div class="eq">v ∈ {0, 1, 2}</div>
-        <dl><dt>0</dt><dd>players see nothing about their partner</dd><dt>1</dt><dd>they see the partner's reputation score</dd><dt>2</dt><dd>they also see the partner's last 3 choices</dd></dl>
-        <div class="use"><b>used for:</b> what each player reads before choosing.</div></div>
-      <div class="f"><h3>Points in one round</h3>
-        <div class="eq">π<sub>i,t</sub> = game points + bonus<sub>i</sub> + fine<sub>i</sub> + contract<sub>i</sub> + rep<sub>i</sub></div>
-        <dl><dt>π<sub>i,t</sub></dt><dd>points of player i in round t</dd><dt>game points</dt><dd>from the table at the top right</dd></dl>
-        <div class="use"><b>used for:</b> the points shown under each player and the totals.</div></div>
-      <div class="f"><h3>Round weights</h3>
-        <div class="eq">w<sub>t</sub> = δ<sup>t−1</sup> / ( δ<sup>0</sup> + δ<sup>1</sup> + … + δ<sup>H−1</sup> ),  δ = 0.8</div>
-        <dl><dt>δ</dt><dd>chance the game goes on after a round, as told to the players</dd><dt>H</dt><dd>number of rounds</dd></dl>
-        <div class="use"><b>used for:</b> later rounds count a bit less in every score below.</div></div>
-    </div>
-
-    <div class="fgroup">the four scores the search looks at</div>
-    <div class="fgrid">
       <div class="f"><h3>1. Cooperation (higher is better)</h3>
         <div class="eq">C = (1/n) · Σ<sub>i</sub> Σ<sub>t</sub> w<sub>t</sub> · x<sub>i,t</sub></div>
-        <dl><dt>x<sub>i,t</sub></dt><dd>1 if player i shared in round t</dd></dl>
+        <dl><dt>x<sub>i,t</sub></dt><dd>1 if player i shared in round t</dd><dt>w<sub>t</sub></dt><dd>weight of round t; each round counts 0.8 times the one before, since the players are told the game goes on with chance 0.8</dd><dt>n</dt><dd>number of players, 4</dd></dl>
         <div class="use"><b>used for:</b> "cooperation" on every card and in the table, and the "how many shared" bars.</div></div>
       <div class="f"><h3>2. Fairness (higher is better)</h3>
         <div class="eq">F = 1 − Gini(Π<sub>1</sub>, …, Π<sub>n</sub>),  Gini = Σ<sub>i</sub>Σ<sub>j</sub> |Π<sub>i</sub> − Π<sub>j</sub>| / (2 n² Π̄)</div>
@@ -294,30 +260,6 @@
         <div class="eq">E = ( Π<sub>selfish</sub> − <span class="up">average</span> Π<sub>others</sub> ) / u</div>
         <dl><dt>Π<sub>selfish</sub></dt><dd>points of a program that always keeps, put in place of one player</dd><dt>Π<sub>others</sub></dt><dd>points of the other three</dd></dl>
         <div class="use"><b>used for:</b> "selfish agent's gain". Above 0 the selfish agent wins, below 0 it loses.</div></div>
-      <div class="f"><h3>4. Rules switched on (lower is better)</h3>
-        <div class="eq">S = <span class="up">number of</span> b, p, s, k, v <span class="up">above zero</span></div>
-        <dl><dt>below 0.1</dt><dd>a rule this weak counts as switched off</dd></dl>
-        <div class="use"><b>used for:</b> "rules on". Fewer rules are easier to explain and run.</div></div>
-    </div>
-
-    <div class="fgroup">how the search decides, and the extra measures</div>
-    <div class="fgrid">
-      <div class="f"><h3>Which rules are kept</h3>
-        <div class="eq">A <span class="up">beats</span> B <span class="up">if A is at least as good on all four scores and better on one</span></div>
-        <dl><dt>first</dt><dd>keep rules that no other rule beats (the black cards)</dd><dt>then</dt><dd>the next best, and so on, until 32 are kept; ties go to rules unlike the others</dd></dl>
-        <div class="use"><b>used for:</b> kept or dropped on every card (NSGA-II).</div></div>
-      <div class="f"><h3>New rules</h3>
-        <div class="eq"><span class="up">child = mix of two kept rules + a small random change</span></div>
-        <dl><dt>mix</dt><dd>each number is taken from between the two parents</dd><dt>change</dt><dd>now and then one number is moved a little</dd></dl>
-        <div class="use"><b>used for:</b> the new cards in each generation.</div></div>
-      <div class="f"><h3>Quality of the kept set</h3>
-        <div class="eq">HV = <span class="up">share of the score space that the kept rules beat</span></div>
-        <dl><dt>HV</dt><dd>hypervolume, one number for the whole set across the four scores</dd></dl>
-        <div class="use"><b>used for:</b> the bars on the right during the search. If it stops rising, the search has settled.</div></div>
-      <div class="f"><h3>Cost of a rule</h3>
-        <div class="eq">D = b · C − p · (1 − C)</div>
-        <dl><dt>D</dt><dd>bonus paid out minus fines taken in, per player and round, in u</dd></dl>
-        <div class="use"><b>used for:</b> "cost" in the final table, and how the program picks its rule. Not one of the four scores.</div></div>
     </div>
   </section>
 </div>
