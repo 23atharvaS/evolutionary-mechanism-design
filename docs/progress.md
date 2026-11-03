@@ -152,6 +152,25 @@ fairness, exploitability and simplicity.
     weaker, so it is the most useful PGG result.
   - The same pattern as the IPD: the strongest rules use bonuses close to 2.
 
+### Week 8: convergence, cost and figure (3 Nov)
+- `scripts/analyze_search.py` works from the saved files, no new games.
+  Figure in `docs/figures/search_results.png`, numbers with designer cost in
+  `results/evolve_*/summary.csv`.
+- Convergence (hypervolume of the best front so far, 4 objectives):
+  - IPD: 0.241 at generation 0, 0.358 at generation 25, still +5.9% over
+    the last 5 generations, so the IPD search had not finished improving.
+  - PGG: 0.169 to 0.285, only +1.5% over the last 5, so it has levelled off.
+- Designer cost (bonus paid minus fines taken, u per agent and round), worked
+  out exactly from the saved cooperation as b*C - p*(1-C) and checked
+  against the pilot logs:
+  - IPD: hand-picked -0.23 to +0.80, evolved -0.12 to +1.78. The top rule
+    (0.95 cooperation) pays 1.78 u per agent and round, almost as much as
+    the 2 points of mutual cooperation itself.
+  - PGG: hand-picked -0.44 to +0.63, evolved +0.44 to +0.93. Every evolved
+    rule costs the designer money.
+  - So the high cooperation partly comes from paying for it, and a budget
+    limit is needed for a fair comparison.
+
 ## Pending
 
 ### Weeks 6-8: evolution
@@ -159,7 +178,9 @@ fairness, exploitability and simplicity.
 - [x] Run the same search on the PGG (27 Oct, see above).
 - [ ] Decide on a budget limit for the bonus. It is still open in `design.md`.
       For now the designer cost is only logged.
-- [ ] Figures for the fronts (4 objectives, so pairwise plots or a table).
+- [x] Figures for the fronts and convergence check (3 Nov, see above).
+- [ ] IPD search was still improving at generation 25: continue it to 40
+      generations (the first 25 replay from the cache, about 3 h new).
 
 ### Weeks 9-11: evaluation
 - [ ] Search baselines from `design.md`:
