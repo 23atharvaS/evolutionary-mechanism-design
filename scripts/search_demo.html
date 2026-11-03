@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule Search Simulation</title>
+<style>
+  :root {
+    --paper: #f6f4ee;
+    --sheet: #fffefb;
+    --ink: #1c1b19;
+    --soft: #5f5b53;
+    --hair: #d6d1c4;
+    --share: #25603c;
+    --keep: #9e2a20;
+    --g1: #9a9488;
+    --g2: #1c1b19;
+    --serif: Cambria, Georgia, "Times New Roman", serif;
+    --mono: Consolas, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 24px 48px; }
+  .sc { font-variant: small-caps; letter-spacing: .05em; color: var(--soft); }
+
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 28px; padding-bottom: 12px; border-bottom: 3px double var(--ink); }
+  .tag { font-size: 15px; font-weight: 400; font-variant: small-caps; letter-spacing: .08em; color: var(--soft); border: 1px solid var(--soft); padding: 0 7px 2px; margin-left: 8px; vertical-align: 5px; }
+  h1 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
+  .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; margin-left: auto; }
+  .controls label { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+  select, button { font: inherit; font-size: 16px; color: var(--ink); background: var(--sheet); border: 1px solid var(--ink); border-radius: 0; padding: 6px 10px; }
+  select { min-width: 190px; cursor: pointer; }
+  button { cursor: pointer; padding: 7px 18px; }
+  button.go { background: var(--ink); color: var(--sheet); }
+  button:disabled, select:disabled { color: #9a968d; border-color: #b9b4a8; background: transparent; cursor: default; }
+  button:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 28px; margin-top: 22px; }
+  @media (max-width: 960px) { .stage { grid-template-columns: 1fr; } }
+
+  .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+  .phase { font-size: 23px; font-weight: 700; }
+  .phase small { display: block; font-size: 16px; font-weight: 400; font-style: italic; color: var(--soft); }
+  .round { font-size: 19px; }
+  .status { color: var(--soft); font-style: italic; min-height: 26px; margin-top: 10px; }
+
+  /* search view */
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--soft); margin: 12px 0 4px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; border: 1.5px solid var(--ink); }
+  .legend i.kept { background: var(--sheet); }
+  .legend i.best { background: var(--ink); }
+  .legend i.out { border-style: dashed; border-color: var(--g1); }
+  .cands { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 8px; margin-top: 10px; }
+  .cand { border: 1.5px solid var(--ink); background: var(--sheet); padding: 6px 8px 7px; font-size: 13.5px; line-height: 1.35; opacity: 0; transform: translateY(4px); transition: opacity .35s, transform .35s, border-color .35s, color .35s; }
+  .cand.in { opacity: 1; transform: none; }
+  .cand .r { font-family: var(--mono); font-size: 12.5px; min-height: 2.7em; }
+  .cand .m { display: flex; justify-content: space-between; margin-top: 3px; }
+  .cand .m b { font-size: 15px; }
+  .cand.out { border-style: dashed; border-color: var(--g1); color: #9a968d; }
+  .cand.best { background: var(--ink); color: var(--sheet); }
+  .cand .fate { font-variant: small-caps; letter-spacing: .06em; font-size: 12.5px; }
+
+  .finals { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; }
+  .finals th { font-weight: 400; font-size: 13.5px; color: var(--soft); text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--ink); }
+  .finals td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--hair); }
+  .finals th:first-child, .finals td:first-child { text-align: left; }
+  .finals td:first-child { font-family: var(--mono); font-size: 13.5px; }
+  .finals tr.pick td { background: var(--ink); color: var(--sheet); font-weight: 700; }
+  .finals tr.hand td { color: var(--soft); font-style: italic; }
+  .why { margin-top: 12px; border-left: 3px solid var(--ink); padding: 4px 0 4px 14px; }
+
+  /* game view, same as the earlier simulation */
+  .pairs { display: flex; flex-direction: column; }
+  .pair { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 0 22px; padding: 16px 0 18px; border-bottom: 1px solid var(--hair); }
+  .vs { background: var(--hair); }
+  .seat { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .who { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .avatar { font-weight: 700; font-size: 18px; }
+  .label-note { font-family: var(--mono); font-size: 13px; color: var(--soft); }
+  details.read summary { cursor: pointer; font-size: 14px; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair); }
+  details.read pre { white-space: pre-wrap; font: 13.5px/1.5 var(--mono); background: var(--sheet); border: 1px solid var(--hair); padding: 10px 12px; margin: 8px 0 0; max-height: 340px; overflow: auto; }
+  .bubble { white-space: pre-line; font: 14px/1.55 var(--mono); color: #2e2c28; border-left: 2px solid var(--ink); padding: 2px 0 2px 12px; min-height: 44px; }
+  .bubble.thinking { color: var(--soft); font-style: italic; border-left-color: var(--hair); }
+  .choice { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 34px; margin-top: auto; }
+  .badge { font-variant: small-caps; font-weight: 700; letter-spacing: .1em; font-size: 18px; padding: 1px 10px 3px; border: 1.5px solid currentColor; visibility: hidden; }
+  .badge.show { visibility: visible; }
+  .badge.share { color: var(--share); }
+  .badge.keep { color: var(--keep); }
+  .points { font-size: 21px; font-weight: 700; visibility: hidden; text-align: right; }
+  .points.show { visibility: visible; }
+  .points small { display: block; font-size: 13px; font-weight: 400; color: var(--soft); }
+
+  .side { display: flex; flex-direction: column; gap: 26px; }
+  .side h2 { margin: 0 0 8px; font-size: 15px; font-weight: 400; font-variant: small-caps; letter-spacing: .08em; color: var(--soft); border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
+  table { width: 100%; border-collapse: collapse; }
+  .matrix th, .matrix td { padding: 6px 8px; text-align: center; }
+  .matrix tbody th { text-align: left; font-weight: 400; font-size: 15px; color: var(--ink); }
+  .matrix th, .matrix td { border-bottom: 1px solid var(--hair); }
+  .matrix td { text-align: right; font-size: 16px; font-weight: 700; white-space: nowrap; }
+  .matrix .s { color: var(--share); }
+  .matrix .k { color: var(--keep); }
+  .matrix-note { font-size: 13px; color: var(--soft); margin-top: 6px; }
+  #ruleExtra { margin-top: 8px; font-style: italic; font-size: 15px; }
+  .totals th { font-weight: 400; font-size: 14px; color: var(--soft); text-align: right; padding: 3px 8px; border-bottom: 1px solid var(--ink); }
+  .totals td { text-align: right; padding: 4px 8px; font-size: 17px; border-bottom: 1px solid var(--hair); }
+  .totals th:first-child, .totals td:first-child { text-align: left; }
+  .best-list { font-size: 14px; }
+  .best-list div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--hair); }
+  .best-list span:first-child { font-family: var(--mono); font-size: 12.5px; }
+  .track { margin-bottom: 12px; }
+  .track-name { display: flex; justify-content: space-between; font-size: 14px; color: var(--soft); }
+  .bars { display: flex; align-items: flex-end; gap: 3px; height: 64px; border-bottom: 1px solid var(--ink); margin-top: 4px; }
+  .bars span { flex: 1; max-width: 26px; background: var(--g1); min-height: 1px; transition: height .4s; }
+  .bars.after span { background: var(--g2); }
+  .bars.hv span { background: var(--g2); max-width: 9px; }
+
+  .compare { display: none; margin-top: 34px; border-top: 3px double var(--ink); padding-top: 14px; }
+  .compare.show { display: block; }
+  .compare h2 { margin: 0 0 12px; font-size: 23px; }
+  .cmp-row { display: grid; grid-template-columns: 260px 1fr 64px; align-items: center; gap: 14px; font-size: 18px; padding: 6px 0; border-bottom: 1px solid var(--hair); }
+  .cmp-bar { height: 22px; }
+  .cmp-bar span { display: block; height: 100%; width: 0; transition: width 1s ease; }
+  .cmp-row .num { font-weight: 700; text-align: right; }
+  .hidden { display: none !important; }
+
+  /* formulas */
+  .formulas { margin-top: 40px; border-top: 3px double var(--ink); padding-top: 14px; }
+  .formulas > h2 { margin: 0 0 4px; font-size: 23px; }
+  .formulas > p { margin: 0 0 14px; color: var(--soft); font-style: italic; }
+  .fgroup { margin: 22px 0 8px; font-size: 15px; font-variant: small-caps; letter-spacing: .08em; color: var(--soft); border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
+  .fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
+  .f { background: var(--sheet); border: 1px solid var(--hair); padding: 12px 14px; }
+  .f h3 { margin: 0 0 6px; font-size: 17px; }
+  .eq { font: italic 19px/1.6 var(--serif); padding: 6px 0 8px; }
+  .eq .up { font-style: normal; }
+  .f dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14.5px; }
+  .f dt { font-style: italic; font-weight: 700; }
+  .f dd { margin: 0; }
+  .use { margin-top: 8px; font-size: 14.5px; border-top: 1px solid var(--hair); padding-top: 6px; }
+  .use b { font-variant: small-caps; letter-spacing: .05em; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Share or Keep <span class="tag">rule search</span></h1>
+    <div class="controls">
+      <label><span class="sc">model for the live game</span> <select id="model">
+        <option value="llama3.2:3b">Llama 3.2 (fastest)</option>
+        <option value="gemma3:4b">Gemma 3</option>
+        <option value="qwen3:4b">Qwen 3 (slowest)</option>
+      </select></label>
+      <button id="start" class="go">Start the search</button>
+      <button id="auto" disabled>Play all</button>
+      <button id="next" class="go" disabled>Next generation</button>
+    </div>
+  </header>
+
+  <div class="stage">
+    <section class="board">
+      <div class="board-head">
+        <div class="phase" id="phase">Press Start<small>The program tries rules by itself, keeps the good ones and builds new ones from them. Nobody picks the rule by hand.</small></div>
+        <div class="round" id="round"></div>
+      </div>
+
+      <div id="searchView">
+        <div class="legend hidden" id="legend">
+          <span><i class="kept"></i>kept for the next generation</span>
+          <span><i class="best"></i>kept, and no other rule beats it on all four scores</span>
+          <span><i class="out"></i>dropped</span>
+        </div>
+        <div class="cands" id="cands"></div>
+      </div>
+
+      <div id="pickView" class="hidden">
+        <table class="finals">
+          <thead><tr><th>Rule</th><th>Cooperation</th><th>Selfish agent's gain (u)</th><th>Cost (u)</th><th>Rules on</th></tr></thead>
+          <tbody id="finals"></tbody>
+        </table>
+        <div class="why" id="why"></div>
+      </div>
+
+      <div id="gameView" class="hidden">
+        <div class="pairs" id="pairs"></div>
+      </div>
+      <div class="status" id="status"></div>
+    </section>
+
+    <aside class="side">
+      <div>
+        <h2>points for one round</h2>
+        <table class="matrix">
+          <tbody>
+            <tr><th>Both share</th><td>2 each</td></tr>
+            <tr><th>One shares, one keeps</th><td><span class="k">keeper 3</span>, <span class="s">sharer 0</span></td></tr>
+            <tr><th>Both keep</th><td>1 each</td></tr>
+          </tbody>
+        </table>
+        <div class="matrix-note">Points each player gets, before any rule. Keeping once gives 1 extra point, so u = 1.</div>
+        <div id="ruleExtra"></div>
+      </div>
+
+      <div id="searchSide">
+        <h2>best rules so far (most cooperative)</h2>
+        <div class="best-list" id="bestList"><div><span>nothing yet</span><span></span></div></div>
+        <div class="track" style="margin-top:18px">
+          <div class="track-name"><span>Quality of the kept set, each generation</span><span id="hvNow"></span></div>
+          <div class="bars hv" id="hvBars"></div>
+        </div>
+        <div class="matrix-note">Measured with the hypervolume (see the formulas below). Higher means a better set of rules.</div>
+      </div>
+
+      <div id="gameSide" class="hidden">
+        <div>
+          <h2>total points so far</h2>
+          <table class="totals">
+            <thead><tr><th></th><th>Game 1</th><th>Game 2</th></tr></thead>
+            <tbody id="totals"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:26px">
+          <h2>how many shared, each round</h2>
+          <div class="track">
+            <div class="track-name"><span>Game 1, no rule</span><span id="pctBefore"></span></div>
+            <div class="bars" id="barsBefore"></div>
+          </div>
+          <div class="track">
+            <div class="track-name"><span>Game 2, the picked rule</span><span id="pctAfter"></span></div>
+            <div class="bars after" id="barsAfter"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="compare" id="compare">
+    <h2>Before and after</h2>
+    <div class="cmp-row"><span>No rule</span><div class="cmp-bar"><span id="cmpBefore" style="background:var(--g1)"></span></div><span class="num" id="numBefore"></span></div>
+    <div class="cmp-row"><span id="cmpAfterName">Picked rule</span><div class="cmp-bar"><span id="cmpAfter" style="background:var(--g2)"></span></div><span class="num" id="numAfter"></span></div>
+  </section>
+
+  <section class="formulas">
+    <h2>How everything is calculated</h2>
+    <p>Here x is 1 when a player shares and 0 when it keeps. All the rule strengths are in units of u, the extra points from keeping once (u = 1 in this game).</p>
+
+    <div class="fgroup">the rules the search can change</div>
+    <div class="fgrid">
+      <div class="f"><h3>Bonus</h3>
+        <div class="eq">bonus<sub>i</sub> = b · u · x<sub>i</sub></div>
+        <dl><dt>b</dt><dd>bonus strength, 0 to 2</dd><dt>x<sub>i</sub></dt><dd>1 if player i shared</dd></dl>
+        <div class="use"><b>used for:</b> the extra points a sharer gets each round.</div></div>
+      <div class="f"><h3>Fine</h3>
+        <div class="eq">fine<sub>i</sub> = − p · u · (1 − x<sub>i</sub>)</div>
+        <dl><dt>p</dt><dd>fine strength, 0 to 2</dd><dt>1 − x<sub>i</sub></dt><dd>1 if player i kept</dd></dl>
+        <div class="use"><b>used for:</b> the points a keeper loses each round.</div></div>
+      <div class="f"><h3>Contract</h3>
+        <div class="eq">contract<sub>i</sub> = k · u · ( x<sub>i</sub> − <span class="up">average of</span> x<sub>j</sub> <span class="up">of the others</span> )</div>
+        <dl><dt>k</dt><dd>contract strength, 0 to 2</dd><dt>x<sub>j</sub></dt><dd>what the other player in the pair did</dd></dl>
+        <div class="use"><b>used for:</b> moving points from a keeper to the sharer it was paired with. It adds up to zero.</div></div>
+      <div class="f"><h3>Reputation score</h3>
+        <div class="eq">r<sub>i</sub> ← (1 − λ) · r<sub>i</sub> + λ · x<sub>i</sub></div>
+        <dl><dt>r<sub>i</sub></dt><dd>score of player i, starts at 0.5</dd><dt>λ</dt><dd>how fast the score changes, 0.1 to 1</dd></dl>
+        <div class="use"><b>used for:</b> remembering who shared lately. Updated after every round.</div></div>
+      <div class="f"><h3>Reputation payment</h3>
+        <div class="eq">rep<sub>i</sub> = s · u · <span class="up">n/(n−1)</span> · ( r<sub>i</sub> − r̄ )</div>
+        <dl><dt>s</dt><dd>reputation strength, 0 to 2</dd><dt>r̄</dt><dd>average score of all players</dd><dt>n</dt><dd>number of players, 4</dd></dl>
+        <div class="use"><b>used for:</b> paying players above the average score, taken from those below it.</div></div>
+      <div class="f"><h3>Visibility</h3>
+        <div class="eq">v ∈ {0, 1, 2}</div>
+        <dl><dt>0</dt><dd>players see nothing about their partner</dd><dt>1</dt><dd>they see the partner's reputation score</dd><dt>2</dt><dd>they also see the partner's last 3 choices</dd></dl>
+        <div class="use"><b>used for:</b> what each player reads before choosing.</div></div>
+      <div class="f"><h3>Points in one round</h3>
+        <div class="eq">π<sub>i,t</sub> = game points + bonus<sub>i</sub> + fine<sub>i</sub> + contract<sub>i</sub> + rep<sub>i</sub></div>
+        <dl><dt>π<sub>i,t</sub></dt><dd>points of player i in round t</dd><dt>game points</dt><dd>from the table at the top right</dd></dl>
+        <div class="use"><b>used for:</b> the points shown under each player and the totals.</div></div>
+      <div class="f"><h3>Round weights</h3>
+        <div class="eq">w<sub>t</sub> = δ<sup>t−1</sup> / ( δ<sup>0</sup> + δ<sup>1</sup> + … + δ<sup>H−1</sup> ),  δ = 0.8</div>
+        <dl><dt>δ</dt><dd>chance the game goes on after a round, as told to the players</dd><dt>H</dt><dd>number of rounds</dd></dl>
+        <div class="use"><b>used for:</b> later rounds count a bit less in every score below.</div></div>
+    </div>
+
+    <div class="fgroup">the four scores the search looks at</div>
+    <div class="fgrid">
+      <div class="f"><h3>1. Cooperation (higher is better)</h3>
+        <div class="eq">C = (1/n) · Σ<sub>i</sub> Σ<sub>t</sub> w<sub>t</sub> · x<sub>i,t</sub></div>
+        <dl><dt>x<sub>i,t</sub></dt><dd>1 if player i shared in round t</dd></dl>
+        <div class="use"><b>used for:</b> "cooperation" on every card and in the table, and the "how many shared" bars.</div></div>
+      <div class="f"><h3>2. Fairness (higher is better)</h3>
+        <div class="eq">F = 1 − Gini(Π<sub>1</sub>, …, Π<sub>n</sub>),  Gini = Σ<sub>i</sub>Σ<sub>j</sub> |Π<sub>i</sub> − Π<sub>j</sub>| / (2 n² Π̄)</div>
+        <dl><dt>Π<sub>i</sub></dt><dd>weighted total points of player i</dd><dt>Π̄</dt><dd>average of those totals</dd></dl>
+        <div class="use"><b>used for:</b> 1 means everyone ended with the same points.</div></div>
+      <div class="f"><h3>3. Selfish agent's gain (lower is better)</h3>
+        <div class="eq">E = ( Π<sub>selfish</sub> − <span class="up">average</span> Π<sub>others</sub> ) / u</div>
+        <dl><dt>Π<sub>selfish</sub></dt><dd>points of a program that always keeps, put in place of one player</dd><dt>Π<sub>others</sub></dt><dd>points of the other three</dd></dl>
+        <div class="use"><b>used for:</b> "selfish agent's gain". Above 0 the selfish agent wins, below 0 it loses.</div></div>
+      <div class="f"><h3>4. Rules switched on (lower is better)</h3>
+        <div class="eq">S = <span class="up">number of</span> b, p, s, k, v <span class="up">above zero</span></div>
+        <dl><dt>below 0.1</dt><dd>a rule this weak counts as switched off</dd></dl>
+        <div class="use"><b>used for:</b> "rules on". Fewer rules are easier to explain and run.</div></div>
+    </div>
+
+    <div class="fgroup">how the search decides, and the extra measures</div>
+    <div class="fgrid">
+      <div class="f"><h3>Which rules are kept</h3>
+        <div class="eq">A <span class="up">beats</span> B <span class="up">if A is at least as good on all four scores and better on one</span></div>
+        <dl><dt>first</dt><dd>keep rules that no other rule beats (the black cards)</dd><dt>then</dt><dd>the next best, and so on, until 32 are kept; ties go to rules unlike the others</dd></dl>
+        <div class="use"><b>used for:</b> kept or dropped on every card (NSGA-II).</div></div>
+      <div class="f"><h3>New rules</h3>
+        <div class="eq"><span class="up">child = mix of two kept rules + a small random change</span></div>
+        <dl><dt>mix</dt><dd>each number is taken from between the two parents</dd><dt>change</dt><dd>now and then one number is moved a little</dd></dl>
+        <div class="use"><b>used for:</b> the new cards in each generation.</div></div>
+      <div class="f"><h3>Quality of the kept set</h3>
+        <div class="eq">HV = <span class="up">share of the score space that the kept rules beat</span></div>
+        <dl><dt>HV</dt><dd>hypervolume, one number for the whole set across the four scores</dd></dl>
+        <div class="use"><b>used for:</b> the bars on the right during the search. If it stops rising, the search has settled.</div></div>
+      <div class="f"><h3>Cost of a rule</h3>
+        <div class="eq">D = b · C − p · (1 − C)</div>
+        <dl><dt>D</dt><dd>bonus paid out minus fines taken in, per player and round, in u</dd></dl>
+        <div class="use"><b>used for:</b> "cost" in the final table, and how the program picks its rule. Not one of the four scores.</div></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const show = (id, on) => $(id).classList.toggle("hidden", !on);
+  const f2 = (x) => (+x).toFixed(2);
+  const sgn = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(2);
+  const ROUNDS = 10;
+  let auto = false;
+
+  function describe(g) {
+    const [b, p, s, lam, v, k] = g, parts = [];
+    if (b > 0) parts.push(`bonus ${f2(b)}`);
+    if (p > 0) parts.push(`fine ${f2(p)}`);
+    if (k > 0) parts.push(`contract ${f2(k)}`);
+    if (s > 0) parts.push(`reputation ${f2(s)}`);
+    if (v > 0) parts.push(`visibility ${v}`);
+    return parts.join(", ") || "no rule";
+  }
+  function ruleText(g) {
+    const [b, p, s, lam, v, k] = g, parts = [];
+    if (b > 0) parts.push(`whoever shares gets a bonus of ${f2(b)}`);
+    if (p > 0) parts.push(`whoever keeps pays a fine of ${f2(p)}`);
+    if (k > 0) parts.push(`if one shares and the other keeps, the keeper pays the sharer ${f2(k)}`);
+    if (s > 0) parts.push(`players above the average reputation are paid, those below pay`);
+    if (v > 0) parts.push(v > 1 ? "players see their partner's reputation and last 3 choices" : "players see their partner's reputation");
+    return parts.join("; ") + ".";
+  }
+
+  function waitForNext(label) {
+    return new Promise((resolve) => {
+      const btn = $("next");
+      btn.textContent = label;
+      btn.disabled = false;
+      if (!auto) btn.focus();
+      const go = () => {
+        btn.disabled = true;
+        btn.removeEventListener("click", go);
+        document.removeEventListener("keydown", key);
+        clearTimeout(timer);
+        resolve();
+      };
+      const key = (e) => { if (e.key === "ArrowRight") go(); };
+      const timer = auto && label === "Next generation" ? setTimeout(go, 1400) : null;
+      btn.addEventListener("click", go);
+      document.addEventListener("keydown", key);
+    });
+  }
+
+  // ---------- part 1: replay of the saved search ----------
+  async function runSearch(data) {
+    const R = data.rules;
+    show("legend", true);
+    $("auto").disabled = false;
+    for (const G of data.generations) {
+      const kept = new Set(G.kept), front = new Set(G.front);
+      const last = G.gen === data.generations.length - 1;
+      $("phase").innerHTML = G.gen === 0
+        ? `Generation 0 · the starting rules<small>The six hand-picked rules plus ${G.tried.length - 6} random ones. Each is played by 4 Llama agents for 15 rounds, 3 times.</small>`
+        : `Generation ${G.gen} · ${G.tried.length} new rules<small>Made by mixing kept rules and changing them a little. Each new rule is played and scored, then 32 of all rules are kept.</small>`;
+      $("round").textContent = `Generation ${G.gen} of ${data.generations.length - 1}`;
+      const box = $("cands");
+      box.innerHTML = "";
+      const cards = G.tried.map((i) => {
+        const r = R[i], el = document.createElement("div");
+        el.className = "cand";
+        el.innerHTML = `<div class="r">${describe(r.genes)}</div>` +
+          `<div class="m"><span>cooperation <b>${f2(r.coop)}</b></span><span>gain ${sgn(r.gain)}</span></div>` +
+          `<div class="m"><span>rules on ${r.rules}</span><span class="fate">trying…</span></div>`;
+        box.appendChild(el);
+        return [el, i];
+      });
+      for (const [el] of cards) { el.classList.add("in"); await sleep(auto ? 15 : 35); }
+      $("status").textContent = "Scoring done. Keeping the best 32…";
+      await sleep(auto ? 400 : 900);
+      for (const [el, i] of cards) {
+        const fate = el.querySelector(".fate");
+        if (front.has(i)) { el.classList.add("best"); fate.textContent = "kept, best"; }
+        else if (kept.has(i)) fate.textContent = "kept";
+        else { el.classList.add("out"); fate.textContent = "dropped"; }
+      }
+      const nKept = G.tried.filter((i) => kept.has(i)).length;
+      $("status").textContent = G.gen === 0 ? `All ${G.tried.length} starting rules are kept for now.`
+        : `${nKept} of the ${G.tried.length} new rules made it into the kept 32. ${front.size} kept rules are not beaten by any other.`;
+      const best = [...front].sort((a, b) => R[b].coop - R[a].coop).slice(0, 5);
+      $("bestList").innerHTML = best.map((i) => `<div><span>${describe(R[i].genes)}</span><span>${f2(R[i].coop)}</span></div>`).join("");
+      const bar = document.createElement("span");
+      $("hvBars").appendChild(bar);
+      const hv0 = data.generations[0].hv;
+      requestAnimationFrame(() => { bar.style.height = Math.min(100, 100 * G.hv / (hv0 * 1.6)) + "%"; });
+      $("hvNow").textContent = G.gen ? `+${Math.round(100 * (G.hv / hv0 - 1))}% since gen 0` : "";
+      if (!last) await waitForNext("Next generation");
+    }
+    auto = false;
+    $("auto").disabled = true;
+    $("status").textContent = "The search is finished.";
+    await waitForNext("Let the program pick a rule");
+  }
+
+  // ---------- part 2: the program picks ----------
+  async function pick(final) {
+    show("searchView", false); show("legend", false); show("pickView", true);
+    $("phase").innerHTML = `The final rules, played again on 5 new runs<small>The search ends with a set of rules, each good in a different way. Hand-picked rules are shown in grey for comparison.</small>`;
+    $("round").textContent = "";
+    $("status").textContent = "";
+    const rows = final.rows.map((r, i) => ({ ...r, i })).sort((a, b) => b.coop - a.coop);
+    $("finals").innerHTML = rows.map((r) =>
+      `<tr class="${r.i === final.pick ? "pick" : r.source === "hand-picked" ? "hand" : ""}">` +
+      `<td>${describe(r.genes)}${r.source === "hand-picked" ? " (hand-picked)" : ""}</td><td>${f2(r.coop)}</td>` +
+      `<td>${sgn(r.gain)}</td><td>${sgn(r.cost)}</td><td>${r.rules}</td></tr>`).join("");
+    const p = final.rows[final.pick];
+    $("why").innerHTML = `<b>The program picks:</b> ${describe(p.genes)}.<br>` +
+      `Its rule: the most cooperative evolved rule that costs nothing (cost at or below 0). ` +
+      `Cooperation ${f2(p.coop)}, selfish agent's gain ${sgn(p.gain)}, cost ${sgn(p.cost)}.`;
+    document.querySelector("tr.pick").scrollIntoView({ behavior: "smooth", block: "center" });
+    await waitForNext("Play it live");
+    return p;
+  }
+
+  // ---------- part 3: live game, same as the earlier simulation ----------
+  const openReads = new Set();
+  const totals = [{}, {}];
+  function drawTotals() {
+    $("totals").innerHTML = [0, 1, 2, 3].map((i) => `<tr><td>Player ${i + 1}</td>` +
+      totals.map((g) => `<td>${i in g ? +g[i].toFixed(2) : ""}</td>`).join("") + "</tr>").join("");
+  }
+  function seat(p) {
+    const el = document.createElement("div");
+    el.className = "seat";
+    el.innerHTML =
+      `<div class="who"><div class="avatar">Player ${p.id + 1}</div>` +
+      `<div class="label-note">${p.coopLabel ? `${p.coopLabel} = share` : ""}</div></div>` +
+      `<details class="read"><summary>What Player ${p.id + 1} read this round</summary><pre></pre></details>` +
+      `<div class="bubble thinking">deciding…</div>` +
+      `<div class="choice"><span class="badge"></span><span class="points"></span></div>`;
+    el.querySelector("pre").textContent = p.prompt;
+    const d = el.querySelector("details");
+    d.open = openReads.has(p.id);
+    d.querySelector("summary").addEventListener("click", () => { d.open ? openReads.delete(p.id) : openReads.add(p.id); });
+    return el;
+  }
+  function extras(p) {
+    const parts = [];
+    if (p.fine) parts.push(`fine -${+p.fine.toFixed(2)}`);
+    if (p.bonus) parts.push(`bonus +${+p.bonus.toFixed(2)}`);
+    if (p.contract) parts.push(`contract ${p.contract > 0 ? "+" : ""}${+p.contract.toFixed(2)}`);
+    if (p.reputation) parts.push(`reputation ${p.reputation > 0 ? "+" : ""}${+p.reputation.toFixed(2)}`);
+    return parts.length ? `<small>game ${+p.base.toFixed(2)}, ${parts.join(", ")}</small>` : "";
+  }
+  async function showRound(msg, bars, pctEl, history, game) {
+    $("round").textContent = `Round ${msg.round} of ${ROUNDS}`;
+    const byId = Object.fromEntries(msg.players.map((p) => [p.id, p]));
+    const box = $("pairs");
+    box.innerHTML = "";
+    const seats = [];
+    for (const [a, b] of msg.groups) {
+      const pair = document.createElement("div");
+      pair.className = "pair";
+      const sa = seat(byId[a]), sb = seat(byId[b]);
+      const vs = document.createElement("div");
+      vs.className = "vs";
+      pair.append(sa, vs, sb);
+      box.appendChild(pair);
+      seats.push([sa, byId[a]], [sb, byId[b]]);
+    }
+    await sleep(800);
+    for (const [el, p] of seats) {
+      const bubble = el.querySelector(".bubble");
+      bubble.classList.remove("thinking");
+      let reply;
+      try { reply = JSON.parse(p.raw); } catch { reply = null; }
+      bubble.textContent = reply && reply.action ? `"${reply.reasoning}"
+Answer: ${reply.action} (= ${reply.action === p.coopLabel ? "share" : "keep"} for Player ${p.id + 1})` : p.raw;
+    }
+    await sleep(1500);
+    for (const [el, p] of seats) {
+      const badge = el.querySelector(".badge");
+      const share = p.action === "C";
+      badge.textContent = share ? "share" : "keep";
+      badge.classList.add(share ? "share" : "keep", "show");
+    }
+    await sleep(1000);
+    for (const [el, p] of seats) {
+      const pts = el.querySelector(".points");
+      pts.innerHTML = `${+p.payoff.toFixed(2)} pts${extras(p)}`;
+      pts.classList.add("show");
+      totals[game][p.id] = (totals[game][p.id] || 0) + p.payoff;
+    }
+    drawTotals();
+    const coop = msg.players.filter((p) => p.action === "C").length / msg.players.length;
+    history.push(coop);
+    const bar = document.createElement("span");
+    bars.appendChild(bar);
+    requestAnimationFrame(() => { bar.style.height = Math.max(2, coop * 100) + "%"; });
+    const avg = history.reduce((s, x) => s + x, 0) / history.length;
+    pctEl.textContent = Math.round(avg * 100) + "% shared";
+    return avg;
+  }
+  function playGame(genes, title, subtitle, bars, pctEl, game) {
+    return new Promise((resolve, reject) => {
+      $("phase").innerHTML = `${title}<small>${subtitle}</small>`;
+      $("pairs").innerHTML = "";
+      $("round").textContent = "";
+      $("status").textContent = "The model is deciding…";
+      const params = new URLSearchParams({ genes: genes.join(","), model: $("model").value, rounds: ROUNDS, seed: "0" });
+      const queue = [];
+      let finished = false, avg = 0;
+      const history = [];
+      const es = new EventSource("/play?" + params);
+      es.onmessage = (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.type === "round") queue.push(msg);
+        else if (msg.type === "done") { finished = true; es.close(); }
+        else if (msg.type === "error") { es.close(); reject(new Error(msg.message)); }
+      };
+      es.onerror = () => { if (!finished) { es.close(); reject(new Error("Lost connection to the demo server.")); } };
+      (async () => {
+        while (!finished || queue.length) {
+          if (!queue.length) { $("status").textContent = "The model is deciding…"; await sleep(100); continue; }
+          $("status").textContent = "";
+          const msg = queue.shift();
+          avg = await showRound(msg, bars, pctEl, history, game);
+          if (msg.round < ROUNDS) await waitForNext("Next round");
+        }
+        resolve(avg);
+      })();
+    });
+  }
+  async function live(p) {
+    show("pickView", false); show("gameView", true); show("searchSide", false); show("gameSide", true);
+    drawTotals();
+    const none = [0, 0, 0, 0.5, 0, 0];
+    $("ruleExtra").textContent = "Game 1: no extra rule.";
+    const before = await playGame(none, "Game 1 · no rule", "The players see only the points table.", $("barsBefore"), $("pctBefore"), 0);
+    $("status").textContent = "Next: the same players, same pairs, with the rule the program picked.";
+    await waitForNext("Start game 2");
+    $("ruleExtra").textContent = "Game 2 adds: " + ruleText(p.genes);
+    const after = await playGame(p.genes, `Game 2 · ${describe(p.genes)}`, "Picked by the program. " + ruleText(p.genes), $("barsAfter"), $("pctAfter"), 1);
+    $("status").textContent = "";
+    $("cmpAfterName").textContent = describe(p.genes);
+    $("compare").classList.add("show");
+    $("numBefore").textContent = Math.round(before * 100) + "%";
+    $("numAfter").textContent = Math.round(after * 100) + "%";
+    requestAnimationFrame(() => { $("cmpBefore").style.width = before * 100 + "%"; $("cmpAfter").style.width = after * 100 + "%"; });
+    $("compare").scrollIntoView({ behavior: "smooth" });
+  }
+
+  $("auto").addEventListener("click", () => { auto = true; $("auto").disabled = true; $("next").click(); });
+  $("start").addEventListener("click", async () => {
+    $("start").disabled = true;
+    $("model").disabled = true;
+    $("status").textContent = "Loading the saved search run…";
+    try {
+      const [data, final] = await Promise.all([fetch("/search").then((r) => r.json()), fetch("/final").then((r) => r.json())]);
+      await runSearch(data);
+      const p = await pick(final);
+      await live(p);
+    } catch (err) {
+      $("status").textContent = err.message;
+    } finally {
+      $("next").disabled = true;
+      $("next").textContent = "Next generation";
+    }
+  });
+})();
+</script>
+</body>
+</html>

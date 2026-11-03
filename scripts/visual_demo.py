@@ -87,6 +87,9 @@ class Handler(BaseHTTPRequestHandler):
         rounds = max(1, min(15, int(q.get("rounds", ["10"])[0])))
         seed = int(q.get("seed", ["0"])[0])
 
+        self.stream(mechanism, model, reasoning, rounds, seed)
+
+    def stream(self, mechanism, model, reasoning, rounds, seed):
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.send_header("Cache-Control", "no-cache")
@@ -96,6 +99,7 @@ class Handler(BaseHTTPRequestHandler):
             self.event({"type": "round", "round": t, "groups": groups, "players": [{
                 "id": r["agent_id"], "action": r["action"], "payoff": r["payoff"], "base": r["base"],
                 "fine": r["penalty"], "bonus": r["bonus"], "contract": r["contract"],
+                "reputation": r["reputation_payment"],
                 "coopLabel": r.get("coop_label"), "raw": r.get("raw", ""), "prompt": r.get("prompt", ""),
             } for r in rows]})
 

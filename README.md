@@ -76,6 +76,7 @@ python scripts/visual_demo.py                       # same in the browser at loc
 python scripts/evolve_demo.py                       # small NSGA-II preview: evolved vs hand-picked rules, about 10 min
 python scripts/evolve.py --game ipd                 # full search: 6 genes, 4 objectives, about 5 h per game
 python scripts/analyze_search.py                    # convergence, designer cost and figure for both searches
+python scripts/search_demo.py                       # visual demo: replay of the search, the program picks a rule, live game, formulas
 ```
 
 `scripts/live_demo.py` plays one game with four copies of a model twice, first
