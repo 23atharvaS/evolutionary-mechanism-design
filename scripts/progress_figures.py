@@ -85,7 +85,7 @@ def search_progress():
     ax.set_xlabel("generation")
     ax.set_ylabel("improvement over generation 0 (%)")
     ax.legend(loc="upper left", frameon=False)
-    fig.suptitle("Quality of the whole set of trade-offs found (hypervolume)", fontsize=14)
+    fig.suptitle("Search progress", fontsize=14)
     fig.tight_layout()
     fig.savefig(OUT / "progress_3_search.png")
     plt.close(fig)
@@ -101,10 +101,10 @@ def cost():
                    lw=1.2, label="hand-picked")
         ax.axvline(0, color="black", lw=0.8, ls="--")
         ax.set_title(gname)
-        ax.set_xlabel("designer cost (bonus paid minus fines, u per agent and round)")
+        ax.set_xlabel("designer cost (u per agent and round)")
         ax.legend(loc="lower right", frameon=False)
     axes[0].set_ylabel("cooperation (5 new runs)")
-    fig.suptitle("What the cooperation costs: left of the dashed line the rule pays for itself", fontsize=14)
+    fig.suptitle("Cost of each rule", fontsize=14)
     fig.tight_layout()
     fig.savefig(OUT / "progress_4_cost.png")
     plt.close(fig)
@@ -140,10 +140,10 @@ def main():
         for label, r in zip(GROUPS, pick(game)):
             print(f"  {label.replace(chr(10), ' '):<28} {describe(r):<62} coop {r.cooperation:.2f}  "
                   f"gain {r.exploitability:+.2f}  cost {r.designer_cost:+.2f}  rules {r.rules}")
-    bars("cooperation", "cooperation (5 new runs)", "Cooperation: hand-picked rules against evolved rules",
+    bars("cooperation", "cooperation (5 new runs)", "Cooperation",
          "progress_1_cooperation")
     bars("exploitability", "selfish agent's gain (u per round)",
-         "Selfish agent: above 0 it wins, below 0 it loses", "progress_2_selfish", zero_line=True)
+         "Selfish agent's gain", "progress_2_selfish", zero_line=True)
     search_progress()
     cost()
     rule_usage()
