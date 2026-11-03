@@ -110,6 +110,29 @@ def cost():
     plt.close(fig)
 
 
+def rule_usage():
+    rules = {"cooperation_bonus": "Bonus", "defection_penalty": "Fine", "reputation_strength": "Reputation",
+             "information_visibility": "Visibility", "contract_strength": "Contract"}
+    fig, ax = plt.subplots(figsize=(9, 4.4))
+    for k, ((game, gname), st) in enumerate(zip(GAMES.items(), [STYLE[3], STYLE[0]])):
+        s = pd.read_csv(RES / f"evolve_{game}" / "summary.csv")
+        evo = s[s.source == "evolved"]
+        used = [int((evo[g] > 0).sum()) for g in rules]
+        x = [i + (k - 0.5) * 0.38 for i in range(len(rules))]
+        ax.bar(x, used, 0.38, label=gname, color=st["color"], edgecolor="black", lw=0.8)
+        for xi, u in zip(x, used):
+            ax.annotate(f"{u}", (xi, u), ha="center", va="bottom", xytext=(0, 2), textcoords="offset points")
+        print(f"{gname}: rules used in the {len(evo)} evolved rule sets: {dict(zip(rules.values(), used))}")
+    ax.set_xticks(range(len(rules)), rules.values())
+    ax.set_ylabel(f"evolved rule sets using it (out of {len(evo)})")
+    ax.set_ylim(0, len(evo) + 9)
+    ax.legend(loc="upper center", frameon=False, ncol=2)
+    fig.suptitle("Which rules the search kept", fontsize=14)
+    fig.tight_layout()
+    fig.savefig(OUT / "progress_5_rules.png")
+    plt.close(fig)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for game, gname in GAMES.items():
@@ -123,7 +146,8 @@ def main():
          "Selfish agent: above 0 it wins, below 0 it loses", "progress_2_selfish", zero_line=True)
     search_progress()
     cost()
-    print(f"saved progress_1 to progress_4 in {OUT}")
+    rule_usage()
+    print(f"saved progress_1 to progress_5 in {OUT}")
 
 
 if __name__ == "__main__":
