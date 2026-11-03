@@ -1,7 +1,7 @@
 """Figures for the progress meeting after the mid-stage report: hand-picked
 rules against the rules from the full search, in both games.
 
-    python scripts/progress_figures.py      -> docs/figures/progress_*.png
+    python scripts/progress_figures.py      -> docs/figures/graph*.png
 
 All numbers come from results/evolve_*/summary.csv (rules played again on 5
 new runs) and results/evolve_*/evaluated.csv (every rule tried in the search).
@@ -85,9 +85,9 @@ def search_progress():
     ax.set_xlabel("generation")
     ax.set_ylabel("improvement over generation 0 (%)")
     ax.legend(loc="upper left", frameon=False)
-    fig.suptitle("Search progress", fontsize=14)
+    fig.suptitle("Graph 1: Search progress", fontsize=14)
     fig.tight_layout()
-    fig.savefig(OUT / "progress_3_search.png")
+    fig.savefig(OUT / "graph1_search.png")
     plt.close(fig)
 
 
@@ -104,9 +104,9 @@ def cost():
         ax.set_xlabel("designer cost (u per agent and round)")
         ax.legend(loc="lower right", frameon=False)
     axes[0].set_ylabel("cooperation (5 new runs)")
-    fig.suptitle("Cost of each rule", fontsize=14)
+    fig.suptitle("Graph 5: Cost of each rule", fontsize=14)
     fig.tight_layout()
-    fig.savefig(OUT / "progress_4_cost.png")
+    fig.savefig(OUT / "graph5_cost.png")
     plt.close(fig)
 
 
@@ -127,9 +127,9 @@ def rule_usage():
     ax.set_ylabel(f"evolved rule sets using it (out of {len(evo)})")
     ax.set_ylim(0, len(evo) + 9)
     ax.legend(loc="upper center", frameon=False, ncol=2)
-    fig.suptitle("Which rules the search kept", fontsize=14)
+    fig.suptitle("Graph 4: Which rules the search kept", fontsize=14)
     fig.tight_layout()
-    fig.savefig(OUT / "progress_5_rules.png")
+    fig.savefig(OUT / "graph4_rules.png")
     plt.close(fig)
 
 
@@ -140,14 +140,14 @@ def main():
         for label, r in zip(GROUPS, pick(game)):
             print(f"  {label.replace(chr(10), ' '):<28} {describe(r):<62} coop {r.cooperation:.2f}  "
                   f"gain {r.exploitability:+.2f}  cost {r.designer_cost:+.2f}  rules {r.rules}")
-    bars("cooperation", "cooperation (5 new runs)", "Cooperation",
-         "progress_1_cooperation")
+    bars("cooperation", "cooperation (5 new runs)", "Graph 2: Cooperation",
+         "graph2_cooperation")
     bars("exploitability", "selfish agent's gain (u per round)",
-         "Selfish agent's gain", "progress_2_selfish", zero_line=True)
+         "Graph 3: Selfish agent's gain", "graph3_selfish", zero_line=True)
     search_progress()
     cost()
     rule_usage()
-    print(f"saved progress_1 to progress_5 in {OUT}")
+    print(f"saved graph1 to graph5 in {OUT}")
 
 
 if __name__ == "__main__":
