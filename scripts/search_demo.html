@@ -144,7 +144,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Share or Keep <span class="tag">rule search</span></h1>
+    <h1>Share or Keep</h1>
     <div class="controls">
       <label><span class="sc">model for the live game</span> <select id="model">
         <option value="llama3.2:3b">Llama 3.2 (fastest)</option>
@@ -160,7 +160,7 @@
   <div class="stage">
     <section class="board">
       <div class="board-head">
-        <div class="phase" id="phase">Press Start<small>The program tries rules by itself, keeps the good ones and builds new ones from them. Nobody picks the rule by hand.</small></div>
+        <div class="phase" id="phase"></div>
         <div class="round" id="round"></div>
       </div>
 
@@ -208,7 +208,6 @@
           <div class="track-name"><span>Quality of the kept set, each generation</span><span id="hvNow"></span></div>
           <div class="bars hv" id="hvBars"></div>
         </div>
-        <div class="matrix-note">Measured with the hypervolume: how much of the score space the kept rules beat. Higher means a better set of rules.</div>
       </div>
 
       <div id="gameSide" class="hidden">
@@ -241,7 +240,6 @@
   </section>
 
   <section class="formulas">
-    <h2>The main formulas</h2>
     <p>Here x is 1 when a player shares and 0 when it keeps. Rule strengths are in units of u, the extra points from keeping once (u = 1 in this game).</p>
     <div class="fgrid">
       <div class="f"><h3>Contract</h3>
