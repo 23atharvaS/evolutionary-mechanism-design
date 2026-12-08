@@ -1,0 +1,3 @@
+docs/research/preregistration*.md -text
+results/prereg*/** -text
+configs/readout_prereg*.yaml -text
