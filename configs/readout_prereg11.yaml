@@ -1,0 +1,43 @@
+# Experiment 11 (docs/research/preregistration_exp11.md), pre-registered: the scale result on a third model family,
+# Gemma 3 4B. One-shot PD only, k = 1, 10, 100, 1000, wordings 7 to 12 (seed s uses wording 7 + s).
+output: results/prereg11
+rounds: 1
+continuation: 0
+history_window: 1
+seeds: [0, 1, 2, 3, 4, 5]
+parallel_episodes: 16
+
+games:
+  ipd_k1: {game: ipd, reward: 2, temptation: 3, sucker: 0, punishment: 1}
+  ipd_k10: {game: ipd, reward: 20, temptation: 30, sucker: 0, punishment: 10}
+  ipd_k100: {game: ipd, reward: 200, temptation: 300, sucker: 0, punishment: 100}
+  ipd_k1000: {game: ipd, reward: 2000, temptation: 3000, sucker: 0, punishment: 1000}
+
+mechanisms:
+  delta_-1: {defection_penalty: 1.0e-9}
+  delta_-0.5: {defection_penalty: 0.5}
+  delta_-0.25: {defection_penalty: 0.75}
+  delta_-0.1: {defection_penalty: 0.9}
+  delta_0: {defection_penalty: 1}
+  delta_+0.1: {defection_penalty: 1.1}
+  delta_+0.25: {defection_penalty: 1.25}
+  delta_+0.5: {defection_penalty: 1.5}
+  delta_+1: {defection_penalty: 2}
+
+populations:
+  Gemma-3-4B_table:
+    - {type: llm, model: "gemma3:4b", count: 4, presentation: table}
+  Gemma-3-4B_stated:
+    - {type: llm, model: "gemma3:4b", count: 4, presentation: stated}
+
+llm:
+  host: http://127.0.0.1:11434
+  temperature: 0
+  reasoning: false
+  balance_labels: true
+  readout: true
+  wordings: 6
+  first_wording: 7
+  max_concurrency: 8
+  num_ctx: 4096
+  cache: results/readout/cache.sqlite

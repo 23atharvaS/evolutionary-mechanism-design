@@ -1,4 +1,4 @@
-# Results: Experiments 1 to 10
+# Results: Experiments 1 to 11
 
 Run on 6 Dec 2026, 21:01 to 21:37, on the RTX 4070 Laptop GPU with Ollama 0.34.4. Design, hypotheses and tests are in `docs/research/plan.md`. Every number below comes from the file named next to it. The tables and tests are made by `scripts/analyze_experiments.py`, which writes `analysis.txt`, `cells.csv`, `fits.csv` and `hypotheses.csv` into `results/oneshot/` and `analysis.txt` and `hypotheses.csv` into `results/pairs/`.
 
@@ -571,3 +571,31 @@ Exploratory, not specified: with wordings 10 to 12 the switch at k = 1000 was be
 ### Deviations
 
 One procedural slip, no change to the analysis. A wait loop timed out while the run was still going, and `scripts/analyze_prereg10.py` was run once on the 2,581 decisions written so far. Those outputs were overwritten by the run on the full 3,240 decisions after the run ended (01:14:03 UTC); the script, its parameters and the tests were not changed, and the numbers above come from the full data only. Otherwise the run used the registered command, config, seeds and wordings.
+
+## Experiment 11: the scale result on a third model family (Gemma 3 4B)
+
+Pre-registered in `docs/research/preregistration_exp11.md`. Its SHA-256 (32a45decb47442120a91c32454fcbea9ab430a25847d9abeb30f95dfab6fd004), the SHA-256 of `configs/readout_prereg11.yaml` and the time (Tue Dec 8 01:40:45 UTC 2026) are in `results/prereg11/prereg.sha256`. The model, `gemma3:4b`, was pulled once for this experiment (owner approval); `ollama show` (architecture gemma3, 3.9B parameters, Q4_K_M, 3.4 GB) is saved in `results/readout/models_gemma.txt`, and `ollama ps` showed it 100% on the GPU. Before the hash a smoke test of the read-out ran 64 decisions with wording 1, its own cache and output outside the repository (described in the pre-registration); none of its numbers is used here.
+
+The run used the registered command and started at 01:42:08 UTC: 1,728 decisions, 3,456 new requests in 956 seconds (`results/prereg11/run.json`). Every read-out worked, no label digit fell outside the 10 most likely tokens, and no decision was excluded. Tables and tests: `results/prereg11/analysis.txt`, `tests.csv`, `rmse.csv`, `fits.csv`, `predictions.csv`, `exploratory.csv`; figure `docs/figures/prereg11.png`; script `scripts/analyze_prereg11.py`.
+
+All three pre-registered tests held (Holm over H25 to H27; `results/prereg11/tests.csv`, `rmse.csv`):
+
+| | cells | RMSE per unit | RMSE absolute | difference or ratio (95% CI) | Holm p |
+|---|---|---|---|---|---|
+| H25, fit at k = 1, predict k = 100 and 1000 | 216 | 0.171 | 0.526 | -0.355 (-0.417 to -0.289) | 0.0015 |
+| H26, fit at k = 1000, predict k = 1 and 10 | 216 | 0.148 | 0.202 | -0.054 (-0.079 to -0.030) | 0.0015 |
+| H27, slope ratio k = 1000 / k = 1 | 108 + 108 | | | 0.92 (0.56 to 1.71) | 0.0015 |
+
+The per-unit slope was 2.59 at k = 1 and 2.38 at k = 1000 (`results/prereg11/fits.csv`). Upward, the absolute model predicts a near-step at Δ = -0.001 and a mean P(C) of 0.546 at k = 100 and 1000, against an observed 0.888 and 0.859. Downward it predicts a nearly flat line (mean 0.899 at k = 1), while the observed k = 1 curve rose from 0.63 at Δ = -1 to 0.98 at Δ = +1.
+
+Exploratory, as specified in the pre-registration (`results/prereg11/exploratory.csv`):
+
+- γ fitted freely on all 432 cells: 0.0 (95% CI -0.1 to 0.1, 500 draws), quasi-AIC difference absolute minus per unit 37.8.
+- Label bias b: mean 3.75 logits over all decisions (range -6.48 to 13.33), and 3.57 to 3.99 at each k. This is the size of the Qwen models' bias in the PD (2.52 to 5.61 for Qwen3-8B, Experiment 4), much larger than Llama's.
+- Switch at k = 1: Δ* = -1.22 (95% CI -1.88 to -0.90). Gemma switches to cooperation well before the dominance threshold, as every other model did in wordings 1 to 6. Its P(C) was 0.63 to 0.67 at Δ = -1, a fine of 0, at every k.
+
+Not specified, a description: the wording terms were large (at k = 1, wordings 9, 11 and 12 had intercepts 2.04 to 2.86 logits above wording 7).
+
+### Deviations
+
+None. The run used the registered command, config, seeds and wordings; the analysis script and its self-check were written before the run and not changed after it, and the analysis ran once, after the run had ended (01:58:05 UTC).

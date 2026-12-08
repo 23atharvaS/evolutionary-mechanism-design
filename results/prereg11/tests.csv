@@ -1,0 +1,4 @@
+hyp,estimate,ci_low,ci_high,p,test,p_holm,verdict
+H25,-0.3549033764362437,-0.41697489197548204,-0.28866174578169074,0.0004997501249375312,"RMSE per unit - RMSE absolute < 0, k = 100, 1000 from the k = 1 fit (paired bootstrap over cells)",0.0014992503748125937,held
+H26,-0.05416965632496484,-0.0785711507576303,-0.03010643561117958,0.0004997501249375312,"RMSE per unit - RMSE absolute < 0, k = 1, 10 from the k = 1000 fit (paired bootstrap over cells)",0.0014992503748125937,held
+H27,0.9195277533172197,0.5582536320234015,1.7099770225857667,0.0004997501249375312,"slope per unit u at k = 1000 / at k = 1 within [1/3, 3] (bootstrap, k = 1 and 1000 cells apart)",0.0014992503748125937,held
