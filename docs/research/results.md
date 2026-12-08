@@ -591,7 +591,7 @@ The per-unit slope was 2.59 at k = 1 and 2.38 at k = 1000 (`results/prereg11/fit
 Exploratory, as specified in the pre-registration (`results/prereg11/exploratory.csv`):
 
 - γ fitted freely on all 432 cells: 0.0 (95% CI -0.1 to 0.1, 500 draws), quasi-AIC difference absolute minus per unit 37.8.
-- Label bias b: mean 3.75 logits over all decisions (range -6.48 to 13.33), and 3.57 to 3.99 at each k. This is the size of the Qwen models' bias in the PD (2.52 to 5.61 for Qwen3-8B, Experiment 4), much larger than Llama's.
+- Label bias b: mean 3.75 logits over all decisions (range -6.48 to 13.33), and 3.57 to 3.99 at each k. This is the size of the Qwen models' bias in the PD (2.52 for Qwen3-4B and 5.61 for Qwen3-8B, Experiments 3 and 4), much larger than Llama's.
 - Switch at k = 1: Δ* = -1.22 (95% CI -1.88 to -0.90). Gemma switches to cooperation well before the dominance threshold, as every other model did in wordings 1 to 6. Its P(C) was 0.63 to 0.67 at Δ = -1, a fine of 0, at every k.
 
 Not specified, a description: the wording terms were large (at k = 1, wordings 9, 11 and 12 had intercepts 2.04 to 2.86 logits above wording 7).
