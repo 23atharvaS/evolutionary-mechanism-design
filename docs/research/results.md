@@ -1,4 +1,4 @@
-# Results: Experiments 1 to 11
+# Results: Experiments 1 to 12
 
 Run on 6 Dec 2026, 21:01 to 21:37, on the RTX 4070 Laptop GPU with Ollama 0.34.4. Design, hypotheses and tests are in `docs/research/plan.md`. Every number below comes from the file named next to it. The tables and tests are made by `scripts/analyze_experiments.py`, which writes `analysis.txt`, `cells.csv`, `fits.csv` and `hypotheses.csv` into `results/oneshot/` and `analysis.txt` and `hypotheses.csv` into `results/pairs/`.
 
@@ -599,3 +599,36 @@ Not specified, a description: the wording terms were large (at k = 1, wordings 9
 ### Deviations
 
 None. The run used the registered command, config, seeds and wordings; the analysis script and its self-check were written before the run and not changed after it, and the analysis ran once, after the run had ended (01:58:05 UTC).
+
+## Experiment 12: transfer of the precision across scales in the binary public goods game
+
+Pre-registered in `docs/research/preregistration_exp12.md`. Its SHA-256 (517023da8af7c6cc8a57a5f7c5e7cc7c4642946ba1cde83ea20d71a25ff750f3), the SHA-256 of `configs/readout_prereg12.yaml` and the time (Tue Dec 8 04:03:13 UTC 2026) are in `results/prereg12/prereg.sha256`. No new wordings were needed: wordings 7 to 12 already cover every sentence of the binary PGG prompt and pass the prompt tests for the scaled PGG. The run used the registered command and started at 04:04:33 UTC: 10,368 decisions, 20,736 new requests in 2,810 seconds (`results/prereg12/run.json`). Every read-out worked, no label digit fell outside the 10 most likely tokens, and no decision was excluded. Tables and tests: `results/prereg12/analysis.txt`, `tests.csv`, `rmse.csv`, `pooled.csv`, `fits.csv`, `predictions.csv`, `exploratory.csv`; figure `docs/figures/prereg12.png`; script `scripts/analyze_prereg12.py`.
+
+**Testability.** By the pre-registered rule for flat curves, all six models were testable in all three tests: the 95% CI of the per-unit slope excluded 0 at k = 1 and at k = 1000 for every model (`results/prereg12/fits.csv`). The flattest were Qwen2.5-Coder-3B (λ 0.18, CI 0.10 to 0.27, at k = 1) and Qwen3-8B at k = 1000 (λ 0.92, CI 0.03 to 2.92), whose curve sits near 1.
+
+Per model (Holm within each hypothesis over the six models; `results/prereg12/tests.csv`, `rmse.csv`):
+
+| | H28 RMSE per unit / absolute | H28 difference (95% CI) | Holm p | H29 RMSE per unit / absolute | H29 difference (95% CI) | Holm p | H30 ratio (95% CI) | Holm p |
+|---|---|---|---|---|---|---|---|---|
+| Llama-3.2-3B | 0.069 / 0.488 | -0.419 (-0.453 to -0.385) | 0.003 | 0.071 / 0.078 | -0.007 (-0.011 to -0.003) | 0.006 | 0.81 (0.41 to 1.61) | 0.035 |
+| Qwen2.5-Coder-3B | 0.052 / 0.443 | -0.392 (-0.409 to -0.373) | 0.003 | 0.048 / 0.053 | -0.005 (-0.008 to -0.002) | 0.003 | 0.91 (0.46 to 1.81) | 0.030 |
+| Qwen3-4B | 0.280 / 0.588 | -0.308 (-0.367 to -0.248) | 0.003 | 0.267 / 0.285 | -0.019 (-0.041 to 0.004) | 0.156 | 1.18 (0.51 to 3.04) | 0.054 |
+| Llama-3.1-8B | 0.116 / 0.481 | -0.366 (-0.399 to -0.333) | 0.003 | 0.124 / 0.131 | -0.007 (-0.011 to -0.002) | 0.005 | 0.99 (0.44 to 2.27) | 0.035 |
+| Qwen3-8B | 0.161 / 0.634 | -0.473 (-0.534 to -0.415) | 0.003 | 0.165 / 0.170 | -0.004 (-0.009 to 0.002) | 0.156 | 0.43 (0.01 to 1.41) | 0.321 |
+| Gemma-3-4B | 0.271 / 0.543 | -0.272 (-0.320 to -0.219) | 0.003 | 0.266 / 0.276 | -0.010 (-0.024 to 0.006) | 0.156 | 1.09 (0.49 to 2.57) | 0.035 |
+
+H28 (upward) held for all six models. H29 (downward) held for the two Llama models and Qwen2.5-Coder-3B; for Qwen3-4B, Qwen3-8B and Gemma 3 4B the per-unit RMSE was lower but the CI of the difference included 0. H30 held for four of six; Qwen3-4B's CI reached 3.04 (Holm p 0.054) and Qwen3-8B's slope at k = 1000 was barely identified. No ratio was near 1000.
+
+Pooled over the six models, all testable (`results/prereg12/pooled.csv`): H28 RMSE 0.182 per unit against 0.534 absolute (difference -0.352, CI -0.373 to -0.332, p < 0.001); H29 0.179 against 0.188 (difference -0.009, CI -0.016 to -0.003, p = 0.0045). Both held.
+
+Why the downward test is weak in the PGG: fitted at k = 1000 and carried to k = 1, the absolute model predicts a flat line at the k = 1000 level, and most PGG curves are flat enough that this line is close to the per-unit curve (the RMSE differences are 0.004 to 0.019). At the same time P(C) was higher at k = 1000 than at k = 1 for every model (below), which neither model allows for, so both predictions miss the k = 1 level by about the same amount.
+
+Exploratory, as specified (`results/prereg12/exploratory.csv`):
+
+- γ on all 432 cells per model: 0.0 for five models and -0.1 for Qwen3-8B; every 95% CI includes 0 and excludes 1 (widest -0.3 to 0.2).
+- Level shift: mean P(C) rose with k for every model; k = 1000 minus k = 1 over matched cells was +0.033 (Llama-3.2-3B), +0.027 (Qwen2.5-Coder-3B), +0.061 (Qwen3-4B), +0.056 (Llama-3.1-8B), +0.040 (Qwen3-8B) and +0.085 (Gemma 3 4B), every 95% CI above 0. This repeats the PGG level shift of Experiment 8 with new wordings and in a sixth model.
+- Not specified, a description: the k = 1 switch (per-unit fit, averaged over wordings) was below 0 for all six models in the PGG, from -0.80 (Gemma 3 4B) to -2.49 (Llama-3.2-3B), but for the flat curves it lies at or beyond the edge of the Δ range, so it says little.
+
+### Deviations
+
+None. The run used the registered command, config, seeds and wordings; the analysis script and its self-check were written before the run and not changed after it, and the analysis ran once, after the run had ended (04:51:26 UTC).

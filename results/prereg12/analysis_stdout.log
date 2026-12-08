@@ -1,0 +1,68 @@
+Experiment 12: 10368 decisions, retries 0, fallbacks 0, read-outs 10368 (1.000), a label outside the top 10 in 0.000 of read-outs
+excluded decisions by model: Gemma-3-4B 0 of 1728, Llama-3.1-8B 0 of 1728, Llama-3.2-3B 0 of 1728, Qwen2.5-Coder-3B 0 of 1728, Qwen3-4B 0 of 1728, Qwen3-8B 0 of 1728
+
+Fits per model (lambda per unit u with 95% CI from 2,000 draws; switch and levels averaged over wordings, f = 0)
+                  lambda_k1  lambda_k1_lo  lambda_k1_hi  lambda_k1000  lambda_k1000_lo  lambda_k1000_hi  switch_k1  level_k1  level_k1000
+model                                                                                                                                    
+Gemma-3-4B            1.119         0.566         1.803         1.218            0.617            2.129     -0.803     0.711        0.862
+Llama-3.1-8B          0.341         0.175         0.537         0.338            0.172            0.530     -2.088     0.671        0.730
+Llama-3.2-3B          0.320         0.189         0.463         0.260            0.147            0.379     -2.487     0.689        0.722
+Qwen2.5-Coder-3B      0.180         0.100         0.267         0.165            0.092            0.242     -1.291     0.558        0.585
+Qwen3-4B              1.593         0.806         2.998         1.883            1.077            3.715     -1.219     0.875        0.947
+Qwen3-8B              2.118         1.428         3.717         0.919            0.026            2.916     -2.070     0.988        0.996
+
+RMSE
+                      cells  rmse_per_unit  rmse_absolute
+hyp model                                                
+H28 Gemma-3-4B          216          0.271          0.543
+H29 Gemma-3-4B          216          0.266          0.276
+H28 Llama-3.1-8B        216          0.116          0.481
+H29 Llama-3.1-8B        216          0.124          0.131
+H28 Llama-3.2-3B        216          0.069          0.488
+H29 Llama-3.2-3B        216          0.071          0.078
+H28 Qwen2.5-Coder-3B    216          0.052          0.443
+H29 Qwen2.5-Coder-3B    216          0.048          0.053
+H28 Qwen3-4B            216          0.280          0.588
+H29 Qwen3-4B            216          0.267          0.285
+H28 Qwen3-8B            216          0.161          0.634
+H29 Qwen3-8B            216          0.165          0.170
+
+Tests (Holm within each hypothesis over the testable models)
+                      estimate  ci_low  ci_high     p  testable  p_holm    verdict
+hyp unit                                                                          
+H28 Gemma-3-4B          -0.272  -0.320   -0.219 0.000      True   0.003       held
+H29 Gemma-3-4B          -0.010  -0.024    0.006 0.101      True   0.156  not shown
+H30 Gemma-3-4B           1.089   0.494    2.568 0.010      True   0.035       held
+H28 Llama-3.1-8B        -0.366  -0.399   -0.333 0.000      True   0.003       held
+H29 Llama-3.1-8B        -0.007  -0.011   -0.002 0.001      True   0.005       held
+H30 Llama-3.1-8B         0.990   0.435    2.268 0.007      True   0.035       held
+H28 Llama-3.2-3B        -0.419  -0.453   -0.385 0.000      True   0.003       held
+H29 Llama-3.2-3B        -0.007  -0.011   -0.003 0.001      True   0.006       held
+H30 Llama-3.2-3B         0.812   0.412    1.614 0.007      True   0.035       held
+H28 Qwen2.5-Coder-3B    -0.392  -0.409   -0.373 0.000      True   0.003       held
+H29 Qwen2.5-Coder-3B    -0.005  -0.008   -0.002 0.000      True   0.003       held
+H30 Qwen2.5-Coder-3B     0.912   0.461    1.808 0.005      True   0.030       held
+H28 Qwen3-4B            -0.308  -0.367   -0.248 0.000      True   0.003       held
+H29 Qwen3-4B            -0.019  -0.040    0.004 0.052      True   0.156  not shown
+H30 Qwen3-4B             1.182   0.505    3.039 0.027      True   0.054  not shown
+H28 Qwen3-8B            -0.473  -0.534   -0.415 0.000      True   0.003       held
+H29 Qwen3-8B            -0.004  -0.009    0.002 0.068      True   0.156  not shown
+H30 Qwen3-8B             0.434   0.013    1.407 0.321      True   0.321  not shown
+
+Pooled (one test each)
+                           models  cells  rmse_per_unit  rmse_absolute  estimate  ci_low  ci_high     p
+hyp pooled over                                                                                        
+H28 testable models             6   1296          0.182          0.534    -0.352  -0.373   -0.331 0.000
+    all six (description)       6   1296          0.182          0.534    -0.352  -0.373   -0.331 0.000
+H29 testable models             6   1296          0.179          0.188    -0.009  -0.016   -0.003 0.004
+    all six (description)       6   1296          0.179          0.188    -0.009  -0.016   -0.003 0.004
+
+Exploratory: gamma (500 draws) and the level shift of P(C) with k (k = 1000 minus k = 1, 2,000 draws)
+                  gamma  gamma_lo  gamma_hi  mean_p_k1  mean_p_k10  mean_p_k100  mean_p_k1000  shift_k1000_minus_k1  shift_lo  shift_hi
+model                                                                                                                                  
+Gemma-3-4B        0.000    -0.200     0.100      0.666       0.716        0.760         0.752                 0.085     0.052     0.118
+Llama-3.1-8B      0.000    -0.200     0.100      0.662       0.689        0.705         0.717                 0.056     0.041     0.071
+Llama-3.2-3B      0.000    -0.300     0.200      0.668       0.692        0.699         0.702                 0.033     0.026     0.041
+Qwen2.5-Coder-3B  0.000    -0.100     0.100      0.557       0.573        0.583         0.584                 0.027     0.022     0.031
+Qwen3-4B          0.000    -0.200     0.200      0.675       0.685        0.733         0.736                 0.061     0.024     0.101
+Qwen3-8B         -0.100    -0.300     0.000      0.930       0.946        0.970         0.970                 0.040     0.007     0.077
