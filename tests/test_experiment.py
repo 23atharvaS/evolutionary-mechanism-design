@@ -72,3 +72,13 @@ def test_models_are_run_one_after_another(tmp_path, monkeypatch):
     asyncio.run(experiment.run_grid(cfg, tmp_path, log=lambda _: None))
     switches = sum(1 for x, y in zip(order, order[1:]) if x != y)
     assert switches == 1 and order[0] == "model-a"
+
+
+def test_episode_labels_and_wordings():
+    pair = [{"type": "llm", "model": "a", "count": 1}, {"type": "llm", "model": "b", "count": 1}]
+    cfg = {"balance_labels": "episode", "wordings": 3}
+    for seed in range(6):
+        agents = experiment.build_agents(pair, seed, None, cfg)
+        assert {a.labels["C"] for a in agents} == {"A0" if seed % 2 == 0 else "A1"}
+        assert {a.wording for a in agents} == {seed % 3 + 1}
+    assert {a.wording for a in experiment.build_agents(pair, 5, None, {})} == {1}

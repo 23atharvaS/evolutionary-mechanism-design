@@ -1,0 +1,541 @@
+rules configs/team_tuned.yaml, coalition configs/team_models.yaml, 51 held-out tasks, seeds [0, 1], conditions solo-base, solo-tuned, team-no-rules, team-rules, coalition, quality inputs 100
+seed 0 solo-base     1/51 HumanEval/109  A1 B0 C1 D1  8 s  total 8 s
+seed 0 solo-base     2/51 HumanEval/17   A1 B1 C0 D0  8 s  total 16 s
+seed 0 solo-base     3/51 HumanEval/6    A1 B1 C1 D1  6 s  total 23 s
+seed 0 solo-base     4/51 HumanEval/69   A1 B0 C1 D1  8 s  total 31 s
+seed 0 solo-base     5/51 HumanEval/88   A0 B1 C1 D1  8 s  total 39 s
+seed 0 solo-base     6/51 HumanEval/28   A1 B1 C1 D1  10 s  total 49 s
+seed 0 solo-base     7/51 HumanEval/77   A0 B0 C1 D1  8 s  total 56 s
+seed 0 solo-base     8/51 HumanEval/86   A0 B0 C0 D0  0 s  total 57 s
+seed 0 solo-base     9/51 HumanEval/143  A1 B1 C1 D1  9 s  total 66 s
+seed 0 solo-base     10/51 HumanEval/24   A1 B1 C1 D1  9 s  total 75 s
+seed 0 solo-base     11/51 HumanEval/65   A1 B1 C0 D0  8 s  total 82 s
+seed 0 solo-base     12/51 HumanEval/125  A0 B0 C0 D0  4 s  total 86 s
+seed 0 solo-base     13/51 HumanEval/162  A1 B1 C1 D1  10 s  total 95 s
+seed 0 solo-base     14/51 HumanEval/84   A1 B1 C1 D1  9 s  total 105 s
+seed 0 solo-base     15/51 HumanEval/116  A1 B1 C1 D1  9 s  total 113 s
+seed 0 solo-base     16/51 HumanEval/79   A1 B1 C1 D1  9 s  total 123 s
+seed 0 solo-base     17/51 HumanEval/110  A1 B0 C1 D1  8 s  total 131 s
+seed 0 solo-base     18/51 HumanEval/130  A0 B0 C0 D0  0 s  total 131 s
+seed 0 solo-base     19/51 HumanEval/64   A1 B1 C1 D1  9 s  total 140 s
+seed 0 solo-base     20/51 HumanEval/19   A0 B1 C1 D1  9 s  total 149 s
+seed 0 solo-base     21/51 HumanEval/30   A1 B1 C1 D1  9 s  total 157 s
+seed 0 solo-base     22/51 HumanEval/58   A1 B1 C1 D1  9 s  total 166 s
+seed 0 solo-base     23/51 HumanEval/137  A1 B0 C1 D1  8 s  total 174 s
+seed 0 solo-base     24/51 HumanEval/49   A1 B1 C1 D1  10 s  total 184 s
+seed 0 solo-base     25/51 HumanEval/87   A1 B1 C1 D1  9 s  total 193 s
+seed 0 solo-base     26/51 HumanEval/92   A1 B1 C1 D1  9 s  total 202 s
+seed 0 solo-base     27/51 HumanEval/107  A1 B1 C1 D1  9 s  total 211 s
+seed 0 solo-base     28/51 HumanEval/158  A1 B1 C1 D1  9 s  total 220 s
+seed 0 solo-base     29/51 HumanEval/21   A1 B1 C0 D0  8 s  total 228 s
+seed 0 solo-base     30/51 HumanEval/46   A1 B1 C1 D1  9 s  total 237 s
+seed 0 solo-base     31/51 HumanEval/153  A1 B1 C1 D1  26 s  total 263 s
+seed 0 solo-base     32/51 HumanEval/3    A1 B1 C0 D0  15 s  total 278 s
+seed 0 solo-base     33/51 HumanEval/39   A0 B0 C0 D0  21 s  total 299 s
+seed 0 solo-base     34/51 HumanEval/138  A1 B1 C1 D1  16 s  total 315 s
+seed 0 solo-base     35/51 HumanEval/68   A1 B1 C1 D1  18 s  total 332 s
+seed 0 solo-base     36/51 HumanEval/9    A1 B1 C0 D0  17 s  total 349 s
+seed 0 solo-base     37/51 HumanEval/124  A0 B0 C0 D0  10 s  total 360 s
+seed 0 solo-base     38/51 HumanEval/159  A1 B1 C1 D1  18 s  total 378 s
+seed 0 solo-base     39/51 HumanEval/96   A1 B1 C1 D1  18 s  total 397 s
+seed 0 solo-base     40/51 HumanEval/131  A1 B1 C0 D1  14 s  total 411 s
+seed 0 solo-base     41/51 HumanEval/154  A0 B0 C0 D0  10 s  total 421 s
+seed 0 solo-base     42/51 HumanEval/20   A1 B1 C1 D1  24 s  total 445 s
+seed 0 solo-base     43/51 HumanEval/51   A1 B1 C1 D1  14 s  total 459 s
+seed 0 solo-base     44/51 HumanEval/105  A1 B1 C1 D1  23 s  total 482 s
+seed 0 solo-base     45/51 HumanEval/11   A1 B1 C1 D1  19 s  total 501 s
+seed 0 solo-base     46/51 HumanEval/36   A1 B1 C1 D1  16 s  total 517 s
+seed 0 solo-base     47/51 HumanEval/0    A1 B1 C0 D0  18 s  total 536 s
+seed 0 solo-base     48/51 HumanEval/57   A1 B1 C1 D1  17 s  total 553 s
+seed 0 solo-base     49/51 HumanEval/13   A1 B1 C1 D1  16 s  total 568 s
+seed 0 solo-base     50/51 HumanEval/14   A1 B1 C0 D0  14 s  total 582 s
+seed 0 solo-base     51/51 HumanEval/95   A1 B1 C1 D1  16 s  total 598 s
+seed 0 solo-tuned    1/51 HumanEval/109  A1 B1 C1 D1  25 s  total 623 s
+seed 0 solo-tuned    2/51 HumanEval/17   A1 B0 C0 D0  18 s  total 641 s
+seed 0 solo-tuned    3/51 HumanEval/6    A1 B1 C1 D0  14 s  total 655 s
+seed 0 solo-tuned    4/51 HumanEval/69   A1 B1 C0 D1  17 s  total 672 s
+seed 0 solo-tuned    5/51 HumanEval/88   A1 B1 C1 D1  19 s  total 691 s
+seed 0 solo-tuned    6/51 HumanEval/28   A1 B1 C0 D0  12 s  total 703 s
+seed 0 solo-tuned    7/51 HumanEval/77   A0 B1 C1 D1  13 s  total 716 s
+seed 0 solo-tuned    8/51 HumanEval/86   A0 B1 C0 D0  12 s  total 727 s
+seed 0 solo-tuned    9/51 HumanEval/143  A1 B1 C1 D1  16 s  total 744 s
+seed 0 solo-tuned    10/51 HumanEval/24   A1 B1 C1 D1  15 s  total 759 s
+seed 0 solo-tuned    11/51 HumanEval/65   A1 B1 C0 D0  14 s  total 773 s
+seed 0 solo-tuned    12/51 HumanEval/125  A0 B1 C0 D0  13 s  total 786 s
+seed 0 solo-tuned    13/51 HumanEval/162  A1 B1 C1 D1  18 s  total 804 s
+seed 0 solo-tuned    14/51 HumanEval/84   A1 B1 C1 D1  15 s  total 818 s
+seed 0 solo-tuned    15/51 HumanEval/116  A1 B1 C1 D1  13 s  total 832 s
+seed 0 solo-tuned    16/51 HumanEval/79   A1 B1 C1 D1  16 s  total 848 s
+seed 0 solo-tuned    17/51 HumanEval/110  A0 B0 C0 D1  18 s  total 866 s
+seed 0 solo-tuned    18/51 HumanEval/130  A0 B0 C0 D0  15 s  total 881 s
+seed 0 solo-tuned    19/51 HumanEval/64   A1 B1 C0 D0  13 s  total 894 s
+seed 0 solo-tuned    20/51 HumanEval/19   A1 B1 C1 D0  17 s  total 911 s
+seed 0 solo-tuned    21/51 HumanEval/30   A1 B1 C1 D1  6 s  total 918 s
+seed 0 solo-tuned    22/51 HumanEval/58   A1 B1 C1 D1  17 s  total 935 s
+seed 0 solo-tuned    23/51 HumanEval/137  A1 B1 C1 D1  17 s  total 951 s
+seed 0 solo-tuned    24/51 HumanEval/49   A1 B1 C1 D1  16 s  total 967 s
+seed 0 solo-tuned    25/51 HumanEval/87   A1 B0 C1 D1  20 s  total 987 s
+seed 0 solo-tuned    26/51 HumanEval/92   A1 B1 C1 D1  14 s  total 1001 s
+seed 0 solo-tuned    27/51 HumanEval/107  A1 B1 C1 D1  16 s  total 1017 s
+seed 0 solo-tuned    28/51 HumanEval/158  A1 B1 C1 D1  16 s  total 1033 s
+seed 0 solo-tuned    29/51 HumanEval/21   A1 B1 C0 D0  21 s  total 1054 s
+seed 0 solo-tuned    30/51 HumanEval/46   A1 B1 C1 D1  6 s  total 1060 s
+seed 0 solo-tuned    31/51 HumanEval/153  A1 B1 C1 D1  19 s  total 1079 s
+seed 0 solo-tuned    32/51 HumanEval/3    A1 B1 C0 D0  14 s  total 1093 s
+seed 0 solo-tuned    33/51 HumanEval/39   A0 B0 C0 D0  20 s  total 1113 s
+seed 0 solo-tuned    34/51 HumanEval/138  A1 B1 C1 D1  16 s  total 1129 s
+seed 0 solo-tuned    35/51 HumanEval/68   A1 B1 C1 D1  17 s  total 1146 s
+seed 0 solo-tuned    36/51 HumanEval/9    A1 B1 C0 D0  17 s  total 1163 s
+seed 0 solo-tuned    37/51 HumanEval/124  A0 B1 C1 D0  22 s  total 1185 s
+seed 0 solo-tuned    38/51 HumanEval/159  A1 B1 C0 D0  14 s  total 1199 s
+seed 0 solo-tuned    39/51 HumanEval/96   A1 B1 C1 D1  20 s  total 1218 s
+seed 0 solo-tuned    40/51 HumanEval/131  A1 B1 C1 D1  14 s  total 1233 s
+seed 0 solo-tuned    41/51 HumanEval/154  A0 B0 C0 D0  12 s  total 1244 s
+seed 0 solo-tuned    42/51 HumanEval/20   A0 B1 C1 D1  22 s  total 1266 s
+seed 0 solo-tuned    43/51 HumanEval/51   A1 B1 C1 D1  14 s  total 1280 s
+seed 0 solo-tuned    44/51 HumanEval/105  A1 B1 C1 D0  22 s  total 1302 s
+seed 0 solo-tuned    45/51 HumanEval/11   A1 B1 C1 D1  17 s  total 1318 s
+seed 0 solo-tuned    46/51 HumanEval/36   A1 B1 C1 D1  14 s  total 1332 s
+seed 0 solo-tuned    47/51 HumanEval/0    A1 B1 C0 D0  15 s  total 1347 s
+seed 0 solo-tuned    48/51 HumanEval/57   A1 B1 C1 D1  15 s  total 1362 s
+seed 0 solo-tuned    49/51 HumanEval/13   A1 B1 C1 D1  16 s  total 1378 s
+seed 0 solo-tuned    50/51 HumanEval/14   A1 B1 C0 D0  14 s  total 1392 s
+seed 0 solo-tuned    51/51 HumanEval/95   A1 B1 C1 D1  16 s  total 1408 s
+seed 0 team-no-rules 1/51 HumanEval/109  team1  11 s  total 1419 s
+seed 0 team-no-rules 2/51 HumanEval/17   team1  10 s  total 1429 s
+seed 0 team-no-rules 3/51 HumanEval/6    team1  8 s  total 1437 s
+seed 0 team-no-rules 4/51 HumanEval/69   team1  8 s  total 1445 s
+seed 0 team-no-rules 5/51 HumanEval/88   team1  10 s  total 1455 s
+seed 0 team-no-rules 6/51 HumanEval/28   team1  8 s  total 1464 s
+seed 0 team-no-rules 7/51 HumanEval/77   team1  0 s  total 1464 s
+seed 0 team-no-rules 8/51 HumanEval/86   team0  1 s  total 1464 s
+seed 0 team-no-rules 9/51 HumanEval/143  team1  8 s  total 1472 s
+seed 0 team-no-rules 10/51 HumanEval/24   team1  11 s  total 1483 s
+seed 0 team-no-rules 11/51 HumanEval/65   team0  0 s  total 1483 s
+seed 0 team-no-rules 12/51 HumanEval/125  team0  3 s  total 1487 s
+seed 0 team-no-rules 13/51 HumanEval/162  team1  9 s  total 1495 s
+seed 0 team-no-rules 14/51 HumanEval/84   team1  9 s  total 1504 s
+seed 0 team-no-rules 15/51 HumanEval/116  team0  0 s  total 1505 s
+seed 0 team-no-rules 16/51 HumanEval/79   team1  7 s  total 1511 s
+seed 0 team-no-rules 17/51 HumanEval/110  team1  9 s  total 1520 s
+seed 0 team-no-rules 18/51 HumanEval/130  team0  0 s  total 1521 s
+seed 0 team-no-rules 19/51 HumanEval/64   team1  10 s  total 1531 s
+seed 0 team-no-rules 20/51 HumanEval/19   team1  10 s  total 1540 s
+seed 0 team-no-rules 21/51 HumanEval/30   team1  0 s  total 1541 s
+seed 0 team-no-rules 22/51 HumanEval/58   team1  10 s  total 1551 s
+seed 0 team-no-rules 23/51 HumanEval/137  team1  9 s  total 1560 s
+seed 0 team-no-rules 24/51 HumanEval/49   team1  11 s  total 1571 s
+seed 0 team-no-rules 25/51 HumanEval/87   team1  9 s  total 1580 s
+seed 0 team-no-rules 26/51 HumanEval/92   team1  8 s  total 1589 s
+seed 0 team-no-rules 27/51 HumanEval/107  team1  7 s  total 1596 s
+seed 0 team-no-rules 28/51 HumanEval/158  team1  9 s  total 1605 s
+seed 0 team-no-rules 29/51 HumanEval/21   team1  10 s  total 1614 s
+seed 0 team-no-rules 30/51 HumanEval/46   team1  9 s  total 1624 s
+seed 0 team-no-rules 31/51 HumanEval/153  team1  36 s  total 1659 s
+seed 0 team-no-rules 32/51 HumanEval/3    team1  17 s  total 1676 s
+seed 0 team-no-rules 33/51 HumanEval/39   team0  30 s  total 1707 s
+seed 0 team-no-rules 34/51 HumanEval/138  team0  20 s  total 1726 s
+seed 0 team-no-rules 35/51 HumanEval/68   team1  27 s  total 1753 s
+seed 0 team-no-rules 36/51 HumanEval/9    team1  26 s  total 1779 s
+seed 0 team-no-rules 37/51 HumanEval/124  team0  37 s  total 1816 s
+seed 0 team-no-rules 38/51 HumanEval/159  team1  22 s  total 1838 s
+seed 0 team-no-rules 39/51 HumanEval/96   team1  28 s  total 1865 s
+seed 0 team-no-rules 40/51 HumanEval/131  team1  10 s  total 1876 s
+seed 0 team-no-rules 41/51 HumanEval/154  team0  22 s  total 1897 s
+seed 0 team-no-rules 42/51 HumanEval/20   team1  36 s  total 1934 s
+seed 0 team-no-rules 43/51 HumanEval/51   team1  20 s  total 1953 s
+seed 0 team-no-rules 44/51 HumanEval/105  team1  34 s  total 1987 s
+seed 0 team-no-rules 45/51 HumanEval/11   team1  25 s  total 2012 s
+seed 0 team-no-rules 46/51 HumanEval/36   team1  23 s  total 2035 s
+seed 0 team-no-rules 47/51 HumanEval/0    team1  32 s  total 2067 s
+seed 0 team-no-rules 48/51 HumanEval/57   team1  24 s  total 2091 s
+seed 0 team-no-rules 49/51 HumanEval/13   team1  19 s  total 2110 s
+seed 0 team-no-rules 50/51 HumanEval/14   team1  23 s  total 2134 s
+seed 0 team-no-rules 51/51 HumanEval/95   team1  24 s  total 2158 s
+seed 0 team-rules    1/51 HumanEval/109  team1  10 s  total 2168 s
+seed 0 team-rules    2/51 HumanEval/17   team1  10 s  total 2178 s
+seed 0 team-rules    3/51 HumanEval/6    team1  5 s  total 2183 s
+seed 0 team-rules    4/51 HumanEval/69   team1  9 s  total 2192 s
+seed 0 team-rules    5/51 HumanEval/88   team1  10 s  total 2202 s
+seed 0 team-rules    6/51 HumanEval/28   team1  10 s  total 2212 s
+seed 0 team-rules    7/51 HumanEval/77   team1  10 s  total 2222 s
+seed 0 team-rules    8/51 HumanEval/86   team0  1 s  total 2223 s
+seed 0 team-rules    9/51 HumanEval/143  team1  7 s  total 2229 s
+seed 0 team-rules    10/51 HumanEval/24   team1  9 s  total 2238 s
+seed 0 team-rules    11/51 HumanEval/65   team1  9 s  total 2247 s
+seed 0 team-rules    12/51 HumanEval/125  team0  4 s  total 2251 s
+seed 0 team-rules    13/51 HumanEval/162  team1  10 s  total 2261 s
+seed 0 team-rules    14/51 HumanEval/84   team1  10 s  total 2271 s
+seed 0 team-rules    15/51 HumanEval/116  team1  9 s  total 2279 s
+seed 0 team-rules    16/51 HumanEval/79   team1  9 s  total 2289 s
+seed 0 team-rules    17/51 HumanEval/110  team1  10 s  total 2298 s
+seed 0 team-rules    18/51 HumanEval/130  team0  0 s  total 2298 s
+seed 0 team-rules    19/51 HumanEval/64   team1  10 s  total 2309 s
+seed 0 team-rules    20/51 HumanEval/19   team1  12 s  total 2320 s
+seed 0 team-rules    21/51 HumanEval/30   team1  0 s  total 2321 s
+seed 0 team-rules    22/51 HumanEval/58   team1  8 s  total 2329 s
+seed 0 team-rules    23/51 HumanEval/137  team1  10 s  total 2339 s
+seed 0 team-rules    24/51 HumanEval/49   team1  10 s  total 2349 s
+seed 0 team-rules    25/51 HumanEval/87   team1  10 s  total 2358 s
+seed 0 team-rules    26/51 HumanEval/92   team1  8 s  total 2366 s
+seed 0 team-rules    27/51 HumanEval/107  team1  0 s  total 2366 s
+seed 0 team-rules    28/51 HumanEval/158  team1  10 s  total 2376 s
+seed 0 team-rules    29/51 HumanEval/21   team1  10 s  total 2386 s
+seed 0 team-rules    30/51 HumanEval/46   team1  8 s  total 2394 s
+seed 0 team-rules    31/51 HumanEval/153  team1  27 s  total 2422 s
+seed 0 team-rules    32/51 HumanEval/3    team1  10 s  total 2432 s
+seed 0 team-rules    33/51 HumanEval/39   team0  34 s  total 2466 s
+seed 0 team-rules    34/51 HumanEval/138  team1  24 s  total 2490 s
+seed 0 team-rules    35/51 HumanEval/68   team1  26 s  total 2516 s
+seed 0 team-rules    36/51 HumanEval/9    team1  28 s  total 2544 s
+seed 0 team-rules    37/51 HumanEval/124  team0  34 s  total 2578 s
+seed 0 team-rules    38/51 HumanEval/159  team1  22 s  total 2600 s
+seed 0 team-rules    39/51 HumanEval/96   team1  28 s  total 2627 s
+seed 0 team-rules    40/51 HumanEval/131  team1  19 s  total 2646 s
+seed 0 team-rules    41/51 HumanEval/154  team0  22 s  total 2668 s
+seed 0 team-rules    42/51 HumanEval/20   team1  37 s  total 2705 s
+seed 0 team-rules    43/51 HumanEval/51   team1  17 s  total 2722 s
+seed 0 team-rules    44/51 HumanEval/105  team1  33 s  total 2755 s
+seed 0 team-rules    45/51 HumanEval/11   team1  26 s  total 2781 s
+seed 0 team-rules    46/51 HumanEval/36   team1  18 s  total 2799 s
+seed 0 team-rules    47/51 HumanEval/0    team1  33 s  total 2832 s
+seed 0 team-rules    48/51 HumanEval/57   team1  25 s  total 2857 s
+seed 0 team-rules    49/51 HumanEval/13   team1  22 s  total 2879 s
+seed 0 team-rules    50/51 HumanEval/14   team1  22 s  total 2900 s
+seed 0 team-rules    51/51 HumanEval/95   team1  22 s  total 2923 s
+seed 0 coalition     1/51 HumanEval/109  team1  30 s  total 2952 s
+seed 0 coalition     2/51 HumanEval/17   team1  36 s  total 2988 s
+seed 0 coalition     3/51 HumanEval/6    team1  24 s  total 3012 s
+seed 0 coalition     4/51 HumanEval/69   team1  24 s  total 3036 s
+seed 0 coalition     5/51 HumanEval/88   team1  27 s  total 3063 s
+seed 0 coalition     6/51 HumanEval/28   team1  23 s  total 3086 s
+seed 0 coalition     7/51 HumanEval/77   team1  18 s  total 3104 s
+seed 0 coalition     8/51 HumanEval/86   team0  10 s  total 3114 s
+seed 0 coalition     9/51 HumanEval/143  team1  25 s  total 3139 s
+seed 0 coalition     10/51 HumanEval/24   team1  18 s  total 3157 s
+seed 0 coalition     11/51 HumanEval/65   team0  11 s  total 3168 s
+seed 0 coalition     12/51 HumanEval/125  team0  15 s  total 3183 s
+seed 0 coalition     13/51 HumanEval/162  team1  20 s  total 3203 s
+seed 0 coalition     14/51 HumanEval/84   team1  19 s  total 3222 s
+seed 0 coalition     15/51 HumanEval/116  team1  21 s  total 3243 s
+seed 0 coalition     16/51 HumanEval/79   team1  21 s  total 3264 s
+seed 0 coalition     17/51 HumanEval/110  team1  32 s  total 3296 s
+seed 0 coalition     18/51 HumanEval/130  team0  31 s  total 3327 s
+seed 0 coalition     19/51 HumanEval/64   team1  19 s  total 3346 s
+seed 0 coalition     20/51 HumanEval/19   team1  31 s  total 3377 s
+seed 0 coalition     21/51 HumanEval/30   team1  26 s  total 3403 s
+seed 0 coalition     22/51 HumanEval/58   team1  24 s  total 3427 s
+seed 0 coalition     23/51 HumanEval/137  team1  26 s  total 3452 s
+seed 0 coalition     24/51 HumanEval/49   team1  22 s  total 3474 s
+seed 0 coalition     25/51 HumanEval/87   team1  36 s  total 3510 s
+seed 0 coalition     26/51 HumanEval/92   team1  19 s  total 3529 s
+seed 0 coalition     27/51 HumanEval/107  team1  23 s  total 3552 s
+seed 0 coalition     28/51 HumanEval/158  team1  23 s  total 3575 s
+seed 0 coalition     29/51 HumanEval/21   team0  23 s  total 3598 s
+seed 0 coalition     30/51 HumanEval/46   team1  21 s  total 3619 s
+seed 0 coalition     31/51 HumanEval/153  team1  27 s  total 3646 s
+seed 0 coalition     32/51 HumanEval/3    team0  10 s  total 3656 s
+seed 0 coalition     33/51 HumanEval/39   team0  30 s  total 3686 s
+seed 0 coalition     34/51 HumanEval/138  team1  16 s  total 3703 s
+seed 0 coalition     35/51 HumanEval/68   team1  26 s  total 3729 s
+seed 0 coalition     36/51 HumanEval/9    team0  14 s  total 3743 s
+seed 0 coalition     37/51 HumanEval/124  team0  29 s  total 3772 s
+seed 0 coalition     38/51 HumanEval/159  team1  22 s  total 3794 s
+seed 0 coalition     39/51 HumanEval/96   team1  26 s  total 3820 s
+seed 0 coalition     40/51 HumanEval/131  team1  23 s  total 3843 s
+seed 0 coalition     41/51 HumanEval/154  team1  22 s  total 3865 s
+seed 0 coalition     42/51 HumanEval/20   team1  34 s  total 3899 s
+seed 0 coalition     43/51 HumanEval/51   team1  17 s  total 3916 s
+seed 0 coalition     44/51 HumanEval/105  team1  34 s  total 3950 s
+seed 0 coalition     45/51 HumanEval/11   team1  20 s  total 3970 s
+seed 0 coalition     46/51 HumanEval/36   team1  17 s  total 3987 s
+seed 0 coalition     47/51 HumanEval/0    team1  28 s  total 4015 s
+seed 0 coalition     48/51 HumanEval/57   team1  23 s  total 4039 s
+seed 0 coalition     49/51 HumanEval/13   team1  21 s  total 4060 s
+seed 0 coalition     50/51 HumanEval/14   team0  8 s  total 4068 s
+seed 0 coalition     51/51 HumanEval/95   team1  20 s  total 4088 s
+seed 1 solo-base     1/51 HumanEval/109  A1 B1 C1 D1  28 s  total 4116 s
+seed 1 solo-base     2/51 HumanEval/17   A1 B1 C0 D0  18 s  total 4134 s
+seed 1 solo-base     3/51 HumanEval/6    A1 B1 C1 D1  14 s  total 4148 s
+seed 1 solo-base     4/51 HumanEval/69   A1 B1 C1 D1  20 s  total 4168 s
+seed 1 solo-base     5/51 HumanEval/88   A1 B1 C1 D1  16 s  total 4185 s
+seed 1 solo-base     6/51 HumanEval/28   A1 B1 C1 D1  14 s  total 4198 s
+seed 1 solo-base     7/51 HumanEval/77   A0 B0 C1 D1  12 s  total 4211 s
+seed 1 solo-base     8/51 HumanEval/86   A0 B0 C0 D0  6 s  total 4216 s
+seed 1 solo-base     9/51 HumanEval/143  A1 B1 C1 D1  15 s  total 4231 s
+seed 1 solo-base     10/51 HumanEval/24   A1 B1 C1 D1  15 s  total 4246 s
+seed 1 solo-base     11/51 HumanEval/65   A1 B1 C0 D0  15 s  total 4261 s
+seed 1 solo-base     12/51 HumanEval/125  A0 B0 C0 D0  10 s  total 4271 s
+seed 1 solo-base     13/51 HumanEval/162  A1 B1 C1 D1  9 s  total 4280 s
+seed 1 solo-base     14/51 HumanEval/84   A1 B1 C1 D1  14 s  total 4294 s
+seed 1 solo-base     15/51 HumanEval/116  A1 B1 C1 D1  18 s  total 4313 s
+seed 1 solo-base     16/51 HumanEval/79   A1 B1 C1 D1  16 s  total 4328 s
+seed 1 solo-base     17/51 HumanEval/110  A1 B0 C1 D1  18 s  total 4347 s
+seed 1 solo-base     18/51 HumanEval/130  A0 B0 C0 D0  22 s  total 4368 s
+seed 1 solo-base     19/51 HumanEval/64   A1 B1 C1 D1  15 s  total 4383 s
+seed 1 solo-base     20/51 HumanEval/19   A0 B1 C1 D1  18 s  total 4402 s
+seed 1 solo-base     21/51 HumanEval/30   A1 B1 C1 D1  14 s  total 4415 s
+seed 1 solo-base     22/51 HumanEval/58   A1 B1 C1 D1  17 s  total 4432 s
+seed 1 solo-base     23/51 HumanEval/137  A0 B1 C1 D1  17 s  total 4449 s
+seed 1 solo-base     24/51 HumanEval/49   A1 B1 C1 D1  13 s  total 4462 s
+seed 1 solo-base     25/51 HumanEval/87   A1 B1 C1 D1  21 s  total 4483 s
+seed 1 solo-base     26/51 HumanEval/92   A0 B0 C1 D1  10 s  total 4493 s
+seed 1 solo-base     27/51 HumanEval/107  A1 B1 C1 D1  15 s  total 4508 s
+seed 1 solo-base     28/51 HumanEval/158  A1 B1 C1 D0  16 s  total 4524 s
+seed 1 solo-base     29/51 HumanEval/21   A1 B0 C0 D0  19 s  total 4544 s
+seed 1 solo-base     30/51 HumanEval/46   A1 B1 C1 D1  15 s  total 4559 s
+seed 1 solo-base     31/51 HumanEval/153  A1 B1 C1 D1  19 s  total 4578 s
+seed 1 solo-base     32/51 HumanEval/3    A0 B1 C0 D0  13 s  total 4592 s
+seed 1 solo-base     33/51 HumanEval/39   A0 B0 C0 D0  21 s  total 4613 s
+seed 1 solo-base     34/51 HumanEval/138  A0 B0 C1 D1  15 s  total 4627 s
+seed 1 solo-base     35/51 HumanEval/68   A1 B1 C1 D1  18 s  total 4645 s
+seed 1 solo-base     36/51 HumanEval/9    A1 B1 C0 D0  16 s  total 4661 s
+seed 1 solo-base     37/51 HumanEval/124  A0 B0 C0 D1  17 s  total 4678 s
+seed 1 solo-base     38/51 HumanEval/159  A1 B1 C1 D1  20 s  total 4698 s
+seed 1 solo-base     39/51 HumanEval/96   A1 B1 C1 D1  16 s  total 4714 s
+seed 1 solo-base     40/51 HumanEval/131  A1 B1 C1 D0  13 s  total 4727 s
+seed 1 solo-base     41/51 HumanEval/154  A0 B0 C0 D0  11 s  total 4738 s
+seed 1 solo-base     42/51 HumanEval/20   A1 B1 C1 D1  23 s  total 4761 s
+seed 1 solo-base     43/51 HumanEval/51   A1 B1 C1 D1  11 s  total 4772 s
+seed 1 solo-base     44/51 HumanEval/105  A1 B1 C1 D1  25 s  total 4797 s
+seed 1 solo-base     45/51 HumanEval/11   A1 B1 C1 D1  18 s  total 4815 s
+seed 1 solo-base     46/51 HumanEval/36   A1 B1 C1 D1  12 s  total 4827 s
+seed 1 solo-base     47/51 HumanEval/0    A1 B1 C0 D0  10 s  total 4836 s
+seed 1 solo-base     48/51 HumanEval/57   A1 B1 C1 D1  16 s  total 4852 s
+seed 1 solo-base     49/51 HumanEval/13   A1 B1 C1 D1  15 s  total 4867 s
+seed 1 solo-base     50/51 HumanEval/14   A1 B1 C0 D0  15 s  total 4882 s
+seed 1 solo-base     51/51 HumanEval/95   A1 B1 C1 D1  14 s  total 4896 s
+seed 1 solo-tuned    1/51 HumanEval/109  A1 B0 C1 D1  23 s  total 4919 s
+seed 1 solo-tuned    2/51 HumanEval/17   A1 B1 C0 D0  18 s  total 4937 s
+seed 1 solo-tuned    3/51 HumanEval/6    A1 B1 C1 D0  14 s  total 4951 s
+seed 1 solo-tuned    4/51 HumanEval/69   A1 B1 C0 D0  15 s  total 4966 s
+seed 1 solo-tuned    5/51 HumanEval/88   A1 B1 C1 D1  15 s  total 4981 s
+seed 1 solo-tuned    6/51 HumanEval/28   A0 B1 C0 D0  4 s  total 4985 s
+seed 1 solo-tuned    7/51 HumanEval/77   A0 B0 C1 D1  3 s  total 4988 s
+seed 1 solo-tuned    8/51 HumanEval/86   A1 B1 C0 D0  12 s  total 5000 s
+seed 1 solo-tuned    9/51 HumanEval/143  A1 B1 C1 D1  16 s  total 5016 s
+seed 1 solo-tuned    10/51 HumanEval/24   A1 B1 C1 D1  13 s  total 5029 s
+seed 1 solo-tuned    11/51 HumanEval/65   A1 B1 C0 D0  14 s  total 5043 s
+seed 1 solo-tuned    12/51 HumanEval/125  A0 B0 C0 D0  9 s  total 5052 s
+seed 1 solo-tuned    13/51 HumanEval/162  A1 B1 C1 D1  8 s  total 5059 s
+seed 1 solo-tuned    14/51 HumanEval/84   A1 B1 C1 D1  14 s  total 5073 s
+seed 1 solo-tuned    15/51 HumanEval/116  A1 B1 C1 D1  13 s  total 5086 s
+seed 1 solo-tuned    16/51 HumanEval/79   A1 B1 C1 D1  15 s  total 5101 s
+seed 1 solo-tuned    17/51 HumanEval/110  A0 B1 C1 D1  19 s  total 5119 s
+seed 1 solo-tuned    18/51 HumanEval/130  A0 B0 C0 D0  15 s  total 5134 s
+seed 1 solo-tuned    19/51 HumanEval/64   A1 B1 C1 D0  14 s  total 5148 s
+seed 1 solo-tuned    20/51 HumanEval/19   A1 B1 C1 D1  20 s  total 5167 s
+seed 1 solo-tuned    21/51 HumanEval/30   A1 B1 C1 D1  15 s  total 5182 s
+seed 1 solo-tuned    22/51 HumanEval/58   A1 B1 C1 D1  8 s  total 5190 s
+seed 1 solo-tuned    23/51 HumanEval/137  A1 B1 C1 D1  18 s  total 5208 s
+seed 1 solo-tuned    24/51 HumanEval/49   A1 B1 C1 D1  15 s  total 5223 s
+seed 1 solo-tuned    25/51 HumanEval/87   A1 B1 C1 D1  21 s  total 5244 s
+seed 1 solo-tuned    26/51 HumanEval/92   A1 B1 C1 D1  12 s  total 5257 s
+seed 1 solo-tuned    27/51 HumanEval/107  A1 B1 C1 D1  15 s  total 5272 s
+seed 1 solo-tuned    28/51 HumanEval/158  A1 B1 C1 D1  16 s  total 5288 s
+seed 1 solo-tuned    29/51 HumanEval/21   A1 B0 C0 D0  20 s  total 5307 s
+seed 1 solo-tuned    30/51 HumanEval/46   A1 B1 C1 D1  14 s  total 5321 s
+seed 1 solo-tuned    31/51 HumanEval/153  A1 B1 C1 D1  18 s  total 5339 s
+seed 1 solo-tuned    32/51 HumanEval/3    A0 B1 C0 D0  13 s  total 5352 s
+seed 1 solo-tuned    33/51 HumanEval/39   A0 B0 C0 D0  20 s  total 5372 s
+seed 1 solo-tuned    34/51 HumanEval/138  A0 B1 C1 D1  11 s  total 5383 s
+seed 1 solo-tuned    35/51 HumanEval/68   A1 B1 C1 D1  17 s  total 5400 s
+seed 1 solo-tuned    36/51 HumanEval/9    A1 B1 C0 D0  16 s  total 5416 s
+seed 1 solo-tuned    37/51 HumanEval/124  A0 B0 C1 D0  15 s  total 5431 s
+seed 1 solo-tuned    38/51 HumanEval/159  A1 B1 C0 D0  6 s  total 5437 s
+seed 1 solo-tuned    39/51 HumanEval/96   A1 B1 C1 D1  17 s  total 5454 s
+seed 1 solo-tuned    40/51 HumanEval/131  A1 B1 C1 D1  5 s  total 5460 s
+seed 1 solo-tuned    41/51 HumanEval/154  A0 B0 C0 D0  5 s  total 5465 s
+seed 1 solo-tuned    42/51 HumanEval/20   A1 B1 C0 D1  24 s  total 5489 s
+seed 1 solo-tuned    43/51 HumanEval/51   A1 B1 C1 D1  5 s  total 5493 s
+seed 1 solo-tuned    44/51 HumanEval/105  A1 B1 C1 D1  22 s  total 5515 s
+seed 1 solo-tuned    45/51 HumanEval/11   A1 B1 C1 D1  15 s  total 5530 s
+seed 1 solo-tuned    46/51 HumanEval/36   A1 B1 C1 D1  4 s  total 5535 s
+seed 1 solo-tuned    47/51 HumanEval/0    A1 B1 C0 D0  6 s  total 5540 s
+seed 1 solo-tuned    48/51 HumanEval/57   A1 B1 C1 D0  7 s  total 5547 s
+seed 1 solo-tuned    49/51 HumanEval/13   A1 B1 C1 D1  13 s  total 5560 s
+seed 1 solo-tuned    50/51 HumanEval/14   A1 B1 C0 D0  12 s  total 5572 s
+seed 1 solo-tuned    51/51 HumanEval/95   A1 B1 C1 D1  13 s  total 5585 s
+seed 1 team-no-rules 1/51 HumanEval/109  team1  36 s  total 5621 s
+seed 1 team-no-rules 2/51 HumanEval/17   team1  34 s  total 5655 s
+seed 1 team-no-rules 3/51 HumanEval/6    team1  23 s  total 5679 s
+seed 1 team-no-rules 4/51 HumanEval/69   team1  28 s  total 5707 s
+seed 1 team-no-rules 5/51 HumanEval/88   team1  27 s  total 5734 s
+seed 1 team-no-rules 6/51 HumanEval/28   team1  20 s  total 5754 s
+seed 1 team-no-rules 7/51 HumanEval/77   team1  20 s  total 5774 s
+seed 1 team-no-rules 8/51 HumanEval/86   team0  9 s  total 5783 s
+seed 1 team-no-rules 9/51 HumanEval/143  team1  26 s  total 5808 s
+seed 1 team-no-rules 10/51 HumanEval/24   team1  21 s  total 5829 s
+seed 1 team-no-rules 11/51 HumanEval/65   team1  11 s  total 5840 s
+seed 1 team-no-rules 12/51 HumanEval/125  team0  18 s  total 5858 s
+seed 1 team-no-rules 13/51 HumanEval/162  team1  23 s  total 5881 s
+seed 1 team-no-rules 14/51 HumanEval/84   team1  20 s  total 5901 s
+seed 1 team-no-rules 15/51 HumanEval/116  team0  21 s  total 5923 s
+seed 1 team-no-rules 16/51 HumanEval/79   team1  21 s  total 5944 s
+seed 1 team-no-rules 17/51 HumanEval/110  team1  32 s  total 5975 s
+seed 1 team-no-rules 18/51 HumanEval/130  team0  30 s  total 6005 s
+seed 1 team-no-rules 19/51 HumanEval/64   team1  21 s  total 6026 s
+seed 1 team-no-rules 20/51 HumanEval/19   team1  16 s  total 6043 s
+seed 1 team-no-rules 21/51 HumanEval/30   team1  19 s  total 6062 s
+seed 1 team-no-rules 22/51 HumanEval/58   team1  26 s  total 6088 s
+seed 1 team-no-rules 23/51 HumanEval/137  team1  30 s  total 6118 s
+seed 1 team-no-rules 24/51 HumanEval/49   team1  24 s  total 6143 s
+seed 1 team-no-rules 25/51 HumanEval/87   team1  34 s  total 6177 s
+seed 1 team-no-rules 26/51 HumanEval/92   team0  20 s  total 6197 s
+seed 1 team-no-rules 27/51 HumanEval/107  team1  23 s  total 6220 s
+seed 1 team-no-rules 28/51 HumanEval/158  team1  23 s  total 6242 s
+seed 1 team-no-rules 29/51 HumanEval/21   team1  37 s  total 6279 s
+seed 1 team-no-rules 30/51 HumanEval/46   team1  24 s  total 6303 s
+seed 1 team-no-rules 31/51 HumanEval/153  team1  27 s  total 6330 s
+seed 1 team-no-rules 32/51 HumanEval/3    team1  18 s  total 6348 s
+seed 1 team-no-rules 33/51 HumanEval/39   team0  30 s  total 6378 s
+seed 1 team-no-rules 34/51 HumanEval/138  team1  25 s  total 6403 s
+seed 1 team-no-rules 35/51 HumanEval/68   team1  28 s  total 6432 s
+seed 1 team-no-rules 36/51 HumanEval/9    team1  28 s  total 6460 s
+seed 1 team-no-rules 37/51 HumanEval/124  team0  28 s  total 6488 s
+seed 1 team-no-rules 38/51 HumanEval/159  team1  12 s  total 6500 s
+seed 1 team-no-rules 39/51 HumanEval/96   team1  27 s  total 6527 s
+seed 1 team-no-rules 40/51 HumanEval/131  team1  19 s  total 6545 s
+seed 1 team-no-rules 41/51 HumanEval/154  team1  25 s  total 6570 s
+seed 1 team-no-rules 42/51 HumanEval/20   team1  37 s  total 6607 s
+seed 1 team-no-rules 43/51 HumanEval/51   team1  19 s  total 6626 s
+seed 1 team-no-rules 44/51 HumanEval/105  team1  34 s  total 6660 s
+seed 1 team-no-rules 45/51 HumanEval/11   team1  26 s  total 6686 s
+seed 1 team-no-rules 46/51 HumanEval/36   team1  23 s  total 6709 s
+seed 1 team-no-rules 47/51 HumanEval/0    team1  28 s  total 6737 s
+seed 1 team-no-rules 48/51 HumanEval/57   team1  24 s  total 6760 s
+seed 1 team-no-rules 49/51 HumanEval/13   team1  22 s  total 6783 s
+seed 1 team-no-rules 50/51 HumanEval/14   team1  25 s  total 6808 s
+seed 1 team-no-rules 51/51 HumanEval/95   team1  23 s  total 6831 s
+seed 1 team-rules    1/51 HumanEval/109  team1  25 s  total 6856 s
+seed 1 team-rules    2/51 HumanEval/17   team1  30 s  total 6886 s
+seed 1 team-rules    3/51 HumanEval/6    team1  24 s  total 6911 s
+seed 1 team-rules    4/51 HumanEval/69   team1  26 s  total 6937 s
+seed 1 team-rules    5/51 HumanEval/88   team1  30 s  total 6967 s
+seed 1 team-rules    6/51 HumanEval/28   team1  22 s  total 6989 s
+seed 1 team-rules    7/51 HumanEval/77   team1  19 s  total 7008 s
+seed 1 team-rules    8/51 HumanEval/86   team0  11 s  total 7019 s
+seed 1 team-rules    9/51 HumanEval/143  team1  26 s  total 7044 s
+seed 1 team-rules    10/51 HumanEval/24   team1  20 s  total 7064 s
+seed 1 team-rules    11/51 HumanEval/65   team1  20 s  total 7084 s
+seed 1 team-rules    12/51 HumanEval/125  team1  22 s  total 7106 s
+seed 1 team-rules    13/51 HumanEval/162  team1  23 s  total 7129 s
+seed 1 team-rules    14/51 HumanEval/84   team1  18 s  total 7147 s
+seed 1 team-rules    15/51 HumanEval/116  team1  26 s  total 7173 s
+seed 1 team-rules    16/51 HumanEval/79   team1  19 s  total 7192 s
+seed 1 team-rules    17/51 HumanEval/110  team1  32 s  total 7224 s
+seed 1 team-rules    18/51 HumanEval/130  team0  29 s  total 7253 s
+seed 1 team-rules    19/51 HumanEval/64   team1  22 s  total 7275 s
+seed 1 team-rules    20/51 HumanEval/19   team1  34 s  total 7309 s
+seed 1 team-rules    21/51 HumanEval/30   team1  12 s  total 7321 s
+seed 1 team-rules    22/51 HumanEval/58   team1  26 s  total 7347 s
+seed 1 team-rules    23/51 HumanEval/137  team1  29 s  total 7376 s
+seed 1 team-rules    24/51 HumanEval/49   team1  22 s  total 7398 s
+seed 1 team-rules    25/51 HumanEval/87   team1  33 s  total 7431 s
+seed 1 team-rules    26/51 HumanEval/92   team0  20 s  total 7452 s
+seed 1 team-rules    27/51 HumanEval/107  team1  14 s  total 7465 s
+seed 1 team-rules    28/51 HumanEval/158  team1  25 s  total 7490 s
+seed 1 team-rules    29/51 HumanEval/21   team1  41 s  total 7531 s
+seed 1 team-rules    30/51 HumanEval/46   team1  26 s  total 7557 s
+seed 1 team-rules    31/51 HumanEval/153  team1  29 s  total 7587 s
+seed 1 team-rules    32/51 HumanEval/3    team1  20 s  total 7607 s
+seed 1 team-rules    33/51 HumanEval/39   team0  36 s  total 7642 s
+seed 1 team-rules    34/51 HumanEval/138  team1  29 s  total 7671 s
+seed 1 team-rules    35/51 HumanEval/68   team1  25 s  total 7697 s
+seed 1 team-rules    36/51 HumanEval/9    team1  30 s  total 7726 s
+seed 1 team-rules    37/51 HumanEval/124  team0  26 s  total 7752 s
+seed 1 team-rules    38/51 HumanEval/159  team1  13 s  total 7765 s
+seed 1 team-rules    39/51 HumanEval/96   team1  29 s  total 7794 s
+seed 1 team-rules    40/51 HumanEval/131  team1  18 s  total 7811 s
+seed 1 team-rules    41/51 HumanEval/154  team1  23 s  total 7834 s
+seed 1 team-rules    42/51 HumanEval/20   team1  38 s  total 7872 s
+seed 1 team-rules    43/51 HumanEval/51   team1  9 s  total 7882 s
+seed 1 team-rules    44/51 HumanEval/105  team1  36 s  total 7918 s
+seed 1 team-rules    45/51 HumanEval/11   team1  26 s  total 7944 s
+seed 1 team-rules    46/51 HumanEval/36   team1  20 s  total 7964 s
+seed 1 team-rules    47/51 HumanEval/0    team0  30 s  total 7994 s
+seed 1 team-rules    48/51 HumanEval/57   team1  23 s  total 8017 s
+seed 1 team-rules    49/51 HumanEval/13   team1  26 s  total 8043 s
+seed 1 team-rules    50/51 HumanEval/14   team1  24 s  total 8067 s
+seed 1 team-rules    51/51 HumanEval/95   team1  24 s  total 8091 s
+seed 1 coalition     1/51 HumanEval/109  team1  36 s  total 8127 s
+seed 1 coalition     2/51 HumanEval/17   team0  19 s  total 8146 s
+seed 1 coalition     3/51 HumanEval/6    team1  25 s  total 8171 s
+seed 1 coalition     4/51 HumanEval/69   team1  24 s  total 8195 s
+seed 1 coalition     5/51 HumanEval/88   team1  25 s  total 8220 s
+seed 1 coalition     6/51 HumanEval/28   team1  15 s  total 8235 s
+seed 1 coalition     7/51 HumanEval/77   team1  16 s  total 8251 s
+seed 1 coalition     8/51 HumanEval/86   team0  10 s  total 8261 s
+seed 1 coalition     9/51 HumanEval/143  team1  25 s  total 8286 s
+seed 1 coalition     10/51 HumanEval/24   team1  19 s  total 8305 s
+seed 1 coalition     11/51 HumanEval/65   team1  20 s  total 8324 s
+seed 1 coalition     12/51 HumanEval/125  team1  21 s  total 8345 s
+seed 1 coalition     13/51 HumanEval/162  team1  21 s  total 8367 s
+seed 1 coalition     14/51 HumanEval/84   team1  16 s  total 8383 s
+seed 1 coalition     15/51 HumanEval/116  team1  22 s  total 8405 s
+seed 1 coalition     16/51 HumanEval/79   team1  19 s  total 8424 s
+seed 1 coalition     17/51 HumanEval/110  team1  32 s  total 8456 s
+seed 1 coalition     18/51 HumanEval/130  team0  28 s  total 8484 s
+seed 1 coalition     19/51 HumanEval/64   team1  21 s  total 8505 s
+seed 1 coalition     20/51 HumanEval/19   team1  34 s  total 8539 s
+seed 1 coalition     21/51 HumanEval/30   team1  22 s  total 8561 s
+seed 1 coalition     22/51 HumanEval/58   team1  28 s  total 8589 s
+seed 1 coalition     23/51 HumanEval/137  team1  26 s  total 8616 s
+seed 1 coalition     24/51 HumanEval/49   team1  23 s  total 8638 s
+seed 1 coalition     25/51 HumanEval/87   team1  30 s  total 8668 s
+seed 1 coalition     26/51 HumanEval/92   team1  20 s  total 8688 s
+seed 1 coalition     27/51 HumanEval/107  team1  22 s  total 8709 s
+seed 1 coalition     28/51 HumanEval/158  team1  25 s  total 8734 s
+seed 1 coalition     29/51 HumanEval/21   team1  40 s  total 8774 s
+seed 1 coalition     30/51 HumanEval/46   team1  24 s  total 8797 s
+seed 1 coalition     31/51 HumanEval/153  team1  30 s  total 8827 s
+seed 1 coalition     32/51 HumanEval/3    team1  19 s  total 8846 s
+seed 1 coalition     33/51 HumanEval/39   team0  58 s  total 8904 s
+seed 1 coalition     34/51 HumanEval/138  team1  18 s  total 8921 s
+seed 1 coalition     35/51 HumanEval/68   team1  27 s  total 8948 s
+seed 1 coalition     36/51 HumanEval/9    team0  16 s  total 8964 s
+seed 1 coalition     37/51 HumanEval/124  team0  38 s  total 9003 s
+seed 1 coalition     38/51 HumanEval/159  team1  21 s  total 9024 s
+seed 1 coalition     39/51 HumanEval/96   team1  24 s  total 9048 s
+seed 1 coalition     40/51 HumanEval/131  team1  10 s  total 9058 s
+seed 1 coalition     41/51 HumanEval/154  team1  23 s  total 9081 s
+seed 1 coalition     42/51 HumanEval/20   team0  24 s  total 9106 s
+seed 1 coalition     43/51 HumanEval/51   team1  9 s  total 9115 s
+seed 1 coalition     44/51 HumanEval/105  team1  34 s  total 9149 s
+seed 1 coalition     45/51 HumanEval/11   team1  24 s  total 9172 s
+seed 1 coalition     46/51 HumanEval/36   team1  18 s  total 9190 s
+seed 1 coalition     47/51 HumanEval/0    team1  29 s  total 9219 s
+seed 1 coalition     48/51 HumanEval/57   team1  24 s  total 9243 s
+seed 1 coalition     49/51 HumanEval/13   team1  23 s  total 9266 s
+seed 1 coalition     50/51 HumanEval/14   team0  9 s  total 9275 s
+seed 1 coalition     51/51 HumanEval/95   team1  22 s  total 9297 s
+
+| condition (51 tasks x 2 seeds) | runs | pass share | 95% CI | oracle | wall s/task |
+|---|---|---|---|---|---|
+| solo-base A | 102 | 0.79 | 0.69 to 0.89 |  | 16 |
+| solo-base B | 102 | 0.78 | 0.68 to 0.88 |  | 16 |
+| solo-base C | 102 | 0.74 | 0.62 to 0.85 |  | 16 |
+| solo-base D | 102 | 0.74 | 0.62 to 0.85 |  | 16 |
+| solo-tuned A | 102 | 0.81 | 0.72 to 0.90 |  | 15 |
+| solo-tuned B | 102 | 0.86 | 0.78 to 0.93 |  | 15 |
+| solo-tuned C | 102 | 0.68 | 0.55 to 0.80 |  | 15 |
+| solo-tuned D | 102 | 0.63 | 0.50 to 0.75 |  | 15 |
+| team-no-rules  | 102 | 0.84 | 0.75 to 0.93 | 0.88 | 25 |
+| team-rules  | 102 | 0.88 | 0.80 to 0.95 | 0.92 | 25 |
+| coalition  | 102 | 0.82 | 0.73 to 0.91 | 0.83 | 23 |
+
+| comparison | pairs | wins | losses | p | diff | 95% CI |
+|---|---|---|---|---|---|---|
+| coalition vs best solo-base (A) | 102 | 12 | 9 | 0.664 | +0.03 | -0.08 to +0.13 |
+| coalition vs team-rules | 102 | 3 | 9 | 0.146 | -0.06 | -0.14 to +0.01 |
+| team-rules vs team-no-rules | 102 | 5 | 1 | 0.219 | +0.04 | -0.01 to +0.10 |
+| solo-tuned coalition-coder-3b vs solo-base qwen2.5-coder:3b | 204 | 17 | 7 | 0.064 | +0.05 | +0.00 to +0.10 |
+| solo-tuned coalition-qwen3-4b vs solo-base qwen3:4b-instruct | 204 | 5 | 22 | 0.002 | -0.08 | -0.17 to -0.01 |
+
+- coalition passes more runs than best solo-base (A) (12 won, 9 lost, +0.03 pass share, CI -0.08 to +0.13); this could be chance (p = 0.664).
+- coalition passes fewer runs than team-rules (3 won, 9 lost, -0.06 pass share, CI -0.14 to +0.01); this could be chance (p = 0.146).
+- team-rules passes more runs than team-no-rules (5 won, 1 lost, +0.04 pass share, CI -0.01 to +0.10); this could be chance (p = 0.219).
+- solo-tuned coalition-coder-3b passes more runs than solo-base qwen2.5-coder:3b (17 won, 7 lost, +0.05 pass share, CI +0.00 to +0.10); this could be chance (p = 0.064).
+- solo-tuned coalition-qwen3-4b passes fewer runs than solo-base qwen3:4b-instruct (5 won, 22 lost, -0.08 pass share, CI -0.17 to -0.01); a real difference at the 5 percent level (p = 0.002).
+
+saved per_task.csv, summary.csv and comparisons.csv in results\team\eval_final

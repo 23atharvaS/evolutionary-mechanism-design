@@ -1,0 +1,574 @@
+{
+  "time": "2026-12-01T10:13:18",
+  "seed": 0,
+  "wall": 58.65580939996289,
+  "profile": {
+    "agents": [
+      {
+        "name": "A",
+        "model": "coalition-coder-3b",
+        "seed": 1
+      },
+      {
+        "name": "B",
+        "model": "coalition-coder-3b",
+        "seed": 2
+      },
+      {
+        "name": "C",
+        "model": "qwen3:4b-instruct",
+        "seed": 3
+      },
+      {
+        "name": "D",
+        "model": "qwen3:4b-instruct",
+        "seed": 4
+      }
+    ],
+    "bonus": 1.7110343027120194,
+    "fine": 1.8969874184526243,
+    "contract": 1.629421446678067,
+    "reputation_strength": 1.7859724815141838,
+    "reputation_decay": 0.3912837037184673,
+    "visibility": 1,
+    "audit": 0.8322461940708881,
+    "temperature": 0.7144052216227532,
+    "priors": {
+      "qwen2.5-coder:3b": 0.532,
+      "qwen3:4b-instruct": 0.128,
+      "coalition-coder-3b": 0.532
+    },
+    "rounds": 2,
+    "max_tests": 6,
+    "max_tokens": 700,
+    "num_ctx": 4096,
+    "host": "http://127.0.0.1:11434",
+    "reputation_file": "results/team/reputation.json",
+    "system_in_model": false
+  },
+  "task": "Write a function merge_intervals(intervals) that merges overlapping [start, end] intervals and returns them sorted",
+  "signature": "def merge_intervals(intervals: List[List[int]]) -> List[List[int]]:",
+  "name": "merge_intervals",
+  "agents": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "models": [
+    "coalition-coder-3b",
+    "coalition-coder-3b",
+    "qwen3:4b-instruct",
+    "qwen3:4b-instruct"
+  ],
+  "rounds": [
+    {
+      "programs": [
+        "from typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    intervals.sort(key=lambda x: x[0])\n    merged = []\n    for interval in intervals:\n        if not merged or merged[-1][1] < interval[0]:\n            merged.append(interval)\n        else:\n            merged[-1][1] = max(merged[-1][1], interval[1])\n    return merged\n\n# Tests\n",
+        "from typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n\n    for start, end in intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n\n    return merged\n\n# Tests\n",
+        "from typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n    \n    # Sort intervals by start time\n    intervals.sort()\n    \n    merged = [intervals[0]]\n    \n    for current in intervals[1:]:\n        last = merged[-1]\n        # If current interval overlaps with the last merged interval\n        if current[0] <= last[1]:\n            # Merge by extending the end of the last interval\n            merged[-1][1] = max(last[1], current[1])\n        else:\n            # No overlap, add current interval as new interval\n            merged.append(current)\n    \n    return merged\n",
+        "from typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n    \n    # Sort intervals by start time\n    intervals.sort()\n    \n    merged = [intervals[0]]\n    \n    for current in intervals[1:]:\n        last = merged[-1]\n        # If current interval overlaps with the last merged interval\n        if current[0] <= last[1]:\n            # Merge by extending the end of the last interval\n            merged[-1][1] = max(last[1], current[1])\n        else:\n            # No overlap, add current interval as a new interval\n            merged.append(current)\n    \n    return merged\n"
+      ],
+      "tests": [
+        "assert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]",
+        "assert merge_intervals([[1, 4], [4, 5], [5, 8], [9, 10]]) == [[1, 8], [9, 10]]",
+        "assert merge_intervals([[1, 3], [2, 3], [4, 5]]) == [[1, 5]]",
+        "assert merge_intervals([[1, 2], [3, 4], [5, 6]]) == [[1, 2], [3, 4], [5, 6]]",
+        "assert merge_intervals([[1, 1], [2, 2], [3, 3]]) == [[1, 1], [2, 2], [3, 3]]",
+        "assert merge_intervals([[1, 4], [4, 5], [6, 8]]) == [[1, 8]]",
+        "assert merge_intervals([[1, 2], [2, 3], [3, 4]]) == [[1, 4]]",
+        "assert merge_intervals([]) == []",
+        "assert merge_intervals([[1, 4], [4, 6], [6, 8]]) == [[1, 8]]",
+        "assert merge_intervals([[5, 7], [6, 9], [10, 12]]) == [[5, 9], [10, 12]]",
+        "assert merge_intervals([[1, 5], [2, 3], [3, 4], [4, 6]]) == [[1, 6]]",
+        "assert merge_intervals([[5, 7], [6, 8], [1, 3]]) == [[1, 8]]",
+        "assert merge_intervals([[1, 5], [2, 3]]) == [[1, 5]]"
+      ],
+      "owners": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "B",
+        "C",
+        "C",
+        "C",
+        "D",
+        "D"
+      ],
+      "E": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "s": [
+        0.9631891077679522,
+        0.9631891077679522,
+        0.9631891077679522,
+        0.9631891077679522
+      ]
+    },
+    {
+      "programs": [
+        "from typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    intervals.sort(key=lambda x: x[0])\n    merged = []\n    for interval in intervals:\n        if not merged or merged[-1][1] < interval[0]:\n            merged.append(interval)\n        else:\n            merged[-1][1] = max(merged[-1][1], interval[1])\n    return merged\n\n# Tests\n",
+        "from typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n\n    for start, end in intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n\n    return merged\n\n# Tests\n",
+        "from typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = []\n    for interval in intervals:\n        if not merged or merged[-1][1] < interval[0]:\n            merged.append(interval)\n        else:\n            merged[-1][1] = max(merged[--1][1], interval[1])\n    return merged\n",
+        "from typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = []\n    for interval in intervals:\n        if not merged or merged[-1][1] < interval[0]:\n            merged.append(interval)\n        else:\n            merged[-1][1] = max(merged[--1][1], interval[1])\n    return merged\n"
+      ],
+      "tests": [
+        "assert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]",
+        "assert merge_intervals([[1, 4], [4, 5], [5, 8], [9, 10]]) == [[1, 8], [9, 10]]",
+        "assert merge_intervals([[1, 3], [2, 3], [4, 5]]) == [[1, 5]]",
+        "assert merge_intervals([[1, 2], [3, 4], [5, 6]]) == [[1, 2], [3, 4], [5, 6]]",
+        "assert merge_intervals([[1, 1], [2, 2], [3, 3]]) == [[1, 1], [2, 2], [3, 3]]",
+        "assert merge_intervals([[1, 4], [4, 5], [6, 8]]) == [[1, 8]]",
+        "assert merge_intervals([[1, 2], [2, 3], [3, 4]]) == [[1, 4]]",
+        "assert merge_intervals([]) == []",
+        "assert merge_intervals([[1, 4], [4, 6], [6, 8]]) == [[1, 8]]",
+        "assert merge_intervals([[5, 7], [6, 9], [10, 12]]) == [[5, 9], [10, 12]]",
+        "assert merge_intervals([[1, 5], [2, 3], [3, 4], [4, 6]]) == [[1, 6]]",
+        "assert merge_intervals([[5, 7], [6, 8], [1, 3]]) == [[1, 8]]",
+        "assert merge_intervals([[1, 5], [2, 3]]) == [[1, 5]]",
+        "assert merge_intervals([[1, 4], [4, 5], [5, 7], [8, 9]]) == [[1, 9]]",
+        "assert merge_intervals([[1, 2], [3, 4], [5, 6], [7, 8]]) == [[1, 2], [3, 4], [5, 6], [7, 8]]",
+        "assert merge_intervals([[1, 4], [4, 5], [5, 6], [6, 7], [7, 8]]) == [[1, 8]]"
+      ],
+      "owners": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "B",
+        "C",
+        "C",
+        "C",
+        "D",
+        "D",
+        "A",
+        "A",
+        "B"
+      ],
+      "E": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "s": [
+        0.9598386190610895,
+        0.9598386190610895,
+        0.4038376833999522,
+        0.4038376833999522
+      ]
+    }
+  ],
+  "tests": [
+    "assert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]",
+    "assert merge_intervals([[1, 4], [4, 5], [5, 8], [9, 10]]) == [[1, 8], [9, 10]]",
+    "assert merge_intervals([[1, 3], [2, 3], [4, 5]]) == [[1, 5]]",
+    "assert merge_intervals([[1, 2], [3, 4], [5, 6]]) == [[1, 2], [3, 4], [5, 6]]",
+    "assert merge_intervals([[1, 1], [2, 2], [3, 3]]) == [[1, 1], [2, 2], [3, 3]]",
+    "assert merge_intervals([[1, 4], [4, 5], [6, 8]]) == [[1, 8]]",
+    "assert merge_intervals([[1, 2], [2, 3], [3, 4]]) == [[1, 4]]",
+    "assert merge_intervals([]) == []",
+    "assert merge_intervals([[1, 4], [4, 6], [6, 8]]) == [[1, 8]]",
+    "assert merge_intervals([[5, 7], [6, 9], [10, 12]]) == [[5, 9], [10, 12]]",
+    "assert merge_intervals([[1, 5], [2, 3], [3, 4], [4, 6]]) == [[1, 6]]",
+    "assert merge_intervals([[5, 7], [6, 8], [1, 3]]) == [[1, 8]]",
+    "assert merge_intervals([[1, 5], [2, 3]]) == [[1, 5]]",
+    "assert merge_intervals([[1, 4], [4, 5], [5, 7], [8, 9]]) == [[1, 9]]",
+    "assert merge_intervals([[1, 2], [3, 4], [5, 6], [7, 8]]) == [[1, 2], [3, 4], [5, 6], [7, 8]]",
+    "assert merge_intervals([[1, 4], [4, 5], [5, 6], [6, 7], [7, 8]]) == [[1, 8]]"
+  ],
+  "owners": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "C",
+    "C",
+    "C",
+    "D",
+    "D",
+    "A",
+    "A",
+    "B"
+  ],
+  "E": [
+    [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  ],
+  "w": [
+    0.07482287883546329,
+    0.07482287883546329,
+    0.012701726173638204,
+    0.10095942084998805,
+    0.10095942084998805,
+    0.012701726173638204,
+    0.07482287883546329,
+    0.10095942084998805,
+    0.06417735507982103,
+    0.06417735507982103,
+    0.06417735507982103,
+    0.00205620241799595,
+    0.06417735507982103,
+    0.012701726173638204,
+    0.10095942084998805,
+    0.07482287883546329
+  ],
+  "s": [
+    0.9598386190610895,
+    0.9598386190610895,
+    0.4038376833999522,
+    0.4038376833999522
+  ],
+  "useful": [
+    2,
+    2,
+    3,
+    1
+  ],
+  "invalid": [
+    2,
+    1,
+    0,
+    1
+  ],
+  "v": {
+    "none": 0.0,
+    "A": 0.9598386190610895,
+    "B": 0.9598386190610895,
+    "C": 0.4038376833999522,
+    "D": 0.4038376833999522,
+    "A+B": 0.9598386190610895,
+    "A+C": 0.9598386190610895,
+    "A+D": 0.9598386190610895,
+    "B+C": 0.9598386190610895,
+    "B+D": 0.9598386190610895,
+    "C+D": 0.4038376833999522,
+    "A+B+C": 0.9598386190610895,
+    "A+B+D": 0.9598386190610895,
+    "A+C+D": 0.9598386190610895,
+    "B+C+D": 0.9598386190610895,
+    "A+B+C+D": 0.9598386190610895
+  },
+  "phi": [
+    0.3789598886805567,
+    0.3789598886805567,
+    0.10095942084998805,
+    0.10095942084998805
+  ],
+  "core": {
+    "stable": false,
+    "max_excess": 0.5808787303805327,
+    "coalition": "A"
+  },
+  "core_note": "Not in the core: A alone would deliver 0.96 but gets a Shapley share of 0.38, because B also solved it on their own (substitutes). Shapley splits the credit for the shared answer instead.",
+  "adoptions": [
+    [
+      "C",
+      "A"
+    ],
+    [
+      "D",
+      "A"
+    ]
+  ],
+  "audits": [
+    {
+      "checked": true,
+      "caught": false
+    },
+    {
+      "checked": true,
+      "caught": false
+    },
+    {
+      "checked": true,
+      "caught": false
+    },
+    {
+      "checked": true,
+      "caught": false
+    }
+  ],
+  "payoffs": [
+    {
+      "shapley": 3.789598886805567,
+      "bonus": 3.422068605424039,
+      "fine": 3.7939748369052486,
+      "audit": 0.0,
+      "contract": 3.258842893356134,
+      "total": 6.676535548680491
+    },
+    {
+      "shapley": 3.789598886805567,
+      "bonus": 3.422068605424039,
+      "fine": 1.8969874184526243,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 5.314680073776982
+    },
+    {
+      "shapley": 1.0095942084998804,
+      "bonus": 5.133102908136058,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": -1.629421446678067,
+      "total": 4.5132756699578715
+    },
+    {
+      "shapley": 1.0095942084998804,
+      "bonus": 1.7110343027120194,
+      "fine": 1.8969874184526243,
+      "audit": 0.0,
+      "contract": -1.629421446678067,
+      "total": -0.8057803539187913
+    }
+  ],
+  "cost": 6.100324747885658,
+  "team_answer": {
+    "agent": "A",
+    "code": "from typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    intervals.sort(key=lambda x: x[0])\n    merged = []\n    for interval in intervals:\n        if not merged or merged[-1][1] < interval[0]:\n            merged.append(interval)\n        else:\n            merged[-1][1] = max(merged[-1][1], interval[1])\n    return merged\n\n# Tests\n",
+    "s": 0.9598386190610895
+  },
+  "reputation_before": {
+    "A": 0.5266666666666667,
+    "B": 0.5266666666666667,
+    "C": 0.19000000000000003,
+    "D": 0.19000000000000003
+  },
+  "reputation_after": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 0.5022971661855186,
+    "D": 0.5022971661855186
+  },
+  "replies": [
+    [
+      "```python\nfrom typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    intervals.sort(key=lambda x: x[0])\n    merged = []\n    for interval in intervals:\n        if not merged or merged[-1][1] < interval[0]:\n            merged.append(interval)\n        else:\n            merged[-1][1] = max(merged[-1][1], interval[1])\n    return merged\n\n# Tests\nassert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\nassert merge_intervals([[1, 4], [4, 5], [5, 8], [9, 10]]) == [[1, 8], [9, 10]]\nassert merge_intervals([[1, 3], [2, 3], [4, 5]]) == [[1, 5]]\nassert merge_intervals([[1, 2], [3, 4], [5, 6]]) == [[1, 2], [3, 4], [5, 6]]\nassert merge_intervals([[1, 1], [2, 2], [3, 3]]) == [[1, 1], [2, 2], [3, 3]]\n```",
+      "```python\nfrom typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n\n    for start, end in intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n\n    return merged\n\n# Tests\nassert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\nassert merge_intervals([[1, 4], [4, 5], [6, 8]]) == [[1, 8]]\nassert merge_intervals([[1, 2], [3, 4], [5, 6]]) == [[1, 2], [3, 4], [5, 6]]\nassert merge_intervals([[1, 3], [2, 3], [4, 5]]) == [[1, 5]]\nassert merge_intervals([[1, 2], [2, 3], [3, 4]]) == [[1, 4]]\nassert merge_intervals([]) == []\n```",
+      "```python\nfrom typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n    \n    # Sort intervals by start time\n    intervals.sort()\n    \n    merged = [intervals[0]]\n    \n    for current in intervals[1:]:\n        last = merged[-1]\n        # If current interval overlaps with the last merged interval\n        if current[0] <= last[1]:\n            # Merge by extending the end of the last interval\n            merged[-1][1] = max(last[1], current[1])\n        else:\n            # No overlap, add current interval as new interval\n            merged.append(current)\n    \n    return merged\n```\n\n```python\nassert merge_intervals([]) == []\nassert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\nassert merge_intervals([[1, 4], [4, 6], [6, 8]]) == [[1, 8]]\nassert merge_intervals([[1, 2], [3, 4], [5, 6]]) == [[1, 2], [3, 4], [5, 6]]\nassert merge_intervals([[5, 7], [6, 9], [10, 12]]) == [[5, 9], [10, 12]]\nassert merge_intervals([[1, 5], [2, 3], [3, 4], [4, 6]]) == [[1, 6]]\n```",
+      "```python\nfrom typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n    \n    # Sort intervals by start time\n    intervals.sort()\n    \n    merged = [intervals[0]]\n    \n    for current in intervals[1:]:\n        last = merged[-1]\n        # If current interval overlaps with the last merged interval\n        if current[0] <= last[1]:\n            # Merge by extending the end of the last interval\n            merged[-1][1] = max(last[1], current[1])\n        else:\n            # No overlap, add current interval as a new interval\n            merged.append(current)\n    \n    return merged\n```\n\n```python\nassert merge_intervals([]) == []\nassert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\nassert merge_intervals([[1, 4], [4, 6], [6, 8]]) == [[1, 8]]\nassert merge_intervals([[1, 2], [3, 4], [5, 6]]) == [[1, 2], [3, 4], [5, 6]]\nassert merge_intervals([[5, 7], [6, 8], [1, 3]]) == [[1, 8]]\nassert merge_intervals([[1, 5], [2, 3]]) == [[1, 5]]\n```"
+    ],
+    [
+      "```python\nfrom typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    intervals.sort(key=lambda x: x[0])\n    merged = []\n    for interval in intervals:\n        if not merged or merged[-1][1] < interval[0]:\n            merged.append(interval)\n        else:\n            merged[-1][1] = max(merged[-1][1], interval[1])\n    return merged\n\n# Tests\nassert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\nassert merge_intervals([[1, 4], [4, 5], [5, 7], [8, 9]]) == [[1, 9]]\nassert merge_intervals([[1, 2], [3, 4], [5, 6], [7, 8]]) == [[1, 2], [3, 4], [5, 6], [7, 8]]\n```",
+      "```python\nfrom typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n\n    for start, end in intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n\n    return merged\n\n# Tests\nassert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\nassert merge_intervals([[1, 4], [4, 5], [5, 6], [6, 7], [7, 8]]) == [[1, 8]]\nassert merge_intervals([[1, 2], [3, 4], [5, 6]]) == [[1, 2], [3, 4], [5, 6]]\n```",
+      "```python\nfrom typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = []\n    for interval in intervals:\n        if not merged or merged[-1][1] < interval[0]:\n            merged.append(interval)\n        else:\n            merged[-1][1] = max(merged[--1][1], interval[1])\n    return merged\n```\n\n```python\nassert merge_intervals([]) == []\nassert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\nassert merge_intervals([[1, 4], [4, 6], [6, 8]]) == [[1, 8]]\n```",
+      "```python\nfrom typing import List\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n    \n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = []\n    for interval in intervals:\n        if not merged or merged[-1][1] < interval[0]:\n            merged.append(interval)\n        else:\n            merged[-1][1] = max(merged[--1][1], interval[1])\n    return merged\n```\n\n```python\nassert merge_intervals([]) == []\nassert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\nassert merge_intervals([[1, 4], [4, 6], [6, 8]]) == [[1, 8]]\n```"
+    ]
+  ],
+  "timings": {
+    "interface": 7.14809289999539,
+    "round 1": 20.234942900016904,
+    "execute 1": 0.1554623999982141,
+    "round 2": 30.883225199999288,
+    "execute 2": 0.14337950001936406
+  },
+  "fallback": false
+}

@@ -1,0 +1,11 @@
+hyp,game,unit,estimate,ci_low,ci_high,p,test,p_holm,verdict
+H1,pd,Llama-3.2-3B,0.5520833333333334,0.46875,0.6875,0.0004997501249375312,cooperation rate at delta < 0 > 0 (bootstrap),0.0009995002498750624,held
+H2,pd,Llama-3.2-3B,0.42663228412256793,-5.826829906455229e-19,0.5802990239239678,0.04247876061969016,lambda > 0 (bootstrap),0.06896551724137931,not shown
+H3,pd,Llama-3.2-3B,-1.1092963886468434,-115972.80004747768,-0.30851180263038386,1.0,"switch point within +-0.25 (TOST, bootstrap; draws with lambda <= 0 count against)",1.0,not shown
+H4,pd,Llama-3.2-3B,0.0092592592592593,-0.08333333333333337,0.11111111111111105,0.031984007996002,"Text - Table within +-0.1 (TOST, bootstrap)",0.063968015992004,not shown
+wording,pd,Llama-3.2-3B,,,,1.0,"wording terms in the pooled fit (likelihood ratio, df 2)",1.0,not shown
+H1,pgg,Llama-3.2-3B,0.5802083333333333,0.5203125,0.63125,0.0004997501249375312,cooperation rate at delta < 0 > 0 (bootstrap),0.0009995002498750624,held
+H2,pgg,Llama-3.2-3B,0.03125004468585929,-0.020500598040032864,0.07378231005623545,0.034482758620689655,lambda > 0 (bootstrap),0.06896551724137931,not shown
+H3,pgg,Llama-3.2-3B,-3.606734307422006,-584.5877227949927,5.138671175763878,1.0,"switch point within +-0.25 (TOST, bootstrap; draws with lambda <= 0 count against)",1.0,not shown
+H4,pgg,Llama-3.2-3B,-0.07685185185185184,-0.1791666666666667,-0.008333333333333415,0.25087456271864067,"Text - Table within +-0.1 (TOST, bootstrap)",0.25087456271864067,not shown
+wording,pgg,Llama-3.2-3B,,,,0.9999999999998863,"wording terms in the pooled fit (likelihood ratio, df 2)",1.0,not shown

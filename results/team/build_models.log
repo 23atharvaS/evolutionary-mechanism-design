@@ -1,0 +1,9 @@
+wrote models\team\A.Modelfile (FROM qwen2.5-coder:3b)
+  created evomech-a
+wrote models\team\B.Modelfile (FROM qwen2.5-coder:3b)
+  created evomech-b
+wrote models\team\C.Modelfile (FROM qwen3:4b-instruct)
+  created evomech-c
+wrote models\team\D.Modelfile (FROM qwen3:4b-instruct)
+  created evomech-d
+saved configs/team_models.yaml: evoteam now plays with these models by default

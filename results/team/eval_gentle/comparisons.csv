@@ -1,0 +1,3 @@
+comparison,pairs,wins,losses,p,diff,ci_low,ci_high,reading
+solo-tuned coalition-coder-3b vs solo-base qwen2.5-coder:3b,204,17,7,0.06391465663909912,0.049019607843137254,0.0,0.10294117647058823,"solo-tuned coalition-coder-3b passes more runs than solo-base qwen2.5-coder:3b (17 won, 7 lost, +0.05 pass share, CI +0.00 to +0.10); this could be chance (p = 0.064)."
+solo-tuned coalition-qwen3-4b-gentle vs solo-base qwen3:4b-instruct,204,5,24,0.0005461126565933228,-0.09313725490196079,-0.17647058823529413,-0.0196078431372549,"solo-tuned coalition-qwen3-4b-gentle passes fewer runs than solo-base qwen3:4b-instruct (5 won, 24 lost, -0.09 pass share, CI -0.18 to -0.02); a real difference at the 5 percent level (p = 0.001)."

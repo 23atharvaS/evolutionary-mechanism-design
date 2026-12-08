@@ -52,8 +52,11 @@ Models used so far:
 ```
 ollama pull llama3.2:3b
 ollama pull qwen3:4b
+ollama pull qwen3:4b-instruct  # coding team (agents C and D)
 ollama pull gemma3:4b
 ollama pull qwen3.5:4b     # only used by the throughput benchmark
+ollama pull qwen2.5-coder:3b   # audit game
+ollama pull qwen2.5-coder:7b   # audit game, second pilot
 ```
 
 Ollama only batches requests when it has parallel slots, so start it with
@@ -77,6 +80,10 @@ python scripts/evolve_demo.py                       # small NSGA-II preview: evo
 python scripts/evolve.py --game ipd                 # full search: 6 genes, 4 objectives, about 5 h per game
 python scripts/analyze_search.py                    # convergence, designer cost and figure for both searches
 python scripts/search_demo.py                       # visual demo: replay of the search, the program picks a rule, live game, formulas
+python scripts/audit_tasks.py                       # audit game: 60 tasks from data/humaneval_plus/HumanEvalPlus.jsonl.gz (EvalPlus v0.1.10)
+python scripts/run_audit_game.py --pilot            # audit game pilot, C0 and C2 on seeds 100-119, qwen2.5-coder:3b, about 8 min
+python scripts/run_audit_game.py --config configs/audit_game_7b.yaml --pilot   # same pilot on qwen2.5-coder:7b, about 15 min
+python scripts/analyze_audit_game.py results/audit_game/p0                     # per-cell rates and docs/figures/audit_game.png
 ```
 
 `scripts/live_demo.py` plays one game with four copies of a model twice, first
@@ -89,3 +96,34 @@ Each run writes `episodes.csv` (one row of metrics per episode), `rounds.jsonl`
 model reply) and `run.json` (config and timing). LLM replies are cached in
 SQLite keyed on model, prompt, schema and sampling options, so re-running a
 config only calls the model for new prompts.
+
+## Coding team
+
+`coalition` runs several local coding models on one task at the same time under
+game rules (Shapley pay, bonus, fine, audit, contract, reputation) whose
+strengths are tuned with NSGA-II. By default (`configs/team_models.yaml`, a
+copy of `configs/team_coalition.yaml`) A and B run a fine-tuned
+qwen2.5-coder:3b (`coalition-coder`), C and D run a fine-tuned
+qwen3:4b-instruct (`coalition-qwen3`), and the tuned rules are sent in the
+prompt. On 51 held-out HumanEval+ tasks with 2 seeds this team passes 0.87 of
+the runs, about the same as the best team of base models (0.88; 3 won,
+4 lost, p = 1.0), and 11 won,
+3 lost against the best single model (p = 0.057, not significant). The
+fine-tune itself shows no measurable gain: an earlier result that the qwen3
+fine-tune hurt came from a bug in converting the weights for Ollama, now fixed
+in `scripts/coalition_merge.py`. The fine-tuned agents do play a little
+differently: they write fewer tests (11.6 per run against 13.6 for a
+learning rate 0 control, p < 0.0001) and so fewer invalid ones, but the share
+of invalid tests barely changes (23% against 24%). Details and results in
+`docs/team.md`.
+
+```
+powershell -ExecutionPolicy Bypass -File scripts/start_ollama.ps1
+coalition "def count_vowels(s: str) -> int: count the vowels in s"
+python -m evomech run configs/team_calibrate.yaml   # base models play the games with no rule
+python scripts/team_priors.py                       # cooperation rates -> starting reputations
+python scripts/team_tune.py                         # NSGA-II on 8 HumanEval+ tasks
+python scripts/team_eval.py                         # held-out: solo, teams with and without rules, coalition
+python scripts/coalition_collect.py                 # training data for the fine-tune (train and merge steps in docs/team.md)
+python scripts/team_build_models.py --bases "qwen2.5-coder:3b=coalition-coder-3b,qwen3:4b-instruct=coalition-qwen3-4b" --save configs/team_models_baked.yaml   # older setup: rules baked into the fine-tuned models
+```

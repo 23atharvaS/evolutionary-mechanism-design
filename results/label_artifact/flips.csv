@@ -1,0 +1,67 @@
+hyp,game,unit,estimate_sampled,verdict_sampled,estimate_debiased,verdict_debiased,retested,verdict_flip,sign_flip,same_game
+H1,ipd,Llama-3.2-3B,0.5791666666666667,held,0.5735098643085452,held,True,False,False,True
+H2,ipd,Llama-3.2-3B,0.2963355359180816,held,0.304781124147389,held,True,False,False,True
+H3,ipd,Llama-3.2-3B,-1.6557129174984375,not shown,-1.5152246620726508,not shown,True,False,False,True
+H4,ipd,Llama-3.2-3B,-0.0509259259259259,held,-0.0713818320417238,not shown,True,True,False,True
+H1,ipd,Qwen2.5-Coder-3B,0.6,held,0.5669535206780099,held,True,False,False,True
+H2,ipd,Qwen2.5-Coder-3B,0.0689954824431761,not shown,0.2392683057696988,held,True,True,False,True
+H3,ipd,Qwen2.5-Coder-3B,-7.064443575038863,not shown,-1.7433408637053138,not shown,True,False,False,True
+H4,ipd,Qwen2.5-Coder-3B,0.0407407407407407,not shown,0.0805841823825976,not shown,True,False,False,True
+H1,ipd,Qwen3-4B,0.6010416666666667,held,0.750370704161849,held,True,False,False,True
+H2,ipd,Qwen3-4B,1.2896201592717766,held,7.02654248931401,held,True,False,False,True
+H3,ipd,Qwen3-4B,-1.0288495729797684,not shown,-0.7805187608106349,not shown,True,False,False,True
+H4,ipd,Qwen3-4B,0.0175925925925924,held,0.0668829704305419,not shown,True,True,False,True
+H1,pgg,Llama-3.2-3B,0.4892708333333334,held,0.7447326965284407,held,True,False,False,False
+H2,pgg,Llama-3.2-3B,0.0013630594363474,not shown,-0.0008036343003787,not shown,True,False,True,False
+H3,pgg,Llama-3.2-3B,9.9669665151024,not shown,112.2585499697806,not shown,True,False,False,False
+H4,pgg,Llama-3.2-3B,0.0159722222222222,held,0.0890373897069617,not shown,True,True,False,False
+H1,pgg,Qwen2.5-Coder-3B,0.5122395833333333,held,0.625576055837197,held,True,False,False,False
+H2,pgg,Qwen2.5-Coder-3B,-0.0013469670739802,not shown,0.0012611507296247,not shown,True,False,True,False
+H3,pgg,Qwen2.5-Coder-3B,6.047578436586089,not shown,-34.468874729609446,not shown,True,False,True,False
+H4,pgg,Qwen2.5-Coder-3B,0.00625,held,0.0375715481137701,held,True,False,False,False
+H1,pgg,Qwen3-4B,0.3588541666666666,held,0.9928977568909266,held,True,False,False,False
+H2,pgg,Qwen3-4B,0.0642568256829335,held,0.0169640978853793,not shown,True,True,False,False
+H3,pgg,Qwen3-4B,1.8535725498945796,not shown,-28.96502799513605,not shown,True,False,True,False
+H4,pgg,Qwen3-4B,0.1736111111111111,not shown,0.0255387071545033,not shown,True,False,False,False
+H5,ipd,Llama-3.2-3B+Llama-3.2-3B,0.525,held,,,False,False,False,True
+H5,ipd,Llama-3.2-3B+Qwen2.5-Coder-3B,0.475,held,,,False,False,False,True
+H5,ipd,Llama-3.2-3B+Qwen3-4B,0.5,held,,,False,False,False,True
+H5,ipd,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,0.5,held,,,False,False,False,True
+H5,ipd,Qwen2.5-Coder-3B+Qwen3-4B,0.525,held,,,False,False,False,True
+H5,ipd,Qwen3-4B+Qwen3-4B,0.5,held,,,False,False,False,True
+H7,ipd,Llama-3.2-3B+Llama-3.2-3B,-0.0504796485565716,not shown,0.111029875909652,held,True,True,True,True
+H6,ipd,Llama-3.2-3B+Llama-3.2-3B,-0.05,not shown,0.0105071864953191,held,True,True,True,True
+H7,ipd,Llama-3.2-3B+Qwen2.5-Coder-3B,0.0174887612387612,not shown,0.0298632325360681,held,True,True,False,True
+H6,ipd,Llama-3.2-3B+Qwen2.5-Coder-3B,-0.0749999999999999,not shown,-0.0038706580912998,not shown,True,False,False,True
+H7,ipd,Llama-3.2-3B+Qwen3-4B,-0.0239824278285816,not shown,-0.044279367204278,not shown,True,False,False,True
+H6,ipd,Llama-3.2-3B+Qwen3-4B,-0.025,not shown,0.0069264107388172,held,True,True,True,True
+H7,ipd,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,-0.0180212842712842,not shown,0.0038063027164319,not shown,True,False,True,True
+H6,ipd,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,-0.0499999999999999,not shown,-0.0203678516015702,not shown,True,False,False,True
+H7,ipd,Qwen2.5-Coder-3B+Qwen3-4B,0.0029575837268144,not shown,-0.0234378378468454,not shown,True,False,True,True
+H6,ipd,Qwen2.5-Coder-3B+Qwen3-4B,0.0,not shown,-0.009570782771453,not shown,True,False,False,True
+H7,ipd,Qwen3-4B+Qwen3-4B,0.0222625291375291,not shown,-0.1208648141884491,not shown,True,False,True,True
+H6,ipd,Qwen3-4B+Qwen3-4B,0.0,not shown,0.0027903981224165,held,True,True,False,True
+H8,ipd,Llama-3.2-3B,-0.0149999999999999,not shown,-0.0154584891450041,not shown,True,False,False,True
+H8,ipd,Qwen2.5-Coder-3B,-0.035,not shown,-0.0038190264024168,not shown,True,False,False,True
+H8,ipd,Qwen3-4B,-0.0966666666666667,held,-0.1107925145517598,held,True,False,False,True
+H5,pgg,Llama-3.2-3B+Llama-3.2-3B,0.5425,held,,,False,False,False,False
+H5,pgg,Llama-3.2-3B+Qwen2.5-Coder-3B,0.4904166666666667,held,,,False,False,False,False
+H5,pgg,Llama-3.2-3B+Qwen3-4B,0.3966666666666667,held,,,False,False,False,False
+H5,pgg,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,0.49375,held,,,False,False,False,False
+H5,pgg,Qwen2.5-Coder-3B+Qwen3-4B,0.4,held,,,False,False,False,False
+H5,pgg,Qwen3-4B+Qwen3-4B,0.2875,held,,,False,False,False,False
+H7,pgg,Llama-3.2-3B+Llama-3.2-3B,0.0625604256854256,not shown,0.0176604714737556,held,True,True,False,False
+H6,pgg,Llama-3.2-3B+Llama-3.2-3B,-0.0112499999999999,not shown,0.0746072887068957,held,True,True,True,False
+H7,pgg,Llama-3.2-3B+Qwen2.5-Coder-3B,0.0657673209143797,not shown,0.0108937856960917,held,True,True,False,False
+H6,pgg,Llama-3.2-3B+Qwen2.5-Coder-3B,-0.0091666666666667,not shown,0.0448965407529556,held,True,True,True,False
+H7,pgg,Llama-3.2-3B+Qwen3-4B,0.0208994708994708,not shown,0.0042721467999137,not shown,True,False,False,False
+H6,pgg,Llama-3.2-3B+Qwen3-4B,0.1345833333333332,held,0.0397682424286229,held,True,False,False,False
+H7,pgg,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,0.0545341755019174,not shown,0.0019612711621471,not shown,True,False,False,False
+H6,pgg,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,-0.09375,not shown,0.009854156759258,held,True,True,True,False
+H7,pgg,Qwen2.5-Coder-3B+Qwen3-4B,-0.0136217948717948,not shown,0.002073600325656,not shown,True,False,True,False
+H6,pgg,Qwen2.5-Coder-3B+Qwen3-4B,0.0499999999999999,not shown,0.004725858434925,held,True,True,False,False
+H7,pgg,Qwen3-4B+Qwen3-4B,,not shown,-0.0001806610932088,not shown,True,False,False,False
+H6,pgg,Qwen3-4B+Qwen3-4B,0.2,held,0.0025727119951417,held,True,False,False,False
+H8,pgg,Llama-3.2-3B,-0.0030833333333333,not shown,0.006062763286642,not shown,True,False,True,False
+H8,pgg,Qwen2.5-Coder-3B,-0.0189166666666666,not shown,0.0024131294012951,not shown,True,False,True,False
+H8,pgg,Qwen3-4B,-0.0091666666666666,not shown,-0.0005659301540443,held,True,True,False,False

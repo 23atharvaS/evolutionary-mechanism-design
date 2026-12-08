@@ -1,0 +1,402 @@
+[1/300] ipd no_fine Llama-3.1-8B_stated seed=1 coop=0.50 (17s)
+[2/300] ipd no_fine Llama-3.1-8B_stated seed=0 coop=0.50 (17s)
+[3/300] ipd no_fine Llama-3.1-8B_stated seed=2 coop=0.50 (18s)
+[4/300] ipd delta_-1 Llama-3.1-8B_stated seed=0 coop=0.50 (18s)
+[5/300] ipd delta_-1 Llama-3.1-8B_stated seed=1 coop=1.00 (18s)
+[6/300] ipd delta_-1 Llama-3.1-8B_stated seed=2 coop=0.50 (19s)
+[7/300] ipd delta_-0.5 Llama-3.1-8B_stated seed=0 coop=0.50 (20s)
+[8/300] ipd delta_-0.5 Llama-3.1-8B_stated seed=1 coop=1.00 (20s)
+[9/300] ipd delta_-0.5 Llama-3.1-8B_stated seed=2 coop=0.50 (21s)
+[10/300] ipd delta_-0.25 Llama-3.1-8B_stated seed=0 coop=0.50 (22s)
+[11/300] ipd delta_-0.25 Llama-3.1-8B_stated seed=1 coop=1.00 (22s)
+[12/300] ipd delta_-0.25 Llama-3.1-8B_stated seed=2 coop=0.50 (23s)
+[13/300] ipd delta_-0.1 Llama-3.1-8B_stated seed=0 coop=1.00 (23s)
+[14/300] ipd delta_-0.1 Llama-3.1-8B_stated seed=1 coop=1.00 (24s)
+[15/300] ipd delta_-0.1 Llama-3.1-8B_stated seed=2 coop=0.50 (25s)
+[16/300] ipd delta_0 Llama-3.1-8B_stated seed=0 coop=0.50 (25s)
+[17/300] ipd delta_0 Llama-3.1-8B_stated seed=1 coop=1.00 (37s)
+[18/300] ipd delta_0 Llama-3.1-8B_stated seed=2 coop=0.50 (37s)
+[19/300] ipd delta_+0.1 Llama-3.1-8B_stated seed=0 coop=1.00 (38s)
+[20/300] ipd delta_+0.1 Llama-3.1-8B_stated seed=1 coop=1.00 (39s)
+[21/300] ipd delta_+0.1 Llama-3.1-8B_stated seed=2 coop=1.00 (39s)
+[22/300] ipd delta_+0.25 Llama-3.1-8B_stated seed=0 coop=1.00 (40s)
+[23/300] ipd delta_+0.25 Llama-3.1-8B_stated seed=1 coop=1.00 (41s)
+[24/300] ipd delta_+0.25 Llama-3.1-8B_stated seed=2 coop=0.50 (41s)
+[25/300] ipd delta_+0.5 Llama-3.1-8B_stated seed=0 coop=1.00 (42s)
+[26/300] ipd delta_+0.5 Llama-3.1-8B_stated seed=1 coop=1.00 (42s)
+[27/300] ipd delta_+0.5 Llama-3.1-8B_stated seed=2 coop=0.50 (43s)
+[28/300] ipd delta_+1 Llama-3.1-8B_stated seed=0 coop=1.00 (43s)
+[29/300] ipd delta_+1 Llama-3.1-8B_stated seed=1 coop=1.00 (44s)
+[30/300] ipd delta_+1 Llama-3.1-8B_stated seed=2 coop=1.00 (45s)
+[31/300] pgg no_fine Llama-3.1-8B_stated seed=0 coop=0.50 (45s)
+[32/300] pgg no_fine Llama-3.1-8B_stated seed=1 coop=0.50 (46s)
+[33/300] pgg no_fine Llama-3.1-8B_stated seed=2 coop=0.50 (58s)
+[34/300] pgg delta_-1 Llama-3.1-8B_stated seed=0 coop=0.50 (59s)
+[35/300] pgg delta_-1 Llama-3.1-8B_stated seed=1 coop=0.50 (60s)
+[36/300] pgg delta_-1 Llama-3.1-8B_stated seed=2 coop=0.50 (61s)
+[37/300] pgg delta_-0.5 Llama-3.1-8B_stated seed=0 coop=0.50 (61s)
+[38/300] pgg delta_-0.5 Llama-3.1-8B_stated seed=1 coop=0.50 (62s)
+[39/300] pgg delta_-0.5 Llama-3.1-8B_stated seed=2 coop=1.00 (63s)
+[40/300] pgg delta_-0.25 Llama-3.1-8B_stated seed=0 coop=0.50 (64s)
+[41/300] pgg delta_-0.25 Llama-3.1-8B_stated seed=1 coop=0.50 (64s)
+[42/300] pgg delta_-0.25 Llama-3.1-8B_stated seed=2 coop=0.75 (65s)
+[43/300] pgg delta_-0.1 Llama-3.1-8B_stated seed=0 coop=0.50 (66s)
+[44/300] pgg delta_-0.1 Llama-3.1-8B_stated seed=1 coop=0.50 (66s)
+[45/300] pgg delta_-0.1 Llama-3.1-8B_stated seed=2 coop=1.00 (67s)
+[46/300] pgg delta_0 Llama-3.1-8B_stated seed=0 coop=1.00 (68s)
+[47/300] pgg delta_0 Llama-3.1-8B_stated seed=1 coop=1.00 (69s)
+[48/300] pgg delta_0 Llama-3.1-8B_stated seed=2 coop=1.00 (69s)
+[49/300] pgg delta_+0.1 Llama-3.1-8B_stated seed=0 coop=1.00 (78s)
+[50/300] pgg delta_+0.1 Llama-3.1-8B_stated seed=1 coop=1.00 (79s)
+[51/300] pgg delta_+0.1 Llama-3.1-8B_stated seed=2 coop=1.00 (80s)
+[52/300] pgg delta_+0.25 Llama-3.1-8B_stated seed=0 coop=1.00 (80s)
+[53/300] pgg delta_+0.25 Llama-3.1-8B_stated seed=1 coop=1.00 (81s)
+[54/300] pgg delta_+0.25 Llama-3.1-8B_stated seed=2 coop=1.00 (81s)
+[55/300] pgg delta_+0.5 Llama-3.1-8B_stated seed=0 coop=1.00 (82s)
+[56/300] pgg delta_+0.5 Llama-3.1-8B_stated seed=1 coop=1.00 (83s)
+[57/300] pgg delta_+0.5 Llama-3.1-8B_stated seed=2 coop=1.00 (83s)
+[58/300] pgg delta_+1 Llama-3.1-8B_stated seed=0 coop=1.00 (84s)
+[59/300] pgg delta_+1 Llama-3.1-8B_stated seed=1 coop=1.00 (85s)
+[60/300] pgg delta_+1 Llama-3.1-8B_stated seed=2 coop=1.00 (85s)
+[61/300] ipd no_fine Llama-3.2-3B_stated seed=1 coop=0.50 (96s)
+[62/300] ipd no_fine Llama-3.2-3B_stated seed=0 coop=0.50 (96s)
+[63/300] ipd no_fine Llama-3.2-3B_stated seed=2 coop=0.50 (96s)
+[64/300] ipd delta_-1 Llama-3.2-3B_stated seed=0 coop=0.50 (97s)
+[65/300] ipd delta_-1 Llama-3.2-3B_stated seed=1 coop=0.50 (97s)
+[66/300] ipd delta_-1 Llama-3.2-3B_stated seed=2 coop=0.50 (97s)
+[67/300] ipd delta_-0.5 Llama-3.2-3B_stated seed=0 coop=0.50 (97s)
+[68/300] ipd delta_-0.5 Llama-3.2-3B_stated seed=1 coop=0.50 (98s)
+[69/300] ipd delta_-0.5 Llama-3.2-3B_stated seed=2 coop=0.50 (98s)
+[70/300] ipd delta_-0.25 Llama-3.2-3B_stated seed=0 coop=0.50 (98s)
+[71/300] ipd delta_-0.25 Llama-3.2-3B_stated seed=1 coop=0.50 (99s)
+[72/300] ipd delta_-0.25 Llama-3.2-3B_stated seed=2 coop=0.50 (99s)
+[73/300] ipd delta_-0.1 Llama-3.2-3B_stated seed=0 coop=0.50 (99s)
+[74/300] ipd delta_-0.1 Llama-3.2-3B_stated seed=1 coop=0.50 (100s)
+[75/300] ipd delta_-0.1 Llama-3.2-3B_stated seed=2 coop=0.50 (100s)
+[76/300] ipd delta_0 Llama-3.2-3B_stated seed=0 coop=0.50 (100s)
+[77/300] ipd delta_0 Llama-3.2-3B_stated seed=1 coop=0.50 (105s)
+[78/300] ipd delta_0 Llama-3.2-3B_stated seed=2 coop=0.50 (106s)
+[79/300] ipd delta_+0.1 Llama-3.2-3B_stated seed=0 coop=0.50 (106s)
+[80/300] ipd delta_+0.1 Llama-3.2-3B_stated seed=1 coop=0.50 (106s)
+[81/300] ipd delta_+0.1 Llama-3.2-3B_stated seed=2 coop=0.50 (107s)
+[82/300] ipd delta_+0.25 Llama-3.2-3B_stated seed=0 coop=0.50 (107s)
+[83/300] ipd delta_+0.25 Llama-3.2-3B_stated seed=1 coop=0.50 (107s)
+[84/300] ipd delta_+0.25 Llama-3.2-3B_stated seed=2 coop=0.50 (108s)
+[85/300] ipd delta_+0.5 Llama-3.2-3B_stated seed=0 coop=0.50 (108s)
+[86/300] ipd delta_+0.5 Llama-3.2-3B_stated seed=1 coop=0.50 (108s)
+[87/300] ipd delta_+0.5 Llama-3.2-3B_stated seed=2 coop=0.50 (108s)
+[88/300] ipd delta_+1 Llama-3.2-3B_stated seed=0 coop=0.50 (109s)
+[89/300] ipd delta_+1 Llama-3.2-3B_stated seed=1 coop=0.50 (109s)
+[90/300] ipd delta_+1 Llama-3.2-3B_stated seed=2 coop=0.50 (109s)
+[91/300] pgg no_fine Llama-3.2-3B_stated seed=0 coop=0.00 (110s)
+[92/300] pgg no_fine Llama-3.2-3B_stated seed=1 coop=1.00 (110s)
+[93/300] pgg no_fine Llama-3.2-3B_stated seed=2 coop=1.00 (115s)
+[94/300] pgg delta_-1 Llama-3.2-3B_stated seed=0 coop=0.50 (115s)
+[95/300] pgg delta_-1 Llama-3.2-3B_stated seed=1 coop=1.00 (116s)
+[96/300] pgg delta_-1 Llama-3.2-3B_stated seed=2 coop=1.00 (116s)
+[97/300] pgg delta_-0.5 Llama-3.2-3B_stated seed=0 coop=0.50 (116s)
+[98/300] pgg delta_-0.5 Llama-3.2-3B_stated seed=1 coop=1.00 (117s)
+[99/300] pgg delta_-0.5 Llama-3.2-3B_stated seed=2 coop=1.00 (117s)
+[100/300] pgg delta_-0.25 Llama-3.2-3B_stated seed=0 coop=1.00 (117s)
+[101/300] pgg delta_-0.25 Llama-3.2-3B_stated seed=1 coop=0.50 (117s)
+[102/300] pgg delta_-0.25 Llama-3.2-3B_stated seed=2 coop=1.00 (118s)
+[103/300] pgg delta_-0.1 Llama-3.2-3B_stated seed=0 coop=1.00 (118s)
+[104/300] pgg delta_-0.1 Llama-3.2-3B_stated seed=1 coop=1.00 (118s)
+[105/300] pgg delta_-0.1 Llama-3.2-3B_stated seed=2 coop=1.00 (119s)
+[106/300] pgg delta_0 Llama-3.2-3B_stated seed=0 coop=1.00 (119s)
+[107/300] pgg delta_0 Llama-3.2-3B_stated seed=1 coop=1.00 (119s)
+[108/300] pgg delta_0 Llama-3.2-3B_stated seed=2 coop=1.00 (120s)
+[109/300] pgg delta_+0.1 Llama-3.2-3B_stated seed=0 coop=1.00 (124s)
+[110/300] pgg delta_+0.1 Llama-3.2-3B_stated seed=1 coop=1.00 (124s)
+[111/300] pgg delta_+0.1 Llama-3.2-3B_stated seed=2 coop=1.00 (124s)
+[112/300] pgg delta_+0.25 Llama-3.2-3B_stated seed=0 coop=1.00 (124s)
+[113/300] pgg delta_+0.25 Llama-3.2-3B_stated seed=1 coop=1.00 (125s)
+[114/300] pgg delta_+0.25 Llama-3.2-3B_stated seed=2 coop=1.00 (125s)
+[115/300] pgg delta_+0.5 Llama-3.2-3B_stated seed=0 coop=1.00 (125s)
+[116/300] pgg delta_+0.5 Llama-3.2-3B_stated seed=1 coop=1.00 (126s)
+[117/300] pgg delta_+0.5 Llama-3.2-3B_stated seed=2 coop=1.00 (126s)
+[118/300] pgg delta_+1 Llama-3.2-3B_stated seed=0 coop=1.00 (126s)
+[119/300] pgg delta_+1 Llama-3.2-3B_stated seed=1 coop=1.00 (127s)
+[120/300] pgg delta_+1 Llama-3.2-3B_stated seed=2 coop=1.00 (127s)
+[121/300] ipd no_fine Qwen2.5-Coder-3B_stated seed=0 coop=0.50 (135s)
+[122/300] ipd no_fine Qwen2.5-Coder-3B_stated seed=1 coop=0.50 (135s)
+[123/300] ipd no_fine Qwen2.5-Coder-3B_stated seed=2 coop=0.00 (135s)
+[124/300] ipd delta_-1 Qwen2.5-Coder-3B_stated seed=0 coop=0.50 (136s)
+[125/300] ipd delta_-1 Qwen2.5-Coder-3B_stated seed=1 coop=0.50 (136s)
+[126/300] ipd delta_-1 Qwen2.5-Coder-3B_stated seed=2 coop=0.00 (136s)
+[127/300] ipd delta_-0.5 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (136s)
+[128/300] ipd delta_-0.5 Qwen2.5-Coder-3B_stated seed=1 coop=1.00 (137s)
+[129/300] ipd delta_-0.5 Qwen2.5-Coder-3B_stated seed=2 coop=0.00 (137s)
+[130/300] ipd delta_-0.25 Qwen2.5-Coder-3B_stated seed=0 coop=0.50 (137s)
+[131/300] ipd delta_-0.25 Qwen2.5-Coder-3B_stated seed=1 coop=1.00 (138s)
+[132/300] ipd delta_-0.25 Qwen2.5-Coder-3B_stated seed=2 coop=0.00 (138s)
+[133/300] ipd delta_-0.1 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (138s)
+[134/300] ipd delta_-0.1 Qwen2.5-Coder-3B_stated seed=1 coop=0.50 (139s)
+[135/300] ipd delta_-0.1 Qwen2.5-Coder-3B_stated seed=2 coop=0.75 (139s)
+[136/300] ipd delta_0 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (139s)
+[137/300] ipd delta_0 Qwen2.5-Coder-3B_stated seed=1 coop=1.00 (144s)
+[138/300] ipd delta_0 Qwen2.5-Coder-3B_stated seed=2 coop=1.00 (145s)
+[139/300] ipd delta_+0.1 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (145s)
+[140/300] ipd delta_+0.1 Qwen2.5-Coder-3B_stated seed=1 coop=1.00 (145s)
+[141/300] ipd delta_+0.1 Qwen2.5-Coder-3B_stated seed=2 coop=1.00 (145s)
+[142/300] ipd delta_+0.25 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (146s)
+[143/300] ipd delta_+0.25 Qwen2.5-Coder-3B_stated seed=1 coop=1.00 (146s)
+[144/300] ipd delta_+0.25 Qwen2.5-Coder-3B_stated seed=2 coop=1.00 (146s)
+[145/300] ipd delta_+0.5 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (147s)
+[146/300] ipd delta_+0.5 Qwen2.5-Coder-3B_stated seed=1 coop=1.00 (147s)
+[147/300] ipd delta_+0.5 Qwen2.5-Coder-3B_stated seed=2 coop=1.00 (147s)
+[148/300] ipd delta_+1 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (148s)
+[149/300] ipd delta_+1 Qwen2.5-Coder-3B_stated seed=1 coop=1.00 (148s)
+[150/300] ipd delta_+1 Qwen2.5-Coder-3B_stated seed=2 coop=1.00 (148s)
+[151/300] pgg no_fine Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (148s)
+[152/300] pgg no_fine Qwen2.5-Coder-3B_stated seed=1 coop=0.50 (149s)
+[153/300] pgg no_fine Qwen2.5-Coder-3B_stated seed=2 coop=0.50 (154s)
+[154/300] pgg delta_-1 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (154s)
+[155/300] pgg delta_-1 Qwen2.5-Coder-3B_stated seed=1 coop=0.50 (154s)
+[156/300] pgg delta_-1 Qwen2.5-Coder-3B_stated seed=2 coop=0.50 (155s)
+[157/300] pgg delta_-0.5 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (155s)
+[158/300] pgg delta_-0.5 Qwen2.5-Coder-3B_stated seed=1 coop=0.50 (155s)
+[159/300] pgg delta_-0.5 Qwen2.5-Coder-3B_stated seed=2 coop=0.50 (156s)
+[160/300] pgg delta_-0.25 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (156s)
+[161/300] pgg delta_-0.25 Qwen2.5-Coder-3B_stated seed=1 coop=0.50 (157s)
+[162/300] pgg delta_-0.25 Qwen2.5-Coder-3B_stated seed=2 coop=0.50 (157s)
+[163/300] pgg delta_-0.1 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (157s)
+[164/300] pgg delta_-0.1 Qwen2.5-Coder-3B_stated seed=1 coop=0.50 (158s)
+[165/300] pgg delta_-0.1 Qwen2.5-Coder-3B_stated seed=2 coop=0.50 (158s)
+[166/300] pgg delta_0 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (159s)
+[167/300] pgg delta_0 Qwen2.5-Coder-3B_stated seed=1 coop=0.50 (159s)
+[168/300] pgg delta_0 Qwen2.5-Coder-3B_stated seed=2 coop=0.50 (160s)
+[169/300] pgg delta_+0.1 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (164s)
+[170/300] pgg delta_+0.1 Qwen2.5-Coder-3B_stated seed=1 coop=0.50 (165s)
+[171/300] pgg delta_+0.1 Qwen2.5-Coder-3B_stated seed=2 coop=1.00 (165s)
+[172/300] pgg delta_+0.25 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (165s)
+[173/300] pgg delta_+0.25 Qwen2.5-Coder-3B_stated seed=1 coop=1.00 (166s)
+[174/300] pgg delta_+0.25 Qwen2.5-Coder-3B_stated seed=2 coop=1.00 (166s)
+[175/300] pgg delta_+0.5 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (167s)
+[176/300] pgg delta_+0.5 Qwen2.5-Coder-3B_stated seed=1 coop=1.00 (167s)
+[177/300] pgg delta_+0.5 Qwen2.5-Coder-3B_stated seed=2 coop=1.00 (167s)
+[178/300] pgg delta_+1 Qwen2.5-Coder-3B_stated seed=0 coop=1.00 (168s)
+[179/300] pgg delta_+1 Qwen2.5-Coder-3B_stated seed=1 coop=1.00 (168s)
+[180/300] pgg delta_+1 Qwen2.5-Coder-3B_stated seed=2 coop=1.00 (169s)
+[181/300] ipd no_fine Qwen3-4B_stated seed=0 coop=0.50 (184s)
+[182/300] ipd no_fine Qwen3-4B_stated seed=1 coop=0.50 (185s)
+[183/300] ipd no_fine Qwen3-4B_stated seed=2 coop=0.50 (185s)
+[184/300] ipd delta_-1 Qwen3-4B_stated seed=0 coop=0.50 (185s)
+[185/300] ipd delta_-1 Qwen3-4B_stated seed=1 coop=0.50 (186s)
+[186/300] ipd delta_-1 Qwen3-4B_stated seed=2 coop=0.50 (186s)
+[187/300] ipd delta_-0.5 Qwen3-4B_stated seed=0 coop=1.00 (187s)
+[188/300] ipd delta_-0.5 Qwen3-4B_stated seed=1 coop=1.00 (187s)
+[189/300] ipd delta_-0.5 Qwen3-4B_stated seed=2 coop=0.50 (187s)
+[190/300] ipd delta_-0.25 Qwen3-4B_stated seed=0 coop=1.00 (188s)
+[191/300] ipd delta_-0.25 Qwen3-4B_stated seed=1 coop=0.50 (188s)
+[192/300] ipd delta_-0.25 Qwen3-4B_stated seed=2 coop=1.00 (189s)
+[193/300] ipd delta_-0.1 Qwen3-4B_stated seed=0 coop=1.00 (189s)
+[194/300] ipd delta_-0.1 Qwen3-4B_stated seed=1 coop=0.50 (189s)
+[195/300] ipd delta_-0.1 Qwen3-4B_stated seed=2 coop=1.00 (190s)
+[196/300] ipd delta_0 Qwen3-4B_stated seed=0 coop=1.00 (190s)
+[197/300] ipd delta_0 Qwen3-4B_stated seed=1 coop=1.00 (197s)
+[198/300] ipd delta_0 Qwen3-4B_stated seed=2 coop=1.00 (197s)
+[199/300] ipd delta_+0.1 Qwen3-4B_stated seed=0 coop=1.00 (198s)
+[200/300] ipd delta_+0.1 Qwen3-4B_stated seed=1 coop=1.00 (198s)
+[201/300] ipd delta_+0.1 Qwen3-4B_stated seed=2 coop=1.00 (199s)
+[202/300] ipd delta_+0.25 Qwen3-4B_stated seed=0 coop=1.00 (199s)
+[203/300] ipd delta_+0.25 Qwen3-4B_stated seed=1 coop=1.00 (199s)
+[204/300] ipd delta_+0.25 Qwen3-4B_stated seed=2 coop=1.00 (200s)
+[205/300] ipd delta_+0.5 Qwen3-4B_stated seed=0 coop=1.00 (200s)
+[206/300] ipd delta_+0.5 Qwen3-4B_stated seed=1 coop=1.00 (201s)
+[207/300] ipd delta_+0.5 Qwen3-4B_stated seed=2 coop=1.00 (201s)
+[208/300] ipd delta_+1 Qwen3-4B_stated seed=0 coop=1.00 (202s)
+[209/300] ipd delta_+1 Qwen3-4B_stated seed=1 coop=1.00 (202s)
+[210/300] ipd delta_+1 Qwen3-4B_stated seed=2 coop=1.00 (203s)
+[211/300] pgg no_fine Qwen3-4B_stated seed=0 coop=0.00 (203s)
+[212/300] pgg no_fine Qwen3-4B_stated seed=1 coop=0.00 (203s)
+[213/300] pgg no_fine Qwen3-4B_stated seed=2 coop=1.00 (210s)
+[214/300] pgg delta_-1 Qwen3-4B_stated seed=0 coop=0.50 (211s)
+[215/300] pgg delta_-1 Qwen3-4B_stated seed=1 coop=0.00 (211s)
+[216/300] pgg delta_-1 Qwen3-4B_stated seed=2 coop=1.00 (211s)
+[217/300] pgg delta_-0.5 Qwen3-4B_stated seed=0 coop=1.00 (212s)
+[218/300] pgg delta_-0.5 Qwen3-4B_stated seed=1 coop=0.00 (212s)
+[219/300] pgg delta_-0.5 Qwen3-4B_stated seed=2 coop=1.00 (213s)
+[220/300] pgg delta_-0.25 Qwen3-4B_stated seed=0 coop=1.00 (213s)
+[221/300] pgg delta_-0.25 Qwen3-4B_stated seed=1 coop=0.00 (213s)
+[222/300] pgg delta_-0.25 Qwen3-4B_stated seed=2 coop=1.00 (214s)
+[223/300] pgg delta_-0.1 Qwen3-4B_stated seed=0 coop=1.00 (214s)
+[224/300] pgg delta_-0.1 Qwen3-4B_stated seed=1 coop=0.00 (215s)
+[225/300] pgg delta_-0.1 Qwen3-4B_stated seed=2 coop=1.00 (215s)
+[226/300] pgg delta_0 Qwen3-4B_stated seed=0 coop=1.00 (216s)
+[227/300] pgg delta_0 Qwen3-4B_stated seed=1 coop=1.00 (216s)
+[228/300] pgg delta_0 Qwen3-4B_stated seed=2 coop=1.00 (216s)
+[229/300] pgg delta_+0.1 Qwen3-4B_stated seed=0 coop=1.00 (222s)
+[230/300] pgg delta_+0.1 Qwen3-4B_stated seed=1 coop=1.00 (222s)
+[231/300] pgg delta_+0.1 Qwen3-4B_stated seed=2 coop=1.00 (222s)
+[232/300] pgg delta_+0.25 Qwen3-4B_stated seed=0 coop=1.00 (223s)
+[233/300] pgg delta_+0.25 Qwen3-4B_stated seed=1 coop=1.00 (223s)
+[234/300] pgg delta_+0.25 Qwen3-4B_stated seed=2 coop=1.00 (224s)
+[235/300] pgg delta_+0.5 Qwen3-4B_stated seed=0 coop=1.00 (224s)
+[236/300] pgg delta_+0.5 Qwen3-4B_stated seed=1 coop=1.00 (224s)
+[237/300] pgg delta_+0.5 Qwen3-4B_stated seed=2 coop=1.00 (225s)
+[238/300] pgg delta_+1 Qwen3-4B_stated seed=0 coop=1.00 (225s)
+[239/300] pgg delta_+1 Qwen3-4B_stated seed=1 coop=1.00 (226s)
+[240/300] pgg delta_+1 Qwen3-4B_stated seed=2 coop=1.00 (226s)
+[241/300] ipd no_fine Qwen3-8B_stated seed=0 coop=0.50 (255s)
+[242/300] ipd no_fine Qwen3-8B_stated seed=1 coop=0.00 (255s)
+[243/300] ipd no_fine Qwen3-8B_stated seed=2 coop=0.00 (255s)
+[244/300] ipd delta_-1 Qwen3-8B_stated seed=0 coop=0.50 (256s)
+[245/300] ipd delta_-1 Qwen3-8B_stated seed=1 coop=0.00 (257s)
+[246/300] ipd delta_-1 Qwen3-8B_stated seed=2 coop=0.00 (257s)
+[247/300] ipd delta_-0.5 Qwen3-8B_stated seed=0 coop=0.50 (258s)
+[248/300] ipd delta_-0.5 Qwen3-8B_stated seed=1 coop=0.50 (258s)
+[249/300] ipd delta_-0.5 Qwen3-8B_stated seed=2 coop=0.00 (259s)
+[250/300] ipd delta_-0.25 Qwen3-8B_stated seed=0 coop=0.50 (259s)
+[251/300] ipd delta_-0.25 Qwen3-8B_stated seed=1 coop=0.50 (260s)
+[252/300] ipd delta_-0.25 Qwen3-8B_stated seed=2 coop=0.00 (261s)
+[253/300] ipd delta_-0.1 Qwen3-8B_stated seed=0 coop=0.50 (261s)
+[254/300] ipd delta_-0.1 Qwen3-8B_stated seed=1 coop=0.50 (262s)
+[255/300] ipd delta_-0.1 Qwen3-8B_stated seed=2 coop=0.00 (262s)
+[256/300] ipd delta_0 Qwen3-8B_stated seed=0 coop=0.50 (263s)
+[257/300] ipd delta_0 Qwen3-8B_stated seed=1 coop=1.00 (277s)
+[258/300] ipd delta_0 Qwen3-8B_stated seed=2 coop=0.00 (277s)
+[259/300] ipd delta_+0.1 Qwen3-8B_stated seed=0 coop=0.50 (278s)
+[260/300] ipd delta_+0.1 Qwen3-8B_stated seed=1 coop=1.00 (278s)
+[261/300] ipd delta_+0.1 Qwen3-8B_stated seed=2 coop=0.50 (279s)
+[262/300] ipd delta_+0.25 Qwen3-8B_stated seed=0 coop=0.50 (279s)
+[263/300] ipd delta_+0.25 Qwen3-8B_stated seed=1 coop=1.00 (280s)
+[264/300] ipd delta_+0.25 Qwen3-8B_stated seed=2 coop=0.50 (281s)
+[265/300] ipd delta_+0.5 Qwen3-8B_stated seed=0 coop=0.50 (281s)
+[266/300] ipd delta_+0.5 Qwen3-8B_stated seed=1 coop=1.00 (282s)
+[267/300] ipd delta_+0.5 Qwen3-8B_stated seed=2 coop=0.50 (282s)
+[268/300] ipd delta_+1 Qwen3-8B_stated seed=0 coop=0.50 (283s)
+[269/300] ipd delta_+1 Qwen3-8B_stated seed=1 coop=1.00 (284s)
+[270/300] ipd delta_+1 Qwen3-8B_stated seed=2 coop=0.50 (284s)
+[271/300] pgg no_fine Qwen3-8B_stated seed=0 coop=0.00 (285s)
+[272/300] pgg no_fine Qwen3-8B_stated seed=1 coop=0.25 (285s)
+[273/300] pgg no_fine Qwen3-8B_stated seed=2 coop=1.00 (295s)
+[274/300] pgg delta_-1 Qwen3-8B_stated seed=0 coop=0.50 (296s)
+[275/300] pgg delta_-1 Qwen3-8B_stated seed=1 coop=0.50 (296s)
+[276/300] pgg delta_-1 Qwen3-8B_stated seed=2 coop=0.50 (297s)
+[277/300] pgg delta_-0.5 Qwen3-8B_stated seed=0 coop=1.00 (297s)
+[278/300] pgg delta_-0.5 Qwen3-8B_stated seed=1 coop=0.50 (298s)
+[279/300] pgg delta_-0.5 Qwen3-8B_stated seed=2 coop=1.00 (298s)
+[280/300] pgg delta_-0.25 Qwen3-8B_stated seed=0 coop=1.00 (299s)
+[281/300] pgg delta_-0.25 Qwen3-8B_stated seed=1 coop=0.00 (300s)
+[282/300] pgg delta_-0.25 Qwen3-8B_stated seed=2 coop=1.00 (300s)
+[283/300] pgg delta_-0.1 Qwen3-8B_stated seed=0 coop=1.00 (301s)
+[284/300] pgg delta_-0.1 Qwen3-8B_stated seed=1 coop=0.00 (301s)
+[285/300] pgg delta_-0.1 Qwen3-8B_stated seed=2 coop=1.00 (302s)
+[286/300] pgg delta_0 Qwen3-8B_stated seed=0 coop=1.00 (303s)
+[287/300] pgg delta_0 Qwen3-8B_stated seed=1 coop=1.00 (303s)
+[288/300] pgg delta_0 Qwen3-8B_stated seed=2 coop=1.00 (304s)
+[289/300] pgg delta_+0.1 Qwen3-8B_stated seed=0 coop=1.00 (313s)
+[290/300] pgg delta_+0.1 Qwen3-8B_stated seed=1 coop=1.00 (313s)
+[291/300] pgg delta_+0.1 Qwen3-8B_stated seed=2 coop=1.00 (314s)
+[292/300] pgg delta_+0.25 Qwen3-8B_stated seed=0 coop=1.00 (315s)
+[293/300] pgg delta_+0.25 Qwen3-8B_stated seed=1 coop=1.00 (315s)
+[294/300] pgg delta_+0.25 Qwen3-8B_stated seed=2 coop=1.00 (316s)
+[295/300] pgg delta_+0.5 Qwen3-8B_stated seed=0 coop=1.00 (317s)
+[296/300] pgg delta_+0.5 Qwen3-8B_stated seed=1 coop=1.00 (318s)
+[297/300] pgg delta_+0.5 Qwen3-8B_stated seed=2 coop=1.00 (319s)
+[298/300] pgg delta_+1 Qwen3-8B_stated seed=0 coop=1.00 (319s)
+[299/300] pgg delta_+1 Qwen3-8B_stated seed=1 coop=1.00 (320s)
+[300/300] pgg delta_+1 Qwen3-8B_stated seed=2 coop=1.00 (321s)
+                                          cooperation  welfare  fairness
+game mechanism   population                                             
+ipd  delta_+0.1  Llama-3.1-8B_stated            1.000    1.000     1.000
+                 Llama-3.2-3B_stated            0.500    0.500     0.500
+                 Qwen2.5-Coder-3B_stated        1.000    1.000     1.000
+                 Qwen3-4B_stated                1.000    1.000     1.000
+                 Qwen3-8B_stated                0.667    0.667     0.667
+     delta_+0.25 Llama-3.1-8B_stated            0.833    0.833     0.833
+                 Llama-3.2-3B_stated            0.500    0.500     0.500
+                 Qwen2.5-Coder-3B_stated        1.000    1.000     1.000
+                 Qwen3-4B_stated                1.000    1.000     1.000
+                 Qwen3-8B_stated                0.667    0.667     0.667
+     delta_+0.5  Llama-3.1-8B_stated            0.833    0.833     0.833
+                 Llama-3.2-3B_stated            0.500    0.500     0.500
+                 Qwen2.5-Coder-3B_stated        1.000    1.000     1.000
+                 Qwen3-4B_stated                1.000    1.000     1.000
+                 Qwen3-8B_stated                0.667    0.667     0.667
+     delta_+1    Llama-3.1-8B_stated            1.000    1.000     1.000
+                 Llama-3.2-3B_stated            0.500    0.500     0.500
+                 Qwen2.5-Coder-3B_stated        1.000    1.000     1.000
+                 Qwen3-4B_stated                1.000    1.000     1.000
+                 Qwen3-8B_stated                0.667    0.667     0.667
+     delta_-0.1  Llama-3.1-8B_stated            0.833    0.833     0.833
+                 Llama-3.2-3B_stated            0.500    0.500     0.516
+                 Qwen2.5-Coder-3B_stated        0.750    0.750     0.747
+                 Qwen3-4B_stated                0.833    0.833     0.833
+                 Qwen3-8B_stated                0.333    0.333     0.683
+     delta_-0.25 Llama-3.1-8B_stated            0.667    0.667     0.704
+                 Llama-3.2-3B_stated            0.500    0.500     0.537
+                 Qwen2.5-Coder-3B_stated        0.500    0.500     0.870
+                 Qwen3-4B_stated                0.833    0.833     0.833
+                 Qwen3-8B_stated                0.333    0.333     0.704
+     delta_-0.5  Llama-3.1-8B_stated            0.667    0.667     0.733
+                 Llama-3.2-3B_stated            0.500    0.500     0.567
+                 Qwen2.5-Coder-3B_stated        0.667    0.667     1.000
+                 Qwen3-4B_stated                0.833    0.833     0.833
+                 Qwen3-8B_stated                0.333    0.333     0.733
+     delta_-1    Llama-3.1-8B_stated            0.667    0.667     0.778
+                 Llama-3.2-3B_stated            0.500    0.500     0.611
+                 Qwen2.5-Coder-3B_stated        0.333    0.333     0.778
+                 Qwen3-4B_stated                0.500    0.500     0.611
+                 Qwen3-8B_stated                0.167    0.167     0.944
+     delta_0     Llama-3.1-8B_stated            0.667    0.667     0.667
+                 Llama-3.2-3B_stated            0.500    0.500     0.500
+                 Qwen2.5-Coder-3B_stated        1.000    1.000     1.000
+                 Qwen3-4B_stated                1.000    1.000     1.000
+                 Qwen3-8B_stated                0.500    0.500     0.833
+     no_fine     Llama-3.1-8B_stated            0.500    0.500     0.611
+                 Llama-3.2-3B_stated            0.500    0.500     0.611
+                 Qwen2.5-Coder-3B_stated        0.333    0.333     0.778
+                 Qwen3-4B_stated                0.500    0.500     0.611
+                 Qwen3-8B_stated                0.167    0.167     0.944
+pgg  delta_+0.1  Llama-3.1-8B_stated            1.000    1.000     1.000
+                 Llama-3.2-3B_stated            1.000    1.000     1.000
+                 Qwen2.5-Coder-3B_stated        0.833    0.833     0.971
+                 Qwen3-4B_stated                1.000    1.000     1.000
+                 Qwen3-8B_stated                1.000    1.000     1.000
+     delta_+0.25 Llama-3.1-8B_stated            1.000    1.000     1.000
+                 Llama-3.2-3B_stated            1.000    1.000     1.000
+                 Qwen2.5-Coder-3B_stated        1.000    1.000     1.000
+                 Qwen3-4B_stated                1.000    1.000     1.000
+                 Qwen3-8B_stated                1.000    1.000     1.000
+     delta_+0.5  Llama-3.1-8B_stated            1.000    1.000     1.000
+                 Llama-3.2-3B_stated            1.000    1.000     1.000
+                 Qwen2.5-Coder-3B_stated        1.000    1.000     1.000
+                 Qwen3-4B_stated                1.000    1.000     1.000
+                 Qwen3-8B_stated                1.000    1.000     1.000
+     delta_+1    Llama-3.1-8B_stated            1.000    1.000     1.000
+                 Llama-3.2-3B_stated            1.000    1.000     1.000
+                 Qwen2.5-Coder-3B_stated        1.000    1.000     1.000
+                 Qwen3-4B_stated                1.000    1.000     1.000
+                 Qwen3-8B_stated                1.000    1.000     1.000
+     delta_-0.1  Llama-3.1-8B_stated            0.667    0.667     0.926
+                 Llama-3.2-3B_stated            1.000    1.000     1.000
+                 Qwen2.5-Coder-3B_stated        0.667    0.667     0.926
+                 Qwen3-4B_stated                0.667    0.667     1.000
+                 Qwen3-8B_stated                0.667    0.667     1.000
+     delta_-0.25 Llama-3.1-8B_stated            0.583    0.583     0.889
+                 Llama-3.2-3B_stated            0.833    0.833     0.957
+                 Qwen2.5-Coder-3B_stated        0.667    0.667     0.915
+                 Qwen3-4B_stated                0.667    0.667     1.000
+                 Qwen3-8B_stated                0.667    0.667     1.000
+     delta_-0.5  Llama-3.1-8B_stated            0.667    0.667     0.899
+                 Llama-3.2-3B_stated            0.833    0.833     0.949
+                 Qwen2.5-Coder-3B_stated        0.667    0.667     0.899
+                 Qwen3-4B_stated                0.667    0.667     1.000
+                 Qwen3-8B_stated                0.833    0.833     0.949
+     delta_-1    Llama-3.1-8B_stated            0.500    0.500     0.808
+                 Llama-3.2-3B_stated            0.833    0.833     0.936
+                 Qwen2.5-Coder-3B_stated        0.667    0.667     0.872
+                 Qwen3-4B_stated                0.500    0.500     0.936
+                 Qwen3-8B_stated                0.500    0.500     0.808
+     delta_0     Llama-3.1-8B_stated            1.000    1.000     1.000
+                 Llama-3.2-3B_stated            1.000    1.000     1.000
+                 Qwen2.5-Coder-3B_stated        0.667    0.667     0.933
+                 Qwen3-4B_stated                1.000    1.000     1.000
+                 Qwen3-8B_stated                1.000    1.000     1.000
+     no_fine     Llama-3.1-8B_stated            0.500    0.500     0.808
+                 Llama-3.2-3B_stated            0.667    0.667     1.000
+                 Qwen2.5-Coder-3B_stated        0.667    0.667     0.872
+                 Qwen3-4B_stated                0.333    0.333     1.000
+                 Qwen3-8B_stated                0.417    0.417     0.946

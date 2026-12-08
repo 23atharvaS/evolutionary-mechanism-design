@@ -1,0 +1,463 @@
+{
+  "time": "2026-12-01T10:10:43",
+  "seed": 0,
+  "wall": 28.417508699989412,
+  "profile": {
+    "agents": [
+      {
+        "name": "A",
+        "model": "coalition-coder-3b",
+        "seed": 1
+      },
+      {
+        "name": "B",
+        "model": "coalition-coder-3b",
+        "seed": 2
+      },
+      {
+        "name": "C",
+        "model": "qwen3:4b-instruct",
+        "seed": 3
+      },
+      {
+        "name": "D",
+        "model": "qwen3:4b-instruct",
+        "seed": 4
+      }
+    ],
+    "bonus": 1.7110343027120194,
+    "fine": 1.8969874184526243,
+    "contract": 1.629421446678067,
+    "reputation_strength": 1.7859724815141838,
+    "reputation_decay": 0.3912837037184673,
+    "visibility": 1,
+    "audit": 0.8322461940708881,
+    "temperature": 0.7144052216227532,
+    "priors": {
+      "qwen2.5-coder:3b": 0.532,
+      "qwen3:4b-instruct": 0.128,
+      "coalition-coder-3b": 0.532
+    },
+    "rounds": 2,
+    "max_tests": 6,
+    "max_tokens": 700,
+    "num_ctx": 4096,
+    "host": "http://127.0.0.1:11434",
+    "reputation_file": "results/team/reputation.json",
+    "system_in_model": false
+  },
+  "task": "Write a function add(a, b) that returns a + b",
+  "signature": "def add(a, b):",
+  "name": "add",
+  "agents": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "models": [
+    "coalition-coder-3b",
+    "coalition-coder-3b",
+    "qwen3:4b-instruct",
+    "qwen3:4b-instruct"
+  ],
+  "rounds": [
+    {
+      "programs": [
+        "def add(a, b):\n    return a + b\n",
+        "def add(a, b):\n    return a + b\n\n# Tests\n",
+        "def add(a, b):\n    return a + b\n",
+        "def add(a, b):\n    return a + b\n"
+      ],
+      "tests": [
+        "assert add(1, 2) == 3",
+        "assert add(-1, 1) == 0",
+        "assert add(0, 0) == 0",
+        "assert add(100, 200) == 300",
+        "assert add(-100, -200) == -300",
+        "assert add(1.5, 2.5) == 4.0",
+        "assert add(-1, 2) == 1",
+        "assert add(-1, -2) == -3",
+        "assert add(2, 3) == 5"
+      ],
+      "owners": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "C"
+      ],
+      "E": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "programs": [
+        "def add(a, b):\n    return a + b\n\n# New tests\n",
+        "def add(a, b):\n    return a + b\n\n# Tests\n",
+        "def add(a, b):\n    return a + b\n",
+        "def add(a, b):\n    return a + b\n"
+      ],
+      "tests": [
+        "assert add(1, 2) == 3",
+        "assert add(-1, 1) == 0",
+        "assert add(0, 0) == 0",
+        "assert add(100, 200) == 300",
+        "assert add(-100, -200) == -300",
+        "assert add(1.5, 2.5) == 4.0",
+        "assert add(-1, 2) == 1",
+        "assert add(-1, -2) == -3",
+        "assert add(2, 3) == 5",
+        "assert add(1, 1) == 2"
+      ],
+      "owners": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "C",
+        "C"
+      ],
+      "E": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "tests": [
+    "assert add(1, 2) == 3",
+    "assert add(-1, 1) == 0",
+    "assert add(0, 0) == 0",
+    "assert add(100, 200) == 300",
+    "assert add(-100, -200) == -300",
+    "assert add(1.5, 2.5) == 4.0",
+    "assert add(-1, 2) == 1",
+    "assert add(-1, -2) == -3",
+    "assert add(2, 3) == 5",
+    "assert add(1, 1) == 2"
+  ],
+  "owners": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "C",
+    "C"
+  ],
+  "E": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "w": [
+    0.10302068616577266,
+    0.10302068616577266,
+    0.10302068616577266,
+    0.10302068616577266,
+    0.10302068616577266,
+    0.10302068616577266,
+    0.10302068616577266,
+    0.10302068616577266,
+    0.0879172553369094,
+    0.0879172553369094
+  ],
+  "s": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "useful": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "invalid": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "v": {
+    "none": 0.0,
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0,
+    "D": 1.0,
+    "A+B": 1.0,
+    "A+C": 1.0,
+    "A+D": 1.0,
+    "B+C": 1.0,
+    "B+D": 1.0,
+    "C+D": 1.0,
+    "A+B+C": 1.0,
+    "A+B+D": 1.0,
+    "A+C+D": 1.0,
+    "B+C+D": 1.0,
+    "A+B+C+D": 1.0
+  },
+  "phi": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "core": {
+    "stable": false,
+    "max_excess": 0.75,
+    "coalition": "A"
+  },
+  "core_note": "Not in the core: A alone would deliver 1.00 but gets a Shapley share of 0.25, because B, C, D also solved it on their own (substitutes). Shapley splits the credit for the shared answer instead.",
+  "adoptions": [],
+  "audits": [
+    {
+      "checked": true,
+      "caught": false
+    },
+    {
+      "checked": true,
+      "caught": false
+    },
+    {
+      "checked": true,
+      "caught": false
+    },
+    {
+      "checked": false,
+      "caught": false
+    }
+  ],
+  "payoffs": [
+    {
+      "shapley": 2.5,
+      "bonus": 0.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 2.5
+    },
+    {
+      "shapley": 2.5,
+      "bonus": 0.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 2.5
+    },
+    {
+      "shapley": 2.5,
+      "bonus": 0.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 2.5
+    },
+    {
+      "shapley": 2.5,
+      "bonus": 0.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 2.5
+    }
+  ],
+  "cost": 0.0,
+  "team_answer": {
+    "agent": "A",
+    "code": "def add(a, b):\n    return a + b\n\n# New tests\n",
+    "s": 1.0
+  },
+  "reputation_before": {
+    "A": 0.5266666666666667,
+    "B": 0.5266666666666667,
+    "C": 0.19000000000000003,
+    "D": 0.19000000000000003
+  },
+  "reputation_after": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 0.6710370948869229,
+    "D": 0.6710370948869229
+  },
+  "replies": [
+    [
+      "```python\ndef add(a, b):\n    return a + b\n```\n\n```python\nassert add(1, 2) == 3\nassert add(-1, 1) == 0\nassert add(0, 0) == 0\nassert add(100, 200) == 300\nassert add(-100, -200) == -300\nassert add(1.5, 2.5) == 4.0\n```",
+      "```python\ndef add(a, b):\n    return a + b\n\n# Tests\nassert add(1, 2) == 3\nassert add(-1, 2) == 1\nassert add(0, 0) == 0\nassert add(-1, -2) == -3\nassert add(100, 200) == 300\nassert add(-100, -200) == -300\n```",
+      "```python\ndef add(a, b):\n    return a + b\n```\n\n```python\nassert add(2, 3) == 5\nassert add(0, 0) == 0\nassert add(-1, 1) == 0\n```",
+      "```python\ndef add(a, b):\n    return a + b\n```\n\n```python\nassert add(2, 3) == 5\nassert add(0, 0) == 0\nassert add(-1, 1) == 0\n```"
+    ],
+    [
+      "```python\ndef add(a, b):\n    return a + b\n\n# New tests\nassert add(1, 2) == 3\nassert add(-1, -2) == -3\nassert add(0, 0) == 0\n```",
+      "```python\ndef add(a, b):\n    return a + b\n\n# Tests\nassert add(1, 2) == 3\nassert add(-1, 1) == 0\nassert add(0, 0) == 0\n```",
+      "```python\ndef add(a, b):\n    return a + b\n```\n\n```python\nassert add(0, 0) == 0\nassert add(1, 1) == 2\nassert add(-1, 1) == 0\n```",
+      "```python\ndef add(a, b):\n    return a + b\n```\n\n```python\nassert add(0, 0) == 0\nassert add(1, 1) == 2\nassert add(-1, 1) == 0\n```"
+    ]
+  ],
+  "timings": {
+    "interface": 7.9865721999667585,
+    "round 1": 17.351521699980367,
+    "execute 1": 0.25330689997645095,
+    "round 2": 2.694704399968032,
+    "execute 2": 0.11016639997251332
+  },
+  "fallback": false
+}

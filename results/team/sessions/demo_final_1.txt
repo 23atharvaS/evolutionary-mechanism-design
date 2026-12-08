@@ -1,0 +1,100 @@
+Ollama 0.34.4, config configs/team_models.yaml, team A coalition-coder-3b, B coalition-coder-3b, C qwen3:4b-instruct, D qwen3:4b-instruct
+== interface
+== propose
+A round 1: a program, 6 new tests
+B round 1: a program, 4 new tests
+C round 1: a program, 3 new tests
+D round 1: a program, 1 new tests
+== execute 1
+round 1: who passes which test                                                                                              
+┌────┬───────┬────────┬─────────┬──────────────────────────────────────────────────────────────┬──────┬──────┬──────┬──────┐
+│ #  │ owner │ weight │ support │ test                                                         │  A   │  B   │  C   │  D   │
+├────┼───────┼────────┼─────────┼──────────────────────────────────────────────────────────────┼──────┼──────┼──────┼──────┤
+│ 1  │ A     │ 0.09   │ 1       │ assert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]])  │  ✓   │  ✓   │  ✓   │  ✓   │
+│    │       │        │         │ == [[1, 6], [8, 10], [15, 18]]                               │      │      │      │      │
+│ 2  │ A     │ 0.09   │ 1       │ assert merge_intervals([[1, 4], [4, 5], [5, 8], [9, 10]]) == │  ✓   │  ✓   │  ✓   │  ✓   │
+│    │       │        │         │ [[1, 8], [9, 10]]                                            │      │      │      │      │
+│ 3  │ A     │ 0.09   │ 1       │ assert merge_intervals([[1, 3], [4, 6], [7, 9], [10, 12]])   │  ✓   │  ✓   │  ✓   │  ✓   │
+│    │       │        │         │ == [[1, 3], [4, 6], [7, 9], [10, 12]]                        │      │      │      │      │
+│ 4  │ A     │ 0.09   │ 1       │ assert merge_intervals([[1, 2], [3, 4], [5, 6], [7, 8]]) ==  │  ✓   │  ✓   │  ✓   │  ✓   │
+│    │       │        │         │ [[1, 2], [3, 4], [5, 6], [7, 8]]                             │      │      │      │      │
+│ 5  │ A     │ 0.09   │ 1       │ assert merge_intervals([[1, 2], [1, 2], [1, 2], [1, 2]]) ==  │  ✓   │  ✓   │  ✓   │  ✓   │
+│    │       │        │         │ [[1, 2]]                                                     │      │      │      │      │
+│ 6  │ A     │ 0.09   │ 1       │ assert merge_intervals([]) == []                             │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 7  │ B     │ 0.01   │ 0       │ assert merge_intervals([[1, 4], [4, 5], [6, 8]]) == [[1, 8]] │  ✗   │  ✗   │  ✗   │  ✗   │
+│ 8  │ B     │ 0.09   │ 1       │ assert merge_intervals([[1, 2], [3, 4], [5, 6]]) == [[1, 2], │  ✓   │  ✓   │  ✓   │  ✓   │
+│    │       │        │         │ [3, 4], [5, 6]]                                              │      │      │      │      │
+│ 9  │ B     │ 0.01   │ 0       │ assert merge_intervals([[1, 3], [2, 3], [4, 5]]) == [[1, 5]] │  ✗   │  ✗   │  ✗   │  ✗   │
+│ 10 │ B     │ 0.09   │ 1       │ assert merge_intervals([[1, 2], [2, 3], [3, 4]]) == [[1, 4]] │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 11 │ C     │ 0.08   │ 1       │ assert merge_intervals([[1, 4], [4, 6], [6, 8]]) == [[1, 8]] │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 12 │ C     │ 0      │ 0       │ assert merge_intervals([[5, 7], [6, 8], [1, 3]]) == [[1, 8]] │  ✗   │  ✗   │  ✗   │  ✗   │
+│ 13 │ C     │ 0.08   │ 1       │ assert merge_intervals([[1, 5], [2, 3], [3, 4], [4, 6]]) ==  │  ✓   │  ✓   │  ✓   │  ✓   │
+│    │       │        │         │ [[1, 6]]                                                     │      │      │      │      │
+│ 14 │ D     │ 0.08   │ 1       │ assert merge_intervals([[1, 5], [2, 3]]) == [[1, 5]]         │  ✓   │  ✓   │  ✓   │  ✓   │
+│    │       │        │         │ score s                                                      │ 0.97 │ 0.97 │ 0.97 │ 0.97 │
+└────┴───────┴────────┴─────────┴──────────────────────────────────────────────────────────────┴──────┴──────┴──────┴──────┘
+== cooperate 2
+A round 2: a program, 0 new tests
+B round 2: a program, 1 new tests
+C round 2: a program, 1 new tests
+D round 2: a program, 0 new tests
+== execute 2
+round 2: who passes which test                                                                                              
+┌────┬───────┬────────┬─────────┬──────────────────────────────────────────────────────────────┬──────┬──────┬──────┬──────┐
+│ #  │ owner │ weight │ support │ test                                                         │  A   │  B   │  C   │  D   │
+├────┼───────┼────────┼─────────┼──────────────────────────────────────────────────────────────┼──────┼──────┼──────┼──────┤
+│ 1  │ A     │ 0.08   │ 0.9     │ assert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]])  │  ✓   │  ✓   │  ✓   │  ✗   │
+│    │       │        │         │ == [[1, 6], [8, 10], [15, 18]]                               │      │      │      │      │
+│ 2  │ A     │ 0.08   │ 0.9     │ assert merge_intervals([[1, 4], [4, 5], [5, 8], [9, 10]]) == │  ✓   │  ✓   │  ✓   │  ✗   │
+│    │       │        │         │ [[1, 8], [9, 10]]                                            │      │      │      │      │
+│ 3  │ A     │ 0.08   │ 1       │ assert merge_intervals([[1, 3], [4, 6], [7, 9], [10, 12]])   │  ✓   │  ✓   │  ✓   │  ✓   │
+│    │       │        │         │ == [[1, 3], [4, 6], [7, 9], [10, 12]]                        │      │      │      │      │
+│ 4  │ A     │ 0.08   │ 1       │ assert merge_intervals([[1, 2], [3, 4], [5, 6], [7, 8]]) ==  │  ✓   │  ✓   │  ✓   │  ✓   │
+│    │       │        │         │ [[1, 2], [3, 4], [5, 6], [7, 8]]                             │      │      │      │      │
+│ 5  │ A     │ 0.08   │ 0.9     │ assert merge_intervals([[1, 2], [1, 2], [1, 2], [1, 2]]) ==  │  ✓   │  ✓   │  ✓   │  ✗   │
+│    │       │        │         │ [[1, 2]]                                                     │      │      │      │      │
+│ 6  │ A     │ 0.08   │ 1       │ assert merge_intervals([]) == []                             │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 7  │ B     │ 0.01   │ 0       │ assert merge_intervals([[1, 4], [4, 5], [6, 8]]) == [[1, 8]] │  ✗   │  ✗   │  ✗   │  ✗   │
+│ 8  │ B     │ 0.08   │ 1       │ assert merge_intervals([[1, 2], [3, 4], [5, 6]]) == [[1, 2], │  ✓   │  ✓   │  ✓   │  ✓   │
+│    │       │        │         │ [3, 4], [5, 6]]                                              │      │      │      │      │
+│ 9  │ B     │ 0.01   │ 0       │ assert merge_intervals([[1, 3], [2, 3], [4, 5]]) == [[1, 5]] │  ✗   │  ✗   │  ✗   │  ✗   │
+│ 10 │ B     │ 0.08   │ 0.9     │ assert merge_intervals([[1, 2], [2, 3], [3, 4]]) == [[1, 4]] │  ✓   │  ✓   │  ✓   │  ✗   │
+│ 11 │ C     │ 0.07   │ 0.9     │ assert merge_intervals([[1, 4], [4, 6], [6, 8]]) == [[1, 8]] │  ✓   │  ✓   │  ✓   │  ✗   │
+│ 12 │ C     │ 0      │ 0       │ assert merge_intervals([[5, 7], [6, 8], [1, 3]]) == [[1, 8]] │  ✗   │  ✗   │  ✗   │  ✗   │
+│ 13 │ C     │ 0.07   │ 0.9     │ assert merge_intervals([[1, 5], [2, 3], [3, 4], [4, 6]]) ==  │  ✓   │  ✓   │  ✓   │  ✗   │
+│    │       │        │         │ [[1, 6]]                                                     │      │      │      │      │
+│ 14 │ D     │ 0.07   │ 0.9     │ assert merge_intervals([[1, 5], [2, 3]]) == [[1, 5]]         │  ✓   │  ✓   │  ✓   │  ✗   │
+│ 15 │ B     │ 0.08   │ 0.9     │ assert merge_intervals([[1, 4], [4, 5], [5, 6], [6, 7]]) ==  │  ✓   │  ✓   │  ✓   │  ✗   │
+│    │       │        │         │ [[1, 7]]                                                     │      │      │      │      │
+│ 16 │ C     │ 0.07   │ 0.9     │ assert merge_intervals([[1, 3], [2, 6]]) == [[1, 6]]         │  ✓   │  ✓   │  ✓   │  ✗   │
+│    │       │        │         │ score s                                                      │ 0.97 │ 0.97 │ 0.97 │ 0.33 │
+└────┴───────┴────────┴─────────┴──────────────────────────────────────────────────────────────┴──────┴──────┴──────┴──────┘
+== settle
+settlement (points)                                                                                                       
+┌───────┬────────────────────┬────────────────┬──────┬──────┬───────┬───────┬──────────┬─────────┬────────┬──────────────┐
+│ agent │ model              │ useful/invalid │ s    │ phi  │ bonus │ fines │ contract │ audit   │ payoff │ reputation   │
+├───────┼────────────────────┼────────────────┼──────┼──────┼───────┼───────┼──────────┼─────────┼────────┼──────────────┤
+│ A     │ coalition-coder-3b │ 3/0            │ 0.97 │ 0.3  │ 5.13  │ 0     │ 3.26     │ checked │ 11.36  │ 0.53 -> 1    │
+│ B     │ coalition-coder-3b │ 2/2            │ 0.97 │ 0.3  │ 3.42  │ -3.79 │ 0        │ checked │ 2.59   │ 0.53 -> 1    │
+│ C     │ qwen3:4b-instruct  │ 3/1            │ 0.97 │ 0.3  │ 5.13  │ -1.9  │ -1.63    │ checked │ 4.57   │ 0.19 -> 0.67 │
+│ D     │ qwen3:4b-instruct  │ 1/0            │ 0.33 │ 0.08 │ 1.71  │ 0     │ -1.63    │ checked │ 0.91   │ 0.19 -> 0.54 │
+└───────┴────────────────────┴────────────────┴──────┴──────┴───────┴───────┴──────────┴─────────┴────────┴──────────────┘
+Not in the core: A alone would deliver 0.97 but gets a Shapley share of 0.30, because B, C also solved it on their own (substitutes). Shapley splits the credit for the shared answer instead.
+┌─ team answer by A, score 0.97 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ from typing import List                                                                                                                                                                             │
+│                                                                                                                                                                                                     │
+│ def merge_intervals(intervals: List[List[int]]) -> List[List[int]]:                                                                                                                                 │
+│     intervals.sort(key=lambda x: x[0])                                                                                                                                                              │
+│     merged = []                                                                                                                                                                                     │
+│     for interval in intervals:                                                                                                                                                                      │
+│         if not merged or merged[-1][1] < interval[0]:                                                                                                                                               │
+│             merged.append(interval)                                                                                                                                                                 │
+│         else:                                                                                                                                                                                       │
+│             merged[-1][1] = max(merged[-1][1], interval[1])                                                                                                                                         │
+│     return merged                                                                                                                                                                                   │
+│                                                                                                                                                                                                     │
+│ # Tests                                                                                                                                                                                             │
+│                                                                                                                                                                                                     │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+signature def merge_intervals(intervals: List[List[int]]) -> List[List[int]]:   wall time 15.8 s
+transcript saved to results\team\sessions\demo_final_1.json

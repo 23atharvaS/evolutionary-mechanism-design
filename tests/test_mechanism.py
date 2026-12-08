@@ -146,3 +146,29 @@ def test_tidy():
     from evomech.mechanism import tidy
     assert tidy([0.05, 1.2, 0.0, 0.9, 0.4, 0.3]) == [0.0, 1.2, 0.0, 0.5, 0.0, 0.3]
     assert tidy([0.0, 0.0, 0.5, 0.9, 1.6, 0.0]) == [0.0, 0.0, 0.5, 0.9, 2.0, 0.0]
+
+
+def test_cooperation_fine_is_charged_on_cooperation():
+    g = PrisonersDilemma()
+    m = Mechanism(defection_penalty=0.5, cooperation_fine=0.01)
+    out = settle(m, g, [[0, 1]], {0: 1.0, 1: 0.0}, {0: 0.5, 1: 0.5})
+    assert out[0].penalty == pytest.approx(0.01) and out[1].penalty == pytest.approx(0.5)
+    p = PublicGoods()
+    levels = {0: 1.0, 1: 0.5, 2: 0.0, 3: 0.25}
+    out = settle(Mechanism(cooperation_fine=1 / 60), p, [[0, 1, 2, 3]], levels, {i: 0.5 for i in levels})
+    # 1/60 u is 0.01 points per token contributed
+    assert [out[i].total for i in range(4)] == pytest.approx([-0.2, -0.1, 0, -0.05])
+
+
+def test_cooperation_fine_is_not_a_gene():
+    assert GENES == ("cooperation_bonus", "defection_penalty", "reputation_strength", "reputation_decay",
+                     "information_visibility", "contract_strength")
+    assert "cooperation_fine" not in BOUNDS
+    assert Mechanism().cooperation_fine == 0
+    m = Mechanism(cooperation_bonus=0.3, cooperation_fine=0.5)
+    assert m.to_vector() == Mechanism(cooperation_bonus=0.3).to_vector()
+    # the search only sees the genome, so it can never switch the reversed fine on
+    assert Mechanism.from_vector(m.to_vector()).cooperation_fine == 0
+    assert m.active_rules() == 1
+    with pytest.raises(ValueError):
+        Mechanism(cooperation_fine=-0.01)

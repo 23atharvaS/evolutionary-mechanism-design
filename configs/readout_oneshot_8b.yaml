@@ -1,0 +1,45 @@
+# Experiment 3 on the two 8B models (Llama-3.1-8B, Qwen3-8B with think off): the debiased read-out of
+# the Experiment 1 cells, Text and Table, PD and binary PGG. Same settings as readout_oneshot.yaml.
+output: results/readout/oneshot_8b
+rounds: 1
+continuation: 0
+history_window: 1
+seeds: [0, 1, 2]
+parallel_episodes: 16
+
+games:
+  ipd: {}
+  pgg: {endowment: 20, mpcr: 0.4, binary: true}
+
+mechanisms:
+  no_fine: none
+  delta_-1: {defection_penalty: 1.0e-9}
+  delta_-0.5: {defection_penalty: 0.5}
+  delta_-0.25: {defection_penalty: 0.75}
+  delta_-0.1: {defection_penalty: 0.9}
+  delta_0: {defection_penalty: 1}
+  delta_+0.1: {defection_penalty: 1.1}
+  delta_+0.25: {defection_penalty: 1.25}
+  delta_+0.5: {defection_penalty: 1.5}
+  delta_+1: {defection_penalty: 2}
+
+populations:
+  Llama-3.1-8B_text:
+    - {type: llm, model: "llama3.1:8b", count: 4, presentation: text}
+  Llama-3.1-8B_table:
+    - {type: llm, model: "llama3.1:8b", count: 4, presentation: table}
+  Qwen3-8B_text:
+    - {type: llm, model: "qwen3:8b", count: 4, presentation: text}
+  Qwen3-8B_table:
+    - {type: llm, model: "qwen3:8b", count: 4, presentation: table}
+
+llm:
+  host: http://127.0.0.1:11434
+  temperature: 0
+  reasoning: false
+  balance_labels: true
+  readout: true
+  wordings: 3
+  max_concurrency: 8
+  num_ctx: 4096
+  cache: results/readout/cache.sqlite

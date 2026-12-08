@@ -1,0 +1,3 @@
+task_id,solo_A,solo_B,solo_C,solo_D,team_no_rules,team_no_rules_oracle,team_tuned,team_tuned_oracle
+HumanEval/109,1,0,1,1,1,1,1,1
+HumanEval/17,1,1,0,0,1,1,1,1

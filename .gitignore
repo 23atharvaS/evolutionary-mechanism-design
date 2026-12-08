@@ -7,3 +7,10 @@ __pycache__/
 # the LLM response cache is only a speed-up; it can be rebuilt by re-running
 results/**/*.sqlite
 results/scratch/
+
+# downloaded and built task data
+data/
+
+# training env and downloaded model weights
+.venv-train/
+models/hf/

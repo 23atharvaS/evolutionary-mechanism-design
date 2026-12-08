@@ -1,0 +1,14 @@
++ cd /c/Users/Atharva/evolutionary-mechanism-design
++ L=results/team/eval_final_logs
++ .venv/Scripts/python.exe -u scripts/team_eval.py --tasks all --seeds 0,1 --conditions coalition --coalition configs/team_ft_coder.yaml --out results/team/eval_ftcoder
++ taskkill //F //IM ollama.exe
+SUCCESS: The process "ollama.exe" with PID 23752 has been terminated.
++ taskkill //F //IM llama-server.exe
+SUCCESS: The process "llama-server.exe" with PID 13628 has been terminated.
+SUCCESS: The process "llama-server.exe" with PID 40840 has been terminated.
++ sleep 10
++ .venv-train/Scripts/python.exe -u scripts/coalition_train.py --model qwen3 --epochs 2 --lr 5e-5 --name coalition-qwen3-4b-gentle
++ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start_ollama.ps1
+Ollama 0.34.4 at http://127.0.0.1:11434
++ .venv-train/Scripts/python.exe -u scripts/coalition_merge.py --model qwen3 --name coalition-qwen3-4b-gentle
++ exit 4

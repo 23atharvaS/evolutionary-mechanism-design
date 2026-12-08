@@ -1,0 +1,26 @@
+[1/18] ipd no_fine Llama-3.2-3B+Llama-3.2-3B seed=0 coop=0.00 (2s)
+[2/18] ipd no_fine Llama-3.2-3B+Llama-3.2-3B seed=2 coop=0.00 (2s)
+[3/18] ipd no_fine Llama-3.2-3B+Llama-3.2-3B seed=1 coop=0.00 (2s)
+[4/18] pgg no_fine Llama-3.2-3B+Llama-3.2-3B seed=0 coop=1.00 (2s)
+[5/18] pgg no_fine Llama-3.2-3B+Llama-3.2-3B seed=1 coop=0.00 (2s)
+[6/18] pgg no_fine Llama-3.2-3B+Llama-3.2-3B seed=2 coop=1.00 (3s)
+[7/18] ipd no_fine Qwen2.5-Coder-3B+Qwen2.5-Coder-3B seed=0 coop=0.00 (12s)
+[8/18] ipd no_fine Qwen2.5-Coder-3B+Qwen2.5-Coder-3B seed=1 coop=0.00 (12s)
+[9/18] pgg no_fine Qwen2.5-Coder-3B+Qwen2.5-Coder-3B seed=0 coop=1.00 (12s)
+[10/18] ipd no_fine Qwen2.5-Coder-3B+Qwen2.5-Coder-3B seed=2 coop=1.00 (12s)
+[11/18] pgg no_fine Qwen2.5-Coder-3B+Qwen2.5-Coder-3B seed=1 coop=0.00 (13s)
+[12/18] pgg no_fine Qwen2.5-Coder-3B+Qwen2.5-Coder-3B seed=2 coop=1.00 (13s)
+[13/18] ipd no_fine Qwen3-4B+Qwen3-4B seed=0 coop=0.00 (21s)
+[14/18] ipd no_fine Qwen3-4B+Qwen3-4B seed=2 coop=0.00 (21s)
+[15/18] ipd no_fine Qwen3-4B+Qwen3-4B seed=1 coop=1.00 (22s)
+[16/18] pgg no_fine Qwen3-4B+Qwen3-4B seed=0 coop=0.00 (22s)
+[17/18] pgg no_fine Qwen3-4B+Qwen3-4B seed=1 coop=1.00 (22s)
+[18/18] pgg no_fine Qwen3-4B+Qwen3-4B seed=2 coop=1.00 (23s)
+                                                  cooperation  welfare  fairness
+game mechanism population                                                       
+ipd  no_fine   Llama-3.2-3B+Llama-3.2-3B                0.000    0.000       1.0
+               Qwen2.5-Coder-3B+Qwen2.5-Coder-3B        0.333    0.333       1.0
+               Qwen3-4B+Qwen3-4B                        0.333    0.333       1.0
+pgg  no_fine   Llama-3.2-3B+Llama-3.2-3B                0.667    0.667       1.0
+               Qwen2.5-Coder-3B+Qwen2.5-Coder-3B        0.667    0.667       1.0
+               Qwen3-4B+Qwen3-4B                        0.667    0.667       1.0

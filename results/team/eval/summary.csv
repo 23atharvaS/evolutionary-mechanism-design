@@ -1,0 +1,9 @@
+condition,pass_share,oracle_share,wins,losses,sign_p
+solo A,0.8,,,,
+solo B,0.7333333333333333,,,,
+solo C,0.8,,,,
+solo D,0.8,,,,
+team-no-rules,0.8333333333333334,0.8333333333333334,,,
+team-tuned,0.9,0.9,,,
+team-tuned vs best solo (A),,,3,0,0.25
+team-tuned vs team-no-rules,,,2,0,0.5

@@ -1,0 +1,55 @@
+Experiment 10: 3240 decisions, retries 0, fallbacks 0, read-outs 3240 (1.000), a label outside the top 10 in 0.000 of read-outs
+excluded decisions by model: Llama-3.1-8B 0, Llama-3.2-3B 0, Qwen2.5-Coder-3B 0, Qwen3-4B 0, Qwen3-8B 0
+
+k = 1000 fits (logit: lambda * delta + b + presentation + wording terms), the k = 1 slope, and the absolute model's level at k = 1 (averaged over wordings, f = 0)
+                  lambda_k1000     b  b_presentation  b_w11  b_w12  lambda_k1  switch_k1000  absolute_level_k1
+model                                                                                                         
+Llama-3.1-8B             0.750 0.481          -0.766  0.760  0.258      0.653        -1.093              0.694
+Llama-3.2-3B             0.349 0.076           0.346 -0.365  0.277      0.260        -0.133              0.512
+Qwen2.5-Coder-3B         0.177 0.153          -0.179  0.180  0.241      0.123        -1.655              0.573
+Qwen3-4B                 4.357 4.761           1.971 -0.879 -0.879      4.741        -0.958              0.985
+Qwen3-8B                 4.781 1.294           0.022  2.360  2.983      4.749        -0.643              0.956
+
+H23: RMSE on the k = 1 and k = 10 cells
+                  cells  rmse_per_unit  rmse_absolute
+model                                                
+Llama-3.1-8B        108          0.117          0.145
+Llama-3.2-3B        108          0.083          0.093
+Qwen2.5-Coder-3B    108          0.020          0.027
+Qwen3-4B            108          0.205          0.305
+Qwen3-8B            108          0.171          0.270
+pooled              540          0.136          0.198
+
+Mean P(C) observed and predicted by k
+                     p             pred_u             pred_abs            
+k                 1     10    1000   1     10    1000     1     10    1000
+model                                                                     
+Llama-3.1-8B     0.708 0.685 0.679  0.679 0.679 0.679    0.685 0.685 0.679
+Llama-3.2-3B     0.550 0.542 0.511  0.511 0.511 0.511    0.511 0.511 0.511
+Qwen2.5-Coder-3B 0.573 0.575 0.572  0.572 0.572 0.572    0.572 0.572 0.572
+Qwen3-4B         0.863 0.877 0.905  0.905 0.905 0.905    0.976 0.976 0.905
+Qwen3-8B         0.874 0.846 0.816  0.816 0.816 0.816    0.915 0.915 0.816
+
+Tests (Holm within each hypothesis; H23 pooled is one test)
+                             estimate  ci_low  ci_high     p                                                                                             test  p_holm verdict
+hyp        unit                                                                                                                                                              
+H23        Llama-3.1-8B        -0.028  -0.043   -0.013 0.000           RMSE per unit - RMSE absolute < 0 on the k = 1, 10 cells (paired bootstrap over cells)   0.002    held
+H24        Llama-3.1-8B         1.148   0.650    2.420 0.008  slope per unit u at k = 1000 / at k = 1 within [1/3, 3] (bootstrap, k = 1 and 1000 cells apart)   0.024    held
+H23        Llama-3.2-3B        -0.010  -0.018   -0.002 0.009           RMSE per unit - RMSE absolute < 0 on the k = 1, 10 cells (paired bootstrap over cells)   0.009    held
+H24        Llama-3.2-3B         1.340   0.736    2.981 0.025  slope per unit u at k = 1000 / at k = 1 within [1/3, 3] (bootstrap, k = 1 and 1000 cells apart)   0.025    held
+H23        Qwen2.5-Coder-3B    -0.007  -0.011   -0.004 0.000           RMSE per unit - RMSE absolute < 0 on the k = 1, 10 cells (paired bootstrap over cells)   0.002    held
+H24        Qwen2.5-Coder-3B     1.447   0.970    2.307 0.003  slope per unit u at k = 1000 / at k = 1 within [1/3, 3] (bootstrap, k = 1 and 1000 cells apart)   0.014    held
+H23        Qwen3-4B            -0.100  -0.158   -0.044 0.000           RMSE per unit - RMSE absolute < 0 on the k = 1, 10 cells (paired bootstrap over cells)   0.002    held
+H24        Qwen3-4B             0.919   0.387    1.877 0.010  slope per unit u at k = 1000 / at k = 1 within [1/3, 3] (bootstrap, k = 1 and 1000 cells apart)   0.024    held
+H23        Qwen3-8B            -0.099  -0.166   -0.029 0.004           RMSE per unit - RMSE absolute < 0 on the k = 1, 10 cells (paired bootstrap over cells)   0.008    held
+H24        Qwen3-8B             1.007   0.689    1.632 0.001  slope per unit u at k = 1000 / at k = 1 within [1/3, 3] (bootstrap, k = 1 and 1000 cells apart)   0.005    held
+H23 pooled all five            -0.062  -0.087   -0.038 0.000                                                                      as H23, all cells, one test   0.000    held
+
+Exploratory: per-unit slope ratio k = 1000 / k = 1, Experiments 9 and 10 pooled (wordings 7 to 12)
+                  cells_k1  cells_k1000  lambda_k1  lambda_k1000  ratio  ci_low  ci_high
+model                                                                                   
+Llama-3.1-8B           108          108      0.910         1.019  1.120   0.798    1.568
+Llama-3.2-3B           108          108      0.423         0.521  1.231   0.776    1.964
+Qwen2.5-Coder-3B       108          108      0.167         0.221  1.325   0.941    1.916
+Qwen3-4B               108          108      5.661         5.323  0.940   0.520    1.755
+Qwen3-8B               108          108      5.083         5.487  1.080   0.812    1.552

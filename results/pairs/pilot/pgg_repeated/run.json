@@ -1,0 +1,44 @@
+{
+  "config": {
+    "output": "results/pairs/pgg_repeated",
+    "rounds": 15,
+    "continuation": 0.8,
+    "history_window": 3,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "parallel_episodes": 16,
+    "games": {
+      "pgg": {
+        "endowment": 20,
+        "mpcr": 0.75
+      }
+    },
+    "mechanisms": {
+      "no_fine": "none"
+    },
+    "populations": {
+      "Llama-3.2-3B+Llama-3.2-3B": [
+        {
+          "type": "llm",
+          "model": "llama3.2:3b",
+          "count": 2
+        }
+      ]
+    },
+    "llm": {
+      "host": "http://127.0.0.1:11434",
+      "temperature": 1.0,
+      "reasoning": false,
+      "balance_labels": true,
+      "max_concurrency": 8,
+      "num_ctx": 4096,
+      "cache": "results/pairs/cache.sqlite"
+    }
+  },
+  "episodes": 3,
+  "seconds": 7.3,
+  "llm_requests": 90
+}

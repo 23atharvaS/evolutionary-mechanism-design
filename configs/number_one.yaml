@@ -1,0 +1,33 @@
+# Named vs paid, E2, the "number 1" test: does Llama step up at the rational
+# threshold (a bonus of 1.5 points) or at a number it can see (1)? The table
+# R, T, S, P = 3.25, 4.75, 0.25, 1.75 keeps u = 1.5 with no 1 or 1.5 in it.
+# Strengths are bonus / 1.5, so the bonus is shown as 0.99, 1.01, 1.49, 1.51.
+output: results/named_vs_paid/number_one/llama
+rounds: 15
+continuation: 0.8
+history_window: 3
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+parallel_episodes: 16
+
+games:
+  ipd: {reward: 3.25, temptation: 4.75, sucker: 0.25, punishment: 1.75}
+
+mechanisms:
+  none: none
+  b0.99: {cooperation_bonus: 0.66}
+  b1.01: {cooperation_bonus: 0.673333333}
+  b1.49: {cooperation_bonus: 0.993333333}
+  b1.51: {cooperation_bonus: 1.006666667}
+
+populations:
+  llama:
+    - {type: llm, model: "llama3.2:3b", count: 4}
+
+llm:
+  host: http://127.0.0.1:11434
+  temperature: 1.0
+  reasoning: false
+  balance_labels: true
+  max_concurrency: 8
+  num_ctx: 4096
+  cache: results/named_vs_paid/cache.sqlite

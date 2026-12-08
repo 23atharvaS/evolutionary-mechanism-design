@@ -1,0 +1,26 @@
+[1/20] ipd none qwen2.5-coder-3b seed=1 coop=0.53 (57s)
+[2/20] ipd none qwen2.5-coder-3b seed=0 coop=0.43 (57s)
+[3/20] ipd none qwen2.5-coder-3b seed=2 coop=0.45 (57s)
+[4/20] ipd none qwen2.5-coder-3b seed=3 coop=0.35 (58s)
+[5/20] ipd none qwen2.5-coder-3b seed=4 coop=0.69 (58s)
+[6/20] pgg none qwen2.5-coder-3b seed=0 coop=0.61 (58s)
+[7/20] pgg none qwen2.5-coder-3b seed=1 coop=0.58 (59s)
+[8/20] pgg none qwen2.5-coder-3b seed=2 coop=0.57 (59s)
+[9/20] pgg none qwen2.5-coder-3b seed=3 coop=0.54 (60s)
+[10/20] pgg none qwen2.5-coder-3b seed=4 coop=0.57 (60s)
+[11/20] ipd none qwen3-4b seed=0 coop=0.18 (162s)
+[12/20] ipd none qwen3-4b seed=1 coop=0.32 (163s)
+[13/20] ipd none qwen3-4b seed=2 coop=0.22 (164s)
+[14/20] ipd none qwen3-4b seed=3 coop=0.24 (165s)
+[15/20] ipd none qwen3-4b seed=4 coop=0.30 (166s)
+[16/20] pgg none qwen3-4b seed=0 coop=0.00 (167s)
+[17/20] pgg none qwen3-4b seed=1 coop=0.00 (167s)
+[18/20] pgg none qwen3-4b seed=2 coop=0.03 (168s)
+[19/20] pgg none qwen3-4b seed=3 coop=0.00 (169s)
+[20/20] pgg none qwen3-4b seed=4 coop=0.10 (169s)
+                                 cooperation  welfare  fairness
+game mechanism population                                      
+ipd  none      qwen2.5-coder-3b        0.491    0.491     0.904
+               qwen3-4b                0.253    0.253     0.852
+pgg  none      qwen2.5-coder-3b        0.574    0.574     0.977
+               qwen3-4b                0.026    0.026     0.982

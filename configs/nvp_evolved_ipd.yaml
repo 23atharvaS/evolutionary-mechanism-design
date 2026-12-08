@@ -1,0 +1,31 @@
+# Named vs paid, E1b, IPD: one evolved rule (results/evolve_ipd/check.csv
+# line 26: fine 0.30143466146837905 + contract 1.294885670324605, no
+# reputation, no visibility) as rules and as compiled. New seeds 15-24, since
+# the rule was picked on seeds 10-14. The cache is a copy of the search cache.
+output: results/named_vs_paid/nvp_evolved_ipd/llama
+rounds: 15
+continuation: 0.8
+history_window: 3
+seeds: [15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+parallel_episodes: 16
+
+games:
+  ipd: {}
+
+mechanisms:
+  evolved: {defection_penalty: 0.30143466146837905, contract_strength: 1.294885670324605}
+
+populations:
+  llama:
+    - {type: llm, model: "llama3.2:3b", count: 4}
+  llama-compiled:
+    - {type: llm, model: "llama3.2:3b", count: 4, presentation: compiled}
+
+llm:
+  host: http://127.0.0.1:11434
+  temperature: 1.0
+  reasoning: false
+  balance_labels: true
+  max_concurrency: 8
+  num_ctx: 4096
+  cache: results/named_vs_paid/evolved_ipd_cache.sqlite

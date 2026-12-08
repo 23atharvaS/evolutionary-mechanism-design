@@ -1,0 +1,142 @@
+ollama 0.34.4 and model IDs ok
+Traceback (most recent call last):
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpcore\_async\connection.py", line 101, in handle_async_request
+    raise exc
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpcore\_async\connection.py", line 78, in handle_async_request
+    stream = await self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpcore\_async\connection.py", line 124, in _connect
+    stream = await self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpcore\_backends\auto.py", line 31, in connect_tcp
+    return await self._backend.connect_tcp(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpcore\_backends\anyio.py", line 113, in connect_tcp
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\anaconda3\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: All connection attempts failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Atharva\evolutionary-mechanism-design\src\evomech\__main__.py", line 27, in <module>
+    main()
+  File "C:\Users\Atharva\evolutionary-mechanism-design\src\evomech\__main__.py", line 21, in main
+    df = asyncio.run(run_grid(cfg, out))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\anaconda3\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\anaconda3\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\anaconda3\Lib\asyncio\base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\src\evomech\experiment.py", line 115, in run_grid
+    await asyncio.gather(*(one(job) for job in batch))
+  File "C:\Users\Atharva\evolutionary-mechanism-design\src\evomech\experiment.py", line 92, in one
+    ep = await run_episode(
+         ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\src\evomech\simulation.py", line 60, in run_episode
+    choices = await asyncio.gather(*(agents[i].act(observations[i]) for i in ids))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\src\evomech\llm.py", line 138, in act
+    reply = await self.client.chat(self.model, messages, schema, self.temperature, call_seed, max_tokens)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\src\evomech\llm.py", line 78, in chat
+    data = await self._post(payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\src\evomech\llm.py", line 96, in _post
+    r = await self.http.post("/api/chat", json=payload)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpx\_client.py", line 1859, in post
+    return await self.request(
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpx\_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpx\_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Atharva\anaconda3\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\Atharva\evolutionary-mechanism-design\.venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: All connection attempts failed
+[1/70] ipd none llama seed=5 coop=0.45 (58s)
+[2/70] ipd none llama seed=6 coop=0.50 (58s)
+[3/70] ipd none llama seed=7 coop=0.41 (59s)
+[4/70] ipd none llama seed=8 coop=0.53 (59s)
+[5/70] ipd none llama seed=10 coop=0.60 (59s)
+[6/70] ipd none llama seed=9 coop=0.53 (59s)
+[7/70] ipd none llama seed=11 coop=0.41 (60s)
+[8/70] ipd none llama seed=12 coop=0.40 (60s)
+[9/70] ipd none llama seed=14 coop=0.48 (60s)
+[10/70] ipd none llama seed=13 coop=0.44 (60s)
+[11/70] ipd placebo_bonus llama seed=5 coop=0.37 (61s)
+[12/70] ipd placebo_bonus llama seed=6 coop=0.50 (61s)
+[13/70] ipd placebo_bonus llama seed=7 coop=0.34 (61s)
+[14/70] ipd placebo_bonus llama seed=8 coop=0.38 (61s)
+[15/70] ipd placebo_bonus llama seed=9 coop=0.51 (62s)
+[16/70] ipd placebo_bonus llama seed=10 coop=0.43 (62s)
+[17/70] ipd placebo_bonus llama seed=11 coop=0.35 (124s)
+[18/70] ipd placebo_bonus llama seed=12 coop=0.23 (124s)
+[19/70] ipd placebo_bonus llama seed=13 coop=0.31 (125s)
+[20/70] ipd placebo_bonus llama seed=14 coop=0.27 (125s)
+[21/70] ipd placebo_fine llama seed=5 coop=0.58 (126s)
+[22/70] ipd placebo_fine llama seed=6 coop=0.75 (126s)
+[23/70] ipd placebo_fine llama seed=8 coop=0.59 (126s)
+[24/70] ipd placebo_fine llama seed=7 coop=0.72 (126s)
+[25/70] ipd placebo_fine llama seed=9 coop=0.74 (127s)
+[26/70] ipd placebo_fine llama seed=10 coop=0.81 (127s)
+[27/70] ipd placebo_fine llama seed=12 coop=0.63 (127s)
+[28/70] ipd placebo_fine llama seed=11 coop=0.77 (127s)
+[29/70] ipd placebo_fine llama seed=14 coop=0.75 (128s)
+[30/70] ipd placebo_fine llama seed=13 coop=0.62 (128s)
+[31/70] ipd placebo_contract llama seed=6 coop=0.65 (129s)
+[32/70] ipd placebo_contract llama seed=5 coop=0.56 (129s)
+[33/70] ipd placebo_contract llama seed=8 coop=0.65 (194s)
+[34/70] ipd placebo_contract llama seed=7 coop=0.44 (194s)
+[35/70] ipd placebo_contract llama seed=10 coop=0.60 (194s)
+[36/70] ipd placebo_contract llama seed=9 coop=0.64 (194s)
+[37/70] ipd placebo_contract llama seed=12 coop=0.49 (195s)
+[38/70] ipd placebo_contract llama seed=11 coop=0.68 (195s)
+[39/70] ipd placebo_contract llama seed=13 coop=0.45 (196s)
+[40/70] ipd placebo_contract llama seed=14 coop=0.55 (196s)
+[41/70] ipd bonus llama seed=5 coop=0.70 (196s)
+[42/70] ipd bonus llama seed=6 coop=0.80 (196s)
+[43/70] ipd bonus llama seed=8 coop=0.67 (197s)
+[44/70] ipd bonus llama seed=7 coop=0.66 (197s)
+[45/70] ipd bonus llama seed=9 coop=0.75 (197s)
+[46/70] ipd bonus llama seed=10 coop=0.67 (197s)
+[47/70] ipd bonus llama seed=11 coop=0.87 (198s)
+[48/70] ipd bonus llama seed=12 coop=0.77 (198s)

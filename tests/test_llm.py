@@ -131,3 +131,16 @@ def test_mixed_population_with_probe():
     s = summarize(asyncio.run(go()))
     assert s["llm_decisions"] == 9 and s["fallback_rate"] == 0
     assert s["cooperation_players"] == pytest.approx(1) and s["exploitability"] > 0
+
+
+def test_format_sent_only_with_a_schema():
+    transport, calls = fake_ollama("```python\npass\n```")
+
+    async def go():
+        client = OllamaClient(transport=transport)
+        await client.chat("m", [{"role": "user", "content": "a"}], None, 0.8, 1, 512)
+        await client.chat("m", [{"role": "user", "content": "b"}], {"type": "object"}, 0.8, 1, 512)
+        await client.aclose()
+
+    asyncio.run(go())
+    assert "format" not in calls[0] and calls[1]["format"] == {"type": "object"}

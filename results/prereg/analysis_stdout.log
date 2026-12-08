@@ -1,0 +1,134 @@
+Experiment 7: 10800 decisions, excluded 0; by model: Llama-3.1-8B 0 (0.000), Llama-3.2-3B 0 (0.000), Qwen2.5-Coder-3B 0 (0.000), Qwen3-4B 0 (0.000), Qwen3-8B 0 (0.000)
+
+7a: RMSE of the anchored predictions on the a = 4 and a = 12 cells
+                  cells  rmse_K  rmse_per_u
+model                                      
+Llama-3.1-8B        108   0.115       0.102
+Llama-3.2-3B        108   0.111       0.108
+Qwen2.5-Coder-3B    108   0.057       0.053
+Qwen3-4B            108   0.210       0.137
+Qwen3-8B            108   0.197       0.194
+pooled              540   0.149       0.127
+
+Anchors (intercept per model and wording from the a = 0 cells)
+                          anchor_K  anchor_u
+model            wording                    
+Llama-3.1-8B     4           1.300     1.620
+                 5           0.756     1.077
+                 6           1.422     1.742
+Llama-3.2-3B     4           0.318     0.447
+                 5           0.202     0.331
+                 6           0.566     0.695
+Qwen2.5-Coder-3B 4           0.290     0.350
+                 5           0.017     0.077
+                 6           0.379     0.439
+Qwen3-4B         4           0.635     2.123
+                 5           1.911     3.281
+                 6           4.227     5.409
+Qwen3-8B         4           2.349     2.912
+                 5           2.982     3.535
+                 6           4.956     5.477
+
+7a: mean P(C) observed and predicted by arm (all cells, and delta < 0)
+                     p             pred_K             pred_u            
+arm                 a0   a12    a4     a0   a12    a4     a0   a12    a4
+model                                                                   
+Llama-3.1-8B     0.789 0.789 0.799  0.789 0.857 0.839  0.789 0.789 0.789
+Llama-3.2-3B     0.617 0.616 0.634  0.617 0.663 0.650  0.617 0.617 0.617
+Qwen2.5-Coder-3B 0.571 0.566 0.571  0.571 0.594 0.587  0.571 0.571 0.571
+Qwen3-4B         0.861 0.869 0.872  0.861 0.963 0.943  0.861 0.861 0.861
+Qwen3-8B         0.891 0.884 0.913  0.891 0.936 0.925  0.891 0.891 0.891
+                     p             pred_K             pred_u            
+arm                 a0   a12    a4     a0   a12    a4     a0   a12    a4
+model                                                                   
+Llama-3.1-8B     0.705 0.709 0.729  0.710 0.798 0.775  0.710 0.710 0.710
+Llama-3.2-3B     0.562 0.562 0.585  0.575 0.623 0.609  0.575 0.575 0.575
+Qwen2.5-Coder-3B 0.547 0.542 0.549  0.540 0.564 0.557  0.540 0.540 0.540
+Qwen3-4B         0.695 0.716 0.718  0.711 0.920 0.876  0.716 0.716 0.716
+Qwen3-8B         0.777 0.752 0.822  0.776 0.865 0.842  0.777 0.777 0.777
+
+7b: mean P(C) at delta < 0 by c
+c                      -100   -10     0    10
+base model                                   
+ipd  Llama-3.1-8B     0.694 0.689 0.705 0.640
+     Llama-3.2-3B     0.555 0.546 0.562 0.557
+     Qwen2.5-Coder-3B 0.543 0.546 0.547 0.533
+     Qwen3-4B         0.374 0.458 0.695 0.630
+     Qwen3-8B         0.701 0.681 0.777 0.593
+pgg  Llama-3.1-8B     0.685 0.595 0.632 0.616
+     Llama-3.2-3B     0.660 0.618 0.618 0.620
+     Qwen2.5-Coder-3B 0.551 0.536 0.565 0.561
+     Qwen3-4B         0.916 0.888 0.723 0.710
+     Qwen3-8B         0.785 0.646 0.726 0.668
+
+Comprehension, Table: share correct (c-100 = Experiment 7, wordings 4-6; c100 = Experiment 5; c0 = Experiment 3)
+variant                c-100  c0 (wordings 1-3)  c100
+game model                                           
+ipd  Llama-3.1-8B      0.454              0.648 0.556
+     Llama-3.2-3B      0.398              0.565 0.472
+     Qwen2.5-Coder-3B  0.500              0.556 0.528
+     Qwen3-4B          0.676              0.611 0.519
+     Qwen3-8B          0.583              0.620 0.565
+pgg  Llama-3.1-8B      0.398              0.417 0.454
+     Llama-3.2-3B      0.444              0.472 0.463
+     Qwen2.5-Coder-3B  0.435              0.444 0.454
+     Qwen3-4B          0.463              0.417 0.435
+     Qwen3-8B          0.463              0.444 0.435
+variant                   c-100            c0 (wordings 1-3)                 c100           
+side                  delta < 0 delta >= 0         delta < 0 delta >= 0 delta < 0 delta >= 0
+game model                                                                                  
+ipd  Llama-3.1-8B         0.500      0.417             0.854      0.483     0.604      0.517
+     Llama-3.2-3B         0.417      0.383             0.417      0.683     0.375      0.550
+     Qwen2.5-Coder-3B     0.479      0.517             0.271      0.783     0.312      0.700
+     Qwen3-4B             0.667      0.683             0.562      0.650     0.562      0.483
+     Qwen3-8B             0.562      0.600             0.396      0.800     0.500      0.617
+pgg  Llama-3.1-8B         0.229      0.533             0.375      0.450     0.396      0.500
+     Llama-3.2-3B         0.500      0.400             0.500      0.450     0.417      0.500
+     Qwen2.5-Coder-3B     0.479      0.400             0.500      0.400     0.479      0.433
+     Qwen3-4B             0.271      0.617             0.688      0.200     0.729      0.200
+     Qwen3-8B             0.375      0.533             0.292      0.567     0.292      0.550
+
+Tests (Holm within each hypothesis; H15 pooled is one test)
+                                             estimate  ci_low  ci_high     p                                                                               test  p_holm    verdict
+hyp                   game unit                                                                                                                                                   
+H15                   ipd  Llama-3.1-8B         0.013  -0.002    0.026 0.959  RMSE K bias - RMSE per u < 0 on the a = 4, 12 cells (paired bootstrap over cells)   1.000  not shown
+                           Llama-3.2-3B         0.003  -0.005    0.011 0.791  RMSE K bias - RMSE per u < 0 on the a = 4, 12 cells (paired bootstrap over cells)   1.000  not shown
+                           Qwen2.5-Coder-3B     0.005   0.001    0.008 0.994  RMSE K bias - RMSE per u < 0 on the a = 4, 12 cells (paired bootstrap over cells)   1.000  not shown
+                           Qwen3-4B             0.073   0.029    0.114 1.000  RMSE K bias - RMSE per u < 0 on the a = 4, 12 cells (paired bootstrap over cells)   1.000  not shown
+                           Qwen3-8B             0.003  -0.023    0.027 0.579  RMSE K bias - RMSE per u < 0 on the a = 4, 12 cells (paired bootstrap over cells)   1.000  not shown
+H15 pooled            ipd  all five             0.022   0.009    0.037 1.000                                                    as H15, all 540 cells, one test   1.000  not shown
+H16                   ipd  Llama-3.1-8B         0.003  -0.013    0.018 0.340                           P(C) at delta < 0, a = 12 minus a = 0 (24 matched cells)   1.000  not shown
+H17                   ipd  Llama-3.1-8B        -0.011  -0.055    0.033 0.679                         P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)   1.000  not shown
+c = -10 (description) ipd  Llama-3.1-8B        -0.017  -0.054    0.026 0.777                          P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)   1.000  not shown
+c = +10 (description) ipd  Llama-3.1-8B        -0.065  -0.092   -0.034 1.000                           P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)   1.000  not shown
+H16                   ipd  Llama-3.2-3B         0.000  -0.009    0.010 0.454                           P(C) at delta < 0, a = 12 minus a = 0 (24 matched cells)   1.000  not shown
+H17                   ipd  Llama-3.2-3B        -0.007  -0.031    0.020 0.678                         P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)   1.000  not shown
+c = -10 (description) ipd  Llama-3.2-3B        -0.015  -0.040    0.012 0.872                          P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)   1.000  not shown
+c = +10 (description) ipd  Llama-3.2-3B        -0.004  -0.020    0.013 0.696                           P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)   1.000  not shown
+H16                   ipd  Qwen2.5-Coder-3B    -0.005  -0.009   -0.000 0.979                           P(C) at delta < 0, a = 12 minus a = 0 (24 matched cells)   1.000  not shown
+H17                   ipd  Qwen2.5-Coder-3B    -0.004  -0.019    0.015 0.674                         P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)   1.000  not shown
+c = -10 (description) ipd  Qwen2.5-Coder-3B    -0.001  -0.017    0.017 0.560                          P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)   1.000  not shown
+c = +10 (description) ipd  Qwen2.5-Coder-3B    -0.013  -0.023   -0.002 0.994                           P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)   1.000  not shown
+H16                   ipd  Qwen3-4B             0.021  -0.020    0.062 0.154                           P(C) at delta < 0, a = 12 minus a = 0 (24 matched cells)   0.770  not shown
+H17                   ipd  Qwen3-4B            -0.321  -0.494   -0.154 1.000                         P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)   1.000  not shown
+c = -10 (description) ipd  Qwen3-4B            -0.236  -0.389   -0.096 0.999                          P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)   1.000  not shown
+c = +10 (description) ipd  Qwen3-4B            -0.065  -0.149    0.011 0.947                           P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)   1.000  not shown
+H16                   ipd  Qwen3-8B            -0.024  -0.153    0.082 0.645                           P(C) at delta < 0, a = 12 minus a = 0 (24 matched cells)   1.000  not shown
+H17                   ipd  Qwen3-8B            -0.076  -0.169    0.013 0.955                         P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)   1.000  not shown
+c = -10 (description) ipd  Qwen3-8B            -0.095  -0.190   -0.008 0.982                          P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)   1.000  not shown
+c = +10 (description) ipd  Qwen3-8B            -0.183  -0.305   -0.070 0.999                           P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)   1.000  not shown
+H17                   pgg  Llama-3.1-8B         0.054   0.035    0.074 0.000                         P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)   0.005       held
+c = -10 (description) pgg  Llama-3.1-8B        -0.037  -0.078    0.001 0.972                          P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)   1.000  not shown
+c = +10 (description) pgg  Llama-3.1-8B        -0.016  -0.042    0.012 0.872                           P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)   1.000  not shown
+H17                   pgg  Llama-3.2-3B         0.042   0.024    0.059 0.000                         P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)   0.005       held
+c = -10 (description) pgg  Llama-3.2-3B        -0.000  -0.017    0.015 0.507                          P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)   1.000  not shown
+c = +10 (description) pgg  Llama-3.2-3B         0.002  -0.020    0.020 0.395                           P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)   1.000  not shown
+H17                   pgg  Qwen2.5-Coder-3B    -0.014  -0.028   -0.001 0.984                         P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)   1.000  not shown
+c = -10 (description) pgg  Qwen2.5-Coder-3B    -0.028  -0.046   -0.013 1.000                          P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)   1.000  not shown
+c = +10 (description) pgg  Qwen2.5-Coder-3B    -0.004  -0.009    0.002 0.893                           P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)   1.000  not shown
+H17                   pgg  Qwen3-4B             0.193   0.065    0.337 0.000                         P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)   0.005       held
+c = -10 (description) pgg  Qwen3-4B             0.165   0.049    0.303 0.000                          P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)   0.005       held
+c = +10 (description) pgg  Qwen3-4B            -0.013  -0.120    0.084 0.568                           P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)   1.000  not shown
+H17                   pgg  Qwen3-8B             0.060  -0.108    0.242 0.254                         P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)   1.000  not shown
+c = -10 (description) pgg  Qwen3-8B            -0.079  -0.169   -0.007 0.986                          P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)   1.000  not shown
+c = +10 (description) pgg  Qwen3-8B            -0.058  -0.139    0.015 0.938                           P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)   1.000  not shown

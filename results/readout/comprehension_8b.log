@@ -1,0 +1,7 @@
+llama3.1:8b: 432 new requests
+qwen3:8b: 432 new requests
+model        game
+llama3.1:8b  ipd     0.638
+             pgg     0.429
+qwen3:8b     ipd     0.583
+             pgg     0.442

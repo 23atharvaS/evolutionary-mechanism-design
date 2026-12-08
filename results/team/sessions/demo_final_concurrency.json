@@ -1,0 +1,87 @@
+{
+  "task": "Write a function merge_intervals(intervals) that merges overlapping [start, end] intervals and returns them sorted",
+  "wall": 15.897,
+  "phases": [
+    [
+      "interface",
+      0.0
+    ],
+    [
+      "propose",
+      0.518
+    ],
+    [
+      "execute 1",
+      9.228
+    ],
+    [
+      "cooperate 2",
+      9.345
+    ],
+    [
+      "execute 2",
+      15.642
+    ],
+    [
+      "settle",
+      15.786
+    ]
+  ],
+  "spans": {
+    "A r0": {
+      "first": 0.326,
+      "last": 0.508,
+      "tokens": 20
+    },
+    "A r1": {
+      "first": 0.566,
+      "last": 8.205,
+      "tokens": 338
+    },
+    "B r1": {
+      "first": 0.566,
+      "last": 7.143,
+      "tokens": 291
+    },
+    "D r1": {
+      "first": 0.752,
+      "last": 8.868,
+      "tokens": 312
+    },
+    "C r1": {
+      "first": 0.753,
+      "last": 9.206,
+      "tokens": 339
+    },
+    "A r2": {
+      "first": 9.476,
+      "last": 14.885,
+      "tokens": 233
+    },
+    "B r2": {
+      "first": 9.477,
+      "last": 15.047,
+      "tokens": 240
+    },
+    "D r2": {
+      "first": 9.726,
+      "last": 15.343,
+      "tokens": 203
+    },
+    "C r2": {
+      "first": 9.727,
+      "last": 15.622,
+      "tokens": 225
+    }
+  },
+  "team_answer_agent": "A",
+  "phi": [
+    0.367,
+    0.367,
+    0.114,
+    0.114
+  ],
+  "core_note": "Not in the core: A alone would deliver 0.96 but gets a Shapley share of 0.37, because B also solved it on their own (substitutes). Shapley splits the credit for the shared answer instead.",
+  "overlap r1": 6.39,
+  "overlap r2": 5.158
+}

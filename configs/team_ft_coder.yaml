@@ -1,0 +1,16 @@
+agents:
+- {name: A, model: coalition-coder-3b, seed: 1}
+- {name: B, model: coalition-coder-3b, seed: 2}
+- {name: C, model: 'qwen3:4b-instruct', seed: 3}
+- {name: D, model: 'qwen3:4b-instruct', seed: 4}
+mechanism: {bonus: 1.7110343027120194, fine: 1.8969874184526243, contract: 1.629421446678067,
+  reputation_strength: 1.7859724815141838, reputation_decay: 0.3912837037184673, visibility: 1,
+  audit: 0.8322461940708881, temperature: 0.7144052216227532}
+priors: {'qwen2.5-coder:3b': 0.532, 'qwen3:4b-instruct': 0.128, coalition-coder-3b: 0.532}
+rounds: 2
+max_tests: 6
+max_tokens: 700
+num_ctx: 4096
+host: http://127.0.0.1:11434
+reputation_file: results/team/reputation.json
+system_in_model: false

@@ -1,0 +1,570 @@
+{
+  "time": "2026-11-30T19:20:32",
+  "seed": 0,
+  "wall": 28.491534899978433,
+  "profile": {
+    "agents": [
+      {
+        "name": "A",
+        "model": "qwen2.5-coder:3b",
+        "seed": 1
+      },
+      {
+        "name": "B",
+        "model": "qwen2.5-coder:3b",
+        "seed": 2
+      },
+      {
+        "name": "C",
+        "model": "qwen3:4b",
+        "seed": 3
+      },
+      {
+        "name": "D",
+        "model": "qwen3:4b",
+        "seed": 4
+      }
+    ],
+    "bonus": 1.0,
+    "fine": 1.0,
+    "contract": 0.5,
+    "reputation_strength": 1.0,
+    "reputation_decay": 0.8,
+    "visibility": 1,
+    "audit": 0.3,
+    "temperature": 0.7,
+    "priors": {
+      "qwen2.5-coder:3b": 0.5,
+      "qwen3:4b": 0.5
+    },
+    "rounds": 2,
+    "max_tests": 6,
+    "max_tokens": 700,
+    "num_ctx": 4096,
+    "host": "http://127.0.0.1:11434",
+    "reputation_file": "results/team/reputation.json",
+    "system_in_model": false
+  },
+  "task": "def second_largest(nums: list[int]) -> int: return the second largest distinct value in nums, or -1 if there is none",
+  "signature": "def second_largest(nums: list[int]) -> int:",
+  "name": "second_largest",
+  "agents": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "models": [
+    "qwen2.5-coder:3b",
+    "qwen2.5-coder:3b",
+    "qwen3:4b",
+    "qwen3:4b"
+  ],
+  "rounds": [
+    {
+      "programs": [
+        "def second_largest(nums: list[int]) -> int:\n    if len(nums) < 2:\n        return -1\n    \n    # Remove duplicates and sort the list\n    unique_nums = sorted(set(nums))\n    \n    # Check if there are at least two distinct numbers\n    if len(unique_nums) < 2:\n        return -1\n    \n    return unique_nums[-2]\n",
+        "from typing import *\nfrom collections import *\n\ndef second_largest(nums: list[int]) -> int:\n    if len(nums) < 2:\n        return -1\n\n    distinct_nums = sorted(set(nums))\n    if len(distinct_nums) < 2:\n        return -1\n\n    return distinct_nums[-2]\n\n# Tests\n",
+        null,
+        null
+      ],
+      "tests": [
+        "assert second_largest([1, 2, 2, 3, 4]) == 3",
+        "assert second_largest([5, 5, 5, 5]) == -1",
+        "assert second_largest([10]) == -1",
+        "assert second_largest([2, 3, 1, 4, 5]) == 4",
+        "assert second_largest([100, 99, 101, 100, 102]) == 101",
+        "assert second_largest([1, 1, 1, 1, 1, 1]) == -1",
+        "assert second_largest([1, 2, 3, 4, 5]) == 4",
+        "assert second_largest([5, 1, 4, 3, 2]) == 4",
+        "assert second_largest([10, 20, 20, 30, 40]) == 30",
+        "assert second_largest([1, 1, 1, 1, 1]) == -1",
+        "assert second_largest([]) == -1",
+        "assert second_largest([7]) == -1"
+      ],
+      "owners": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "E": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "s": [
+        0.9999999999999999,
+        0.9999999999999999,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "programs": [
+        "def second_largest(nums: list[int]) -> int:\n    if len(nums) < 2:\n        return -1\n    \n    # Remove duplicates and sort the list\n    unique_nums = sorted(set(nums))\n    \n    # Check if there are at least two distinct numbers\n    if len(unique_nums) < 2:\n        return -1\n    \n    return unique_nums[-2]\n",
+        "from typing import *\nfrom collections import *\n\ndef second_largest(nums: list[int]) -> int:\n    if len(nums) < 2:\n        return -1\n\n    # Use a heap to efficiently find the second largest distinct number\n    heap = set()\n    for num in nums:\n        if len(heap) < 2:\n            heap.add(num)\n        elif num > min(heap):\n            heap.remove(min(heap))\n            heap.add(num)\n        else:\n            continue\n\n    # If the heap has exactly 2 elements, return the second largest\n    return min(heap) if len(heap) == 2 else -1\n\n# Tests\n",
+        null,
+        null
+      ],
+      "tests": [
+        "assert second_largest([1, 2, 2, 3, 4]) == 3",
+        "assert second_largest([5, 5, 5, 5]) == -1",
+        "assert second_largest([10]) == -1",
+        "assert second_largest([2, 3, 1, 4, 5]) == 4",
+        "assert second_largest([100, 99, 101, 100, 102]) == 101",
+        "assert second_largest([1, 1, 1, 1, 1, 1]) == -1",
+        "assert second_largest([1, 2, 3, 4, 5]) == 4",
+        "assert second_largest([5, 1, 4, 3, 2]) == 4",
+        "assert second_largest([10, 20, 20, 30, 40]) == 30",
+        "assert second_largest([1, 1, 1, 1, 1]) == -1",
+        "assert second_largest([]) == -1",
+        "assert second_largest([7]) == -1",
+        "assert second_largest([5, 5, 5, 5, 5]) == -1",
+        "assert second_largest([10, 20, 20, 10, 5]) == 15",
+        "assert second_largest([3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5]) == 5",
+        "assert second_largest([10, 10, 10, 10]) == -1",
+        "assert second_largest([1]) == -1"
+      ],
+      "owners": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "A",
+        "A",
+        "B",
+        "B",
+        "B"
+      ],
+      "E": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "s": [
+        0.9823529411764707,
+        0.9823529411764707,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "tests": [
+    "assert second_largest([1, 2, 2, 3, 4]) == 3",
+    "assert second_largest([5, 5, 5, 5]) == -1",
+    "assert second_largest([10]) == -1",
+    "assert second_largest([2, 3, 1, 4, 5]) == 4",
+    "assert second_largest([100, 99, 101, 100, 102]) == 101",
+    "assert second_largest([1, 1, 1, 1, 1, 1]) == -1",
+    "assert second_largest([1, 2, 3, 4, 5]) == 4",
+    "assert second_largest([5, 1, 4, 3, 2]) == 4",
+    "assert second_largest([10, 20, 20, 30, 40]) == 30",
+    "assert second_largest([1, 1, 1, 1, 1]) == -1",
+    "assert second_largest([]) == -1",
+    "assert second_largest([7]) == -1",
+    "assert second_largest([5, 5, 5, 5, 5]) == -1",
+    "assert second_largest([10, 20, 20, 10, 5]) == 15",
+    "assert second_largest([3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5]) == 5",
+    "assert second_largest([10, 10, 10, 10]) == -1",
+    "assert second_largest([1]) == -1"
+  ],
+  "owners": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "B",
+    "B",
+    "B",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B"
+  ],
+  "E": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "w": [
+    0.06549019607843137,
+    0.06549019607843137,
+    0.06549019607843137,
+    0.06549019607843137,
+    0.06549019607843137,
+    0.06549019607843137,
+    0.06549019607843137,
+    0.06549019607843137,
+    0.06549019607843137,
+    0.06549019607843137,
+    0.06549019607843137,
+    0.06549019607843137,
+    0.06549019607843137,
+    0.008823529411764706,
+    0.008823529411764706,
+    0.06549019607843137,
+    0.06549019607843137
+  ],
+  "s": [
+    0.9823529411764707,
+    0.9823529411764707,
+    0.0,
+    0.0
+  ],
+  "useful": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "invalid": [
+    1,
+    1,
+    0,
+    0
+  ],
+  "v": {
+    "none": 0.0,
+    "A": 0.9823529411764707,
+    "B": 0.9823529411764707,
+    "C": 0.0,
+    "D": 0.0,
+    "A+B": 0.9823529411764707,
+    "A+C": 0.9823529411764707,
+    "A+D": 0.9823529411764707,
+    "B+C": 0.9823529411764707,
+    "B+D": 0.9823529411764707,
+    "C+D": 0.0,
+    "A+B+C": 0.9823529411764707,
+    "A+B+D": 0.9823529411764707,
+    "A+C+D": 0.9823529411764707,
+    "B+C+D": 0.9823529411764707,
+    "A+B+C+D": 0.9823529411764707
+  },
+  "phi": [
+    0.49117647058823527,
+    0.49117647058823527,
+    0.0,
+    0.0
+  ],
+  "core": {
+    "stable": false,
+    "max_excess": 0.4911764705882354,
+    "coalition": "A"
+  },
+  "adoptions": [],
+  "audits": [
+    {
+      "checked": false,
+      "caught": false
+    },
+    {
+      "checked": false,
+      "caught": false
+    },
+    {
+      "checked": false,
+      "caught": false
+    },
+    {
+      "checked": true,
+      "caught": false
+    }
+  ],
+  "payoffs": [
+    {
+      "shapley": 4.911764705882352,
+      "bonus": 0.0,
+      "fine": 1.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 3.9117647058823524
+    },
+    {
+      "shapley": 4.911764705882352,
+      "bonus": 0.0,
+      "fine": 1.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 3.9117647058823524
+    },
+    {
+      "shapley": 0.0,
+      "bonus": 0.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 0.0
+    },
+    {
+      "shapley": 0.0,
+      "bonus": 0.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 0.0
+    }
+  ],
+  "cost": -2.0,
+  "team_answer": {
+    "agent": "A",
+    "code": "def second_largest(nums: list[int]) -> int:\n    if len(nums) < 2:\n        return -1\n    \n    # Remove duplicates and sort the list\n    unique_nums = sorted(set(nums))\n    \n    # Check if there are at least two distinct numbers\n    if len(unique_nums) < 2:\n        return -1\n    \n    return unique_nums[-2]\n",
+    "s": 0.9823529411764707
+  },
+  "reputation_before": {
+    "A": 0.5,
+    "B": 0.5,
+    "C": 0.5,
+    "D": 0.5
+  },
+  "reputation_after": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 0.6065306597126334,
+    "D": 0.6065306597126334
+  },
+  "replies": [
+    [
+      "```python\ndef second_largest(nums: list[int]) -> int:\n    if len(nums) < 2:\n        return -1\n    \n    # Remove duplicates and sort the list\n    unique_nums = sorted(set(nums))\n    \n    # Check if there are at least two distinct numbers\n    if len(unique_nums) < 2:\n        return -1\n    \n    return unique_nums[-2]\n```\n\n```python\nassert second_largest([1, 2, 2, 3, 4]) == 3\nassert second_largest([5, 5, 5, 5]) == -1\nassert second_largest([10]) == -1\nassert second_largest([2, 3, 1, 4, 5]) == 4\nassert second_largest([100, 99, 101, 100, 102]) == 101\nassert second_largest([1, 1, 1, 1, 1, 1]) == -1\n```",
+      "```python\nfrom typing import *\nfrom collections import *\n\ndef second_largest(nums: list[int]) -> int:\n    if len(nums) < 2:\n        return -1\n\n    distinct_nums = sorted(set(nums))\n    if len(distinct_nums) < 2:\n        return -1\n\n    return distinct_nums[-2]\n\n# Tests\nassert second_largest([1, 2, 3, 4, 5]) == 4\nassert second_largest([5, 1, 4, 3, 2]) == 4\nassert second_largest([10, 20, 20, 30, 40]) == 30\nassert second_largest([1, 1, 1, 1, 1]) == -1\nassert second_largest([]) == -1\nassert second_largest([7]) == -1\n```",
+      "Okay, let's tackle this problem. So, I need to write a Python function called second_largest that takes a list of integers and returns the second largest distinct value. If there's none, it returns -1.\n\nHmm, first, I should think about the logic. Let's see. For example, if the list is [1, 2, 3], the second largest distinct value is 2. If the list has duplicates, like [3, 3, 2], then the distinct values are 3 and 2, so second largest is 2. If the list has only one distinct number, like [5,5,5], then there's no second largest, so return -1. If the list is empty, then also return -1.\n\nWait, the problem says \"distinct value\". So we need to consider unique values first.\n\nSo steps:\n\n1. Convert the list to a set to get distinct values.\n2. Sort the set in descending order.\n3. If there are less than 2 distinct numbers, return -1.\n4. Else, return the second element (index 1) in the sorted list.\n\nWait, but how to handle edge cases.\n\nLet me think of some test cases.\n\nTest case 1: [1, 2, 3] \u2192 2\nTest case 2: [3, 3, 2] \u2192 2\nTest case 3: [5, 5, 5] \u2192 -1\nTest case 4: [1] \u2192 -1\nTest case 5: [] \u2192 -1\nTest case 6: [1, 1, 2] \u2192 1 (since distinct values are [1,2], second largest is 1)\nWait, no. Wait, in [1, 1, 2], the distinct values are 1 and 2. So sorted descending is [2,1], so second largest is 1. Wait, no: second largest would be 1, but wait, the largest is 2, then second is 1. So yes.\n\nWait, the problem says \"second largest distinct value\". So in [1, 1, 2], the distinct values are 1 and 2. So sorted descending: [2,1], so second largest is 1.\n\nAnother case: [2, 2, 3, 3] \u2192 distinct values [2,3], so second largest is 2.\n\nWait, but 3 is larger than 2, so sorted descending would be [3,2], so second largest is 2.\n\nSo the logic is: get unique values, sort them in descending order. If the length is less than 2, return -1. Else, return the second element (index 1).\n\nSo code steps:\n\ndef second_largest(nums):\n    unique_nums = sorted(set(nums), reverse=True)\n    if len(unique_nums) < 2:\n        return -1\n    else:\n        return unique_nums[1]\n\nWait, let's test this.\n\nFor [1,2,3], unique_nums is [3,2,1], so unique_nums[1] is 2. Correct.\n\nFor [3,3,2], set is {2,3}, sorted descending [3,2], so unique_nums[1] is 2. Correct.\n\nFor [5,",
+      "Okay, let's see. I need to write a Python function called second_largest that returns the second largest distinct value in a list of integers. If there's none, it should return -1.\n\nFirst, I should think about how to approach this. The problem says distinct values, so duplicates don't count. For example, if the list is [3, 3, 2], the largest is 3, second largest would be 2. But if the list is [1, 1, 1], then there's no second largest, so return -1.\n\nSo the steps I need to take:\n\n1. Get distinct values from the list. Maybe using a set.\n2. Sort the distinct values in descending order.\n3. If there are less than 2 distinct values, return -1.\n4. Otherwise, return the second element (index 1) in the sorted list.\n\nWait, but sorting the distinct values in descending order: the largest is first, then second largest is next.\n\nLet me think of some test cases.\n\nTest case 1: [1, 2, 3, 4] \u2192 second largest is 3. So sorted distinct is [4,3,2,1], second is 3.\n\nTest case 2: [5, 5, 5] \u2192 distinct is [5], so return -1.\n\nTest case 3: [4, 3, 3, 2] \u2192 distinct is [4,3,2], second largest is 3.\n\nTest case 4: [1, 1] \u2192 distinct is [1], return -1.\n\nTest case 5: [10, 20, 30, 40, 50] \u2192 second largest is 40.\n\nWait, the function should return the second largest distinct value. So the code would be:\n\nConvert nums to a set to get distinct values.\n\nSort the set in descending order.\n\nIf len(set) < 2 \u2192 return -1.\n\nElse return the second element (index 1).\n\nWait, in Python, sorted(set(nums), reverse=True) gives the list from largest to smallest.\n\nSo for example, sorted(set([1, 2, 3, 4]), reverse=True) is [4,3,2,1].\n\nSo the second largest is the element at index 1.\n\nSo the code would be:\n\ndef second_largest(nums: list[int]) -> int:\n    distinct = sorted(set(nums), reverse=True)\n    if len(distinct) < 2:\n        return -1\n    else:\n        return distinct[1]\n\nWait, but let's check edge cases.\n\nWhat if the input list is empty? The problem says \"list of integers\", but the problem's description says \"if there is none\". Wait, the problem says \"return the second largest distinct value in nums, or -1 if there is none\". So for empty list, the distinct set is empty, len <2 \u2192 return -1. Which is correct.\n\nWait, but the problem's input is a list of integers, so the code should handle empty lists.\n\nBut the problem statement says \"the second largest distinct value in nums\", so if the list has less than 2 distinct elements, return -1.\n\nSo the code seems correct.\n\nBut wait, let me check another case. Suppose nums is [5, 5, "
+    ],
+    [
+      "```python\ndef second_largest(nums: list[int]) -> int:\n    if len(nums) < 2:\n        return -1\n    \n    # Remove duplicates and sort the list\n    unique_nums = sorted(set(nums))\n    \n    # Check if there are at least two distinct numbers\n    if len(unique_nums) < 2:\n        return -1\n    \n    return unique_nums[-2]\n```\n\n```python\nassert second_largest([1, 2, 3, 4, 5]) == 4\nassert second_largest([5, 5, 5, 5, 5]) == -1\nassert second_largest([10, 20, 20, 10, 5]) == 15\nassert second_largest([1]) == -1\n```",
+      "```python\nfrom typing import *\nfrom collections import *\n\ndef second_largest(nums: list[int]) -> int:\n    if len(nums) < 2:\n        return -1\n\n    # Use a heap to efficiently find the second largest distinct number\n    heap = set()\n    for num in nums:\n        if len(heap) < 2:\n            heap.add(num)\n        elif num > min(heap):\n            heap.remove(min(heap))\n            heap.add(num)\n        else:\n            continue\n\n    # If the heap has exactly 2 elements, return the second largest\n    return min(heap) if len(heap) == 2 else -1\n\n# Tests\nassert second_largest([3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5]) == 5\nassert second_largest([10, 10, 10, 10]) == -1\nassert second_largest([1]) == -1\n```",
+      "Okay, let's tackle this problem. The task is to write a function called second_largest that returns the second largest distinct value in a list of integers, or -1 if there's none.\n\nFirst, I need to understand the current shared code. The shared code uses set to get unique numbers, sorts them, and then takes the second last element (unique_nums[-2]). But wait, the problem says \"second largest distinct value\". So the approach seems right.\n\nWait, but the shared code might have some issues. Let me think. For example, if the list has duplicates, the set removes them, so sorted(set(nums)) gives the unique sorted list. Then the largest is unique_nums[-1], second largest is unique_nums[-2]. So if there are at least two distinct numbers, it returns the second largest.\n\nBut the shared code checks if len(nums) < 2 first, but wait, the problem says \"second largest distinct value\". So the list could have one element, but the code returns -1. Wait, the shared code first checks if len(nums) < ... wait, the code says:\n\nif len(nums) < 2:\n    return -1\n\nBut that's a problem. Because for example, if nums is [5], then len(nums) is 1, so returns -1. But the problem says \"second largest distinct value\", so you need at least two distinct numbers. Wait, but the code checks for len(unique_nums) < 2. So the shared code's approach is okay.\n\nWait, the shared code first checks if the length of the original list is less than 2. But that's not correct. Because even if the original list has two elements but they are duplicates, like [5,5], then the unique set has one element, so the code returns -1. But the original code's first check (len(nums) < 2) would return -1 for [5,5] (since len(nums) is 2, so it proceeds). Wait, the code's first check is if len(nums) < 2: return -1. So if the original list has less than two elements, it returns -1. But that's not correct. Wait, the problem says \"second largest distinct value\". So to have a second largest, you need at least two distinct numbers. So the original code's check for len(nums) < 2 is a mistake. Because even if the list has two elements (like [5,5]), the distinct count is one, so the answer should be -1. But the code's first check would allow it to proceed. Wait, the code's logic is:\n\nFirst check if the original list's length is less than 2 (so 0 or 1 elements) \u2192 return -1. Then, take unique_nums = sorted(set(nums)), check if len(unique_nums) < 2 \u2192 return -1. Otherwise, return unique_nums[-2].\n\nBut the problem is that the first check is not necessary. For example, if nums has 2 elements, but they are duplicates, then the unique list has length 1, so the code would return -1. But the first check (len(nums) < 2) would not trigger for len(nums)=2, so the code proceeds and returns -1. So the first check is redundant but not wrong. However, maybe the problem is that the code's",
+      "Okay, let's see. I need to improve the second_largest function. The current shared code is already pretty good, but maybe there's a way to make it better or handle edge cases more robustly.\n\nWait, the problem says the function should return the second largest distinct value in nums, or -1 if there's none. The shared code uses set to remove duplicates, sorts them, and then checks if there are at least two distinct numbers. If so, returns the second last element of the sorted unique list.\n\nHmm, but maybe the current code is correct. Let me think. For example, if the input is [1, 2, 2, 3], the unique list is [1,2,3], so second largest is 2. The code returns unique_nums[-2], which is 2. That works.\n\nWait, but what if the list has duplicates and the second largest is the same as the largest? Like [3,3,2], unique is [2,3], so second largest is 2. The code returns 2, which is correct.\n\nWait, the current code seems to handle the cases correctly. But maybe the problem is that the code returns -1 when there are less than two distinct numbers. Let me check the code again.\n\nThe shared code has:\n\nif len(nums) <  2: return -1\n\nWait, no. Wait, the original code says:\n\ndef second_largest(nums: list[int]) -> int:\n    if len(nums) < 2:\n        return -1\n    \n    # Remove duplicates and sort the list\n    unique_nums = sorted(set(nums))\n    \n    # Check if there are at least two distinct numbers\n    if len(unique_nums) < 2:\n        return -1\n    \n    return unique_nums[-2]\n\nWait, the first check is len(nums) < 2. But if the input list has length 1, then there's only one element, so second largest doesn't exist. But the problem says \"second largest distinct value\". So even if the list has duplicates, like [5,5], then unique_nums has length 1, so returns -1.\n\nWait, the first check is len(nums) < 2. Wait, if the input list has length 2, but both elements are same, like [5,5], then the unique list has length 1, so the code returns -1. That's correct.\n\nBut the first check is len(nums) < 2. Wait, for example, if nums is [5], then len(nums) is 1, so returns -1. If nums is [5,5], then len(nums) is 2, but unique_nums has length 1, so the code checks len(unique_nums) <2 and returns -1. So the code seems correct.\n\nHmm, maybe the shared code is already correct, but the problem says that the user has to write an improved version. Wait, the task says: \"Write an improved version of the function with exactly this signature\".\n\nWait, perhaps the current code is already correct, but the user wants to improve it. Maybe the problem is that the code returns -1 when there's less than two distinct elements, which is correct.\n\nWait, but the user says: \"Your code passes every test that the team trusts.\" So the current code is the best so far. The user needs to create a"
+    ]
+  ],
+  "timings": {
+    "interface": 0.0003890999942086637,
+    "round 1": 14.378220700018574,
+    "execute 1": 0.09847299999091774,
+    "round 2": 13.890535499958787,
+    "execute 2": 0.11592409998411313
+  },
+  "fallback": false
+}

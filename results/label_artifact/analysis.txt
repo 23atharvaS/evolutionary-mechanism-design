@@ -1,0 +1,109 @@
+0. Same prompts in the sampled and the read-out runs (round 1, PD; cache keys rebuilt, no model)
+   oneshot_pd: 1440 of 1440 requests in its cache; readout_oneshot: 1440 of 1440; cells with identical messages and schema: 180 of 180
+   pairs_pd_oneshot: 72 of 72 requests in its cache; readout_pairs_oneshot: 36 of 36; cells with identical messages and schema: 9 of 9
+   pairs_pd_repeated: 72 of 72 requests in its cache; readout_pairs_repeated: 144 of 144; cells with identical messages and schema: 9 of 9
+1. Prediction of the sampled PD rates (Experiments 1 and 2) from the Experiment 3 read-out
+   matched cells: 174 (copies dropped); per model: {'Llama-3.2-3B': 58, 'Qwen2.5-Coder-3B': 58, 'Qwen3-4B': 58}
+           model  cells  mean_abs_b  noise_mae   r_S  mae_S  slope_S  r_sigmoid_x  mae_sigmoid_x  slope_sigmoid_x  r_S_top_p  mae_S_top_p  slope_S_top_p  r_per_mapping  mae_per_mapping  slope_per_mapping
+    Llama-3.2-3B     58       1.061      0.054 0.603  0.062    0.878        0.648          0.057            0.680      0.661        0.057          0.857          0.939            0.070              0.867
+Qwen2.5-Coder-3B     58       0.298      0.061 0.660  0.052    0.789        0.674          0.050            0.773      0.660        0.052          0.789          0.798            0.071              1.106
+        Qwen3-4B     58      10.192      0.015 0.928  0.043    0.953        0.521          0.227            0.335      0.927        0.041          0.927          0.956            0.043              0.974
+             all    174       3.850      0.043 0.895  0.052    0.920        0.617          0.111            0.416      0.899        0.050          0.904          0.941            0.062              0.947
+
+   Two-player cells (mean over wordings): observed sampled rate, S, sigmoid(x), b
+                                        obs      S     sx       b
+model            frame                                           
+Llama-3.2-3B     two-player one-shot  0.525  0.490  0.477   0.752
+                 two-player round 1   0.475  0.469  0.441   1.691
+Qwen2.5-Coder-3B two-player one-shot  0.500  0.514  0.514  -0.075
+                 two-player round 1   0.450  0.497  0.497  -0.265
+Qwen3-4B         two-player one-shot  0.500  0.497  0.021  15.291
+                 two-player round 1   0.500  0.500  0.003 -16.164
+
+2a. Incentive effect P(C | delta +1) - P(C | delta -1) and lambda (PD, Text and Table pooled)
+           model  mean_b  mean_abs_b  effect_debiased  effect_S  lambda_debiased  lambda_S  effect_sampled  effect_sampled_lo  effect_sampled_hi  lambda_sampled_label_term  lambda_sampled_no_label_term  ratio_effect_sampled  ratio_effect_S  ratio_lambda_S  ratio_lambda_sampled_label_term  ratio_lambda_sampled_no_label_term
+    Llama-3.2-3B   0.564       1.047            0.144     0.111            0.305     0.229           0.129              0.042              0.216                      0.296                         0.286                 0.900           0.772           0.750                            0.972                               0.940
+    Llama-3.1-8B   1.024       1.085            0.386     0.326            0.866     0.688             NaN                NaN                NaN                        NaN                           NaN                   NaN           0.843           0.794                              NaN                                 NaN
+Qwen2.5-Coder-3B  -0.091       0.294            0.098     0.097            0.239     0.235           0.004             -0.084              0.092                      0.069                         0.069                 0.043           0.991           0.983                            0.288                               0.287
+        Qwen3-4B   2.524      10.102            0.825     0.455            7.027     1.700           0.321              0.245              0.397                      1.290                         1.266                 0.389           0.552           0.242                            0.184                               0.180
+        Qwen3-8B   5.612       5.663            0.740     0.457            2.819     1.192             NaN                NaN                NaN                        NaN                           NaN                   NaN           0.618           0.423                              NaN                                 NaN
+
+2b. Repeated PD, Experiment 3: sampled share of C against the read-out of the same request
+                decisions  read_out  sampled
+own                                         
+(-0.001, 0.05]       1408     0.003    0.000
+(0.05, 0.2]           706     0.111    0.065
+(0.2, 0.4]            411     0.320    0.326
+(0.4, 0.6]           1376     0.492    0.496
+(0.6, 0.8]            148     0.691    0.750
+(0.8, 0.95]           604     0.877    0.911
+(0.95, 1.0]           147     0.991    1.000
+
+2c. Reciprocity in the repeated PD: mean over agents of P(C | partner C) - P(C | partner D).
+    debiased, S and sampled (the played actions) on the same Experiment 3 histories; recip_sampled_exp2 = Experiment 2 H7 estimate (its own histories)
+                          pairing  recip_S  recip_debiased  recip_sampled  positive_S  positive_debiased  positive_sampled  agents_S  agents_debiased  agents_sampled  p_sign_S  p_sign_debiased  p_sign_sampled  mean_abs_b  recip_sampled_exp2  ratio_S  ratio_sampled  ratio_sampled_exp2
+        Llama-3.1-8B+Llama-3.1-8B    0.093           0.082          0.141          32                 33                24        40               40              39     0.000            0.000           0.100       0.344                 NaN    1.138          1.716                 NaN
+        Llama-3.2-3B+Llama-3.2-3B    0.027           0.111         -0.040          17                 26                 2        29               29              22     0.229            0.000           1.000       1.687              -0.050    0.245         -0.363              -0.455
+    Llama-3.2-3B+Qwen2.5-Coder-3B    0.009           0.030          0.055          17                 24                14        32               32              23     0.430            0.004           0.202       0.970               0.017    0.299          1.854               0.586
+            Llama-3.2-3B+Qwen3-4B   -0.071          -0.044         -0.040           4                  8                 5        24               24              14     1.000            0.968           0.910       2.260              -0.024    1.595          0.897               0.542
+Qwen2.5-Coder-3B+Qwen2.5-Coder-3B    0.009           0.004         -0.009          25                 24                17        40               40              35     0.077            0.134           0.632       0.152              -0.018    2.245         -2.406              -4.735
+        Qwen2.5-Coder-3B+Qwen3-4B   -0.024          -0.023          0.038          24                 18                21        39               39              38     0.100            0.739           0.314       1.731               0.003    1.028         -1.638              -0.126
+                Qwen3-4B+Qwen3-4B   -0.237          -0.121         -0.224          10                 12                 8        40               40              40     1.000            0.997           1.000       4.254               0.022    1.961          1.852              -0.184
+                Qwen3-8B+Qwen3-8B    0.328           0.025          0.000           1                  1                 0         1                1               0     0.500            0.500           1.000       1.121                 NaN   13.000          0.000                 NaN
+
+3. Hypotheses on both read-outs: 54 of 66 sampled tests retested (H5 has no read-out test); 17 verdict flips, 16 sign flips; in the PD: 8 verdict and 6 sign flips
+hyp game                              unit  estimate_sampled verdict_sampled  estimate_debiased verdict_debiased  retested  verdict_flip  sign_flip  same_game
+ H4  ipd                      Llama-3.2-3B            -0.051            held             -0.071        not shown      True          True      False       True
+ H2  ipd                  Qwen2.5-Coder-3B             0.069       not shown              0.239             held      True          True      False       True
+ H4  ipd                          Qwen3-4B             0.018            held              0.067        not shown      True          True      False       True
+ H2  pgg                      Llama-3.2-3B             0.001       not shown             -0.001        not shown      True         False       True      False
+ H4  pgg                      Llama-3.2-3B             0.016            held              0.089        not shown      True          True      False      False
+ H2  pgg                  Qwen2.5-Coder-3B            -0.001       not shown              0.001        not shown      True         False       True      False
+ H3  pgg                  Qwen2.5-Coder-3B             6.048       not shown            -34.469        not shown      True         False       True      False
+ H2  pgg                          Qwen3-4B             0.064            held              0.017        not shown      True          True      False      False
+ H3  pgg                          Qwen3-4B             1.854       not shown            -28.965        not shown      True         False       True      False
+ H7  ipd         Llama-3.2-3B+Llama-3.2-3B            -0.050       not shown              0.111             held      True          True       True       True
+ H6  ipd         Llama-3.2-3B+Llama-3.2-3B            -0.050       not shown              0.011             held      True          True       True       True
+ H7  ipd     Llama-3.2-3B+Qwen2.5-Coder-3B             0.017       not shown              0.030             held      True          True      False       True
+ H6  ipd             Llama-3.2-3B+Qwen3-4B            -0.025       not shown              0.007             held      True          True       True       True
+ H7  ipd Qwen2.5-Coder-3B+Qwen2.5-Coder-3B            -0.018       not shown              0.004        not shown      True         False       True       True
+ H7  ipd         Qwen2.5-Coder-3B+Qwen3-4B             0.003       not shown             -0.023        not shown      True         False       True       True
+ H7  ipd                 Qwen3-4B+Qwen3-4B             0.022       not shown             -0.121        not shown      True         False       True       True
+ H6  ipd                 Qwen3-4B+Qwen3-4B             0.000       not shown              0.003             held      True          True      False       True
+ H7  pgg         Llama-3.2-3B+Llama-3.2-3B             0.063       not shown              0.018             held      True          True      False      False
+ H6  pgg         Llama-3.2-3B+Llama-3.2-3B            -0.011       not shown              0.075             held      True          True       True      False
+ H7  pgg     Llama-3.2-3B+Qwen2.5-Coder-3B             0.066       not shown              0.011             held      True          True      False      False
+ H6  pgg     Llama-3.2-3B+Qwen2.5-Coder-3B            -0.009       not shown              0.045             held      True          True       True      False
+ H6  pgg Qwen2.5-Coder-3B+Qwen2.5-Coder-3B            -0.094       not shown              0.010             held      True          True       True      False
+ H7  pgg         Qwen2.5-Coder-3B+Qwen3-4B            -0.014       not shown              0.002        not shown      True         False       True      False
+ H6  pgg         Qwen2.5-Coder-3B+Qwen3-4B             0.050       not shown              0.005             held      True          True      False      False
+ H8  pgg                      Llama-3.2-3B            -0.003       not shown              0.006        not shown      True         False       True      False
+ H8  pgg                  Qwen2.5-Coder-3B            -0.019       not shown              0.002        not shown      True         False       True      False
+ H8  pgg                          Qwen3-4B            -0.009       not shown             -0.001             held      True          True      False      False
+
+4. Label bias b (logits; positive prefers A1) and |b|, bootstrap 95% CIs over prompts (one-shot) or self-play seeds (repeated)
+               game            model  points  mean_b  b_lo  b_hi  mean_abs_b  abs_lo  abs_hi
+        one-shot PD     Llama-3.1-8B      60    1.02  0.81  1.24        1.08    0.88    1.28
+        one-shot PD     Llama-3.2-3B      60    0.56  0.32  0.80        1.05    0.97    1.13
+        one-shot PD Qwen2.5-Coder-3B      60   -0.09 -0.18 -0.00        0.29    0.25    0.34
+        one-shot PD         Qwen3-4B      60    2.52 -0.39  5.23       10.10    8.82   11.43
+        one-shot PD         Qwen3-8B      60    5.61  4.66  6.54        5.66    4.76    6.58
+one-shot binary PGG     Llama-3.1-8B      60    0.12  0.03  0.21        0.29    0.23    0.34
+one-shot binary PGG     Llama-3.2-3B      60   -0.45 -0.55 -0.34        0.51    0.44    0.59
+one-shot binary PGG Qwen2.5-Coder-3B      60   -0.21 -0.27 -0.16        0.22    0.16    0.27
+one-shot binary PGG         Qwen3-4B      60    7.15  5.51  8.78        7.40    5.88    8.94
+one-shot binary PGG         Qwen3-8B      60   -4.35 -5.67 -3.06        5.86    5.03    6.75
+        repeated PD     Llama-3.1-8B      20   -0.27 -0.31 -0.24        0.34    0.33    0.37
+        repeated PD     Llama-3.2-3B      20    1.69  1.65  1.73        1.69    1.65    1.72
+        repeated PD Qwen2.5-Coder-3B      20    0.05  0.04  0.06        0.15    0.15    0.16
+        repeated PD         Qwen3-4B      20   -4.03 -4.45 -3.64        4.25    3.94    4.57
+        repeated PD         Qwen3-8B      20   -0.77 -0.82 -0.72        1.12    1.08    1.17
+
+   Within family, mean |b| of the 8B model minus the smaller model (bootstrap 95% CI)
+       game        small          big  abs_b_big_minus_small    lo    hi
+        ipd Llama-3.2-3B Llama-3.1-8B                   0.04 -0.10  0.18
+        ipd     Qwen3-4B     Qwen3-8B                  -4.44 -6.10 -2.71
+        pgg Llama-3.2-3B Llama-3.1-8B                  -0.23 -0.35 -0.10
+        pgg     Qwen3-4B     Qwen3-8B                  -1.55 -3.47  0.53
+repeated PD Llama-3.2-3B Llama-3.1-8B                  -1.34 -1.39 -1.30
+repeated PD     Qwen3-4B     Qwen3-8B                  -3.13 -3.46 -2.81

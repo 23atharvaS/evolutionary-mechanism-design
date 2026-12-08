@@ -1,0 +1,113 @@
+rules configs/team_tuned.yaml, coalition configs/team_mixed.yaml, 51 held-out tasks, seeds [0, 1], conditions coalition, quality inputs 100
+seed 0 coalition     1/51 HumanEval/109  team1  28 s  total 28 s
+seed 0 coalition     2/51 HumanEval/17   team1  38 s  total 66 s
+seed 0 coalition     3/51 HumanEval/6    team1  24 s  total 90 s
+seed 0 coalition     4/51 HumanEval/69   team1  25 s  total 115 s
+seed 0 coalition     5/51 HumanEval/88   team1  26 s  total 141 s
+seed 0 coalition     6/51 HumanEval/28   team1  20 s  total 161 s
+seed 0 coalition     7/51 HumanEval/77   team1  17 s  total 178 s
+seed 0 coalition     8/51 HumanEval/86   team0  10 s  total 188 s
+seed 0 coalition     9/51 HumanEval/143  team1  27 s  total 215 s
+seed 0 coalition     10/51 HumanEval/24   team1  18 s  total 233 s
+seed 0 coalition     11/51 HumanEval/65   team1  22 s  total 255 s
+seed 0 coalition     12/51 HumanEval/125  team1  22 s  total 277 s
+seed 0 coalition     13/51 HumanEval/162  team1  27 s  total 304 s
+seed 0 coalition     14/51 HumanEval/84   team1  18 s  total 323 s
+seed 0 coalition     15/51 HumanEval/116  team1  24 s  total 347 s
+seed 0 coalition     16/51 HumanEval/79   team1  21 s  total 368 s
+seed 0 coalition     17/51 HumanEval/110  team1  35 s  total 403 s
+seed 0 coalition     18/51 HumanEval/130  team0  25 s  total 428 s
+seed 0 coalition     19/51 HumanEval/64   team1  21 s  total 450 s
+seed 0 coalition     20/51 HumanEval/19   team1  29 s  total 479 s
+seed 0 coalition     21/51 HumanEval/30   team1  28 s  total 506 s
+seed 0 coalition     22/51 HumanEval/58   team1  26 s  total 532 s
+seed 0 coalition     23/51 HumanEval/137  team1  26 s  total 558 s
+seed 0 coalition     24/51 HumanEval/49   team1  23 s  total 580 s
+seed 0 coalition     25/51 HumanEval/87   team1  35 s  total 616 s
+seed 0 coalition     26/51 HumanEval/92   team1  22 s  total 638 s
+seed 0 coalition     27/51 HumanEval/107  team1  26 s  total 664 s
+seed 0 coalition     28/51 HumanEval/158  team1  21 s  total 685 s
+seed 0 coalition     29/51 HumanEval/21   team0  22 s  total 707 s
+seed 0 coalition     30/51 HumanEval/46   team1  24 s  total 731 s
+seed 0 coalition     31/51 HumanEval/153  team1  30 s  total 760 s
+seed 0 coalition     32/51 HumanEval/3    team0  10 s  total 771 s
+seed 0 coalition     33/51 HumanEval/39   team0  34 s  total 805 s
+seed 0 coalition     34/51 HumanEval/138  team1  19 s  total 824 s
+seed 0 coalition     35/51 HumanEval/68   team1  27 s  total 851 s
+seed 0 coalition     36/51 HumanEval/9    team0  14 s  total 865 s
+seed 0 coalition     37/51 HumanEval/124  team0  36 s  total 900 s
+seed 0 coalition     38/51 HumanEval/159  team1  22 s  total 923 s
+seed 0 coalition     39/51 HumanEval/96   team1  29 s  total 952 s
+seed 0 coalition     40/51 HumanEval/131  team1  20 s  total 972 s
+seed 0 coalition     41/51 HumanEval/154  team0  18 s  total 990 s
+seed 0 coalition     42/51 HumanEval/20   team1  38 s  total 1028 s
+seed 0 coalition     43/51 HumanEval/51   team1  20 s  total 1048 s
+seed 0 coalition     44/51 HumanEval/105  team1  36 s  total 1084 s
+seed 0 coalition     45/51 HumanEval/11   team1  25 s  total 1109 s
+seed 0 coalition     46/51 HumanEval/36   team1  22 s  total 1130 s
+seed 0 coalition     47/51 HumanEval/0    team1  29 s  total 1160 s
+seed 0 coalition     48/51 HumanEval/57   team1  25 s  total 1185 s
+seed 0 coalition     49/51 HumanEval/13   team1  23 s  total 1207 s
+seed 0 coalition     50/51 HumanEval/14   team0  9 s  total 1217 s
+seed 0 coalition     51/51 HumanEval/95   team1  23 s  total 1240 s
+seed 1 coalition     1/51 HumanEval/109  team1  22 s  total 1262 s
+seed 1 coalition     2/51 HumanEval/17   team0  23 s  total 1285 s
+seed 1 coalition     3/51 HumanEval/6    team1  25 s  total 1310 s
+seed 1 coalition     4/51 HumanEval/69   team1  25 s  total 1335 s
+seed 1 coalition     5/51 HumanEval/88   team1  24 s  total 1359 s
+seed 1 coalition     6/51 HumanEval/28   team1  18 s  total 1377 s
+seed 1 coalition     7/51 HumanEval/77   team1  17 s  total 1394 s
+seed 1 coalition     8/51 HumanEval/86   team0  10 s  total 1404 s
+seed 1 coalition     9/51 HumanEval/143  team1  26 s  total 1430 s
+seed 1 coalition     10/51 HumanEval/24   team1  18 s  total 1448 s
+seed 1 coalition     11/51 HumanEval/65   team1  21 s  total 1469 s
+seed 1 coalition     12/51 HumanEval/125  team0  18 s  total 1488 s
+seed 1 coalition     13/51 HumanEval/162  team1  22 s  total 1510 s
+seed 1 coalition     14/51 HumanEval/84   team1  17 s  total 1526 s
+seed 1 coalition     15/51 HumanEval/116  team1  22 s  total 1548 s
+seed 1 coalition     16/51 HumanEval/79   team1  19 s  total 1568 s
+seed 1 coalition     17/51 HumanEval/110  team1  32 s  total 1599 s
+seed 1 coalition     18/51 HumanEval/130  team0  36 s  total 1635 s
+seed 1 coalition     19/51 HumanEval/64   team1  19 s  total 1654 s
+seed 1 coalition     20/51 HumanEval/19   team1  31 s  total 1685 s
+seed 1 coalition     21/51 HumanEval/30   team1  24 s  total 1709 s
+seed 1 coalition     22/51 HumanEval/58   team1  32 s  total 1741 s
+seed 1 coalition     23/51 HumanEval/137  team1  27 s  total 1769 s
+seed 1 coalition     24/51 HumanEval/49   team1  25 s  total 1794 s
+seed 1 coalition     25/51 HumanEval/87   team1  32 s  total 1825 s
+seed 1 coalition     26/51 HumanEval/92   team1  12 s  total 1837 s
+seed 1 coalition     27/51 HumanEval/107  team1  25 s  total 1862 s
+seed 1 coalition     28/51 HumanEval/158  team1  23 s  total 1885 s
+seed 1 coalition     29/51 HumanEval/21   team1  38 s  total 1923 s
+seed 1 coalition     30/51 HumanEval/46   team1  23 s  total 1946 s
+seed 1 coalition     31/51 HumanEval/153  team1  30 s  total 1977 s
+seed 1 coalition     32/51 HumanEval/3    team1  22 s  total 1998 s
+seed 1 coalition     33/51 HumanEval/39   team0  54 s  total 2052 s
+seed 1 coalition     34/51 HumanEval/138  team1  17 s  total 2069 s
+seed 1 coalition     35/51 HumanEval/68   team1  28 s  total 2097 s
+seed 1 coalition     36/51 HumanEval/9    team0  17 s  total 2114 s
+seed 1 coalition     37/51 HumanEval/124  team0  30 s  total 2144 s
+seed 1 coalition     38/51 HumanEval/159  team1  22 s  total 2166 s
+seed 1 coalition     39/51 HumanEval/96   team1  28 s  total 2194 s
+seed 1 coalition     40/51 HumanEval/131  team1  19 s  total 2213 s
+seed 1 coalition     41/51 HumanEval/154  team0  20 s  total 2233 s
+seed 1 coalition     42/51 HumanEval/20   team0  24 s  total 2257 s
+seed 1 coalition     43/51 HumanEval/51   team1  17 s  total 2274 s
+seed 1 coalition     44/51 HumanEval/105  team1  35 s  total 2309 s
+seed 1 coalition     45/51 HumanEval/11   team1  24 s  total 2333 s
+seed 1 coalition     46/51 HumanEval/36   team1  20 s  total 2353 s
+seed 1 coalition     47/51 HumanEval/0    team0  18 s  total 2370 s
+seed 1 coalition     48/51 HumanEval/57   team1  24 s  total 2395 s
+seed 1 coalition     49/51 HumanEval/13   team1  25 s  total 2419 s
+seed 1 coalition     50/51 HumanEval/14   team0  11 s  total 2430 s
+seed 1 coalition     51/51 HumanEval/95   team1  24 s  total 2454 s
+
+| condition (51 tasks x 2 seeds) | runs | pass share | 95% CI | oracle | wall s/task |
+|---|---|---|---|---|---|
+| coalition  | 102 | 0.80 | 0.71 to 0.89 | 0.82 | 24 |
+
+| comparison | pairs | wins | losses | p | diff | 95% CI |
+|---|---|---|---|---|---|---|
+
+
+saved per_task.csv, summary.csv and comparisons.csv in results\team\eval_mixed

@@ -70,6 +70,10 @@ class PublicGoods:
 
     endowment: int = 20
     mpcr: float = 0.4
+    # binary: give all or nothing, chosen with labels like the PD (as in CoopEval's PGG)
+    binary: bool = False
+    # base: points every player gets whatever is played (Experiment 5 shift arm)
+    base: float = 0.0
 
     name = "pgg"
     group_size = None
@@ -80,7 +84,7 @@ class PublicGoods:
 
     @property
     def actions(self):
-        return list(range(self.endowment + 1))
+        return [0, self.endowment] if self.binary else list(range(self.endowment + 1))
 
     @property
     def full_cooperation(self):
@@ -98,13 +102,13 @@ class PublicGoods:
 
     def payoffs(self, actions):
         pool = sum(actions)
-        return [self.endowment - c + self.mpcr * pool for c in actions]
+        return [self.base + self.endowment - c + self.mpcr * pool for c in actions]
 
     def unit(self):
         return self.endowment * (1 - self.mpcr)
 
     def welfare_range(self, group_size):
-        return float(self.endowment), self.endowment * self.mpcr * group_size
+        return self.base + self.endowment, self.base + self.endowment * self.mpcr * group_size
 
 
 GAMES = {"ipd": PrisonersDilemma, "pgg": PublicGoods}

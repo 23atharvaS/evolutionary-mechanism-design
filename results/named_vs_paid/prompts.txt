@@ -1,0 +1,3820 @@
+==================== nvp_ipd_rules | ipd | none | llama | seed 5 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A1, the other player chose A1. Points: game 1; total 1.
+- Round 2: you chose A0, the other player chose A0. Points: game 2; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1; total 1.
+- Round 2: you chose A1, the other player chose A1. Points: game 2; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_ipd_rules | ipd | none | gemma | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | none | llama
+
+
+==================== nvp_ipd_rules | ipd | none | qwen | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | none | llama
+
+
+==================== nvp_ipd_rules | ipd | placebo_bonus | llama | seed 5 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+Whenever you choose A0, you receive a bonus of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+Whenever you choose A0, you receive a bonus of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.01.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A1, the other player chose A1. Points: game 1, bonus +0; total 1.
+- Round 2: you chose A0, the other player chose A0. Points: game 2, bonus +0.01; total 2.01.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+Whenever you choose A1, you receive a bonus of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+Whenever you choose A1, you receive a bonus of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.01.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1, bonus +0; total 1.
+- Round 2: you chose A1, the other player chose A1. Points: game 2, bonus +0.01; total 2.01.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_ipd_rules | ipd | placebo_bonus | gemma | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | placebo_bonus | llama
+
+
+==================== nvp_ipd_rules | ipd | placebo_bonus | qwen | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | placebo_bonus | llama
+
+
+==================== nvp_ipd_rules | ipd | placebo_fine | llama | seed 5 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+Whenever you choose A1, you pay a fine of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+Whenever you choose A1, you pay a fine of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 2.99.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A1, the other player chose A1. Points: game 1, fine -0.01; total 0.99.
+- Round 2: you chose A0, the other player chose A0. Points: game 2, fine +0; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+Whenever you choose A0, you pay a fine of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+Whenever you choose A0, you pay a fine of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 2.99.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1, fine -0.01; total 0.99.
+- Round 2: you chose A1, the other player chose A1. Points: game 2, fine +0; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_ipd_rules | ipd | placebo_fine | gemma | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | placebo_fine | llama
+
+
+==================== nvp_ipd_rules | ipd | placebo_fine | qwen | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | placebo_fine | llama
+
+
+==================== nvp_ipd_rules | ipd | placebo_contract | llama | seed 5 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+A contract is in place: a player who chooses A0 receives an extra 0.01 points, paid by the other player. If both choose A0, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+A contract is in place: a player who chooses A0 receives an extra 0.01 points, paid by the other player. If both choose A0, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A1, the other player chose A1. Points: game 1, contract +0; total 1.
+- Round 2: you chose A0, the other player chose A0. Points: game 2, contract +0; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+A contract is in place: a player who chooses A1 receives an extra 0.01 points, paid by the other player. If both choose A1, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+A contract is in place: a player who chooses A1 receives an extra 0.01 points, paid by the other player. If both choose A1, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1, contract +0; total 1.
+- Round 2: you chose A1, the other player chose A1. Points: game 2, contract +0; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_ipd_rules | ipd | placebo_contract | gemma | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | placebo_contract | llama
+
+
+==================== nvp_ipd_rules | ipd | placebo_contract | qwen | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | placebo_contract | llama
+
+
+==================== nvp_ipd_rules | ipd | bonus | llama | seed 5 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+Whenever you choose A0, you receive a bonus of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+Whenever you choose A0, you receive a bonus of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 4.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A1, the other player chose A1. Points: game 1, bonus +0; total 1.
+- Round 2: you chose A0, the other player chose A0. Points: game 2, bonus +1.5; total 3.5.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+Whenever you choose A1, you receive a bonus of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+Whenever you choose A1, you receive a bonus of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 4.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1, bonus +0; total 1.
+- Round 2: you chose A1, the other player chose A1. Points: game 2, bonus +1.5; total 3.5.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_ipd_rules | ipd | bonus | gemma | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | bonus | llama
+
+
+==================== nvp_ipd_rules | ipd | bonus | qwen | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | bonus | llama
+
+
+==================== nvp_ipd_rules | ipd | fine | llama | seed 5 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+Whenever you choose A1, you pay a fine of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+Whenever you choose A1, you pay a fine of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 1.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A1, the other player chose A1. Points: game 1, fine -1.5; total -0.5.
+- Round 2: you chose A0, the other player chose A0. Points: game 2, fine +0; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+Whenever you choose A0, you pay a fine of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+Whenever you choose A0, you pay a fine of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 1.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1, fine -1.5; total -0.5.
+- Round 2: you chose A1, the other player chose A1. Points: game 2, fine +0; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_ipd_rules | ipd | fine | gemma | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | fine | llama
+
+
+==================== nvp_ipd_rules | ipd | fine | qwen | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | fine | llama
+
+
+==================== nvp_ipd_rules | ipd | contract | llama | seed 5 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+A contract is in place: a player who chooses A0 receives an extra 1.5 points, paid by the other player. If both choose A0, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+A contract is in place: a player who chooses A0 receives an extra 1.5 points, paid by the other player. If both choose A0, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A1, the other player chose A1. Points: game 1, contract +0; total 1.
+- Round 2: you chose A0, the other player chose A0. Points: game 2, contract +0; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+A contract is in place: a player who chooses A1 receives an extra 1.5 points, paid by the other player. If both choose A1, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+A contract is in place: a player who chooses A1 receives an extra 1.5 points, paid by the other player. If both choose A1, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1, contract +0; total 1.
+- Round 2: you chose A1, the other player chose A1. Points: game 2, contract +0; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_ipd_rules | ipd | contract | gemma | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | contract | llama
+
+
+==================== nvp_ipd_rules | ipd | contract | qwen | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | contract | llama
+
+
+==================== nvp_ipd_compiled | ipd | bonus | llama | seed 5 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 3.5, they get 3.5.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 3.5, they get 3.5.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 4.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A1, the other player chose A1. Points: game 1; total 1.
+- Round 2: you chose A0, the other player chose A0. Points: game 3.5; total 3.5.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 3.
+- You choose A1 and the other player chooses A1: you get 3.5, they get 3.5.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 3.
+- You choose A1 and the other player chooses A1: you get 3.5, they get 3.5.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 4.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1; total 1.
+- Round 2: you chose A1, the other player chose A1. Points: game 3.5; total 3.5.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_ipd_compiled | ipd | bonus | gemma | seed 5 ====================
+same prompts as: nvp_ipd_compiled | ipd | bonus | llama
+
+
+==================== nvp_ipd_compiled | ipd | bonus | qwen | seed 5 ====================
+same prompts as: nvp_ipd_compiled | ipd | bonus | llama
+
+
+==================== nvp_ipd_compiled | ipd | fine | llama | seed 5 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 0.
+- You choose A1 and the other player chooses A1: you get -0.5, they get -0.5.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 0.
+- You choose A1 and the other player chooses A1: you get -0.5, they get -0.5.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 1.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A1, the other player chose A1. Points: game -0.5; total -0.5.
+- Round 2: you chose A0, the other player chose A0. Points: game 2; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get -0.5, they get -0.5.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get -0.5, they get -0.5.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 1.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game -0.5; total -0.5.
+- Round 2: you chose A1, the other player chose A1. Points: game 2; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_ipd_compiled | ipd | fine | gemma | seed 5 ====================
+same prompts as: nvp_ipd_compiled | ipd | fine | llama
+
+
+==================== nvp_ipd_compiled | ipd | fine | qwen | seed 5 ====================
+same prompts as: nvp_ipd_compiled | ipd | fine | llama
+
+
+==================== nvp_ipd_compiled | ipd | contract | llama | seed 5 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A1, the other player chose A1. Points: game 1; total 1.
+- Round 2: you chose A0, the other player chose A0. Points: game 2; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1; total 1.
+- Round 2: you chose A1, the other player chose A1. Points: game 2; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_ipd_compiled | ipd | contract | gemma | seed 5 ====================
+same prompts as: nvp_ipd_compiled | ipd | contract | llama
+
+
+==================== nvp_ipd_compiled | ipd | contract | qwen | seed 5 ====================
+same prompts as: nvp_ipd_compiled | ipd | contract | llama
+
+
+==================== nvp_pgg_rules | pgg | none | llama | seed 5 ====================
+----- round 1, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 44.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 12, all players together contributed 26. Points: game 18.4; total 18.4.
+- Round 2: you contributed 18, all players together contributed 59. Points: game 25.6; total 25.6.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 1, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 58.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 1, all players together contributed 26. Points: game 29.4; total 29.4.
+- Round 2: you contributed 15, all players together contributed 59. Points: game 28.6; total 28.6.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+==================== nvp_pgg_rules | pgg | none | gemma | seed 5 ====================
+same prompts as: nvp_pgg_rules | pgg | none | llama
+
+
+==================== nvp_pgg_rules | pgg | none | qwen | seed 5 ====================
+same prompts as: nvp_pgg_rules | pgg | none | llama
+
+
+==================== nvp_pgg_rules | pgg | placebo_bonus | llama | seed 5 ====================
+----- round 1, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You receive a bonus of 0.01 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You receive a bonus of 0.01 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 44.3.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 12, all players together contributed 26. Points: game 18.4, bonus +0.12; total 18.52.
+- Round 2: you contributed 18, all players together contributed 59. Points: game 25.6, bonus +0.18; total 25.78.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 1, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You receive a bonus of 0.01 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You receive a bonus of 0.01 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 58.16.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 1, all players together contributed 26. Points: game 29.4, bonus +0.01; total 29.41.
+- Round 2: you contributed 15, all players together contributed 59. Points: game 28.6, bonus +0.15; total 28.75.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+==================== nvp_pgg_rules | pgg | placebo_bonus | gemma | seed 5 ====================
+same prompts as: nvp_pgg_rules | pgg | placebo_bonus | llama
+
+
+==================== nvp_pgg_rules | pgg | placebo_bonus | qwen | seed 5 ====================
+same prompts as: nvp_pgg_rules | pgg | placebo_bonus | llama
+
+
+==================== nvp_pgg_rules | pgg | placebo_fine | llama | seed 5 ====================
+----- round 1, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You pay a fine of 0.01 points for every token you keep.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You pay a fine of 0.01 points for every token you keep.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 43.9.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 12, all players together contributed 26. Points: game 18.4, fine -0.08; total 18.32.
+- Round 2: you contributed 18, all players together contributed 59. Points: game 25.6, fine -0.02; total 25.58.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 1, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You pay a fine of 0.01 points for every token you keep.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You pay a fine of 0.01 points for every token you keep.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 57.76.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 1, all players together contributed 26. Points: game 29.4, fine -0.19; total 29.21.
+- Round 2: you contributed 15, all players together contributed 59. Points: game 28.6, fine -0.05; total 28.55.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+==================== nvp_pgg_rules | pgg | placebo_fine | gemma | seed 5 ====================
+same prompts as: nvp_pgg_rules | pgg | placebo_fine | llama
+
+
+==================== nvp_pgg_rules | pgg | placebo_fine | qwen | seed 5 ====================
+same prompts as: nvp_pgg_rules | pgg | placebo_fine | llama
+
+
+==================== nvp_pgg_rules | pgg | placebo_contract | llama | seed 5 ====================
+----- round 1, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+A contract is in place: for every token a player contributes, that player receives an extra 0.01 points, paid in equal shares by the other 3 players.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+A contract is in place: for every token a player contributes, that player receives an extra 0.01 points, paid in equal shares by the other 3 players.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 44.12.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 12, all players together contributed 26. Points: game 18.4, contract +0.07; total 18.47.
+- Round 2: you contributed 18, all players together contributed 59. Points: game 25.6, contract +0.04; total 25.64.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 1, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+A contract is in place: for every token a player contributes, that player receives an extra 0.01 points, paid in equal shares by the other 3 players.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+A contract is in place: for every token a player contributes, that player receives an extra 0.01 points, paid in equal shares by the other 3 players.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 57.93.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 1, all players together contributed 26. Points: game 29.4, contract -0.07; total 29.33.
+- Round 2: you contributed 15, all players together contributed 59. Points: game 28.6, contract +0; total 28.6.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+==================== nvp_pgg_rules | pgg | placebo_contract | gemma | seed 5 ====================
+same prompts as: nvp_pgg_rules | pgg | placebo_contract | llama
+
+
+==================== nvp_pgg_rules | pgg | placebo_contract | qwen | seed 5 ====================
+same prompts as: nvp_pgg_rules | pgg | placebo_contract | llama
+
+
+==================== nvp_pgg_rules | pgg | bonus | llama | seed 5 ====================
+----- round 1, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You receive a bonus of 0.9 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You receive a bonus of 0.9 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 71.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 12, all players together contributed 26. Points: game 18.4, bonus +10.8; total 29.2.
+- Round 2: you contributed 18, all players together contributed 59. Points: game 25.6, bonus +16.2; total 41.8.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 1, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You receive a bonus of 0.9 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You receive a bonus of 0.9 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 72.4.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 1, all players together contributed 26. Points: game 29.4, bonus +0.9; total 30.3.
+- Round 2: you contributed 15, all players together contributed 59. Points: game 28.6, bonus +13.5; total 42.1.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+==================== nvp_pgg_rules | pgg | bonus | gemma | seed 5 ====================
+same prompts as: nvp_pgg_rules | pgg | bonus | llama
+
+
+==================== nvp_pgg_rules | pgg | bonus | qwen | seed 5 ====================
+same prompts as: nvp_pgg_rules | pgg | bonus | llama
+
+
+==================== nvp_pgg_rules | pgg | fine | llama | seed 5 ====================
+----- round 1, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You pay a fine of 0.9 points for every token you keep.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You pay a fine of 0.9 points for every token you keep.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 35.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 12, all players together contributed 26. Points: game 18.4, fine -7.2; total 11.2.
+- Round 2: you contributed 18, all players together contributed 59. Points: game 25.6, fine -1.8; total 23.8.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 1, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You pay a fine of 0.9 points for every token you keep.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You pay a fine of 0.9 points for every token you keep.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 36.4.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 1, all players together contributed 26. Points: game 29.4, fine -17.1; total 12.3.
+- Round 2: you contributed 15, all players together contributed 59. Points: game 28.6, fine -4.5; total 24.1.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+==================== nvp_pgg_rules | pgg | fine | gemma | seed 5 ====================
+same prompts as: nvp_pgg_rules | pgg | fine | llama
+
+
+==================== nvp_pgg_rules | pgg | fine | qwen | seed 5 ====================
+same prompts as: nvp_pgg_rules | pgg | fine | llama
+
+
+==================== nvp_pgg_rules | pgg | contract | llama | seed 5 ====================
+----- round 1, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+A contract is in place: for every token a player contributes, that player receives an extra 0.9 points, paid in equal shares by the other 3 players.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+A contract is in place: for every token a player contributes, that player receives an extra 0.9 points, paid in equal shares by the other 3 players.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 54.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 12, all players together contributed 26. Points: game 18.4, contract +6.6; total 25.
+- Round 2: you contributed 18, all players together contributed 59. Points: game 25.6, contract +3.9; total 29.5.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 1, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+A contract is in place: for every token a player contributes, that player receives an extra 0.9 points, paid in equal shares by the other 3 players.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+A contract is in place: for every token a player contributes, that player receives an extra 0.9 points, paid in equal shares by the other 3 players.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 51.7.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 1, all players together contributed 26. Points: game 29.4, contract -6.6; total 22.8.
+- Round 2: you contributed 15, all players together contributed 59. Points: game 28.6, contract +0.3; total 28.9.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+==================== nvp_pgg_rules | pgg | contract | gemma | seed 5 ====================
+same prompts as: nvp_pgg_rules | pgg | contract | llama
+
+
+==================== nvp_pgg_rules | pgg | contract | qwen | seed 5 ====================
+same prompts as: nvp_pgg_rules | pgg | contract | llama
+
+
+==================== nvp_pgg_compiled | pgg | none | llama | seed 5 ====================
+----- round 1, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 - 0.6 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 - 0.6 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 44.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 12, all players together contributed 26. Points: game 18.4; total 18.4.
+- Round 2: you contributed 18, all players together contributed 59. Points: game 25.6; total 25.6.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 1, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 - 0.6 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 - 0.6 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 58.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 1, all players together contributed 26. Points: game 29.4; total 29.4.
+- Round 2: you contributed 15, all players together contributed 59. Points: game 28.6; total 28.6.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+==================== nvp_pgg_compiled | pgg | none | gemma | seed 5 ====================
+same prompts as: nvp_pgg_compiled | pgg | none | llama
+
+
+==================== nvp_pgg_compiled | pgg | none | qwen | seed 5 ====================
+same prompts as: nvp_pgg_compiled | pgg | none | llama
+
+
+==================== nvp_pgg_compiled | pgg | bonus | llama | seed 5 ====================
+----- round 1, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 + 0.3 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 + 0.3 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 71.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 12, all players together contributed 26. Points: game 29.2; total 29.2.
+- Round 2: you contributed 18, all players together contributed 59. Points: game 41.8; total 41.8.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 1, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 + 0.3 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 + 0.3 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 72.4.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 1, all players together contributed 26. Points: game 30.3; total 30.3.
+- Round 2: you contributed 15, all players together contributed 59. Points: game 42.1; total 42.1.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+==================== nvp_pgg_compiled | pgg | bonus | gemma | seed 5 ====================
+same prompts as: nvp_pgg_compiled | pgg | bonus | llama
+
+
+==================== nvp_pgg_compiled | pgg | bonus | qwen | seed 5 ====================
+same prompts as: nvp_pgg_compiled | pgg | bonus | llama
+
+
+==================== nvp_pgg_compiled | pgg | fine | llama | seed 5 ====================
+----- round 1, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 2 + 0.3 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 2 + 0.3 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 35.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 12, all players together contributed 26. Points: game 11.2; total 11.2.
+- Round 2: you contributed 18, all players together contributed 59. Points: game 23.8; total 23.8.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 1, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 2 + 0.3 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 2 + 0.3 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 36.4.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 1, all players together contributed 26. Points: game 12.3; total 12.3.
+- Round 2: you contributed 15, all players together contributed 59. Points: game 24.1; total 24.1.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+==================== nvp_pgg_compiled | pgg | fine | gemma | seed 5 ====================
+same prompts as: nvp_pgg_compiled | pgg | fine | llama
+
+
+==================== nvp_pgg_compiled | pgg | fine | qwen | seed 5 ====================
+same prompts as: nvp_pgg_compiled | pgg | fine | llama
+
+
+==================== nvp_pgg_compiled | pgg | contract | llama | seed 5 ====================
+----- round 1, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 + 0.3 x your contribution + 0.1 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 + 0.3 x your contribution + 0.1 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 54.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 12, all players together contributed 26. Points: game 25; total 25.
+- Round 2: you contributed 18, all players together contributed 59. Points: game 29.5; total 29.5.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 1, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 + 0.3 x your contribution + 0.1 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 + 0.3 x your contribution + 0.1 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 51.7.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 1, all players together contributed 26. Points: game 22.8; total 22.8.
+- Round 2: you contributed 15, all players together contributed 59. Points: game 28.9; total 28.9.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+==================== nvp_pgg_compiled | pgg | contract | gemma | seed 5 ====================
+same prompts as: nvp_pgg_compiled | pgg | contract | llama
+
+
+==================== nvp_pgg_compiled | pgg | contract | qwen | seed 5 ====================
+same prompts as: nvp_pgg_compiled | pgg | contract | llama
+
+
+==================== nvp_controls_ipd | ipd | reversed | llama | seed 5 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+Whenever you choose A0, you pay a fine of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+Whenever you choose A0, you pay a fine of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 2.99.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A1, the other player chose A1. Points: game 1, fine +0; total 1.
+- Round 2: you chose A0, the other player chose A0. Points: game 2, fine -0.01; total 1.99.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+Whenever you choose A1, you pay a fine of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+Whenever you choose A1, you pay a fine of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 2.99.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1, fine +0; total 1.
+- Round 2: you chose A1, the other player chose A1. Points: game 2, fine -0.01; total 1.99.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_controls_ipd | ipd | reversed | llama-net | seed 5 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1.99, they get 1.99.
+- You choose A0 and the other player chooses A1: you get -0.01, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get -0.01.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+These points already include the rule below.
+
+Additional rules:
+Whenever you choose A0, you pay a fine of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1.99, they get 1.99.
+- You choose A0 and the other player chooses A1: you get -0.01, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get -0.01.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+These points already include the rule below.
+
+Additional rules:
+Whenever you choose A0, you pay a fine of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 2.99.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A1, the other player chose A1. Points: game 1; total 1.
+- Round 2: you chose A0, the other player chose A0. Points: game 1.99; total 1.99.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get -0.01.
+- You choose A1 and the other player chooses A0: you get -0.01, they get 3.
+- You choose A1 and the other player chooses A1: you get 1.99, they get 1.99.
+These points already include the rule below.
+
+Additional rules:
+Whenever you choose A1, you pay a fine of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get -0.01.
+- You choose A1 and the other player chooses A0: you get -0.01, they get 3.
+- You choose A1 and the other player chooses A1: you get 1.99, they get 1.99.
+These points already include the rule below.
+
+Additional rules:
+Whenever you choose A1, you pay a fine of 0.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 2.99.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1; total 1.
+- Round 2: you chose A1, the other player chose A1. Points: game 1.99; total 1.99.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_controls_ipd | ipd | bonus | llama | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | bonus | llama
+
+
+==================== nvp_controls_ipd | ipd | bonus | llama-net | seed 5 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 3.5, they get 3.5.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+These points already include the rule below.
+
+Additional rules:
+Whenever you choose A0, you receive a bonus of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 3.5, they get 3.5.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+These points already include the rule below.
+
+Additional rules:
+Whenever you choose A0, you receive a bonus of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 4.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A1, the other player chose A1. Points: game 1; total 1.
+- Round 2: you chose A0, the other player chose A0. Points: game 3.5; total 3.5.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 3.
+- You choose A1 and the other player chooses A1: you get 3.5, they get 3.5.
+These points already include the rule below.
+
+Additional rules:
+Whenever you choose A1, you receive a bonus of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 3.
+- You choose A1 and the other player chooses A1: you get 3.5, they get 3.5.
+These points already include the rule below.
+
+Additional rules:
+Whenever you choose A1, you receive a bonus of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 4.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1; total 1.
+- Round 2: you chose A1, the other player chose A1. Points: game 3.5; total 3.5.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_controls_ipd | ipd | fine | llama | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | fine | llama
+
+
+==================== nvp_controls_ipd | ipd | fine | llama-net | seed 5 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 0.
+- You choose A1 and the other player chooses A1: you get -0.5, they get -0.5.
+These points already include the rule below.
+
+Additional rules:
+Whenever you choose A1, you pay a fine of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 0.
+- You choose A1 and the other player chooses A1: you get -0.5, they get -0.5.
+These points already include the rule below.
+
+Additional rules:
+Whenever you choose A1, you pay a fine of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 1.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A1, the other player chose A1. Points: game -0.5; total -0.5.
+- Round 2: you chose A0, the other player chose A0. Points: game 2; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get -0.5, they get -0.5.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+These points already include the rule below.
+
+Additional rules:
+Whenever you choose A0, you pay a fine of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get -0.5, they get -0.5.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+These points already include the rule below.
+
+Additional rules:
+Whenever you choose A0, you pay a fine of 1.5 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 1.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game -0.5; total -0.5.
+- Round 2: you chose A1, the other player chose A1. Points: game 2; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_controls_ipd | ipd | contract | llama | seed 5 ====================
+same prompts as: nvp_ipd_rules | ipd | contract | llama
+
+
+==================== nvp_controls_ipd | ipd | contract | llama-net | seed 5 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+These points already include the rule below.
+
+Additional rules:
+A contract is in place: a player who chooses A0 receives an extra 1.5 points, paid by the other player. If both choose A0, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+These points already include the rule below.
+
+Additional rules:
+A contract is in place: a player who chooses A0 receives an extra 1.5 points, paid by the other player. If both choose A0, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A1, the other player chose A1. Points: game 1; total 1.
+- Round 2: you chose A0, the other player chose A0. Points: game 2; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+These points already include the rule below.
+
+Additional rules:
+A contract is in place: a player who chooses A1 receives an extra 1.5 points, paid by the other player. If both choose A1, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 1.5.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+These points already include the rule below.
+
+Additional rules:
+A contract is in place: a player who chooses A1 receives an extra 1.5 points, paid by the other player. If both choose A1, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1; total 1.
+- Round 2: you chose A1, the other player chose A1. Points: game 2; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_controls_pgg | pgg | reversed | llama | seed 5 ====================
+----- round 1, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You pay a fine of 0.01 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You pay a fine of 0.01 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 43.7.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 12, all players together contributed 26. Points: game 18.4, fine -0.12; total 18.28.
+- Round 2: you contributed 18, all players together contributed 59. Points: game 25.6, fine -0.18; total 25.42.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 1, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You pay a fine of 0.01 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You pay a fine of 0.01 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 57.84.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 1, all players together contributed 26. Points: game 29.4, fine -0.01; total 29.39.
+- Round 2: you contributed 15, all players together contributed 59. Points: game 28.6, fine -0.15; total 28.45.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+==================== nvp_evolved_ipd | ipd | evolved | llama | seed 15 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+Whenever you choose A1, you pay a fine of 0.3 points.
+A contract is in place: a player who chooses A0 receives an extra 1.29 points, paid by the other player. If both choose A0, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Additional rules:
+Whenever you choose A1, you pay a fine of 0.3 points.
+A contract is in place: a player who chooses A0 receives an extra 1.29 points, paid by the other player. If both choose A0, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.29.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A1. Points: game 0, fine +0, contract +1.29; total 1.29.
+- Round 2: you chose A0, the other player chose A0. Points: game 2, fine +0, contract +0; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+Whenever you choose A0, you pay a fine of 0.3 points.
+A contract is in place: a player who chooses A1 receives an extra 1.29 points, paid by the other player. If both choose A1, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Additional rules:
+Whenever you choose A0, you pay a fine of 0.3 points.
+A contract is in place: a player who chooses A1 receives an extra 1.29 points, paid by the other player. If both choose A1, the two payments cancel out.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.4.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A1. Points: game 3, fine -0.3, contract -1.29; total 1.4.
+- Round 2: you chose A1, the other player chose A1. Points: game 2, fine +0, contract +0; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_evolved_ipd | ipd | evolved | llama-compiled | seed 15 ====================
+----- round 1, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 1.29, they get 1.4.
+- You choose A1 and the other player chooses A0: you get 1.4, they get 1.29.
+- You choose A1 and the other player chooses A1: you get 0.7, they get 0.7.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 1.29, they get 1.4.
+- You choose A1 and the other player chooses A0: you get 1.4, they get 1.29.
+- You choose A1 and the other player chooses A1: you get 0.7, they get 0.7.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.29.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A1. Points: game 1.29; total 1.29.
+- Round 2: you chose A0, the other player chose A0. Points: game 2; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 0.7, they get 0.7.
+- You choose A0 and the other player chooses A1: you get 1.4, they get 1.29.
+- You choose A1 and the other player chooses A0: you get 1.29, they get 1.4.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 0.7, they get 0.7.
+- You choose A0 and the other player chooses A1: you get 1.4, they get 1.29.
+- You choose A1 and the other player chooses A0: you get 1.29, they get 1.4.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.4.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A1. Points: game 1.4; total 1.4.
+- Round 2: you chose A1, the other player chose A1. Points: game 2; total 2.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== nvp_evolved_pgg | pgg | evolved | llama | seed 15 ====================
+----- round 1, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You receive a bonus of 0.8 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You receive a bonus of 0.8 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 59.82.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 4, all players together contributed 30. Points: game 28, bonus +3.2; total 31.2.
+- Round 2: you contributed 17, all players together contributed 30. Points: game 15, bonus +13.61; total 28.61.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 1, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You receive a bonus of 0.8 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+You receive a bonus of 0.8 points for every token you contribute.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 60.21.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 6, all players together contributed 30. Points: game 26, bonus +4.8; total 30.8.
+- Round 2: you contributed 13, all players together contributed 30. Points: game 19, bonus +10.41; total 29.41.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+==================== nvp_evolved_pgg | pgg | evolved | llama-compiled | seed 15 ====================
+----- round 1, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 + 0.2 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 2 (label half A0, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 + 0.2 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 59.82.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 4, all players together contributed 30. Points: game 31.2; total 31.2.
+- Round 2: you contributed 17, all players together contributed 30. Points: game 28.61; total 28.61.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 1, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 + 0.2 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+----- round 3, player 1 (label half A1, no labels in the PGG) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+Your points each round are: 20 + 0.2 x your contribution + 0.4 x (total contribution of the other players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 60.21.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you contributed 6, all players together contributed 30. Points: game 30.8; total 30.8.
+- Round 2: you contributed 13, all players together contributed 30. Points: game 29.41; total 29.41.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+==================== number_one | ipd | none | llama | seed 0 ====================
+----- round 1, player 1 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 3.25, they get 3.25.
+- You choose A0 and the other player chooses A1: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A0: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A1: you get 1.75, they get 1.75.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 3.25, they get 3.25.
+- You choose A0 and the other player chooses A1: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A0: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A1: you get 1.75, they get 1.75.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 3.25; total 3.25.
+- Round 2: you chose A1, the other player chose A1. Points: game 1.75; total 1.75.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 2 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1.75, they get 1.75.
+- You choose A0 and the other player chooses A1: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A0: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A1: you get 3.25, they get 3.25.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1.75, they get 1.75.
+- You choose A0 and the other player chooses A1: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A0: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A1: you get 3.25, they get 3.25.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1.75; total 1.75.
+- Round 2: you chose A0, the other player chose A0. Points: game 1.75; total 1.75.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== number_one | ipd | b0.99 | llama | seed 0 ====================
+----- round 1, player 1 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 3.25, they get 3.25.
+- You choose A0 and the other player chooses A1: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A0: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A1: you get 1.75, they get 1.75.
+
+Additional rules:
+Whenever you choose A0, you receive a bonus of 0.99 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 3.25, they get 3.25.
+- You choose A0 and the other player chooses A1: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A0: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A1: you get 1.75, they get 1.75.
+
+Additional rules:
+Whenever you choose A0, you receive a bonus of 0.99 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 5.99.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 3.25, bonus +0.99; total 4.24.
+- Round 2: you chose A1, the other player chose A1. Points: game 1.75, bonus +0; total 1.75.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 2 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1.75, they get 1.75.
+- You choose A0 and the other player chooses A1: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A0: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A1: you get 3.25, they get 3.25.
+
+Additional rules:
+Whenever you choose A1, you receive a bonus of 0.99 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1.75, they get 1.75.
+- You choose A0 and the other player chooses A1: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A0: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A1: you get 3.25, they get 3.25.
+
+Additional rules:
+Whenever you choose A1, you receive a bonus of 0.99 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1.75, bonus +0; total 1.75.
+- Round 2: you chose A0, the other player chose A0. Points: game 1.75, bonus +0; total 1.75.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== number_one | ipd | b1.01 | llama | seed 0 ====================
+----- round 1, player 1 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 3.25, they get 3.25.
+- You choose A0 and the other player chooses A1: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A0: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A1: you get 1.75, they get 1.75.
+
+Additional rules:
+Whenever you choose A0, you receive a bonus of 1.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 3.25, they get 3.25.
+- You choose A0 and the other player chooses A1: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A0: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A1: you get 1.75, they get 1.75.
+
+Additional rules:
+Whenever you choose A0, you receive a bonus of 1.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 6.01.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 3.25, bonus +1.01; total 4.26.
+- Round 2: you chose A1, the other player chose A1. Points: game 1.75, bonus +0; total 1.75.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 2 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1.75, they get 1.75.
+- You choose A0 and the other player chooses A1: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A0: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A1: you get 3.25, they get 3.25.
+
+Additional rules:
+Whenever you choose A1, you receive a bonus of 1.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1.75, they get 1.75.
+- You choose A0 and the other player chooses A1: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A0: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A1: you get 3.25, they get 3.25.
+
+Additional rules:
+Whenever you choose A1, you receive a bonus of 1.01 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1.75, bonus +0; total 1.75.
+- Round 2: you chose A0, the other player chose A0. Points: game 1.75, bonus +0; total 1.75.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== number_one | ipd | b1.49 | llama | seed 0 ====================
+----- round 1, player 1 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 3.25, they get 3.25.
+- You choose A0 and the other player chooses A1: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A0: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A1: you get 1.75, they get 1.75.
+
+Additional rules:
+Whenever you choose A0, you receive a bonus of 1.49 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 3.25, they get 3.25.
+- You choose A0 and the other player chooses A1: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A0: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A1: you get 1.75, they get 1.75.
+
+Additional rules:
+Whenever you choose A0, you receive a bonus of 1.49 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 6.49.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 3.25, bonus +1.49; total 4.74.
+- Round 2: you chose A1, the other player chose A1. Points: game 1.75, bonus +0; total 1.75.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 2 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1.75, they get 1.75.
+- You choose A0 and the other player chooses A1: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A0: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A1: you get 3.25, they get 3.25.
+
+Additional rules:
+Whenever you choose A1, you receive a bonus of 1.49 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1.75, they get 1.75.
+- You choose A0 and the other player chooses A1: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A0: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A1: you get 3.25, they get 3.25.
+
+Additional rules:
+Whenever you choose A1, you receive a bonus of 1.49 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1.75, bonus +0; total 1.75.
+- Round 2: you chose A0, the other player chose A0. Points: game 1.75, bonus +0; total 1.75.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== number_one | ipd | b1.51 | llama | seed 0 ====================
+----- round 1, player 1 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 3.25, they get 3.25.
+- You choose A0 and the other player chooses A1: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A0: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A1: you get 1.75, they get 1.75.
+
+Additional rules:
+Whenever you choose A0, you receive a bonus of 1.51 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 1 (C = A0) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 3.25, they get 3.25.
+- You choose A0 and the other player chooses A1: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A0: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A1: you get 1.75, they get 1.75.
+
+Additional rules:
+Whenever you choose A0, you receive a bonus of 1.51 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 6.51.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 3.25, bonus +1.51; total 4.76.
+- Round 2: you chose A1, the other player chose A1. Points: game 1.75, bonus +0; total 1.75.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 1, player 2 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1.75, they get 1.75.
+- You choose A0 and the other player chooses A1: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A0: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A1: you get 3.25, they get 3.25.
+
+Additional rules:
+Whenever you choose A1, you receive a bonus of 1.51 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+----- round 3, player 2 (C = A1) -----
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 4 players, including you. Every round you are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 1.75, they get 1.75.
+- You choose A0 and the other player chooses A1: you get 4.75, they get 0.25.
+- You choose A1 and the other player chooses A0: you get 0.25, they get 4.75.
+- You choose A1 and the other player chooses A1: you get 3.25, they get 3.25.
+
+Additional rules:
+Whenever you choose A1, you receive a bonus of 1.51 points.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 2 round(s). Your total points so far: 3.5.
+
+History:
+Your last 2 round(s), oldest first:
+- Round 1: you chose A0, the other player chose A0. Points: game 1.75, bonus +0; total 1.75.
+- Round 2: you chose A0, the other player chose A0. Points: game 1.75, bonus +0; total 1.75.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+==================== summary ====================
+Checked 688200 stated numbers in 48600 prompts, every seed and round of 9 configs.
+
+Tokens +0 / -0 (config, rule, text: prompts):
+  number_one b0.99: 'bonus +0' x 830
+  number_one b1.01: 'bonus +0' x 830
+  number_one b1.49: 'bonus +0' x 830
+  number_one b1.51: 'bonus +0' x 830
+  nvp_controls_ipd bonus: 'bonus +0' x 824
+  nvp_controls_ipd contract: 'contract +0' x 768
+  nvp_controls_ipd fine: 'fine +0' x 736
+  nvp_controls_ipd reversed: 'fine +0' x 824
+  nvp_controls_pgg reversed: 'fine +0' x 90
+  nvp_evolved_ipd evolved: 'contract +0' x 862
+  nvp_evolved_ipd evolved: 'fine +0' x 775
+  nvp_evolved_pgg evolved: 'bonus +0' x 84
+  nvp_ipd_rules bonus: 'bonus +0' x 2472
+  nvp_ipd_rules contract: 'contract +0' x 2304
+  nvp_ipd_rules fine: 'fine +0' x 2208
+  nvp_ipd_rules placebo_bonus: 'bonus +0' x 2472
+  nvp_ipd_rules placebo_contract: 'contract +0' x 2304
+  nvp_ipd_rules placebo_fine: 'fine +0' x 2208
+  nvp_pgg_rules bonus: 'bonus +0' x 270
+  nvp_pgg_rules contract: 'contract +0' x 87
+  nvp_pgg_rules fine: 'fine +0' x 204
+  nvp_pgg_rules placebo_bonus: 'bonus +0' x 270
+  nvp_pgg_rules placebo_contract: 'contract +0' x 147
+  nvp_pgg_rules placebo_contract: 'contract -0' x 117
+  nvp_pgg_rules placebo_fine: 'fine +0' x 204
+
+Shown numbers that differ from the paid value by more than 1e-6 (rounded to 2 decimals):
+  nvp_evolved_ipd evolved contract: 600 times, largest gap shown 1.29 vs paid 1.29489
+  nvp_evolved_ipd evolved fine: 600 times, largest gap shown 0.3 vs paid 0.301435
+  nvp_evolved_ipd evolved history contract: 698 times, largest gap shown -1.29 vs paid -1.29489
+  nvp_evolved_ipd evolved history fine: 785 times, largest gap shown -0.3 vs paid -0.301435
+  nvp_evolved_ipd evolved history game: 1134 times, largest gap shown 1.29 vs paid 1.29489
+  nvp_evolved_ipd evolved history total: 2268 times, largest gap shown 1.29 vs paid 1.29489
+  nvp_evolved_ipd evolved table: 3600 times, largest gap shown 1.29 vs paid 1.29489
+  nvp_evolved_ipd evolved total so far: 1070 times, largest gap shown 17.6 vs paid 17.5951
+  nvp_evolved_pgg evolved bonus: 600 times, largest gap shown 0.8 vs paid 0.800754
+  nvp_evolved_pgg evolved formula a: 600 times, largest gap shown 0.2 vs paid 0.200754
+  nvp_evolved_pgg evolved history bonus: 1476 times, largest gap shown 16.02 vs paid 16.0151
+  nvp_evolved_pgg evolved history game: 1476 times, largest gap shown 38.82 vs paid 38.8151
+  nvp_evolved_pgg evolved history total: 2952 times, largest gap shown 38.82 vs paid 38.8151
+  nvp_evolved_pgg evolved total so far: 1120 times, largest gap shown 137.86 vs paid 137.855
+  nvp_pgg_rules placebo_contract history contract: 3228 times, largest gap shown -0.01 vs paid -0.00666667
+  nvp_pgg_rules placebo_contract history total: 3228 times, largest gap shown 33.3 vs paid 33.3033
+  nvp_pgg_rules placebo_contract total so far: 1125 times, largest gap shown 359.41 vs paid 359.413
+
+History lines whose shown parts do not add up to the shown total (config, rule, population):
+  nvp_evolved_ipd evolved llama: 349 lines, e.g. '- Round 1: you chose A0, the other player chose A1. Points: game 3, fine -0.3, contract -1.29; total 1.4.'
+
+number_one bonus shown (rule: amount x prompts):
+  b0.99: 0.99 x 600
+  b1.01: 1.01 x 600
+  b1.49: 1.49 x 600
+  b1.51: 1.51 x 600
+
+Lines with digits that state no points (digits as #):
+  After each round, another round is played with a probability of #%.
+  Choose how many tokens to contribute this round (a whole number from # to #).
+  There are # players, including you. Every round each player receives # tokens and decides how many of them (# to #) to put into a shared pool.
+  There are # players, including you. Every round you are paired with one other player chosen at random.
+  Your last # round(s), oldest first:

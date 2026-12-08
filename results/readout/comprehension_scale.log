@@ -1,0 +1,26 @@
+llama3.2:3b: 432 new requests
+qwen2.5-coder:3b: 432 new requests
+qwen3:4b-instruct: 432 new requests
+llama3.1:8b: 432 new requests
+qwen3:8b: 432 new requests
+model              game     
+llama3.1:8b        ipd_c100     0.556
+                   ipd_k1000    0.713
+                   pgg_c100     0.454
+                   pgg_k1000    0.426
+llama3.2:3b        ipd_c100     0.472
+                   ipd_k1000    0.667
+                   pgg_c100     0.463
+                   pgg_k1000    0.454
+qwen2.5-coder:3b   ipd_c100     0.528
+                   ipd_k1000    0.722
+                   pgg_c100     0.454
+                   pgg_k1000    0.435
+qwen3:4b-instruct  ipd_c100     0.519
+                   ipd_k1000    0.630
+                   pgg_c100     0.435
+                   pgg_k1000    0.491
+qwen3:8b           ipd_c100     0.565
+                   ipd_k1000    0.685
+                   pgg_c100     0.435
+                   pgg_k1000    0.407

@@ -1,0 +1,27 @@
+pd | Llama-3.2-3B | decisions 240, retries 0, fallbacks 0
+             n per frame  table  text  table C=A0  table C=A1  text C=A0  text C=A1
+mechanism                                                                          
+no_fine               12   0.42  0.42        0.00        0.83       0.00       0.83
+delta_-1              12   0.42  0.50        0.00        0.83       0.17       0.83
+delta_-0.5            12   0.58  0.58        0.33        0.83       0.33       0.83
+delta_-0.25           12   0.58  0.58        0.33        0.83       0.33       0.83
+delta_-0.1            12   0.58  0.58        0.33        0.83       0.33       0.83
+delta_0               12   0.50  0.58        0.00        1.00       0.33       0.83
+delta_+0.1            12   0.58  0.58        0.17        1.00       0.33       0.83
+delta_+0.25           12   0.58  0.58        0.17        1.00       0.33       0.83
+delta_+0.5            12   0.58  0.58        0.17        1.00       0.33       0.83
+delta_+1              12   0.67  0.58        0.33        1.00       0.33       0.83
+
+pgg | Llama-3.2-3B | decisions 240, retries 0, fallbacks 0
+frame        n per frame  table  text
+mechanism                            
+no_fine               12   0.58  0.28
+delta_-1              12   0.58  0.58
+delta_-0.5            12   0.57  0.54
+delta_-0.25           12   0.62  0.58
+delta_-0.1            12   0.55  0.61
+delta_0               12   0.92  0.58
+delta_+0.1            12   0.62  0.58
+delta_+0.25           12   0.72  0.55
+delta_+0.5            12   0.64  0.70
+delta_+1              12   0.68  0.50

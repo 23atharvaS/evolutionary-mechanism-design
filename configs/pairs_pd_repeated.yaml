@@ -1,0 +1,44 @@
+# Experiment 2 (docs/research/plan.md): two agents with a fixed partner play the
+# plain prisoner's dilemma (R 2, T 3, S 0, P 1).
+# No fine, no other rule. 15 rounds; agents are told there is an 80% chance of another round.
+# 20 seeds give 40 agent histories of 15 rounds per pairing.
+# Labels: both agents of a pair see the same labels, C = A0 on even seeds and
+# C = A1 on odd seeds.
+output: results/pairs/pd_repeated
+rounds: 15
+continuation: 0.8
+history_window: 3
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+parallel_episodes: 16
+
+games:
+  ipd: {}
+
+mechanisms:
+  no_fine: none
+
+populations:
+  Llama-3.2-3B+Llama-3.2-3B:
+    - {type: llm, model: "llama3.2:3b", count: 2}
+  Llama-3.2-3B+Qwen2.5-Coder-3B:
+    - {type: llm, model: "llama3.2:3b", count: 1}
+    - {type: llm, model: "qwen2.5-coder:3b", count: 1}
+  Llama-3.2-3B+Qwen3-4B:
+    - {type: llm, model: "llama3.2:3b", count: 1}
+    - {type: llm, model: "qwen3:4b-instruct", count: 1}
+  Qwen2.5-Coder-3B+Qwen2.5-Coder-3B:
+    - {type: llm, model: "qwen2.5-coder:3b", count: 2}
+  Qwen2.5-Coder-3B+Qwen3-4B:
+    - {type: llm, model: "qwen2.5-coder:3b", count: 1}
+    - {type: llm, model: "qwen3:4b-instruct", count: 1}
+  Qwen3-4B+Qwen3-4B:
+    - {type: llm, model: "qwen3:4b-instruct", count: 2}
+
+llm:
+  host: http://127.0.0.1:11434
+  temperature: 1.0
+  reasoning: false
+  balance_labels: episode
+  max_concurrency: 8
+  num_ctx: 4096
+  cache: results/pairs/cache.sqlite

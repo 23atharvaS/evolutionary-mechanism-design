@@ -1,0 +1,79 @@
+{
+  "config": {
+    "output": "results/oneshot/pgg",
+    "rounds": 1,
+    "continuation": 0,
+    "history_window": 1,
+    "seeds": [
+      0,
+      1
+    ],
+    "parallel_episodes": 16,
+    "games": {
+      "pgg": {
+        "endowment": 20,
+        "mpcr": 0.4
+      }
+    },
+    "mechanisms": {
+      "no_fine": "none",
+      "delta_-1": {
+        "defection_penalty": 1e-09
+      },
+      "delta_-0.5": {
+        "defection_penalty": 0.5
+      },
+      "delta_-0.25": {
+        "defection_penalty": 0.75
+      },
+      "delta_-0.1": {
+        "defection_penalty": 0.9
+      },
+      "delta_0": {
+        "defection_penalty": 1
+      },
+      "delta_+0.1": {
+        "defection_penalty": 1.1
+      },
+      "delta_+0.25": {
+        "defection_penalty": 1.25
+      },
+      "delta_+0.5": {
+        "defection_penalty": 1.5
+      },
+      "delta_+1": {
+        "defection_penalty": 2
+      }
+    },
+    "populations": {
+      "Qwen3-4B_text": [
+        {
+          "type": "llm",
+          "model": "qwen3:4b-instruct",
+          "count": 4,
+          "presentation": "text"
+        }
+      ],
+      "Qwen3-4B_table": [
+        {
+          "type": "llm",
+          "model": "qwen3:4b-instruct",
+          "count": 4,
+          "presentation": "table"
+        }
+      ]
+    },
+    "llm": {
+      "host": "http://127.0.0.1:11434",
+      "temperature": 1.0,
+      "reasoning": false,
+      "balance_labels": true,
+      "max_concurrency": 8,
+      "num_ctx": 4096,
+      "cache": "results/oneshot/cache.sqlite"
+    }
+  },
+  "episodes": 40,
+  "seconds": 15.1,
+  "llm_requests": 152
+}

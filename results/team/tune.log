@@ -1,0 +1,89 @@
+NSGA-II on 8 tuning tasks (HumanEval/161, HumanEval/117, HumanEval/149, HumanEval/93, HumanEval/94, HumanEval/134, HumanEval/54, HumanEval/140): population 8, 3 generations, quality inputs 100
+  bonus 1, fine 1, contract 0.5, rep 1, decay 0.8, vis 1, audit 0.3, temp 0.7
+    pass 0.75  coop 0.29  cost -2.62  (146 s)
+  bonus 0, fine 0, contract 0, rep 0, decay 0.8, vis 0, audit 0, temp 0.7
+    pass 0.75  coop 0.33  cost +0.00  (140 s)
+  bonus 1.69, fine 1.52, contract 0.84, rep 0.52, decay 0.56, vis 1, audit 0.78, temp 0.44
+    pass 0.62  coop 0.32  cost -2.69  (121 s)
+  bonus 0.95, fine 1.17, contract 1.82, rep 1.01, decay 0.35, vis 2, audit 0.62, temp 0.4
+    pass 0.75  coop 0.23  cost -3.13  (144 s)
+  bonus 1.82, fine 1.97, contract 1.62, rep 1.8, decay 0.38, vis 1, audit 0.9, temp 0.75
+    pass 0.88  coop 0.31  cost -4.41  (149 s)
+  bonus 0.94, fine 0.2, contract 0.87, rep 1.22, decay 0.92, vis 2, audit 0.48, temp 0.89
+    pass 0.62  coop 0.20  cost +1.46  (152 s)
+  bonus 0.52, fine 1.61, contract 1.1, rep 0, decay 0.75, vis 1, audit 0.82, temp 0.73
+    pass 0.88  coop 0.26  cost -5.26  (146 s)
+  bonus 0, fine 0.99, contract 1.74, rep 0.49, decay 0.39, vis 2, audit 0.19, temp 0.65
+    pass 0.75  coop 0.23  cost -4.81  (143 s)
+generation 0: 8 genomes played, front 4, best pass 0.88, 19.1 min
+NSGA-II on 8 tuning tasks (HumanEval/161, HumanEval/117, HumanEval/149, HumanEval/93, HumanEval/94, HumanEval/134, HumanEval/54, HumanEval/140): population 8, 3 generations, quality inputs 100
+  bonus 1, fine 1, contract 0.5, rep 1, decay 0.8, vis 1, audit 0.3, temp 0.7
+    pass 0.75  coop 0.29  cost -2.62  (from evaluated.csv)
+  bonus 0, fine 0, contract 0, rep 0, decay 0.8, vis 0, audit 0, temp 0.7
+    pass 0.75  coop 0.33  cost +0.00  (from evaluated.csv)
+  bonus 1.69, fine 1.52, contract 0.84, rep 0.52, decay 0.56, vis 1, audit 0.78, temp 0.44
+    pass 0.62  coop 0.32  cost -2.69  (from evaluated.csv)
+  bonus 0.95, fine 1.17, contract 1.82, rep 1.01, decay 0.35, vis 2, audit 0.62, temp 0.4
+    pass 0.75  coop 0.23  cost -3.13  (from evaluated.csv)
+  bonus 1.82, fine 1.97, contract 1.62, rep 1.8, decay 0.38, vis 1, audit 0.9, temp 0.75
+    pass 0.88  coop 0.31  cost -4.41  (from evaluated.csv)
+  bonus 0.94, fine 0.2, contract 0.87, rep 1.22, decay 0.92, vis 2, audit 0.48, temp 0.89
+    pass 0.62  coop 0.20  cost +1.46  (from evaluated.csv)
+  bonus 0.52, fine 1.61, contract 1.1, rep 0, decay 0.75, vis 1, audit 0.82, temp 0.73
+    pass 0.88  coop 0.26  cost -5.26  (from evaluated.csv)
+  bonus 0, fine 0.99, contract 1.74, rep 0.49, decay 0.39, vis 2, audit 0.19, temp 0.65
+    pass 0.75  coop 0.23  cost -4.81  (from evaluated.csv)
+generation 0: 8 genomes played, front 4, best pass 0.88, 0.0 min
+  bonus 0.58, fine 1.62, contract 1.11, rep 0, decay 0.75, vis 1, audit 0.87, temp 0.72
+    pass 0.62  coop 0.31  cost -4.70  (68 s)
+  bonus 1.63, fine 1.5, contract 0.83, rep 0.91, decay 0.56, vis 1, audit 0.78, temp 0.45
+    pass 0.62  coop 0.29  cost -4.17  (122 s)
+  bonus 0, fine 0, contract 0, rep 0, decay 0.8, vis 0, audit 0, temp 0.71
+    pass 0.75  coop 0.27  cost +0.00  (151 s)
+  bonus 1.69, fine 1.96, contract 1.63, rep 1.79, decay 0.39, vis 1, audit 0.83, temp 0.75
+    pass 0.88  coop 0.21  cost -7.07  (146 s)
+  bonus 0.65, fine 1.46, contract 1.09, rep 0, decay 0.74, vis 1, audit 0.83, temp 0.73
+    pass 0.88  coop 0.30  cost -3.86  (156 s)
+  bonus 1.37, fine 1.02, contract 0.53, rep 0.99, decay 0.8, vis 1, audit 0.3, temp 0.7
+    pass 0.88  coop 0.28  cost -2.84  (143 s)
+  bonus 1.78, fine 1.99, contract 1.59, rep 1.81, decay 0.38, vis 1, audit 0.9, temp 0.74
+    pass 0.88  coop 0.22  cost -5.85  (141 s)
+generation 1: 15 genomes played, front 7, best pass 0.88, 15.4 min
+  bonus 1.76, fine 1.96, contract 1.63, rep 1.81, decay 0.4, vis 1, audit 0.83, temp 0.75
+    pass 0.88  coop 0.36  cost -4.65  (148 s)
+  bonus 0.51, fine 1.62, contract 1.11, rep 0, decay 0.73, vis 1, audit 0.88, temp 0.72
+    pass 0.88  coop 0.26  cost -6.26  (129 s)
+  bonus 1.82, fine 2, contract 1.62, rep 1.8, decay 0.38, vis 1, audit 0.79, temp 0.75
+    pass 0.75  coop 0.24  cost -7.25  (144 s)
+  bonus 1.69, fine 2, contract 1.63, rep 1.79, decay 0.39, vis 1, audit 0.83, temp 0.75
+    pass 0.88  coop 0.39  cost -4.56  (123 s)
+  bonus 1.8, fine 1.96, contract 1.62, rep 1.81, decay 0.38, vis 1, audit 0.9, temp 0.81
+    pass 1.00  coop 0.31  cost -5.20  (141 s)
+  bonus 1.71, fine 1.9, contract 1.63, rep 1.79, decay 0.39, vis 1, audit 0.83, temp 0.71
+    pass 1.00  coop 0.30  cost -6.44  (170 s)
+  bonus 0.58, fine 1.69, contract 1.11, rep 0, decay 0.75, vis 1, audit 0.87, temp 0.72
+    pass 0.75  coop 0.36  cost -7.65  (143 s)
+  bonus 1.69, fine 1.96, contract 1.63, rep 1.68, decay 0.39, vis 1, audit 0.83, temp 0.75
+    pass 0.88  coop 0.21  cost -7.07  (6 s)
+generation 2: 23 genomes played, front 7, best pass 1.00, 32.1 min
+  bonus 1.69, fine 1.96, contract 1.63, rep 1.79, decay 0.39, vis 1, audit 0.83, temp 0.75
+    pass 0.75  coop 0.29  cost -1.24  (122 s)
+  bonus 1.71, fine 1.9, contract 1.5, rep 1.79, decay 0.37, vis 1, audit 0.83, temp 0.71
+    pass 0.75  coop 0.32  cost -7.66  (117 s)
+  bonus 1.69, fine 1.96, contract 1.55, rep 1.68, decay 0.39, vis 1, audit 0.83, temp 0.79
+    pass 0.88  coop 0.29  cost -6.00  (127 s)
+  bonus 1.69, fine 1.96, contract 1.63, rep 1.78, decay 0.39, vis 1, audit 0.83, temp 0.75
+    pass 0.75  coop 0.26  cost -6.61  (128 s)
+  bonus 1.8, fine 1.96, contract 1.62, rep 1.81, decay 0.38, vis 1, audit 0.9, temp 0.81
+    pass 0.75  coop 0.25  cost -5.83  (141 s)
+  bonus 1.69, fine 2, contract 1.63, rep 1.79, decay 0.39, vis 1, audit 0.77, temp 0.75
+    pass 1.00  coop 0.27  cost -4.75  (132 s)
+  bonus 1.69, fine 2, contract 1.63, rep 1.79, decay 0.39, vis 1, audit 0.83, temp 0.75
+    pass 0.75  coop 0.32  cost -5.21  (134 s)
+  bonus 1.69, fine 1.8, contract 1.63, rep 1.68, decay 0.39, vis 1, audit 0.83, temp 0.75
+    pass 0.75  coop 0.28  cost -5.13  (126 s)
+generation 3: 31 genomes played, front 8, best pass 1.00, 49.3 min
+
+chosen: bonus 1.71, fine 1.9, contract 1.63, rep 1.79, decay 0.39, vis 1, audit 0.83, temp 0.71
+        pass 1.00  coop 0.30  cost -6.44
+saved results\team\tune\evaluated.csv, results\team\tune\front.csv and configs\team_tuned.yaml (49.3 min)

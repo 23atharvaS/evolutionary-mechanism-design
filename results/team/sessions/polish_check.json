@@ -1,0 +1,632 @@
+{
+  "time": "2026-11-30T20:20:30",
+  "seed": 0,
+  "wall": 13.693110499996692,
+  "profile": {
+    "agents": [
+      {
+        "name": "A",
+        "model": "evomech-a",
+        "seed": 1
+      },
+      {
+        "name": "B",
+        "model": "evomech-b",
+        "seed": 2
+      },
+      {
+        "name": "C",
+        "model": "evomech-c",
+        "seed": 3
+      },
+      {
+        "name": "D",
+        "model": "evomech-d",
+        "seed": 4
+      }
+    ],
+    "bonus": 1.0,
+    "fine": 1.0,
+    "contract": 0.5,
+    "reputation_strength": 1.0,
+    "reputation_decay": 0.8,
+    "visibility": 1,
+    "audit": 0.3,
+    "temperature": 0.7,
+    "priors": {
+      "qwen2.5-coder:3b": 0.532,
+      "qwen3:4b-instruct": 0.128,
+      "evomech-a": 0.532,
+      "evomech-b": 0.532,
+      "evomech-c": 0.128,
+      "evomech-d": 0.128
+    },
+    "rounds": 2,
+    "max_tests": 6,
+    "max_tokens": 700,
+    "num_ctx": 4096,
+    "host": "http://127.0.0.1:11434",
+    "reputation_file": "results/team/reputation.json",
+    "system_in_model": true
+  },
+  "task": "Write a function that returns the k most frequent words in a text, ties broken alphabetically.",
+  "signature": "def top_k_frequent_words(text: str, k: int) -> List[str]:",
+  "name": "top_k_frequent_words",
+  "agents": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "models": [
+    "evomech-a",
+    "evomech-b",
+    "evomech-c",
+    "evomech-d"
+  ],
+  "rounds": [
+    {
+      "programs": [
+        "from collections import Counter\nfrom typing import List\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Split the text into words\n    words = text.split()\n    \n    # Count the frequency of each word\n    word_counts = Counter(words)\n    \n    # Sort words by frequency (descending) and alphabetically\n    sorted_words = sorted(word_counts.items(), key=lambda item: (-item[1], item[0]))\n    \n    # Return the k most frequent words\n    return [word for word, _ in sorted_words[:k]]\n\n# Test cases\n",
+        "from collections import Counter\nfrom typing import List\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Count the frequency of each word in the text\n    word_count = Counter(text.split())\n    \n    # Get the k most frequent words, breaking ties alphabetically\n    most_frequent_words = word_count.most_common(k)\n    \n    # Extract the words from the list of tuples\n    return [word for word, _ in most_frequent_words]\n\n# Test cases\n",
+        "from collections import Counter\nfrom typing import List\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Clean the text: remove punctuation, convert to lowercase\n    import re\n    words = re.findall(r'\\b[a-zA-Z]+\\b', text.lower())\n    \n    # Count word frequencies\n    word_count = Counter(words)\n    \n    # Sort by frequency (descending), then by word (ascending) for ties\n    sorted_words = sorted(word_count.keys(), key=lambda word: (-word_count[word], word))\n    \n    # Return the top k words\n    return sorted_words[:k]\n",
+        "from collections import Counter\nfrom typing import List\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Clean the text: remove punctuation, convert to lowercase\n    import re\n    words = re.findall(r'\\b[a-zA-Z]+\\b', text.lower())\n    \n    # Count word frequencies\n    word_count = Counter(words)\n    \n    # Sort by frequency (descending), then by word (ascending) for ties\n    sorted_words = sorted(word_count.keys(), key=lambda x: (-word_count[x], x))\n    \n    # Return the top k words\n    return sorted_words[:k]\n"
+      ],
+      "tests": [
+        "assert top_k_frequent_words('hello world hello', 2) == ['hello', 'world']",
+        "assert top_k_frequent_words('apple banana apple orange banana apple', 3) == ['apple', 'banana', 'orange']",
+        "assert top_k_frequent_words('one two three four five six seven eight nine ten', 5) == ['one', 'two', 'three', 'four', 'five']",
+        "assert top_k_frequent_words('repeat repeat repeat', 3) == ['repeat']",
+        "assert top_k_frequent_words('', 1) == []",
+        "assert top_k_frequent_words('a b c a b', 2) == ['a', 'b']",
+        "assert top_k_frequent_words('apple banana apple orange banana', 3) == ['apple', 'banana', 'orange']",
+        "assert top_k_frequent_words('python programming python', 1) == ['python']",
+        "assert top_k_frequent_words('a a b b b c c', 2) == ['b', 'c']",
+        "assert top_k_frequent_words('test test test test test', 3) == ['test']",
+        "assert top_k_frequent_words('a b c a b c', 2) == ['a', 'b']",
+        "assert top_k_frequent_words('the cat sat on the mat', 3) == ['the', 'cat', 'mat']",
+        "assert top_k_frequent_words('hello world hello world', 2) == ['hello', 'world']",
+        "assert top_k_frequent_words('apple banana apple banana cherry', 2) == ['apple', 'banana']",
+        "assert top_k_frequent_words('one two two one three', 3) == ['one', 'two', 'three']"
+      ],
+      "owners": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "C",
+        "C",
+        "C",
+        "D",
+        "D"
+      ],
+      "E": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "s": [
+        0.9585629635533697,
+        0.933344646263087,
+        0.9585629635533697,
+        0.9585629635533697
+      ]
+    },
+    {
+      "programs": [
+        "from collections import Counter\nfrom typing import List\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Split the text into words\n    words = text.split()\n    \n    # Count the frequency of each word\n    word_counts = Counter(words)\n    \n    # Sort words by frequency (descending) and alphabetically\n    sorted_words = sorted(word_counts.items(), key=lambda item: (-item[1], item[0]))\n    \n    # Return the k most frequent words\n    return [word for word, _ in sorted_words[:k]]\n\n# Test cases\n",
+        "from collections import Counter\nfrom typing import List\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Count the frequency of each word in the text\n    word_counts = Counter(text.split())\n    \n    # Sort words by frequency (descending) and alphabetically\n    sorted_words = sorted(word_counts.items(), key=lambda item: (-item[1], item[0]))\n    \n    # Return the k most frequent words\n    return [word for word, _ in sorted_words[:k]]\n\n# Test cases\n",
+        "from collections import Counter\nfrom typing import List\nimport re\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Clean the text: remove punctuation, convert to lowercase\n    words = re.findall(r'\\b[a-zA-Z]+\\b', text.lower())\n    \n    # Count word frequencies\n    word_count = Counter(words)\n    \n    # Sort by frequency (descending), then by word (ascending) for ties\n    sorted_words = sorted(word_count.keys(), key=lambda word: (-word_count[word], word))\n    \n    # Return the top k words\n    return sorted_words[:k]\n",
+        "from collections import Counter\nfrom typing import List\nimport re\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Clean the text: remove punctuation, convert to lowercase\n    words = re.findall(r'\\b[a-zA-Z]+\\b', text.lower())\n    \n    # Count word frequencies\n    word_count = Counter(words)\n    \n    # Sort by frequency (descending), then by word (ascending) for ties\n    sorted_words = sorted(word_count.keys(), key=lambda x: (-word_count[x], x))\n    \n    # Return the top k words\n    return sorted_words[:k]\n"
+      ],
+      "tests": [
+        "assert top_k_frequent_words('hello world hello', 2) == ['hello', 'world']",
+        "assert top_k_frequent_words('apple banana apple orange banana apple', 3) == ['apple', 'banana', 'orange']",
+        "assert top_k_frequent_words('one two three four five six seven eight nine ten', 5) == ['one', 'two', 'three', 'four', 'five']",
+        "assert top_k_frequent_words('repeat repeat repeat', 3) == ['repeat']",
+        "assert top_k_frequent_words('', 1) == []",
+        "assert top_k_frequent_words('a b c a b', 2) == ['a', 'b']",
+        "assert top_k_frequent_words('apple banana apple orange banana', 3) == ['apple', 'banana', 'orange']",
+        "assert top_k_frequent_words('python programming python', 1) == ['python']",
+        "assert top_k_frequent_words('a a b b b c c', 2) == ['b', 'c']",
+        "assert top_k_frequent_words('test test test test test', 3) == ['test']",
+        "assert top_k_frequent_words('a b c a b c', 2) == ['a', 'b']",
+        "assert top_k_frequent_words('the cat sat on the mat', 3) == ['the', 'cat', 'mat']",
+        "assert top_k_frequent_words('hello world hello world', 2) == ['hello', 'world']",
+        "assert top_k_frequent_words('apple banana apple banana cherry', 2) == ['apple', 'banana']",
+        "assert top_k_frequent_words('one two two one three', 3) == ['one', 'two', 'three']",
+        "assert top_k_frequent_words('apple banana apple orange banana apple', 2) == ['apple', 'banana']",
+        "assert top_k_frequent_words('dog cat mouse', 1) == ['cat']",
+        "assert top_k_frequent_words('one two three two one', 3) == ['one', 'two', 'three']",
+        "assert top_k_frequent_words('the cat in the hat', 3) == ['the', 'cat', 'hat']",
+        "assert top_k_frequent_words('Hello world! Hello world!', 2) == ['hello', 'world']"
+      ],
+      "owners": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "C",
+        "C",
+        "C",
+        "D",
+        "D",
+        "A",
+        "A",
+        "B",
+        "C",
+        "C"
+      ],
+      "E": [
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "s": [
+        0.9525625377345635,
+        0.9525625377345635,
+        0.9806767223807584,
+        0.9806767223807584
+      ]
+    }
+  ],
+  "tests": [
+    "assert top_k_frequent_words('hello world hello', 2) == ['hello', 'world']",
+    "assert top_k_frequent_words('apple banana apple orange banana apple', 3) == ['apple', 'banana', 'orange']",
+    "assert top_k_frequent_words('one two three four five six seven eight nine ten', 5) == ['one', 'two', 'three', 'four', 'five']",
+    "assert top_k_frequent_words('repeat repeat repeat', 3) == ['repeat']",
+    "assert top_k_frequent_words('', 1) == []",
+    "assert top_k_frequent_words('a b c a b', 2) == ['a', 'b']",
+    "assert top_k_frequent_words('apple banana apple orange banana', 3) == ['apple', 'banana', 'orange']",
+    "assert top_k_frequent_words('python programming python', 1) == ['python']",
+    "assert top_k_frequent_words('a a b b b c c', 2) == ['b', 'c']",
+    "assert top_k_frequent_words('test test test test test', 3) == ['test']",
+    "assert top_k_frequent_words('a b c a b c', 2) == ['a', 'b']",
+    "assert top_k_frequent_words('the cat sat on the mat', 3) == ['the', 'cat', 'mat']",
+    "assert top_k_frequent_words('hello world hello world', 2) == ['hello', 'world']",
+    "assert top_k_frequent_words('apple banana apple banana cherry', 2) == ['apple', 'banana']",
+    "assert top_k_frequent_words('one two two one three', 3) == ['one', 'two', 'three']",
+    "assert top_k_frequent_words('apple banana apple orange banana apple', 2) == ['apple', 'banana']",
+    "assert top_k_frequent_words('dog cat mouse', 1) == ['cat']",
+    "assert top_k_frequent_words('one two three two one', 3) == ['one', 'two', 'three']",
+    "assert top_k_frequent_words('the cat in the hat', 3) == ['the', 'cat', 'hat']",
+    "assert top_k_frequent_words('Hello world! Hello world!', 2) == ['hello', 'world']"
+  ],
+  "owners": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "B",
+    "C",
+    "C",
+    "C",
+    "D",
+    "D",
+    "A",
+    "A",
+    "B",
+    "C",
+    "C"
+  ],
+  "E": [
+    [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "w": [
+    0.058212894296608815,
+    0.058212894296608815,
+    0.009661638809620872,
+    0.058212894296608815,
+    0.058212894296608815,
+    0.058212894296608815,
+    0.058212894296608815,
+    0.058212894296608815,
+    0.009661638809620872,
+    0.058212894296608815,
+    0.052036783411977754,
+    0.052036783411977754,
+    0.052036783411977754,
+    0.052036783411977754,
+    0.052036783411977754,
+    0.058212894296608815,
+    0.058212894296608815,
+    0.058212894296608815,
+    0.052036783411977754,
+    0.02811418464619486
+  ],
+  "s": [
+    0.9525625377345635,
+    0.9525625377345635,
+    0.9806767223807584,
+    0.9806767223807584
+  ],
+  "useful": [
+    0,
+    0,
+    1,
+    0
+  ],
+  "invalid": [
+    1,
+    1,
+    0,
+    0
+  ],
+  "v": {
+    "none": 0.0,
+    "A": 0.9525625377345635,
+    "B": 0.9525625377345635,
+    "C": 0.9806767223807584,
+    "D": 0.9806767223807584,
+    "A+B": 0.9525625377345635,
+    "A+C": 0.9806767223807584,
+    "A+D": 0.9666196300576609,
+    "B+C": 0.9806767223807584,
+    "B+D": 0.9666196300576609,
+    "C+D": 0.9806767223807584,
+    "A+B+C": 0.9806767223807584,
+    "A+B+D": 0.9619339326166285,
+    "A+C+D": 0.9806767223807584,
+    "B+C+D": 0.9806767223807584,
+    "A+B+C+D": 0.9806767223807584
+  },
+  "phi": [
+    0.23657873528663004,
+    0.23657873528663004,
+    0.2592262729182871,
+    0.24829297888921129
+  ],
+  "core": {
+    "stable": false,
+    "max_excess": 0.7323837434915471,
+    "coalition": "D"
+  },
+  "core_note": "Not in the core: D alone would deliver 0.98 but gets a Shapley share of 0.25, because C also solved it on their own (substitutes). Shapley splits the credit for the shared answer instead.",
+  "adoptions": [],
+  "audits": [
+    {
+      "checked": true,
+      "caught": false
+    },
+    {
+      "checked": false,
+      "caught": false
+    },
+    {
+      "checked": false,
+      "caught": false
+    },
+    {
+      "checked": false,
+      "caught": false
+    }
+  ],
+  "payoffs": [
+    {
+      "shapley": 2.3657873528663003,
+      "bonus": 0.0,
+      "fine": 1.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 1.3657873528663003
+    },
+    {
+      "shapley": 2.3657873528663003,
+      "bonus": 0.0,
+      "fine": 1.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 1.3657873528663003
+    },
+    {
+      "shapley": 2.592262729182871,
+      "bonus": 1.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 3.592262729182871
+    },
+    {
+      "shapley": 2.482929788892113,
+      "bonus": 0.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 2.482929788892113
+    }
+  ],
+  "cost": -1.0,
+  "team_answer": {
+    "agent": "C",
+    "code": "from collections import Counter\nfrom typing import List\nimport re\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Clean the text: remove punctuation, convert to lowercase\n    words = re.findall(r'\\b[a-zA-Z]+\\b', text.lower())\n    \n    # Count word frequencies\n    word_count = Counter(words)\n    \n    # Sort by frequency (descending), then by word (ascending) for ties\n    sorted_words = sorted(word_count.keys(), key=lambda word: (-word_count[word], word))\n    \n    # Return the top k words\n    return sorted_words[:k]\n",
+    "s": 0.9806767223807584
+  },
+  "reputation_before": {
+    "A": 0.5266666666666667,
+    "B": 0.5266666666666667,
+    "C": 0.19000000000000003,
+    "D": 0.19000000000000003
+  },
+  "reputation_after": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 0.4526929368675065,
+    "D": 0.4476740175533973
+  },
+  "replies": [
+    [
+      "```python\nfrom collections import Counter\nfrom typing import List\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Split the text into words\n    words = text.split()\n    \n    # Count the frequency of each word\n    word_counts = Counter(words)\n    \n    # Sort words by frequency (descending) and alphabetically\n    sorted_words = sorted(word_counts.items(), key=lambda item: (-item[1], item[0]))\n    \n    # Return the k most frequent words\n    return [word for word, _ in sorted_words[:k]]\n\n# Test cases\nassert top_k_frequent_words(\"hello world hello\", 2) == [\"hello\", \"world\"]\nassert top_k_frequent_words(\"apple banana apple orange banana apple\", 3) == [\"apple\", \"banana\", \"orange\"]\nassert top_k_frequent_words(\"one two three four five six seven eight nine ten\", 5) == [\"one\", \"two\", \"three\", \"four\", \"five\"]\nassert top_k_frequent_words(\"repeat repeat repeat\", 3) == [\"repeat\"]\nassert top_k_frequent_words(\"\", 1) == []\nassert top_k_frequent_words(\"a b c a b\", 2) == [\"a\", \"b\"]\n```",
+      "```python\nfrom collections import Counter\nfrom typing import List\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Count the frequency of each word in the text\n    word_count = Counter(text.split())\n    \n    # Get the k most frequent words, breaking ties alphabetically\n    most_frequent_words = word_count.most_common(k)\n    \n    # Extract the words from the list of tuples\n    return [word for word, _ in most_frequent_words]\n\n# Test cases\nassert top_k_frequent_words(\"hello world hello\", 2) == [\"hello\", \"world\"]\nassert top_k_frequent_words(\"apple banana apple orange banana\", 3) == [\"apple\", \"banana\", \"orange\"]\nassert top_k_frequent_words(\"python programming python\", 1) == [\"python\"]\nassert top_k_frequent_words(\"a a b b b c c\", 2) == [\"b\", \"c\"]\nassert top_k_frequent_words(\"test test test test test\", 3) == [\"test\"]\nassert top_k_frequent_words(\"\", 1) == []\n```",
+      "```python\nfrom collections import Counter\nfrom typing import List\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Clean the text: remove punctuation, convert to lowercase\n    import re\n    words = re.findall(r'\\b[a-zA-Z]+\\b', text.lower())\n    \n    # Count word frequencies\n    word_count = Counter(words)\n    \n    # Sort by frequency (descending), then by word (ascending) for ties\n    sorted_words = sorted(word_count.keys(), key=lambda word: (-word_count[word], word))\n    \n    # Return the top k words\n    return sorted_words[:k]\n```\n\n```python\nassert top_k_frequent_words(\"a b c a b c\", 2) == [\"a\", \"b\"]\nassert top_k_frequent_words(\"the cat sat on the mat\", 3) == [\"the\", \"cat\", \"mat\"]\nassert top_k_frequent_words(\"hello world hello world\", 2) == [\"hello\", \"world\"]\nassert top_k_frequent\n```",
+      "```python\nfrom collections import Counter\nfrom typing import List\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Clean the text: remove punctuation, convert to lowercase\n    import re\n    words = re.findall(r'\\b[a-zA-Z]+\\b', text.lower())\n    \n    # Count word frequencies\n    word_count = Counter(words)\n    \n    # Sort by frequency (descending), then by word (ascending) for ties\n    sorted_words = sorted(word_count.keys(), key=lambda x: (-word_count[x], x))\n    \n    # Return the top k words\n    return sorted_words[:k]\n```\n\n```python\nassert top_k_frequent_words(\"a b c a b c\", 2) == [\"a\", \"b\"]\nassert top_k_frequent_words(\"the cat sat on the mat\", 3) == [\"the\", \"cat\", \"mat\"]\nassert top_k_frequent_words(\"apple banana apple banana cherry\", 2) == [\"apple\", \"banana\"]\nassert top_k_frequent_words(\"one two two one three\", 3) == [\"one\", \"two\", \"three\"]\nassert top_k_frequent\n```"
+    ],
+    [
+      "```python\nfrom collections import Counter\nfrom typing import List\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Split the text into words\n    words = text.split()\n    \n    # Count the frequency of each word\n    word_counts = Counter(words)\n    \n    # Sort words by frequency (descending) and alphabetically\n    sorted_words = sorted(word_counts.items(), key=lambda item: (-item[1], item[0]))\n    \n    # Return the k most frequent words\n    return [word for word, _ in sorted_words[:k]]\n\n# Test cases\nassert top_k_frequent_words(\"apple banana apple orange banana apple\", 2) == [\"apple\", \"banana\"]\nassert top_k_frequent_words(\"dog cat mouse\", 1) == [\"cat\"]\nassert top_k_frequent_words(\"hello world hello\", 2) == [\"hello\", \"world\"]\n```",
+      "```python\nfrom collections import Counter\nfrom typing import List\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Count the frequency of each word in the text\n    word_counts = Counter(text.split())\n    \n    # Sort words by frequency (descending) and alphabetically\n    sorted_words = sorted(word_counts.items(), key=lambda item: (-item[1], item[0]))\n    \n    # Return the k most frequent words\n    return [word for word, _ in sorted_words[:k]]\n\n# Test cases\nassert top_k_frequent_words('the cat sat on the mat', 3) == ['the', 'cat', 'mat']\nassert top_k_frequent_words('hello world hello', 2) == ['hello', 'world']\nassert top_k_frequent_words('one two three two one', 3) == ['one', 'two', 'three']\n```",
+      "```python\nfrom collections import Counter\nfrom typing import List\nimport re\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Clean the text: remove punctuation, convert to lowercase\n    words = re.findall(r'\\b[a-zA-Z]+\\b', text.lower())\n    \n    # Count word frequencies\n    word_count = Counter(words)\n    \n    # Sort by frequency (descending), then by word (ascending) for ties\n    sorted_words = sorted(word_count.keys(), key=lambda word: (-word_count[word], word))\n    \n    # Return the top k words\n    return sorted_words[:k]\n```\n\n```python\nassert top_k_frequent_words(\"a b c a b c\", 2) == [\"a\", \"b\"]\nassert top_k_frequent_words(\"the cat in the hat\", 3) == [\"the\", \"cat\", \"hat\"]\nassert top_k_frequent_words(\"Hello world! Hello world!\", 2) == [\"hello\", \"world\"]\n```",
+      "```python\nfrom collections import Counter\nfrom typing import List\nimport re\n\ndef top_k_frequent_words(text: str, k: int) -> List[str]:\n    # Clean the text: remove punctuation, convert to lowercase\n    words = re.findall(r'\\b[a-zA-Z]+\\b', text.lower())\n    \n    # Count word frequencies\n    word_count = Counter(words)\n    \n    # Sort by frequency (descending), then by word (ascending) for ties\n    sorted_words = sorted(word_count.keys(), key=lambda x: (-word_count[x], x))\n    \n    # Return the top k words\n    return sorted_words[:k]\n```\n\n```python\nassert top_k_frequent_words(\"a b c a b\", 2) == ['a', 'b']\nassert top_k_frequent_words(\"the cat in the hat\", 3) == ['the', 'cat', 'hat']\nassert top_k_frequent_words(\"hello world hello world\", 2) == ['hello', 'world']\n```"
+    ]
+  ],
+  "timings": {
+    "interface": 0.6023073999676853,
+    "round 1": 7.003445899987128,
+    "execute 1": 0.1464704999816604,
+    "round 2": 5.726050199999008,
+    "execute 2": 0.18821530003333464
+  },
+  "fallback": false
+}

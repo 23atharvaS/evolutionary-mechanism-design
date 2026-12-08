@@ -1,0 +1,51 @@
+Experiment 2
+
+PD oneshot: 10 decisions, retries 0, fallbacks 0, replayed from the cache 0
+
+PD repeated: 90 decisions, retries 0, fallbacks 0, replayed from the cache 0
+
+PGG oneshot: 10 decisions, retries 0, fallbacks 0, replayed from the cache 0
+
+PGG repeated: 90 decisions, retries 0, fallbacks 0, replayed from the cache 0
+
+PD oneshot
+                                         n  coop  C=A0  C=A1  wording 1
+population                model                                        
+Llama-3.2-3B+Llama-3.2-3B Llama-3.2-3B  10 0.500 0.200 0.800      0.500
+
+PD repeated
+                                        agents  coop  mutual  n_cc  n_cd  payoff  first  P(C|C)  P(C|D)  C=A0  C=A1
+population                model                                                                                    
+Llama-3.2-3B+Llama-3.2-3B Llama-3.2-3B       6 0.444   0.000    37    47   1.416  0.333   0.000   0.809 0.000 0.889
+
+PD strategies
+                                        ALLC  ALLD   TFT  Grim  WSLS  best ALLC  best ALLD  best TFT  best Grim  best WSLS
+population                model                                                                                           
+Llama-3.2-3B+Llama-3.2-3B Llama-3.2-3B 0.444 0.556 0.122 0.533 0.511      0.500      0.500     0.000      0.000      0.000
+
+PGG oneshot
+                                         n  coop  wording 1
+population                model                            
+Llama-3.2-3B+Llama-3.2-3B Llama-3.2-3B  10 0.385      0.385
+
+PGG repeated
+                                        agents  coop  mutual  n_cc  n_cd  payoff  first  P(C|C)  P(C|D)
+population                model                                                                        
+Llama-3.2-3B+Llama-3.2-3B Llama-3.2-3B       6 0.470   0.378    52    32  24.712  0.500   0.654   0.500
+
+PGG strategies
+                                        ALLC  ALLD   TFT  Grim  WSLS  best ALLC  best ALLD  best TFT  best Grim  best WSLS
+population                model                                                                                           
+Llama-3.2-3B+Llama-3.2-3B Llama-3.2-3B 0.611 0.389 0.611 0.433 0.522      0.667      0.056     0.222      0.056      0.000
+
+Hypothesis tests (Holm within each hypothesis)
+                                        estimate  ci_low  ci_high     p                                                                                              test  p_holm    verdict
+hyp     game unit                                                                                                                                                                           
+H5      pd   Llama-3.2-3B+Llama-3.2-3B     0.500   0.200    0.800 0.000                                                         one-shot cooperation rate > 0 (bootstrap)   0.001       held
+wording pd   Llama-3.2-3B+Llama-3.2-3B       NaN     NaN      NaN 1.000                                                            wording terms (likelihood ratio, df 2)   1.000  not shown
+H7      pd   Llama-3.2-3B+Llama-3.2-3B     0.000     NaN      NaN 1.000  P(C|C) > P(C|D) per agent, exact sign test (0 of 0 agents positive, 4 agents without both cases)   1.000  not shown
+H6      pd   Llama-3.2-3B+Llama-3.2-3B    -0.167  -0.533    0.200 0.827                                          first-round cooperation, repeated - one-shot (bootstrap)   0.827  not shown
+H5      pgg  Llama-3.2-3B+Llama-3.2-3B     0.385   0.300    0.490 0.000                                                         one-shot cooperation rate > 0 (bootstrap)   0.001       held
+wording pgg  Llama-3.2-3B+Llama-3.2-3B       NaN     NaN      NaN 1.000                                                            wording terms (likelihood ratio, df 2)   1.000  not shown
+H7      pgg  Llama-3.2-3B+Llama-3.2-3B     0.083     NaN      NaN 0.344  P(C|C) > P(C|D) per agent, exact sign test (4 of 6 agents positive, 0 agents without both cases)   0.688  not shown
+H6      pgg  Llama-3.2-3B+Llama-3.2-3B     0.115   0.010    0.200 0.006                                          first-round cooperation, repeated - one-shot (bootstrap)   0.012       held

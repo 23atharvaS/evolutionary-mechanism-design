@@ -1,0 +1,65 @@
+Experiment 8: 8640 decisions, retries 0, fallbacks 0, read-outs 8640 (1.000), a label outside the top 10 in 0.000 of read-outs
+excluded decisions by model: Llama-3.1-8B 0, Llama-3.2-3B 0, Qwen2.5-Coder-3B 0, Qwen3-4B 0, Qwen3-8B 0
+
+H18: RMSE of the anchored frozen predictions on the k = 10, 100, 1000 cells
+                       cells  rmse_per_u  rmse_absolute
+game model                                             
+ipd  Llama-3.1-8B        162       0.149          0.161
+     Llama-3.2-3B        162       0.125          0.131
+     Qwen2.5-Coder-3B    162       0.066          0.070
+     Qwen3-4B            162       0.155          0.250
+     Qwen3-8B            162       0.251          0.306
+pgg  Llama-3.1-8B        162       0.119          0.122
+     Llama-3.2-3B        162       0.059          0.062
+     Qwen2.5-Coder-3B    162       0.049          0.051
+     Qwen3-4B            162       0.357          0.370
+     Qwen3-8B            162       0.186          0.209
+
+Mean P(C) observed and predicted by k (all cells)
+                          p                   pred_u                   pred_abs                  
+k                      1     10    100   1000   1     10    100   1000     1     10    100   1000
+base model                                                                                       
+ipd  Llama-3.1-8B     0.789 0.778 0.769 0.762  0.789 0.789 0.789 0.789    0.789 0.789 0.788 0.764
+     Llama-3.2-3B     0.617 0.610 0.600 0.624  0.617 0.617 0.617 0.617    0.617 0.617 0.617 0.614
+     Qwen2.5-Coder-3B 0.571 0.561 0.562 0.559  0.571 0.571 0.571 0.571    0.571 0.571 0.571 0.570
+     Qwen3-4B         0.861 0.825 0.821 0.838  0.861 0.861 0.861 0.861    0.861 0.861 0.859 0.763
+     Qwen3-8B         0.891 0.814 0.821 0.867  0.891 0.891 0.891 0.891    0.891 0.891 0.884 0.704
+pgg  Llama-3.1-8B     0.687 0.701 0.732 0.748  0.687 0.687 0.687 0.687    0.687 0.687 0.687 0.686
+     Llama-3.2-3B     0.662 0.681 0.697 0.703  0.662 0.662 0.662 0.662    0.662 0.662 0.662 0.661
+     Qwen2.5-Coder-3B 0.585 0.592 0.595 0.604  0.585 0.585 0.585 0.585    0.585 0.585 0.585 0.585
+     Qwen3-4B         0.793 0.857 0.846 0.867  0.793 0.793 0.793 0.793    0.793 0.793 0.793 0.791
+     Qwen3-8B         0.874 0.896 0.919 0.882  0.874 0.874 0.874 0.874    0.874 0.874 0.873 0.846
+
+Tests (Holm within each hypothesis)
+                                           estimate  ci_low  ci_high     p                                                                                         test ci_includes_0  lambda  largest_rise  p_holm    verdict
+hyp                 game unit                                                                                                                                                                                                 
+H18                 ipd  Llama-3.1-8B        -0.012  -0.028    0.003 0.060  RMSE per u - RMSE absolute < 0 on the k = 10, 100, 1000 cells (paired bootstrap over cells)           NaN     NaN           NaN   0.318  not shown
+H19                 ipd  Llama-3.1-8B         0.100   0.000    0.100 0.002             gamma < 1: 95% CI excludes 1 (bootstrap over cells, 500 draws, grid -0.5 to 1.5)          True     NaN           NaN   0.020       held
+H20                 ipd  Llama-3.1-8B        -1.956  -3.658   -1.227 0.000         switch at k = 1 below 0 (bootstrap over cells; draws with lambda <= 0 count against)           NaN   0.732         0.000   0.002       held
+H18                 ipd  Llama-3.2-3B        -0.006  -0.012    0.001 0.045  RMSE per u - RMSE absolute < 0 on the k = 10, 100, 1000 cells (paired bootstrap over cells)           NaN     NaN           NaN   0.318  not shown
+H19                 ipd  Llama-3.2-3B         0.000  -0.100    0.100 0.002             gamma < 1: 95% CI excludes 1 (bootstrap over cells, 500 draws, grid -0.5 to 1.5)          True     NaN           NaN   0.020       held
+H20                 ipd  Llama-3.2-3B        -1.450  -2.954   -0.881 0.000         switch at k = 1 below 0 (bootstrap over cells; draws with lambda <= 0 count against)           NaN   0.332         0.000   0.002       held
+H18                 ipd  Qwen2.5-Coder-3B    -0.004  -0.009    0.001 0.081  RMSE per u - RMSE absolute < 0 on the k = 10, 100, 1000 cells (paired bootstrap over cells)           NaN     NaN           NaN   0.318  not shown
+H19                 ipd  Qwen2.5-Coder-3B     0.000  -0.100    0.200 0.002             gamma < 1: 95% CI excludes 1 (bootstrap over cells, 500 draws, grid -0.5 to 1.5)          True     NaN           NaN   0.020       held
+H20                 ipd  Qwen2.5-Coder-3B    -1.660  -8.356   -0.731 0.005         switch at k = 1 below 0 (bootstrap over cells; draws with lambda <= 0 count against)           NaN   0.172        -0.500   0.005       held
+H18                 ipd  Qwen3-4B            -0.095  -0.134   -0.058 0.000  RMSE per u - RMSE absolute < 0 on the k = 10, 100, 1000 cells (paired bootstrap over cells)           NaN     NaN           NaN   0.005       held
+H19                 ipd  Qwen3-4B             0.000  -0.100    0.100 0.002             gamma < 1: 95% CI excludes 1 (bootstrap over cells, 500 draws, grid -0.5 to 1.5)          True     NaN           NaN   0.020       held
+H20                 ipd  Qwen3-4B            -0.825  -1.995   -0.584 0.000         switch at k = 1 below 0 (bootstrap over cells; draws with lambda <= 0 count against)           NaN   3.758           NaN   0.002       held
+H18                 ipd  Qwen3-8B            -0.055  -0.103   -0.010 0.008  RMSE per u - RMSE absolute < 0 on the k = 10, 100, 1000 cells (paired bootstrap over cells)           NaN     NaN           NaN   0.072  not shown
+H19                 ipd  Qwen3-8B             0.000  -0.100    0.100 0.002             gamma < 1: 95% CI excludes 1 (bootstrap over cells, 500 draws, grid -0.5 to 1.5)          True     NaN           NaN   0.020       held
+H20                 ipd  Qwen3-8B            -1.017  -1.691   -0.719 0.000         switch at k = 1 below 0 (bootstrap over cells; draws with lambda <= 0 count against)           NaN   2.995        -0.500   0.002       held
+H18                 pgg  Llama-3.1-8B        -0.003  -0.006    0.001 0.052  RMSE per u - RMSE absolute < 0 on the k = 10, 100, 1000 cells (paired bootstrap over cells)           NaN     NaN           NaN   0.318  not shown
+H19                 pgg  Llama-3.1-8B        -0.100  -0.400    0.200 0.006             gamma < 1: 95% CI excludes 1 (bootstrap over cells, 500 draws, grid -0.5 to 1.5)          True     NaN           NaN   0.020       held
+H20 (PGG, reported) pgg  Llama-3.1-8B        -2.246 -22.368   -0.984 0.051         switch at k = 1 below 0 (bootstrap over cells; draws with lambda <= 0 count against)           NaN   0.352         0.100   0.103  not shown
+H18                 pgg  Llama-3.2-3B        -0.003  -0.007    0.001 0.078  RMSE per u - RMSE absolute < 0 on the k = 10, 100, 1000 cells (paired bootstrap over cells)           NaN     NaN           NaN   0.318  not shown
+H19                 pgg  Llama-3.2-3B         0.000  -0.200    0.100 0.002             gamma < 1: 95% CI excludes 1 (bootstrap over cells, 500 draws, grid -0.5 to 1.5)          True     NaN           NaN   0.020       held
+H20 (PGG, reported) pgg  Llama-3.2-3B        -2.475  -5.477   -1.542 0.001         switch at k = 1 below 0 (bootstrap over cells; draws with lambda <= 0 count against)           NaN   0.272         0.000   0.005       held
+H18                 pgg  Qwen2.5-Coder-3B    -0.003  -0.005    0.000 0.029  RMSE per u - RMSE absolute < 0 on the k = 10, 100, 1000 cells (paired bootstrap over cells)           NaN     NaN           NaN   0.232  not shown
+H19                 pgg  Qwen2.5-Coder-3B     0.000  -0.200    0.200 0.002             gamma < 1: 95% CI excludes 1 (bootstrap over cells, 500 draws, grid -0.5 to 1.5)          True     NaN           NaN   0.020       held
+H20 (PGG, reported) pgg  Qwen2.5-Coder-3B    -2.324 -12.091   -1.147 0.009         switch at k = 1 below 0 (bootstrap over cells; draws with lambda <= 0 count against)           NaN   0.148         0.100   0.027       held
+H18                 pgg  Qwen3-4B            -0.013  -0.032    0.004 0.064  RMSE per u - RMSE absolute < 0 on the k = 10, 100, 1000 cells (paired bootstrap over cells)           NaN     NaN           NaN   0.318  not shown
+H19                 pgg  Qwen3-4B             0.000  -0.500    1.500 0.034             gamma < 1: 95% CI excludes 1 (bootstrap over cells, 500 draws, grid -0.5 to 1.5)          True     NaN           NaN   0.034       held
+H20 (PGG, reported) pgg  Qwen3-4B            -3.804 -40.874   -0.724 0.264         switch at k = 1 below 0 (bootstrap over cells; draws with lambda <= 0 count against)           NaN   0.386         0.000   0.264  not shown
+H18                 pgg  Qwen3-8B            -0.023  -0.050    0.005 0.049  RMSE per u - RMSE absolute < 0 on the k = 10, 100, 1000 cells (paired bootstrap over cells)           NaN     NaN           NaN   0.318  not shown
+H19                 pgg  Qwen3-8B             0.000  -0.300    0.200 0.004             gamma < 1: 95% CI excludes 1 (bootstrap over cells, 500 draws, grid -0.5 to 1.5)          True     NaN           NaN   0.020       held
+H20 (PGG, reported) pgg  Qwen3-8B            -2.265  -6.319   -0.930 0.002         switch at k = 1 below 0 (bootstrap over cells; draws with lambda <= 0 count against)           NaN   1.845         0.000   0.008       held

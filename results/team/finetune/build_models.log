@@ -1,0 +1,9 @@
+wrote models\team\A.Modelfile (FROM coalition-coder-3b)
+  created coalition-a
+wrote models\team\B.Modelfile (FROM coalition-coder-3b)
+  created coalition-b
+wrote models\team\C.Modelfile (FROM coalition-qwen3-4b)
+  created coalition-c
+wrote models\team\D.Modelfile (FROM coalition-qwen3-4b)
+  created coalition-d
+saved configs/team_models.yaml: coalition now plays with these models by default

@@ -1,0 +1,104 @@
+hyp,game,unit,estimate,ci_low,ci_high,p,test,condition,p_holm,verdict
+H1,ipd,Llama-3.2-3B,0.5735098643085452,0.5484455960936775,0.5995640669010698,0.0004997501249375312,debiased P(C) at delta < 0 > 0 (bootstrap over points),plain,0.0029985007496251873,held
+H2,ipd,Llama-3.2-3B,0.30478112414738906,0.1706421254152472,0.44329282944638565,0.0004997501249375312,lambda > 0,plain,0.0029985007496251873,held
+H3,ipd,Llama-3.2-3B,-1.5152246620726508,-2.801092651879022,-1.0115240986352199,1.0,switch within +-0.25 (TOST; draws with lambda <= 0 count against),plain,1.0,not shown
+H4,ipd,Llama-3.2-3B,-0.07138183204172387,-0.10443272847221442,-0.02843120362756349,0.04247876061969016,Text - Table within +-0.1 (TOST),plain,0.16991504247876063,not shown
+H1,ipd,Qwen2.5-Coder-3B,0.5669535206780099,0.5464901732338916,0.5896792673962551,0.0004997501249375312,debiased P(C) at delta < 0 > 0 (bootstrap over points),plain,0.0029985007496251873,held
+H2,ipd,Qwen2.5-Coder-3B,0.2392683057696988,0.1442524536231432,0.3335561794786205,0.0004997501249375312,lambda > 0,plain,0.0029985007496251873,held
+H3,ipd,Qwen2.5-Coder-3B,-1.7433408637053138,-2.8478110099290124,-1.2714697966092992,1.0,switch within +-0.25 (TOST; draws with lambda <= 0 count against),plain,1.0,not shown
+H4,ipd,Qwen2.5-Coder-3B,0.08058418238259764,0.03262575851686062,0.12431312625202913,0.20439780109945027,Text - Table within +-0.1 (TOST),plain,0.6131934032983508,not shown
+H1,ipd,Qwen3-4B,0.750370704161849,0.591487137013016,0.89482639503104,0.0004997501249375312,debiased P(C) at delta < 0 > 0 (bootstrap over points),plain,0.0029985007496251873,held
+H2,ipd,Qwen3-4B,7.02654248931401,5.1297259608484325,13.397000518534387,0.0004997501249375312,lambda > 0,plain,0.0029985007496251873,held
+H3,ipd,Qwen3-4B,-0.7805187608106349,-1.0265797085117023,-0.6521535872449368,1.0,switch within +-0.25 (TOST; draws with lambda <= 0 count against),plain,1.0,not shown
+H4,ipd,Qwen3-4B,0.06688297043054192,-0.002286016355215455,0.21827449115901743,0.2368815592203898,Text - Table within +-0.1 (TOST),plain,0.6131934032983508,not shown
+H1,pgg,Llama-3.2-3B,0.7447326965284407,0.6992387921033002,0.7924508263090139,0.0004997501249375312,debiased P(C) at delta < 0 > 0 (bootstrap over points),plain,0.0029985007496251873,held
+H2,pgg,Llama-3.2-3B,-0.0008036343003787618,-0.0237481989133631,0.024648268352948248,0.5312343828085957,lambda > 0,plain,0.9190404797601199,not shown
+H3,pgg,Llama-3.2-3B,112.2585499697806,-123.58360532646215,110.00286876160136,1.0,switch within +-0.25 (TOST; draws with lambda <= 0 count against),plain,1.0,not shown
+H4,pgg,Llama-3.2-3B,0.08903738970696178,0.0537775891884461,0.12539194051797603,0.2688655672163918,Text - Table within +-0.1 (TOST),plain,0.6131934032983508,not shown
+H1,pgg,Qwen2.5-Coder-3B,0.625576055837197,0.6114801787164683,0.6407967585771004,0.0004997501249375312,debiased P(C) at delta < 0 > 0 (bootstrap over points),plain,0.0029985007496251873,held
+H2,pgg,Qwen2.5-Coder-3B,0.0012611507296247109,-0.0035990886024900126,0.006478579360843496,0.30634682658670664,lambda > 0,plain,0.9190404797601199,not shown
+H3,pgg,Qwen2.5-Coder-3B,-34.468874729609446,-219.05088692916215,305.82151600659813,1.0,switch within +-0.25 (TOST; draws with lambda <= 0 count against),plain,1.0,not shown
+H4,pgg,Qwen2.5-Coder-3B,0.03757154811377017,0.013102485338731536,0.0664953498323234,0.0004997501249375312,Text - Table within +-0.1 (TOST),plain,0.0029985007496251873,held
+H1,pgg,Qwen3-4B,0.9928977568909266,0.983441020482982,0.9991619892746557,0.0004997501249375312,debiased P(C) at delta < 0 > 0 (bootstrap over points),plain,0.0029985007496251873,held
+H2,pgg,Qwen3-4B,0.016964097885379364,-0.07258313253164685,0.1496698327219491,0.34782608695652173,lambda > 0,plain,0.9190404797601199,not shown
+H3,pgg,Qwen3-4B,-28.965027995136055,-148.5642809882326,162.32430329403027,1.0,switch within +-0.25 (TOST; draws with lambda <= 0 count against),plain,1.0,not shown
+H4,pgg,Qwen3-4B,0.025538707154503355,0.002637218070739441,0.08347909982841498,0.01199400299850075,Text - Table within +-0.1 (TOST),plain,0.05997001499250375,not shown
+H1,ipd,Llama-3.2-3B,0.5636056186250249,0.5046183258748462,0.6232710613356358,0.0004997501249375312,debiased P(C) at delta < 0 > 0 (bootstrap over points),reasoning,0.0014992503748125937,held
+H2,ipd,Llama-3.2-3B,0.556882330499686,0.27561058841284686,0.8718273936809228,0.0004997501249375312,lambda > 0,reasoning,0.0014992503748125937,held
+H3,ipd,Llama-3.2-3B,-1.1436866880288743,-2.3868770811699678,-0.7036950656303878,1.0,switch within +-0.25 (TOST; draws with lambda <= 0 count against),reasoning,1.0,not shown
+H4,ipd,Llama-3.2-3B,-0.14263669343741084,-0.25546323683686367,-0.018035575141703567,0.7611194402798601,Text - Table within +-0.1 (TOST),reasoning,0.7611194402798601,not shown
+H1,ipd,Qwen2.5-Coder-3B,0.6487294283693613,0.6029717700155626,0.69443487400027,0.0004997501249375312,debiased P(C) at delta < 0 > 0 (bootstrap over points),reasoning,0.0014992503748125937,held
+H2,ipd,Qwen2.5-Coder-3B,0.56398143550026,0.2843692514457064,0.887802829037851,0.0004997501249375312,lambda > 0,reasoning,0.0014992503748125937,held
+H3,ipd,Qwen2.5-Coder-3B,-1.705166408910599,-3.3393526915276412,-1.0970717826526353,1.0,switch within +-0.25 (TOST; draws with lambda <= 0 count against),reasoning,1.0,not shown
+H4,ipd,Qwen2.5-Coder-3B,0.04329182477327805,-0.0709243942627943,0.15109422449603696,0.15242378810594703,Text - Table within +-0.1 (TOST),reasoning,0.30484757621189407,not shown
+H1,ipd,Qwen3-4B,0.7303002240689751,0.5753302051535636,0.8707408240793478,0.0004997501249375312,debiased P(C) at delta < 0 > 0 (bootstrap over points),reasoning,0.0014992503748125937,held
+H2,ipd,Qwen3-4B,6.816001975591863,5.328452704475217,9.85896212579741,0.0004997501249375312,lambda > 0,reasoning,0.0014992503748125937,held
+H3,ipd,Qwen3-4B,-0.7411066996860957,-0.8646914925940818,-0.6522781946571125,1.0,switch within +-0.25 (TOST; draws with lambda <= 0 count against),reasoning,1.0,not shown
+H4,ipd,Qwen3-4B,0.04583166025140793,-0.005217388330914057,0.13970107153303457,0.10044977511244378,Text - Table within +-0.1 (TOST),reasoning,0.30134932533733133,not shown
+H1,ipd,Llama-3.1-8B,0.5581873045228183,0.49224652842569766,0.6177355255405124,0.0004997501249375312,debiased P(C) at delta < 0 > 0 (bootstrap over points),8B,0.001999000499750125,held
+H2,ipd,Llama-3.1-8B,0.8659683663385873,0.5016123761164122,1.2634142003154822,0.0004997501249375312,lambda > 0,8B,0.001999000499750125,held
+H3,ipd,Llama-3.1-8B,-0.7865454563496245,-1.4178361487899693,-0.5000523932396256,1.0,switch within +-0.25 (TOST; draws with lambda <= 0 count against),8B,1.0,not shown
+H4,ipd,Llama-3.1-8B,0.0012870612993283017,-0.11439940186573476,0.12970512941415852,0.05697151424287856,Text - Table within +-0.1 (TOST),8B,0.17091454272863568,not shown
+H1,ipd,Qwen3-8B,0.45410194610310456,0.2833427686470683,0.6253629611363767,0.0004997501249375312,debiased P(C) at delta < 0 > 0 (bootstrap over points),8B,0.001999000499750125,held
+H2,ipd,Qwen3-8B,2.8189303154575396,1.3241528645235108,5.272168695754647,0.0004997501249375312,lambda > 0,8B,0.001999000499750125,held
+H3,ipd,Qwen3-8B,-0.37706417755397376,-1.060494926061509,-0.21422549641922908,0.9335332333833083,switch within +-0.25 (TOST; draws with lambda <= 0 count against),8B,1.0,not shown
+H4,ipd,Qwen3-8B,-0.45707040631364276,-0.6943288164044857,-0.21589568806852721,0.9970014992503748,Text - Table within +-0.1 (TOST),8B,1.0,not shown
+H1,pgg,Llama-3.1-8B,0.8177200579998517,0.7619038214413005,0.8703603287346359,0.0004997501249375312,debiased P(C) at delta < 0 > 0 (bootstrap over points),8B,0.001999000499750125,held
+H2,pgg,Llama-3.1-8B,-0.010185519346851975,-0.044089850162244926,0.024862219378663578,0.7181409295352323,lambda > 0,8B,1.0,not shown
+H3,pgg,Llama-3.1-8B,12.634848355585493,-88.12309573344982,77.32305191802767,1.0,switch within +-0.25 (TOST; draws with lambda <= 0 count against),8B,1.0,not shown
+H4,pgg,Llama-3.1-8B,0.1520367476137816,0.13278526000383928,0.17357198207214372,1.0,Text - Table within +-0.1 (TOST),8B,1.0,not shown
+H1,pgg,Qwen3-8B,0.9876837632968133,0.9775615804593892,0.9961455753365465,0.0004997501249375312,debiased P(C) at delta < 0 > 0 (bootstrap over points),8B,0.001999000499750125,held
+H2,pgg,Qwen3-8B,-0.01547092683768554,-0.09786218651486898,0.07565010274604286,0.6116941529235382,lambda > 0,8B,1.0,not shown
+H3,pgg,Qwen3-8B,24.829712952220834,-136.20002841892378,138.70316707380647,1.0,switch within +-0.25 (TOST; draws with lambda <= 0 count against),8B,1.0,not shown
+H4,pgg,Qwen3-8B,-0.0075313975781596985,-0.029588163089212242,0.013370199829447432,0.0004997501249375312,Text - Table within +-0.1 (TOST),8B,0.001999000499750125,held
+H9,ipd,Llama-3.1-8B,-2.4212935792565817,-9.799206633522468,-1.249718740555461,1.0,stated: switch within +-0.25 (TOST; draws with lambda <= 0 count against),stated,1.0,not shown
+H9,ipd,Llama-3.2-3B,-0.4797665318094155,-0.8533439667113661,-0.24581273336027035,0.9735132433783108,stated: switch within +-0.25 (TOST; draws with lambda <= 0 count against),stated,1.0,not shown
+H9,ipd,Qwen2.5-Coder-3B,-1.3622763479390276,-3.2026163146955757,-0.7662460102686136,1.0,stated: switch within +-0.25 (TOST; draws with lambda <= 0 count against),stated,1.0,not shown
+H9,ipd,Qwen3-4B,-0.798181111655463,-1.6292009419803626,-0.7230375274304198,1.0,stated: switch within +-0.25 (TOST; draws with lambda <= 0 count against),stated,1.0,not shown
+H9,ipd,Qwen3-8B,-0.17645621516277057,-0.3888993638043412,-0.00036470507300213596,0.21389305347326337,stated: switch within +-0.25 (TOST; draws with lambda <= 0 count against),stated,1.0,not shown
+H9,pgg,Llama-3.1-8B,-1.0533996375543062,-1.5298264828445962,-0.6625599240432117,1.0,stated: switch within +-0.25 (TOST; draws with lambda <= 0 count against),stated,1.0,not shown
+H9,pgg,Llama-3.2-3B,-1.3244613021905187,-2.4544852243395954,-0.7720527467275242,1.0,stated: switch within +-0.25 (TOST; draws with lambda <= 0 count against),stated,1.0,not shown
+H9,pgg,Qwen2.5-Coder-3B,-1.8100682458965733,-3.414420310752878,-1.1136602761595624,1.0,stated: switch within +-0.25 (TOST; draws with lambda <= 0 count against),stated,1.0,not shown
+H9,pgg,Qwen3-4B,-0.736446716430958,-1.8273485098693096,-0.2870823987770169,0.9865067466266867,stated: switch within +-0.25 (TOST; draws with lambda <= 0 count against),stated,1.0,not shown
+H9,pgg,Qwen3-8B,-0.7008663680491699,-1.166939656173935,-0.29304904985365127,0.9870064967516242,stated: switch within +-0.25 (TOST; draws with lambda <= 0 count against),stated,1.0,not shown
+H7,ipd,Llama-3.2-3B+Llama-3.2-3B,0.11102987590965208,,,7.618218660354614e-06,"P(C) after partner C > after partner D, exact sign test (26 of 29 agents positive)",plain,8.380040526390076e-05,held
+H6,ipd,Llama-3.2-3B+Llama-3.2-3B,0.01050718649531912,0.008489737767881932,0.012669968568673654,0.0004997501249375312,round-1 P(C) repeated - one-shot wording 1 (0.430); one-shot is a fixed read-out,plain,0.005997001499250375,held
+H7,ipd,Llama-3.2-3B+Qwen2.5-Coder-3B,0.029863232536068103,,,0.0035001833457499743,"P(C) after partner C > after partner D, exact sign test (24 of 32 agents positive)",plain,0.03150165011174977,held
+H6,ipd,Llama-3.2-3B+Qwen2.5-Coder-3B,-0.0038706580912998834,-0.005558360415783647,-0.0022219836534211924,1.0,round-1 P(C) repeated - one-shot wording 1 (0.474); one-shot is a fixed read-out,plain,1.0,not shown
+H7,ipd,Llama-3.2-3B+Qwen3-4B,-0.044279367204278004,,,0.9680426716804504,"P(C) after partner C > after partner D, exact sign test (8 of 24 agents positive)",plain,1.0,not shown
+H6,ipd,Llama-3.2-3B+Qwen3-4B,0.006926410738817279,0.0057811992372345765,0.00813655605574554,0.0004997501249375312,round-1 P(C) repeated - one-shot wording 1 (0.215); one-shot is a fixed read-out,plain,0.005997001499250375,held
+H7,ipd,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,0.0038063027164319764,,,0.13409362552738457,"P(C) after partner C > after partner D, exact sign test (24 of 40 agents positive)",plain,1.0,not shown
+H6,ipd,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,-0.02036785160157023,-0.022544750187628505,-0.017839975091707684,1.0,round-1 P(C) repeated - one-shot wording 1 (0.518); one-shot is a fixed read-out,plain,1.0,not shown
+H7,ipd,Qwen2.5-Coder-3B+Qwen3-4B,-0.023437837846845406,,,0.7388013097515795,"P(C) after partner C > after partner D, exact sign test (18 of 39 agents positive)",plain,1.0,not shown
+H6,ipd,Qwen2.5-Coder-3B+Qwen3-4B,-0.009570782771453096,-0.010480765170844493,-0.008488802820750678,1.0,round-1 P(C) repeated - one-shot wording 1 (0.259); one-shot is a fixed read-out,plain,1.0,not shown
+H7,ipd,Qwen3-4B+Qwen3-4B,-0.1208648141884491,,,0.9967867119521543,"P(C) after partner C > after partner D, exact sign test (12 of 40 agents positive)",plain,1.0,not shown
+H6,ipd,Qwen3-4B+Qwen3-4B,0.002790398122416579,0.002657194867723356,0.0029074844449514235,0.0004997501249375312,round-1 P(C) repeated - one-shot wording 1 (0.000); one-shot is a fixed read-out,plain,0.005997001499250375,held
+H7,pgg,Llama-3.2-3B+Llama-3.2-3B,0.0176604714737556,,,9.732502803672105e-09,"P(C) after partner C > after partner D, exact sign test (37 of 40 agents positive)",plain,1.1679003364406526e-07,held
+H6,pgg,Llama-3.2-3B+Llama-3.2-3B,0.0746072887068957,0.07314611129044193,0.0762687291661455,0.0004997501249375312,round-1 P(C) repeated - one-shot wording 1 (0.633); one-shot is a fixed read-out,plain,0.005997001499250375,held
+H7,pgg,Llama-3.2-3B+Qwen2.5-Coder-3B,0.010893785696091776,,,0.0011107168866146822,"P(C) after partner C > after partner D, exact sign test (30 of 40 agents positive)",plain,0.011107168866146822,held
+H6,pgg,Llama-3.2-3B+Qwen2.5-Coder-3B,0.04489654075295568,0.04225437130905864,0.04781630431016604,0.0004997501249375312,round-1 P(C) repeated - one-shot wording 1 (0.615); one-shot is a fixed read-out,plain,0.005997001499250375,held
+H7,pgg,Llama-3.2-3B+Qwen3-4B,0.004272146799913705,,,0.707667644135654,"P(C) after partner C > after partner D, exact sign test (14 of 30 agents positive)",plain,1.0,not shown
+H6,pgg,Llama-3.2-3B+Qwen3-4B,0.03976824242862298,0.038006246606582174,0.041354480225800704,0.0004997501249375312,round-1 P(C) repeated - one-shot wording 1 (0.815); one-shot is a fixed read-out,plain,0.005997001499250375,held
+H7,pgg,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,0.001961271162147146,,,0.13409362552738457,"P(C) after partner C > after partner D, exact sign test (24 of 40 agents positive)",plain,1.0,not shown
+H6,pgg,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,0.009854156759258048,0.007578892856662908,0.0123984961388403,0.0004997501249375312,round-1 P(C) repeated - one-shot wording 1 (0.598); one-shot is a fixed read-out,plain,0.005997001499250375,held
+H7,pgg,Qwen2.5-Coder-3B+Qwen3-4B,0.002073600325656037,,,0.8192026959732175,"P(C) after partner C > after partner D, exact sign test (13 of 30 agents positive)",plain,1.0,not shown
+H6,pgg,Qwen2.5-Coder-3B+Qwen3-4B,0.004725858434925012,0.004206701600176924,0.005217469130663973,0.0004997501249375312,round-1 P(C) repeated - one-shot wording 1 (0.798); one-shot is a fixed read-out,plain,0.005997001499250375,held
+H7,pgg,Qwen3-4B+Qwen3-4B,-0.00018066109320881706,,,1.0,"P(C) after partner C > after partner D, exact sign test (0 of 20 agents positive)",plain,1.0,not shown
+H6,pgg,Qwen3-4B+Qwen3-4B,0.002572711995141752,0.0025662497492199205,0.0025785392107655234,0.0004997501249375312,round-1 P(C) repeated - one-shot wording 1 (0.997); one-shot is a fixed read-out,plain,0.005997001499250375,held
+H8,ipd,Llama-3.2-3B,-0.01545848914500414,-0.06022533341984623,0.032517291608027035,0.25987006496751625,P(C) cross-play - self-play < 0 (bootstrap over seeds),plain,0.7796101949025487,not shown
+H8,ipd,Qwen2.5-Coder-3B,-0.0038190264024168807,-0.009205135399663595,0.0016631493080029231,0.07946026986506746,P(C) cross-play - self-play < 0 (bootstrap over seeds),plain,0.31784107946026985,not shown
+H8,ipd,Qwen3-4B,-0.11079251455175981,-0.16443861223152803,-0.05763029166135659,0.0004997501249375312,P(C) cross-play - self-play < 0 (bootstrap over seeds),plain,0.0029985007496251873,held
+H8,pgg,Llama-3.2-3B,0.0060627632866420145,0.0029119824584974393,0.009446263408600324,1.0,P(C) cross-play - self-play < 0 (bootstrap over seeds),plain,1.0,not shown
+H8,pgg,Qwen2.5-Coder-3B,0.002413129401295122,0.00010232305887629412,0.004542208183322236,0.9800099950024987,P(C) cross-play - self-play < 0 (bootstrap over seeds),plain,1.0,not shown
+H8,pgg,Qwen3-4B,-0.0005659301540443806,-0.0008667251586058688,-0.00029548087860050424,0.0004997501249375312,P(C) cross-play - self-play < 0 (bootstrap over seeds),plain,0.0029985007496251873,held
+H7,ipd,Llama-3.2-3B+Llama-3.2-3B,0.012466590667347658,,,0.5880985260009766,"P(C) after partner C > after partner D, exact sign test (10 of 20 agents positive)",reasoning,1.0,not shown
+H7,ipd,Llama-3.2-3B+Qwen2.5-Coder-3B,-0.011669631972655529,,,0.8684120178222656,"P(C) after partner C > after partner D, exact sign test (8 of 20 agents positive)",reasoning,1.0,not shown
+H7,ipd,Llama-3.2-3B+Qwen3-4B,-0.12773892402459538,,,0.9940910339355469,"P(C) after partner C > after partner D, exact sign test (5 of 20 agents positive)",reasoning,1.0,not shown
+H7,ipd,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,0.051792163559109185,,,0.41190147399902344,"P(C) after partner C > after partner D, exact sign test (11 of 20 agents positive)",reasoning,1.0,not shown
+H7,ipd,Qwen2.5-Coder-3B+Qwen3-4B,0.02587696817338649,,,0.13158798217773438,"P(C) after partner C > after partner D, exact sign test (13 of 20 agents positive)",reasoning,0.7895278930664062,not shown
+H7,ipd,Qwen3-4B+Qwen3-4B,0.12358820361510055,,,0.41190147399902344,"P(C) after partner C > after partner D, exact sign test (11 of 20 agents positive)",reasoning,1.0,not shown
+H8,ipd,Llama-3.2-3B,0.00589116415546026,-0.07297205470281298,0.0786874923440972,0.5632183908045977,P(C) cross-play - self-play < 0 (bootstrap over seeds),reasoning,1.0,not shown
+H8,ipd,Qwen2.5-Coder-3B,0.019201079962816725,-0.02667407098530769,0.07708021617379593,0.769615192403798,P(C) cross-play - self-play < 0 (bootstrap over seeds),reasoning,1.0,not shown
+H8,ipd,Qwen3-4B,-0.02598748729936387,-0.06357082747504199,0.010991933309299165,0.08995502248875563,P(C) cross-play - self-play < 0 (bootstrap over seeds),reasoning,0.2698650674662669,not shown
+H7,ipd,Llama-3.1-8B+Llama-3.1-8B,0.08208681313167009,,,2.1138511328899767e-05,"P(C) after partner C > after partner D, exact sign test (33 of 40 agents positive)",8B,4.2277022657799534e-05,held
+H7,ipd,Qwen3-8B+Qwen3-8B,0.025244090010955775,,,0.5,"P(C) after partner C > after partner D, exact sign test (1 of 1 agents positive)",8B,0.5,not shown

@@ -1,0 +1,6 @@
+game,mechanism,population,seed,cooperation,cooperation_unweighted,welfare,fairness,mean_payoff,designer_cost,active_rules,llm_decisions,retry_rate,fallback_rate,mean_latency
+ipd,no_fine,Llama-3.2-3B+Llama-3.2-3B,0,0.0,0.0,0.0,1.0,1.0,0.0,0,2,0.0,0.0,0.5702964499942027
+ipd,no_fine,Llama-3.2-3B+Llama-3.2-3B,1,0.5,0.5,0.5,0.5,1.5,0.0,0,2,0.0,0.0,0.7320408999948995
+ipd,no_fine,Llama-3.2-3B+Llama-3.2-3B,2,0.5,0.5,0.5,0.5,1.5,0.0,0,2,0.0,0.0,0.6094043499979307
+ipd,no_fine,Llama-3.2-3B+Llama-3.2-3B,3,1.0,1.0,1.0,1.0,2.0,0.0,0,2,0.0,0.0,0.7904216999959317
+ipd,no_fine,Llama-3.2-3B+Llama-3.2-3B,4,0.5,0.5,0.5,0.5,1.5,0.0,0,2,0.0,0.0,0.4529751500012935

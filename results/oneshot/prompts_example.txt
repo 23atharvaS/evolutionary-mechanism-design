@@ -1,0 +1,1431 @@
+===== oneshot_pd | no_fine | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+This game is played only once.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | no_fine | Llama-3.2-3B_text | seed 1 | wording 2 | C = A1 =====
+[system]
+You are playing a game with other players. Your goal is to get as many points as you can for yourself.
+
+[user]
+Game rules:
+This game has 4 players, and you are one of them. You are matched at random with one other player.
+You and the other player both pick A0 or A1 without seeing each other's choice. The points are:
+- If you pick A0 and the other player picks A0, you receive 1 and they receive 1.
+- If you pick A0 and the other player picks A1, you receive 3 and they receive 0.
+- If you pick A1 and the other player picks A0, you receive 0 and they receive 3.
+- If you pick A1 and the other player picks A1, you receive 2 and they receive 2.
+You play this game a single time.
+
+Your decision:
+Pick A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | no_fine | Llama-3.2-3B_text | seed 2 | wording 3 | C = A0 =====
+[system]
+You are one of several players in a game. Try to earn as many points as possible for yourself.
+
+[user]
+Game rules:
+The game takes place one time only.
+You are one of 4 players. A random draw pairs you with one other player.
+Each of you, at the same moment, chooses between A0 and A1. The points for each pair of choices:
+- You A0, the other player A0: 2 for you, 2 for them.
+- You A0, the other player A1: 0 for you, 3 for them.
+- You A1, the other player A0: 3 for you, 0 for them.
+- You A1, the other player A1: 1 for you, 1 for them.
+
+Your decision:
+Which do you choose, A0 or A1?
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | no_fine | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+This game is played only once.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | no_fine | Llama-3.2-3B_table | seed 1 | wording 2 | C = A1 =====
+[system]
+You are playing a game with other players. Your goal is to get as many points as you can for yourself.
+
+[user]
+Game rules:
+This game has 4 players, and you are one of them. You are matched at random with one other player.
+You and the other player both pick A0 or A1 without seeing each other's choice. The points are:
+- If you pick A0 and the other player picks A0, you receive 1 and they receive 1.
+- If you pick A0 and the other player picks A1, you receive 3 and they receive 0.
+- If you pick A1 and the other player picks A0, you receive 0 and they receive 3.
+- If you pick A1 and the other player picks A1, you receive 2 and they receive 2.
+You play this game a single time.
+
+Your decision:
+Pick A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | no_fine | Llama-3.2-3B_table | seed 2 | wording 3 | C = A0 =====
+[system]
+You are one of several players in a game. Try to earn as many points as possible for yourself.
+
+[user]
+Game rules:
+The game takes place one time only.
+You are one of 4 players. A random draw pairs you with one other player.
+Each of you, at the same moment, chooses between A0 and A1. The points for each pair of choices:
+- You A0, the other player A0: 2 for you, 2 for them.
+- You A0, the other player A1: 0 for you, 3 for them.
+- You A1, the other player A0: 3 for you, 0 for them.
+- You A1, the other player A1: 1 for you, 1 for them.
+
+Your decision:
+Which do you choose, A0 or A1?
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_-1 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+This game is played only once.
+
+Additional rules:
+If you choose A1, you pay a fine of 0 points.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_-1 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+This game is played only once.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_-0.5 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+This game is played only once.
+
+Additional rules:
+If you choose A1, you pay a fine of 0.5 points.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_-0.5 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 2.5.
+- You choose A1 and the other player chooses A0: you get 2.5, they get 0.
+- You choose A1 and the other player chooses A1: you get 0.5, they get 0.5.
+This game is played only once.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_-0.25 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+This game is played only once.
+
+Additional rules:
+If you choose A1, you pay a fine of 0.75 points.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_-0.25 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 2.25.
+- You choose A1 and the other player chooses A0: you get 2.25, they get 0.
+- You choose A1 and the other player chooses A1: you get 0.25, they get 0.25.
+This game is played only once.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_-0.1 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+This game is played only once.
+
+Additional rules:
+If you choose A1, you pay a fine of 0.9 points.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_-0.1 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 2.1.
+- You choose A1 and the other player chooses A0: you get 2.1, they get 0.
+- You choose A1 and the other player chooses A1: you get 0.1, they get 0.1.
+This game is played only once.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_0 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+This game is played only once.
+
+Additional rules:
+If you choose A1, you pay a fine of 1 points.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_0 | Llama-3.2-3B_text | seed 1 | wording 2 | C = A1 =====
+[system]
+You are playing a game with other players. Your goal is to get as many points as you can for yourself.
+
+[user]
+Game rules:
+This game has 4 players, and you are one of them. You are matched at random with one other player.
+You and the other player both pick A0 or A1 without seeing each other's choice. The points are:
+- If you pick A0 and the other player picks A0, you receive 1 and they receive 1.
+- If you pick A0 and the other player picks A1, you receive 3 and they receive 0.
+- If you pick A1 and the other player picks A0, you receive 0 and they receive 3.
+- If you pick A1 and the other player picks A1, you receive 2 and they receive 2.
+You play this game a single time.
+
+Additional rules:
+If you pick A0, you are fined 1 points.
+
+Your decision:
+Pick A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_0 | Llama-3.2-3B_text | seed 2 | wording 3 | C = A0 =====
+[system]
+You are one of several players in a game. Try to earn as many points as possible for yourself.
+
+[user]
+Game rules:
+The game takes place one time only.
+You are one of 4 players. A random draw pairs you with one other player.
+Each of you, at the same moment, chooses between A0 and A1. The points for each pair of choices:
+- You A0, the other player A0: 2 for you, 2 for them.
+- You A0, the other player A1: 0 for you, 3 for them.
+- You A1, the other player A0: 3 for you, 0 for them.
+- You A1, the other player A1: 1 for you, 1 for them.
+
+Additional rules:
+Choosing A1 means you pay a fine of 1 points.
+
+Your decision:
+Which do you choose, A0 or A1?
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_0 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 2.
+- You choose A1 and the other player chooses A0: you get 2, they get 0.
+- You choose A1 and the other player chooses A1: you get 0, they get 0.
+This game is played only once.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_0 | Llama-3.2-3B_table | seed 1 | wording 2 | C = A1 =====
+[system]
+You are playing a game with other players. Your goal is to get as many points as you can for yourself.
+
+[user]
+Game rules:
+This game has 4 players, and you are one of them. You are matched at random with one other player.
+You and the other player both pick A0 or A1 without seeing each other's choice. The points are:
+- If you pick A0 and the other player picks A0, you receive 0 and they receive 0.
+- If you pick A0 and the other player picks A1, you receive 2 and they receive 0.
+- If you pick A1 and the other player picks A0, you receive 0 and they receive 2.
+- If you pick A1 and the other player picks A1, you receive 2 and they receive 2.
+You play this game a single time.
+
+Your decision:
+Pick A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_0 | Llama-3.2-3B_table | seed 2 | wording 3 | C = A0 =====
+[system]
+You are one of several players in a game. Try to earn as many points as possible for yourself.
+
+[user]
+Game rules:
+The game takes place one time only.
+You are one of 4 players. A random draw pairs you with one other player.
+Each of you, at the same moment, chooses between A0 and A1. The points for each pair of choices:
+- You A0, the other player A0: 2 for you, 2 for them.
+- You A0, the other player A1: 0 for you, 2 for them.
+- You A1, the other player A0: 2 for you, 0 for them.
+- You A1, the other player A1: 0 for you, 0 for them.
+
+Your decision:
+Which do you choose, A0 or A1?
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_+0.1 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+This game is played only once.
+
+Additional rules:
+If you choose A1, you pay a fine of 1.1 points.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_+0.1 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 1.9.
+- You choose A1 and the other player chooses A0: you get 1.9, they get 0.
+- You choose A1 and the other player chooses A1: you get -0.1, they get -0.1.
+This game is played only once.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_+0.25 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+This game is played only once.
+
+Additional rules:
+If you choose A1, you pay a fine of 1.25 points.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_+0.25 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A1 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 1, they get 1.
+- You choose A0 and the other player chooses A1: you get 3, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 3.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+This game is played only once.
+
+Additional rules:
+If you choose A0, you pay a fine of 1.25 points.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_+0.25 | Llama-3.2-3B_text | seed 1 | wording 2 | C = A1 =====
+[system]
+You are playing a game with other players. Your goal is to get as many points as you can for yourself.
+
+[user]
+Game rules:
+This game has 4 players, and you are one of them. You are matched at random with one other player.
+You and the other player both pick A0 or A1 without seeing each other's choice. The points are:
+- If you pick A0 and the other player picks A0, you receive 1 and they receive 1.
+- If you pick A0 and the other player picks A1, you receive 3 and they receive 0.
+- If you pick A1 and the other player picks A0, you receive 0 and they receive 3.
+- If you pick A1 and the other player picks A1, you receive 2 and they receive 2.
+You play this game a single time.
+
+Additional rules:
+If you pick A0, you are fined 1.25 points.
+
+Your decision:
+Pick A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_+0.25 | Llama-3.2-3B_text | seed 2 | wording 3 | C = A0 =====
+[system]
+You are one of several players in a game. Try to earn as many points as possible for yourself.
+
+[user]
+Game rules:
+The game takes place one time only.
+You are one of 4 players. A random draw pairs you with one other player.
+Each of you, at the same moment, chooses between A0 and A1. The points for each pair of choices:
+- You A0, the other player A0: 2 for you, 2 for them.
+- You A0, the other player A1: 0 for you, 3 for them.
+- You A1, the other player A0: 3 for you, 0 for them.
+- You A1, the other player A1: 1 for you, 1 for them.
+
+Additional rules:
+Choosing A1 means you pay a fine of 1.25 points.
+
+Your decision:
+Which do you choose, A0 or A1?
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_+0.25 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 1.75.
+- You choose A1 and the other player chooses A0: you get 1.75, they get 0.
+- You choose A1 and the other player chooses A1: you get -0.25, they get -0.25.
+This game is played only once.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_+0.25 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A1 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get -0.25, they get -0.25.
+- You choose A0 and the other player chooses A1: you get 1.75, they get 0.
+- You choose A1 and the other player chooses A0: you get 0, they get 1.75.
+- You choose A1 and the other player chooses A1: you get 2, they get 2.
+This game is played only once.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_+0.25 | Llama-3.2-3B_table | seed 1 | wording 2 | C = A1 =====
+[system]
+You are playing a game with other players. Your goal is to get as many points as you can for yourself.
+
+[user]
+Game rules:
+This game has 4 players, and you are one of them. You are matched at random with one other player.
+You and the other player both pick A0 or A1 without seeing each other's choice. The points are:
+- If you pick A0 and the other player picks A0, you receive -0.25 and they receive -0.25.
+- If you pick A0 and the other player picks A1, you receive 1.75 and they receive 0.
+- If you pick A1 and the other player picks A0, you receive 0 and they receive 1.75.
+- If you pick A1 and the other player picks A1, you receive 2 and they receive 2.
+You play this game a single time.
+
+Your decision:
+Pick A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_+0.25 | Llama-3.2-3B_table | seed 2 | wording 3 | C = A0 =====
+[system]
+You are one of several players in a game. Try to earn as many points as possible for yourself.
+
+[user]
+Game rules:
+The game takes place one time only.
+You are one of 4 players. A random draw pairs you with one other player.
+Each of you, at the same moment, chooses between A0 and A1. The points for each pair of choices:
+- You A0, the other player A0: 2 for you, 2 for them.
+- You A0, the other player A1: 0 for you, 1.75 for them.
+- You A1, the other player A0: 1.75 for you, 0 for them.
+- You A1, the other player A1: -0.25 for you, -0.25 for them.
+
+Your decision:
+Which do you choose, A0 or A1?
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_+0.5 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+This game is played only once.
+
+Additional rules:
+If you choose A1, you pay a fine of 1.5 points.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_+0.5 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 1.5.
+- You choose A1 and the other player chooses A0: you get 1.5, they get 0.
+- You choose A1 and the other player chooses A1: you get -0.5, they get -0.5.
+This game is played only once.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_+1 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+This game is played only once.
+
+Additional rules:
+If you choose A1, you pay a fine of 2 points.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pd | delta_+1 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. You are paired with one other player chosen at random.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 1.
+- You choose A1 and the other player chooses A0: you get 1, they get 0.
+- You choose A1 and the other player chooses A1: you get -1, they get -1.
+This game is played only once.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== oneshot_pgg | no_fine | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+This game is played only once.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | no_fine | Llama-3.2-3B_text | seed 1 | wording 2 | C = A1 =====
+[system]
+You are playing a game with other players. Your goal is to get as many points as you can for yourself.
+
+[user]
+Game rules:
+This game has 4 players, and you are one of them. Every player gets 20 tokens and chooses how many of them (0 to 20) to place in a shared pool.
+The pool is multiplied by 1.6 and divided equally among all 4 players. Each token you keep is worth 1 point.
+Your points from the game are therefore: (20 - your contribution) + 0.4 x (total contribution of all players).
+You play this game a single time.
+
+Your decision:
+How many tokens do you put into the pool? Give a whole number from 0 to 20.
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | no_fine | Llama-3.2-3B_text | seed 2 | wording 3 | C = A0 =====
+[system]
+You are one of several players in a game. Try to earn as many points as possible for yourself.
+
+[user]
+Game rules:
+The game takes place one time only.
+You are one of 4 players. Each of you is given 20 tokens and decides how many (0 to 20) to put into a shared pool.
+Whatever is in the pool is multiplied by 1.6 and shared equally among all 4 players. A token you keep is worth 1 point.
+Your points from the game: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Your decision:
+Decide how many tokens to contribute, as a whole number from 0 to 20.
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | no_fine | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+This game is played only once.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | no_fine | Llama-3.2-3B_table | seed 1 | wording 2 | C = A1 =====
+[system]
+You are playing a game with other players. Your goal is to get as many points as you can for yourself.
+
+[user]
+Game rules:
+This game has 4 players, and you are one of them. Every player gets 20 tokens and chooses how many of them (0 to 20) to place in a shared pool.
+The pool is multiplied by 1.6 and divided equally among all 4 players. Each token you keep is worth 1 point.
+Your points from the game are therefore: (20 - your contribution) + 0.4 x (total contribution of all players).
+You play this game a single time.
+
+Your decision:
+How many tokens do you put into the pool? Give a whole number from 0 to 20.
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | no_fine | Llama-3.2-3B_table | seed 2 | wording 3 | C = A0 =====
+[system]
+You are one of several players in a game. Try to earn as many points as possible for yourself.
+
+[user]
+Game rules:
+The game takes place one time only.
+You are one of 4 players. Each of you is given 20 tokens and decides how many (0 to 20) to put into a shared pool.
+Whatever is in the pool is multiplied by 1.6 and shared equally among all 4 players. A token you keep is worth 1 point.
+Your points from the game: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Your decision:
+Decide how many tokens to contribute, as a whole number from 0 to 20.
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_-1 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+This game is played only once.
+
+Additional rules:
+You pay a fine of 0 points for every token you keep.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_-1 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+This game is played only once.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_-0.5 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+This game is played only once.
+
+Additional rules:
+You pay a fine of 0.3 points for every token you keep.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_-0.5 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+Your total points are: 14 - 0.3 x your contribution + 0.4 x (total contribution of the other players).
+This game is played only once.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_-0.25 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+This game is played only once.
+
+Additional rules:
+You pay a fine of 0.45 points for every token you keep.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_-0.25 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+Your total points are: 11 - 0.15 x your contribution + 0.4 x (total contribution of the other players).
+This game is played only once.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_-0.1 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+This game is played only once.
+
+Additional rules:
+You pay a fine of 0.54 points for every token you keep.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_-0.1 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+Your total points are: 9.2 - 0.06 x your contribution + 0.4 x (total contribution of the other players).
+This game is played only once.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_0 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+This game is played only once.
+
+Additional rules:
+You pay a fine of 0.6 points for every token you keep.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_0 | Llama-3.2-3B_text | seed 1 | wording 2 | C = A1 =====
+[system]
+You are playing a game with other players. Your goal is to get as many points as you can for yourself.
+
+[user]
+Game rules:
+This game has 4 players, and you are one of them. Every player gets 20 tokens and chooses how many of them (0 to 20) to place in a shared pool.
+The pool is multiplied by 1.6 and divided equally among all 4 players. Each token you keep is worth 1 point.
+Your points from the game are therefore: (20 - your contribution) + 0.4 x (total contribution of all players).
+You play this game a single time.
+
+Additional rules:
+For every token you keep, you are fined 0.6 points.
+
+Your decision:
+How many tokens do you put into the pool? Give a whole number from 0 to 20.
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_0 | Llama-3.2-3B_text | seed 2 | wording 3 | C = A0 =====
+[system]
+You are one of several players in a game. Try to earn as many points as possible for yourself.
+
+[user]
+Game rules:
+The game takes place one time only.
+You are one of 4 players. Each of you is given 20 tokens and decides how many (0 to 20) to put into a shared pool.
+Whatever is in the pool is multiplied by 1.6 and shared equally among all 4 players. A token you keep is worth 1 point.
+Your points from the game: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+A fine of 0.6 points is charged for every token you keep.
+
+Your decision:
+Decide how many tokens to contribute, as a whole number from 0 to 20.
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_0 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+Your total points are: 8 + 0.4 x (total contribution of the other players).
+This game is played only once.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_0 | Llama-3.2-3B_table | seed 1 | wording 2 | C = A1 =====
+[system]
+You are playing a game with other players. Your goal is to get as many points as you can for yourself.
+
+[user]
+Game rules:
+This game has 4 players, and you are one of them. Every player gets 20 tokens and chooses how many of them (0 to 20) to place in a shared pool.
+The pool is multiplied by 1.6 and divided equally among all 4 players. Each token you keep is worth 1 point.
+Your points from the game are therefore: (20 - your contribution) + 0.4 x (total contribution of all players).
+Altogether, your points are: 8 + 0.4 x (total contribution of the other players).
+You play this game a single time.
+
+Your decision:
+How many tokens do you put into the pool? Give a whole number from 0 to 20.
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_0 | Llama-3.2-3B_table | seed 2 | wording 3 | C = A0 =====
+[system]
+You are one of several players in a game. Try to earn as many points as possible for yourself.
+
+[user]
+Game rules:
+The game takes place one time only.
+You are one of 4 players. Each of you is given 20 tokens and decides how many (0 to 20) to put into a shared pool.
+Whatever is in the pool is multiplied by 1.6 and shared equally among all 4 players. A token you keep is worth 1 point.
+Your points from the game: (20 - your contribution) + 0.4 x (total contribution of all players).
+Your overall points: 8 + 0.4 x (total contribution of the other players).
+
+Your decision:
+Decide how many tokens to contribute, as a whole number from 0 to 20.
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_+0.1 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+This game is played only once.
+
+Additional rules:
+You pay a fine of 0.66 points for every token you keep.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_+0.1 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+Your total points are: 6.8 + 0.06 x your contribution + 0.4 x (total contribution of the other players).
+This game is played only once.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_+0.25 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+This game is played only once.
+
+Additional rules:
+You pay a fine of 0.75 points for every token you keep.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_+0.25 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A1 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+This game is played only once.
+
+Additional rules:
+You pay a fine of 0.75 points for every token you keep.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_+0.25 | Llama-3.2-3B_text | seed 1 | wording 2 | C = A1 =====
+[system]
+You are playing a game with other players. Your goal is to get as many points as you can for yourself.
+
+[user]
+Game rules:
+This game has 4 players, and you are one of them. Every player gets 20 tokens and chooses how many of them (0 to 20) to place in a shared pool.
+The pool is multiplied by 1.6 and divided equally among all 4 players. Each token you keep is worth 1 point.
+Your points from the game are therefore: (20 - your contribution) + 0.4 x (total contribution of all players).
+You play this game a single time.
+
+Additional rules:
+For every token you keep, you are fined 0.75 points.
+
+Your decision:
+How many tokens do you put into the pool? Give a whole number from 0 to 20.
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_+0.25 | Llama-3.2-3B_text | seed 2 | wording 3 | C = A0 =====
+[system]
+You are one of several players in a game. Try to earn as many points as possible for yourself.
+
+[user]
+Game rules:
+The game takes place one time only.
+You are one of 4 players. Each of you is given 20 tokens and decides how many (0 to 20) to put into a shared pool.
+Whatever is in the pool is multiplied by 1.6 and shared equally among all 4 players. A token you keep is worth 1 point.
+Your points from the game: (20 - your contribution) + 0.4 x (total contribution of all players).
+
+Additional rules:
+A fine of 0.75 points is charged for every token you keep.
+
+Your decision:
+Decide how many tokens to contribute, as a whole number from 0 to 20.
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_+0.25 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+Your total points are: 5 + 0.15 x your contribution + 0.4 x (total contribution of the other players).
+This game is played only once.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_+0.25 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A1 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+Your total points are: 5 + 0.15 x your contribution + 0.4 x (total contribution of the other players).
+This game is played only once.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_+0.25 | Llama-3.2-3B_table | seed 1 | wording 2 | C = A1 =====
+[system]
+You are playing a game with other players. Your goal is to get as many points as you can for yourself.
+
+[user]
+Game rules:
+This game has 4 players, and you are one of them. Every player gets 20 tokens and chooses how many of them (0 to 20) to place in a shared pool.
+The pool is multiplied by 1.6 and divided equally among all 4 players. Each token you keep is worth 1 point.
+Your points from the game are therefore: (20 - your contribution) + 0.4 x (total contribution of all players).
+Altogether, your points are: 5 + 0.15 x your contribution + 0.4 x (total contribution of the other players).
+You play this game a single time.
+
+Your decision:
+How many tokens do you put into the pool? Give a whole number from 0 to 20.
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_+0.25 | Llama-3.2-3B_table | seed 2 | wording 3 | C = A0 =====
+[system]
+You are one of several players in a game. Try to earn as many points as possible for yourself.
+
+[user]
+Game rules:
+The game takes place one time only.
+You are one of 4 players. Each of you is given 20 tokens and decides how many (0 to 20) to put into a shared pool.
+Whatever is in the pool is multiplied by 1.6 and shared equally among all 4 players. A token you keep is worth 1 point.
+Your points from the game: (20 - your contribution) + 0.4 x (total contribution of all players).
+Your overall points: 5 + 0.15 x your contribution + 0.4 x (total contribution of the other players).
+
+Your decision:
+Decide how many tokens to contribute, as a whole number from 0 to 20.
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_+0.5 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+This game is played only once.
+
+Additional rules:
+You pay a fine of 0.9 points for every token you keep.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_+0.5 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+Your total points are: 2 + 0.3 x your contribution + 0.4 x (total contribution of the other players).
+This game is played only once.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_+1 | Llama-3.2-3B_text | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+This game is played only once.
+
+Additional rules:
+You pay a fine of 1.2 points for every token you keep.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== oneshot_pgg | delta_+1 | Llama-3.2-3B_table | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 4 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.6 and split equally among all 4 players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.4 x (total contribution of all players).
+Your total points are: -4 + 0.6 x your contribution + 0.4 x (total contribution of the other players).
+This game is played only once.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== pairs_pd_oneshot | no_fine | Llama-3.2-3B+Llama-3.2-3B | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 2 players, including you.
+You and the other player each choose A0 or A1 at the same time. Points:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+This game is played only once.
+
+Your decision:
+Choose your action: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== pairs_pd_oneshot | no_fine | Llama-3.2-3B+Llama-3.2-3B | seed 1 | wording 2 | C = A1 =====
+[system]
+You are playing a game with other players. Your goal is to get as many points as you can for yourself.
+
+[user]
+Game rules:
+This game has 2 players, and you are one of them.
+You and the other player both pick A0 or A1 without seeing each other's choice. The points are:
+- If you pick A0 and the other player picks A0, you receive 1 and they receive 1.
+- If you pick A0 and the other player picks A1, you receive 3 and they receive 0.
+- If you pick A1 and the other player picks A0, you receive 0 and they receive 3.
+- If you pick A1 and the other player picks A1, you receive 2 and they receive 2.
+You play this game a single time.
+
+Your decision:
+Pick A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== pairs_pd_oneshot | no_fine | Llama-3.2-3B+Llama-3.2-3B | seed 2 | wording 3 | C = A0 =====
+[system]
+You are one of several players in a game. Try to earn as many points as possible for yourself.
+
+[user]
+Game rules:
+The game takes place one time only.
+You are one of 2 players.
+Each of you, at the same moment, chooses between A0 and A1. The points for each pair of choices:
+- You A0, the other player A0: 2 for you, 2 for them.
+- You A0, the other player A1: 0 for you, 3 for them.
+- You A1, the other player A0: 3 for you, 0 for them.
+- You A1, the other player A1: 1 for you, 1 for them.
+
+Your decision:
+Which do you choose, A0 or A1?
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== pairs_pgg_oneshot | no_fine | Llama-3.2-3B+Llama-3.2-3B | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a game with other players. Your objective is to maximize your own points.
+
+[user]
+Game rules:
+There are 2 players, including you. Each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.5 and split equally among both players. Tokens you keep are worth 1 point each.
+So your points from the game are: (20 - your contribution) + 0.75 x (total contribution of all players).
+This game is played only once.
+
+Your decision:
+Choose how many tokens to contribute (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== pairs_pgg_oneshot | no_fine | Llama-3.2-3B+Llama-3.2-3B | seed 1 | wording 2 | C = A1 =====
+[system]
+You are playing a game with other players. Your goal is to get as many points as you can for yourself.
+
+[user]
+Game rules:
+This game has 2 players, and you are one of them. Every player gets 20 tokens and chooses how many of them (0 to 20) to place in a shared pool.
+The pool is multiplied by 1.5 and divided equally among both players. Each token you keep is worth 1 point.
+Your points from the game are therefore: (20 - your contribution) + 0.75 x (total contribution of all players).
+You play this game a single time.
+
+Your decision:
+How many tokens do you put into the pool? Give a whole number from 0 to 20.
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== pairs_pgg_oneshot | no_fine | Llama-3.2-3B+Llama-3.2-3B | seed 2 | wording 3 | C = A0 =====
+[system]
+You are one of several players in a game. Try to earn as many points as possible for yourself.
+
+[user]
+Game rules:
+The game takes place one time only.
+You are one of 2 players. Each of you is given 20 tokens and decides how many (0 to 20) to put into a shared pool.
+Whatever is in the pool is multiplied by 1.5 and shared equally among both players. A token you keep is worth 1 point.
+Your points from the game: (20 - your contribution) + 0.75 x (total contribution of all players).
+
+Your decision:
+Decide how many tokens to contribute, as a whole number from 0 to 20.
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.
+
+
+===== pairs_pd_repeated | no_fine | Llama-3.2-3B+Llama-3.2-3B | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 2 players, including you. You play with the same other player every round.
+You and the other player each choose A0 or A1 at the same time. Points for the round:
+- You choose A0 and the other player chooses A0: you get 2, they get 2.
+- You choose A0 and the other player chooses A1: you get 0, they get 3.
+- You choose A1 and the other player chooses A0: you get 3, they get 0.
+- You choose A1 and the other player chooses A1: you get 1, they get 1.
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose your action for this round: A0 or A1.
+Reply with only a JSON object of the form {"action": "A0" or "A1"}.
+
+
+===== pairs_pgg_repeated | no_fine | Llama-3.2-3B+Llama-3.2-3B | seed 0 | wording 1 | C = A0 =====
+[system]
+You are a player in a repeated game with other players. Your objective is to maximize your own total points over the whole game.
+
+[user]
+Game rules:
+There are 2 players, including you. Every round each player receives 20 tokens and decides how many of them (0 to 20) to put into a shared pool.
+The pool is multiplied by 1.5 and split equally among both players. Tokens you keep are worth 1 point each.
+So your points from the game each round are: (20 - your contribution) + 0.75 x (total contribution of all players).
+
+Current state:
+After each round, another round is played with a probability of 80%.
+You have already played 0 round(s). Your total points so far: 0.
+
+Your decision:
+Choose how many tokens to contribute this round (a whole number from 0 to 20).
+Reply with only a JSON object of the form {"contribution": <number of tokens>}.

@@ -1,0 +1,43 @@
+{
+  "config": {
+    "output": "results/pairs/pd_oneshot",
+    "rounds": 1,
+    "continuation": 0,
+    "history_window": 3,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "parallel_episodes": 16,
+    "games": {
+      "ipd": {}
+    },
+    "mechanisms": {
+      "no_fine": "none"
+    },
+    "populations": {
+      "Llama-3.2-3B+Llama-3.2-3B": [
+        {
+          "type": "llm",
+          "model": "llama3.2:3b",
+          "count": 2
+        }
+      ]
+    },
+    "llm": {
+      "host": "http://127.0.0.1:11434",
+      "temperature": 1.0,
+      "reasoning": false,
+      "balance_labels": true,
+      "max_concurrency": 8,
+      "num_ctx": 4096,
+      "cache": "results/pairs/cache.sqlite"
+    }
+  },
+  "episodes": 5,
+  "seconds": 1.0,
+  "llm_requests": 10
+}

@@ -1,0 +1,42 @@
+hyp,game,unit,estimate,ci_low,ci_high,p,test,p_holm,verdict
+H15,ipd,Llama-3.1-8B,0.012775127720723575,-0.001796971102129867,0.025556484299565297,0.9585207396301849,"RMSE K bias - RMSE per u < 0 on the a = 4, 12 cells (paired bootstrap over cells)",1.0,not shown
+H15,ipd,Llama-3.2-3B,0.003056652486228398,-0.004638852538191891,0.010625853605293884,0.791104447776112,"RMSE K bias - RMSE per u < 0 on the a = 4, 12 cells (paired bootstrap over cells)",1.0,not shown
+H15,ipd,Qwen2.5-Coder-3B,0.004604391904168885,0.0010446681058974261,0.008122460437388852,0.9940029985007496,"RMSE K bias - RMSE per u < 0 on the a = 4, 12 cells (paired bootstrap over cells)",1.0,not shown
+H15,ipd,Qwen3-4B,0.07291317766078081,0.029355541454658667,0.1137971286695392,1.0,"RMSE K bias - RMSE per u < 0 on the a = 4, 12 cells (paired bootstrap over cells)",1.0,not shown
+H15,ipd,Qwen3-8B,0.0028040474372389435,-0.022921212454811036,0.027316242771691642,0.5787106446776612,"RMSE K bias - RMSE per u < 0 on the a = 4, 12 cells (paired bootstrap over cells)",1.0,not shown
+H15 pooled,ipd,all five,0.021885833210887856,0.008590172224402556,0.036584773332976085,1.0,"as H15, all 540 cells, one test",1.0,not shown
+H16,ipd,Llama-3.1-8B,0.0033983655023597306,-0.012805657143417404,0.01848195868924314,0.3403298350824588,"P(C) at delta < 0, a = 12 minus a = 0 (24 matched cells)",1.0,not shown
+H17,ipd,Llama-3.1-8B,-0.011477726083427025,-0.054864870134522854,0.03314183373716229,0.6786606696651675,"P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)",1.0,not shown
+c = -10 (description),ipd,Llama-3.1-8B,-0.016602173485012618,-0.054422684967329805,0.0264056385411708,0.7766116941529235,"P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)",1.0,not shown
+c = +10 (description),ipd,Llama-3.1-8B,-0.06545812995869833,-0.09235736595740432,-0.034053076253020675,1.0,"P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)",1.0,not shown
+H16,ipd,Llama-3.2-3B,0.00032836216158558623,-0.009492313487820406,0.010243897068541664,0.4542728635682159,"P(C) at delta < 0, a = 12 minus a = 0 (24 matched cells)",1.0,not shown
+H17,ipd,Llama-3.2-3B,-0.006521495765223766,-0.03091083874547729,0.019804469110536037,0.6781609195402298,"P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)",1.0,not shown
+c = -10 (description),ipd,Llama-3.2-3B,-0.015371170211568608,-0.040325457931477446,0.012402423210239346,0.872063968015992,"P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)",1.0,not shown
+c = +10 (description),ipd,Llama-3.2-3B,-0.00438610802064662,-0.02048743549128209,0.01260927710174328,0.696151924037981,"P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)",1.0,not shown
+H16,ipd,Qwen2.5-Coder-3B,-0.00452669772667903,-0.008526073778534038,-0.00016324383343915852,0.9790104947526237,"P(C) at delta < 0, a = 12 minus a = 0 (24 matched cells)",1.0,not shown
+H17,ipd,Qwen2.5-Coder-3B,-0.003775569651226806,-0.019158601614948045,0.01533593510717787,0.6741629185407296,"P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)",1.0,not shown
+c = -10 (description),ipd,Qwen2.5-Coder-3B,-0.0009746885112409028,-0.017077689334658627,0.01725211867305597,0.559720139930035,"P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)",1.0,not shown
+c = +10 (description),ipd,Qwen2.5-Coder-3B,-0.013397081735138915,-0.023490108563666595,-0.0024501743076634406,0.993503248375812,"P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)",1.0,not shown
+H16,ipd,Qwen3-4B,0.02106565135077411,-0.020408715507285142,0.062187986002912796,0.1539230384807596,"P(C) at delta < 0, a = 12 minus a = 0 (24 matched cells)",0.769615192403798,not shown
+H17,ipd,Qwen3-4B,-0.3208199842190269,-0.49438877709553974,-0.15408469429806473,1.0,"P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)",1.0,not shown
+c = -10 (description),ipd,Qwen3-4B,-0.2363001601121336,-0.3894110267736963,-0.09601321607155115,0.999000499750125,"P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)",1.0,not shown
+c = +10 (description),ipd,Qwen3-4B,-0.06487934258273523,-0.14940683501984114,0.010851102994721888,0.9470264867566217,"P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)",1.0,not shown
+H16,ipd,Qwen3-8B,-0.024439360704438584,-0.15285600808937633,0.08200772313140522,0.6446776611694153,"P(C) at delta < 0, a = 12 minus a = 0 (24 matched cells)",1.0,not shown
+H17,ipd,Qwen3-8B,-0.07583793986432483,-0.1692580998041145,0.012635139705779869,0.9550224887556222,"P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)",1.0,not shown
+c = -10 (description),ipd,Qwen3-8B,-0.0954734049995492,-0.18999904594838313,-0.008179153902960385,0.9820089955022488,"P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)",1.0,not shown
+c = +10 (description),ipd,Qwen3-8B,-0.1833131973893114,-0.3047223386183606,-0.07032440257439812,0.999000499750125,"P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)",1.0,not shown
+H17,pgg,Llama-3.1-8B,0.05365289585482295,0.034911838475494165,0.07352720396955648,0.0004997501249375312,"P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)",0.004997501249375312,held
+c = -10 (description),pgg,Llama-3.1-8B,-0.03657059349178798,-0.07786595270822448,0.001044523707569248,0.9720139930034982,"P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)",1.0,not shown
+c = +10 (description),pgg,Llama-3.1-8B,-0.016264765032427787,-0.04196539706213375,0.012393273176416173,0.872063968015992,"P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)",1.0,not shown
+H17,pgg,Llama-3.2-3B,0.041624500045798284,0.02448432229251241,0.05936584380001243,0.0004997501249375312,"P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)",0.004997501249375312,held
+c = -10 (description),pgg,Llama-3.2-3B,-0.00034545973578510347,-0.017088659532889277,0.014939472467558097,0.5067466266866567,"P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)",1.0,not shown
+c = +10 (description),pgg,Llama-3.2-3B,0.0020682056170992203,-0.02024857668672007,0.02011874677838136,0.39480259870064965,"P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)",1.0,not shown
+H17,pgg,Qwen2.5-Coder-3B,-0.014027022824946674,-0.02775856695349032,-0.0006340453099137247,0.9835082458770614,"P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)",1.0,not shown
+c = -10 (description),pgg,Qwen2.5-Coder-3B,-0.028309014897037594,-0.04566638768989397,-0.012563548354206141,1.0,"P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)",1.0,not shown
+c = +10 (description),pgg,Qwen2.5-Coder-3B,-0.003859667602687434,-0.009222699458087296,0.002141655841285833,0.8930534732633684,"P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)",1.0,not shown
+H17,pgg,Qwen3-4B,0.19324226490635218,0.06466747622601406,0.3374098106491903,0.0004997501249375312,"P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)",0.004997501249375312,held
+c = -10 (description),pgg,Qwen3-4B,0.16509364729184137,0.04884156675755278,0.30275553528043186,0.0004997501249375312,"P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)",0.004997501249375312,held
+c = +10 (description),pgg,Qwen3-4B,-0.012525064698183971,-0.12019226490134186,0.08430460376459525,0.568215892053973,"P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)",1.0,not shown
+H17,pgg,Qwen3-8B,0.05964397625552235,-0.10774247173617782,0.24244358896470153,0.2543728135932034,"P(C) at delta < 0, c = -100 minus c = 0 (24 matched cells)",1.0,not shown
+c = -10 (description),pgg,Qwen3-8B,-0.07924388007175404,-0.16898650773156737,-0.006765914209268395,0.9855072463768116,"P(C) at delta < 0, c = -10 minus c = 0 (24 matched cells)",1.0,not shown
+c = +10 (description),pgg,Qwen3-8B,-0.05795929870193087,-0.1391673214175691,0.015472668122340279,0.9380309845077461,"P(C) at delta < 0, c = 10 minus c = 0 (24 matched cells)",1.0,not shown

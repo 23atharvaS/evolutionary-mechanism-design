@@ -1,0 +1,1123 @@
+condition,agent,task_id,seed,passed,oracle,wall_s,fresh_calls,reputation
+solo-base,A,HumanEval/109,0,1,,8.3,0,
+solo-base,B,HumanEval/109,0,0,,8.3,0,
+solo-base,C,HumanEval/109,0,1,,8.3,0,
+solo-base,D,HumanEval/109,0,1,,8.3,0,
+solo-base,A,HumanEval/17,0,1,,8.0,0,
+solo-base,B,HumanEval/17,0,1,,8.0,0,
+solo-base,C,HumanEval/17,0,0,,8.0,0,
+solo-base,D,HumanEval/17,0,0,,8.0,0,
+solo-base,A,HumanEval/6,0,1,,6.4,0,
+solo-base,B,HumanEval/6,0,1,,6.4,0,
+solo-base,C,HumanEval/6,0,1,,6.4,0,
+solo-base,D,HumanEval/6,0,1,,6.4,0,
+solo-base,A,HumanEval/69,0,1,,8.0,0,
+solo-base,B,HumanEval/69,0,0,,8.0,0,
+solo-base,C,HumanEval/69,0,1,,8.0,0,
+solo-base,D,HumanEval/69,0,1,,8.0,0,
+solo-base,A,HumanEval/88,0,0,,8.4,0,
+solo-base,B,HumanEval/88,0,1,,8.4,0,
+solo-base,C,HumanEval/88,0,1,,8.4,0,
+solo-base,D,HumanEval/88,0,1,,8.4,0,
+solo-base,A,HumanEval/28,0,1,,9.8,0,
+solo-base,B,HumanEval/28,0,1,,9.8,0,
+solo-base,C,HumanEval/28,0,1,,9.8,0,
+solo-base,D,HumanEval/28,0,1,,9.8,0,
+solo-base,A,HumanEval/77,0,0,,7.6,0,
+solo-base,B,HumanEval/77,0,0,,7.6,0,
+solo-base,C,HumanEval/77,0,1,,7.6,0,
+solo-base,D,HumanEval/77,0,1,,7.6,0,
+solo-base,A,HumanEval/86,0,0,,0.5,0,
+solo-base,B,HumanEval/86,0,0,,0.5,0,
+solo-base,C,HumanEval/86,0,0,,0.5,0,
+solo-base,D,HumanEval/86,0,0,,0.5,0,
+solo-base,A,HumanEval/143,0,1,,8.9,0,
+solo-base,B,HumanEval/143,0,1,,8.9,0,
+solo-base,C,HumanEval/143,0,1,,8.9,0,
+solo-base,D,HumanEval/143,0,1,,8.9,0,
+solo-base,A,HumanEval/24,0,1,,8.7,0,
+solo-base,B,HumanEval/24,0,1,,8.7,0,
+solo-base,C,HumanEval/24,0,1,,8.7,0,
+solo-base,D,HumanEval/24,0,1,,8.7,0,
+solo-base,A,HumanEval/65,0,1,,7.5,0,
+solo-base,B,HumanEval/65,0,1,,7.5,0,
+solo-base,C,HumanEval/65,0,0,,7.5,0,
+solo-base,D,HumanEval/65,0,0,,7.5,0,
+solo-base,A,HumanEval/125,0,0,,3.7,0,
+solo-base,B,HumanEval/125,0,0,,3.7,0,
+solo-base,C,HumanEval/125,0,0,,3.7,0,
+solo-base,D,HumanEval/125,0,0,,3.7,0,
+solo-base,A,HumanEval/162,0,1,,9.5,0,
+solo-base,B,HumanEval/162,0,1,,9.5,0,
+solo-base,C,HumanEval/162,0,1,,9.5,0,
+solo-base,D,HumanEval/162,0,1,,9.5,0,
+solo-base,A,HumanEval/84,0,1,,9.3,0,
+solo-base,B,HumanEval/84,0,1,,9.3,0,
+solo-base,C,HumanEval/84,0,1,,9.3,0,
+solo-base,D,HumanEval/84,0,1,,9.3,0,
+solo-base,A,HumanEval/116,0,1,,8.7,0,
+solo-base,B,HumanEval/116,0,1,,8.7,0,
+solo-base,C,HumanEval/116,0,1,,8.7,0,
+solo-base,D,HumanEval/116,0,1,,8.7,0,
+solo-base,A,HumanEval/79,0,1,,9.3,0,
+solo-base,B,HumanEval/79,0,1,,9.3,0,
+solo-base,C,HumanEval/79,0,1,,9.3,0,
+solo-base,D,HumanEval/79,0,1,,9.3,0,
+solo-base,A,HumanEval/110,0,1,,8.2,0,
+solo-base,B,HumanEval/110,0,0,,8.2,0,
+solo-base,C,HumanEval/110,0,1,,8.2,0,
+solo-base,D,HumanEval/110,0,1,,8.2,0,
+solo-base,A,HumanEval/130,0,0,,0.1,0,
+solo-base,B,HumanEval/130,0,0,,0.1,0,
+solo-base,C,HumanEval/130,0,0,,0.1,0,
+solo-base,D,HumanEval/130,0,0,,0.1,0,
+solo-base,A,HumanEval/64,0,1,,8.9,0,
+solo-base,B,HumanEval/64,0,1,,8.9,0,
+solo-base,C,HumanEval/64,0,1,,8.9,0,
+solo-base,D,HumanEval/64,0,1,,8.9,0,
+solo-base,A,HumanEval/19,0,0,,8.8,0,
+solo-base,B,HumanEval/19,0,1,,8.8,0,
+solo-base,C,HumanEval/19,0,1,,8.8,0,
+solo-base,D,HumanEval/19,0,1,,8.8,0,
+solo-base,A,HumanEval/30,0,1,,8.8,0,
+solo-base,B,HumanEval/30,0,1,,8.8,0,
+solo-base,C,HumanEval/30,0,1,,8.8,0,
+solo-base,D,HumanEval/30,0,1,,8.8,0,
+solo-base,A,HumanEval/58,0,1,,8.7,0,
+solo-base,B,HumanEval/58,0,1,,8.7,0,
+solo-base,C,HumanEval/58,0,1,,8.7,0,
+solo-base,D,HumanEval/58,0,1,,8.7,0,
+solo-base,A,HumanEval/137,0,1,,8.1,0,
+solo-base,B,HumanEval/137,0,0,,8.1,0,
+solo-base,C,HumanEval/137,0,1,,8.1,0,
+solo-base,D,HumanEval/137,0,1,,8.1,0,
+solo-base,A,HumanEval/49,0,1,,9.5,0,
+solo-base,B,HumanEval/49,0,1,,9.5,0,
+solo-base,C,HumanEval/49,0,1,,9.5,0,
+solo-base,D,HumanEval/49,0,1,,9.5,0,
+solo-base,A,HumanEval/87,0,1,,9.2,0,
+solo-base,B,HumanEval/87,0,1,,9.2,0,
+solo-base,C,HumanEval/87,0,1,,9.2,0,
+solo-base,D,HumanEval/87,0,1,,9.2,0,
+solo-base,A,HumanEval/92,0,1,,8.7,0,
+solo-base,B,HumanEval/92,0,1,,8.7,0,
+solo-base,C,HumanEval/92,0,1,,8.7,0,
+solo-base,D,HumanEval/92,0,1,,8.7,0,
+solo-base,A,HumanEval/107,0,1,,9.1,0,
+solo-base,B,HumanEval/107,0,1,,9.1,0,
+solo-base,C,HumanEval/107,0,1,,9.1,0,
+solo-base,D,HumanEval/107,0,1,,9.1,0,
+solo-base,A,HumanEval/158,0,1,,9.2,0,
+solo-base,B,HumanEval/158,0,1,,9.2,0,
+solo-base,C,HumanEval/158,0,1,,9.2,0,
+solo-base,D,HumanEval/158,0,1,,9.2,0,
+solo-base,A,HumanEval/21,0,1,,7.7,0,
+solo-base,B,HumanEval/21,0,1,,7.7,0,
+solo-base,C,HumanEval/21,0,0,,7.7,0,
+solo-base,D,HumanEval/21,0,0,,7.7,0,
+solo-base,A,HumanEval/46,0,1,,9.1,0,
+solo-base,B,HumanEval/46,0,1,,9.1,0,
+solo-base,C,HumanEval/46,0,1,,9.1,0,
+solo-base,D,HumanEval/46,0,1,,9.1,0,
+solo-base,A,HumanEval/153,0,1,,26.0,4,
+solo-base,B,HumanEval/153,0,1,,26.0,4,
+solo-base,C,HumanEval/153,0,1,,26.0,4,
+solo-base,D,HumanEval/153,0,1,,26.0,4,
+solo-base,A,HumanEval/3,0,1,,14.8,4,
+solo-base,B,HumanEval/3,0,1,,14.8,4,
+solo-base,C,HumanEval/3,0,0,,14.8,4,
+solo-base,D,HumanEval/3,0,0,,14.8,4,
+solo-base,A,HumanEval/39,0,0,,21.1,4,
+solo-base,B,HumanEval/39,0,0,,21.1,4,
+solo-base,C,HumanEval/39,0,0,,21.1,4,
+solo-base,D,HumanEval/39,0,0,,21.1,4,
+solo-base,A,HumanEval/138,0,1,,15.8,4,
+solo-base,B,HumanEval/138,0,1,,15.8,4,
+solo-base,C,HumanEval/138,0,1,,15.8,4,
+solo-base,D,HumanEval/138,0,1,,15.8,4,
+solo-base,A,HumanEval/68,0,1,,17.6,4,
+solo-base,B,HumanEval/68,0,1,,17.6,4,
+solo-base,C,HumanEval/68,0,1,,17.6,4,
+solo-base,D,HumanEval/68,0,1,,17.6,4,
+solo-base,A,HumanEval/9,0,1,,17.3,4,
+solo-base,B,HumanEval/9,0,1,,17.3,4,
+solo-base,C,HumanEval/9,0,0,,17.3,4,
+solo-base,D,HumanEval/9,0,0,,17.3,4,
+solo-base,A,HumanEval/124,0,0,,10.3,4,
+solo-base,B,HumanEval/124,0,0,,10.3,4,
+solo-base,C,HumanEval/124,0,0,,10.3,4,
+solo-base,D,HumanEval/124,0,0,,10.3,4,
+solo-base,A,HumanEval/159,0,1,,18.5,4,
+solo-base,B,HumanEval/159,0,1,,18.5,4,
+solo-base,C,HumanEval/159,0,1,,18.5,4,
+solo-base,D,HumanEval/159,0,1,,18.5,4,
+solo-base,A,HumanEval/96,0,1,,18.4,4,
+solo-base,B,HumanEval/96,0,1,,18.4,4,
+solo-base,C,HumanEval/96,0,1,,18.4,4,
+solo-base,D,HumanEval/96,0,1,,18.4,4,
+solo-base,A,HumanEval/131,0,1,,14.3,4,
+solo-base,B,HumanEval/131,0,1,,14.3,4,
+solo-base,C,HumanEval/131,0,0,,14.3,4,
+solo-base,D,HumanEval/131,0,1,,14.3,4,
+solo-base,A,HumanEval/154,0,0,,10.0,4,
+solo-base,B,HumanEval/154,0,0,,10.0,4,
+solo-base,C,HumanEval/154,0,0,,10.0,4,
+solo-base,D,HumanEval/154,0,0,,10.0,4,
+solo-base,A,HumanEval/20,0,1,,24.3,4,
+solo-base,B,HumanEval/20,0,1,,24.3,4,
+solo-base,C,HumanEval/20,0,1,,24.3,4,
+solo-base,D,HumanEval/20,0,1,,24.3,4,
+solo-base,A,HumanEval/51,0,1,,14.1,4,
+solo-base,B,HumanEval/51,0,1,,14.1,4,
+solo-base,C,HumanEval/51,0,1,,14.1,4,
+solo-base,D,HumanEval/51,0,1,,14.1,4,
+solo-base,A,HumanEval/105,0,1,,22.8,4,
+solo-base,B,HumanEval/105,0,1,,22.8,4,
+solo-base,C,HumanEval/105,0,1,,22.8,4,
+solo-base,D,HumanEval/105,0,1,,22.8,4,
+solo-base,A,HumanEval/11,0,1,,18.9,4,
+solo-base,B,HumanEval/11,0,1,,18.9,4,
+solo-base,C,HumanEval/11,0,1,,18.9,4,
+solo-base,D,HumanEval/11,0,1,,18.9,4,
+solo-base,A,HumanEval/36,0,1,,16.5,4,
+solo-base,B,HumanEval/36,0,1,,16.5,4,
+solo-base,C,HumanEval/36,0,1,,16.5,4,
+solo-base,D,HumanEval/36,0,1,,16.5,4,
+solo-base,A,HumanEval/0,0,1,,18.5,4,
+solo-base,B,HumanEval/0,0,1,,18.5,4,
+solo-base,C,HumanEval/0,0,0,,18.5,4,
+solo-base,D,HumanEval/0,0,0,,18.5,4,
+solo-base,A,HumanEval/57,0,1,,16.9,4,
+solo-base,B,HumanEval/57,0,1,,16.9,4,
+solo-base,C,HumanEval/57,0,1,,16.9,4,
+solo-base,D,HumanEval/57,0,1,,16.9,4,
+solo-base,A,HumanEval/13,0,1,,15.5,4,
+solo-base,B,HumanEval/13,0,1,,15.5,4,
+solo-base,C,HumanEval/13,0,1,,15.5,4,
+solo-base,D,HumanEval/13,0,1,,15.5,4,
+solo-base,A,HumanEval/14,0,1,,14.1,4,
+solo-base,B,HumanEval/14,0,1,,14.1,4,
+solo-base,C,HumanEval/14,0,0,,14.1,4,
+solo-base,D,HumanEval/14,0,0,,14.1,4,
+solo-base,A,HumanEval/95,0,1,,15.8,4,
+solo-base,B,HumanEval/95,0,1,,15.8,4,
+solo-base,C,HumanEval/95,0,1,,15.8,4,
+solo-base,D,HumanEval/95,0,1,,15.8,4,
+solo-tuned,A,HumanEval/109,0,1,,25.4,4,
+solo-tuned,B,HumanEval/109,0,1,,25.4,4,
+solo-tuned,C,HumanEval/109,0,1,,25.4,4,
+solo-tuned,D,HumanEval/109,0,1,,25.4,4,
+solo-tuned,A,HumanEval/17,0,1,,17.8,4,
+solo-tuned,B,HumanEval/17,0,0,,17.8,4,
+solo-tuned,C,HumanEval/17,0,0,,17.8,4,
+solo-tuned,D,HumanEval/17,0,0,,17.8,4,
+solo-tuned,A,HumanEval/6,0,1,,14.0,4,
+solo-tuned,B,HumanEval/6,0,1,,14.0,4,
+solo-tuned,C,HumanEval/6,0,1,,14.0,4,
+solo-tuned,D,HumanEval/6,0,0,,14.0,4,
+solo-tuned,A,HumanEval/69,0,1,,16.7,4,
+solo-tuned,B,HumanEval/69,0,1,,16.7,4,
+solo-tuned,C,HumanEval/69,0,0,,16.7,4,
+solo-tuned,D,HumanEval/69,0,1,,16.7,4,
+solo-tuned,A,HumanEval/88,0,1,,19.2,4,
+solo-tuned,B,HumanEval/88,0,1,,19.2,4,
+solo-tuned,C,HumanEval/88,0,1,,19.2,4,
+solo-tuned,D,HumanEval/88,0,1,,19.2,4,
+solo-tuned,A,HumanEval/28,0,1,,11.6,4,
+solo-tuned,B,HumanEval/28,0,1,,11.6,4,
+solo-tuned,C,HumanEval/28,0,0,,11.6,4,
+solo-tuned,D,HumanEval/28,0,0,,11.6,4,
+solo-tuned,A,HumanEval/77,0,0,,12.9,4,
+solo-tuned,B,HumanEval/77,0,1,,12.9,4,
+solo-tuned,C,HumanEval/77,0,1,,12.9,4,
+solo-tuned,D,HumanEval/77,0,1,,12.9,4,
+solo-tuned,A,HumanEval/86,0,0,,11.7,4,
+solo-tuned,B,HumanEval/86,0,1,,11.7,4,
+solo-tuned,C,HumanEval/86,0,0,,11.7,4,
+solo-tuned,D,HumanEval/86,0,0,,11.7,4,
+solo-tuned,A,HumanEval/143,0,1,,16.3,4,
+solo-tuned,B,HumanEval/143,0,1,,16.3,4,
+solo-tuned,C,HumanEval/143,0,1,,16.3,4,
+solo-tuned,D,HumanEval/143,0,1,,16.3,4,
+solo-tuned,A,HumanEval/24,0,1,,15.1,4,
+solo-tuned,B,HumanEval/24,0,1,,15.1,4,
+solo-tuned,C,HumanEval/24,0,1,,15.1,4,
+solo-tuned,D,HumanEval/24,0,1,,15.1,4,
+solo-tuned,A,HumanEval/65,0,1,,14.0,4,
+solo-tuned,B,HumanEval/65,0,1,,14.0,4,
+solo-tuned,C,HumanEval/65,0,0,,14.0,4,
+solo-tuned,D,HumanEval/65,0,0,,14.0,4,
+solo-tuned,A,HumanEval/125,0,0,,13.4,4,
+solo-tuned,B,HumanEval/125,0,1,,13.4,4,
+solo-tuned,C,HumanEval/125,0,0,,13.4,4,
+solo-tuned,D,HumanEval/125,0,0,,13.4,4,
+solo-tuned,A,HumanEval/162,0,1,,17.7,4,
+solo-tuned,B,HumanEval/162,0,1,,17.7,4,
+solo-tuned,C,HumanEval/162,0,1,,17.7,4,
+solo-tuned,D,HumanEval/162,0,1,,17.7,4,
+solo-tuned,A,HumanEval/84,0,1,,14.7,4,
+solo-tuned,B,HumanEval/84,0,1,,14.7,4,
+solo-tuned,C,HumanEval/84,0,1,,14.7,4,
+solo-tuned,D,HumanEval/84,0,1,,14.7,4,
+solo-tuned,A,HumanEval/116,0,1,,13.4,4,
+solo-tuned,B,HumanEval/116,0,1,,13.4,4,
+solo-tuned,C,HumanEval/116,0,1,,13.4,4,
+solo-tuned,D,HumanEval/116,0,1,,13.4,4,
+solo-tuned,A,HumanEval/79,0,1,,16.5,4,
+solo-tuned,B,HumanEval/79,0,1,,16.5,4,
+solo-tuned,C,HumanEval/79,0,1,,16.5,4,
+solo-tuned,D,HumanEval/79,0,1,,16.5,4,
+solo-tuned,A,HumanEval/110,0,0,,18.0,4,
+solo-tuned,B,HumanEval/110,0,0,,18.0,4,
+solo-tuned,C,HumanEval/110,0,0,,18.0,4,
+solo-tuned,D,HumanEval/110,0,1,,18.0,4,
+solo-tuned,A,HumanEval/130,0,0,,14.6,4,
+solo-tuned,B,HumanEval/130,0,0,,14.6,4,
+solo-tuned,C,HumanEval/130,0,0,,14.6,4,
+solo-tuned,D,HumanEval/130,0,0,,14.6,4,
+solo-tuned,A,HumanEval/64,0,1,,13.3,4,
+solo-tuned,B,HumanEval/64,0,1,,13.3,4,
+solo-tuned,C,HumanEval/64,0,0,,13.3,4,
+solo-tuned,D,HumanEval/64,0,0,,13.3,4,
+solo-tuned,A,HumanEval/19,0,1,,17.2,4,
+solo-tuned,B,HumanEval/19,0,1,,17.2,4,
+solo-tuned,C,HumanEval/19,0,1,,17.2,4,
+solo-tuned,D,HumanEval/19,0,0,,17.2,4,
+solo-tuned,A,HumanEval/30,0,1,,6.4,4,
+solo-tuned,B,HumanEval/30,0,1,,6.4,4,
+solo-tuned,C,HumanEval/30,0,1,,6.4,4,
+solo-tuned,D,HumanEval/30,0,1,,6.4,4,
+solo-tuned,A,HumanEval/58,0,1,,16.9,4,
+solo-tuned,B,HumanEval/58,0,1,,16.9,4,
+solo-tuned,C,HumanEval/58,0,1,,16.9,4,
+solo-tuned,D,HumanEval/58,0,1,,16.9,4,
+solo-tuned,A,HumanEval/137,0,1,,16.6,4,
+solo-tuned,B,HumanEval/137,0,1,,16.6,4,
+solo-tuned,C,HumanEval/137,0,1,,16.6,4,
+solo-tuned,D,HumanEval/137,0,1,,16.6,4,
+solo-tuned,A,HumanEval/49,0,1,,15.9,4,
+solo-tuned,B,HumanEval/49,0,1,,15.9,4,
+solo-tuned,C,HumanEval/49,0,1,,15.9,4,
+solo-tuned,D,HumanEval/49,0,1,,15.9,4,
+solo-tuned,A,HumanEval/87,0,1,,19.7,4,
+solo-tuned,B,HumanEval/87,0,0,,19.7,4,
+solo-tuned,C,HumanEval/87,0,1,,19.7,4,
+solo-tuned,D,HumanEval/87,0,1,,19.7,4,
+solo-tuned,A,HumanEval/92,0,1,,14.0,4,
+solo-tuned,B,HumanEval/92,0,1,,14.0,4,
+solo-tuned,C,HumanEval/92,0,1,,14.0,4,
+solo-tuned,D,HumanEval/92,0,1,,14.0,4,
+solo-tuned,A,HumanEval/107,0,1,,16.0,4,
+solo-tuned,B,HumanEval/107,0,1,,16.0,4,
+solo-tuned,C,HumanEval/107,0,1,,16.0,4,
+solo-tuned,D,HumanEval/107,0,1,,16.0,4,
+solo-tuned,A,HumanEval/158,0,1,,16.3,4,
+solo-tuned,B,HumanEval/158,0,1,,16.3,4,
+solo-tuned,C,HumanEval/158,0,1,,16.3,4,
+solo-tuned,D,HumanEval/158,0,1,,16.3,4,
+solo-tuned,A,HumanEval/21,0,1,,20.8,4,
+solo-tuned,B,HumanEval/21,0,1,,20.8,4,
+solo-tuned,C,HumanEval/21,0,0,,20.8,4,
+solo-tuned,D,HumanEval/21,0,0,,20.8,4,
+solo-tuned,A,HumanEval/46,0,1,,6.4,4,
+solo-tuned,B,HumanEval/46,0,1,,6.4,4,
+solo-tuned,C,HumanEval/46,0,1,,6.4,4,
+solo-tuned,D,HumanEval/46,0,1,,6.4,4,
+solo-tuned,A,HumanEval/153,0,1,,19.0,4,
+solo-tuned,B,HumanEval/153,0,1,,19.0,4,
+solo-tuned,C,HumanEval/153,0,1,,19.0,4,
+solo-tuned,D,HumanEval/153,0,1,,19.0,4,
+solo-tuned,A,HumanEval/3,0,1,,14.0,4,
+solo-tuned,B,HumanEval/3,0,1,,14.0,4,
+solo-tuned,C,HumanEval/3,0,0,,14.0,4,
+solo-tuned,D,HumanEval/3,0,0,,14.0,4,
+solo-tuned,A,HumanEval/39,0,0,,19.7,4,
+solo-tuned,B,HumanEval/39,0,0,,19.7,4,
+solo-tuned,C,HumanEval/39,0,0,,19.7,4,
+solo-tuned,D,HumanEval/39,0,0,,19.7,4,
+solo-tuned,A,HumanEval/138,0,1,,15.8,4,
+solo-tuned,B,HumanEval/138,0,1,,15.8,4,
+solo-tuned,C,HumanEval/138,0,1,,15.8,4,
+solo-tuned,D,HumanEval/138,0,1,,15.8,4,
+solo-tuned,A,HumanEval/68,0,1,,16.8,4,
+solo-tuned,B,HumanEval/68,0,1,,16.8,4,
+solo-tuned,C,HumanEval/68,0,1,,16.8,4,
+solo-tuned,D,HumanEval/68,0,1,,16.8,4,
+solo-tuned,A,HumanEval/9,0,1,,17.3,4,
+solo-tuned,B,HumanEval/9,0,1,,17.3,4,
+solo-tuned,C,HumanEval/9,0,0,,17.3,4,
+solo-tuned,D,HumanEval/9,0,0,,17.3,4,
+solo-tuned,A,HumanEval/124,0,0,,22.2,4,
+solo-tuned,B,HumanEval/124,0,1,,22.2,4,
+solo-tuned,C,HumanEval/124,0,1,,22.2,4,
+solo-tuned,D,HumanEval/124,0,0,,22.2,4,
+solo-tuned,A,HumanEval/159,0,1,,13.5,4,
+solo-tuned,B,HumanEval/159,0,1,,13.5,4,
+solo-tuned,C,HumanEval/159,0,0,,13.5,4,
+solo-tuned,D,HumanEval/159,0,0,,13.5,4,
+solo-tuned,A,HumanEval/96,0,1,,19.6,4,
+solo-tuned,B,HumanEval/96,0,1,,19.6,4,
+solo-tuned,C,HumanEval/96,0,1,,19.6,4,
+solo-tuned,D,HumanEval/96,0,1,,19.6,4,
+solo-tuned,A,HumanEval/131,0,1,,14.3,4,
+solo-tuned,B,HumanEval/131,0,1,,14.3,4,
+solo-tuned,C,HumanEval/131,0,1,,14.3,4,
+solo-tuned,D,HumanEval/131,0,1,,14.3,4,
+solo-tuned,A,HumanEval/154,0,0,,11.5,4,
+solo-tuned,B,HumanEval/154,0,0,,11.5,4,
+solo-tuned,C,HumanEval/154,0,0,,11.5,4,
+solo-tuned,D,HumanEval/154,0,0,,11.5,4,
+solo-tuned,A,HumanEval/20,0,0,,22.1,4,
+solo-tuned,B,HumanEval/20,0,1,,22.1,4,
+solo-tuned,C,HumanEval/20,0,1,,22.1,4,
+solo-tuned,D,HumanEval/20,0,1,,22.1,4,
+solo-tuned,A,HumanEval/51,0,1,,13.5,4,
+solo-tuned,B,HumanEval/51,0,1,,13.5,4,
+solo-tuned,C,HumanEval/51,0,1,,13.5,4,
+solo-tuned,D,HumanEval/51,0,1,,13.5,4,
+solo-tuned,A,HumanEval/105,0,1,,21.8,4,
+solo-tuned,B,HumanEval/105,0,1,,21.8,4,
+solo-tuned,C,HumanEval/105,0,1,,21.8,4,
+solo-tuned,D,HumanEval/105,0,0,,21.8,4,
+solo-tuned,A,HumanEval/11,0,1,,16.9,4,
+solo-tuned,B,HumanEval/11,0,1,,16.9,4,
+solo-tuned,C,HumanEval/11,0,1,,16.9,4,
+solo-tuned,D,HumanEval/11,0,1,,16.9,4,
+solo-tuned,A,HumanEval/36,0,1,,14.0,4,
+solo-tuned,B,HumanEval/36,0,1,,14.0,4,
+solo-tuned,C,HumanEval/36,0,1,,14.0,4,
+solo-tuned,D,HumanEval/36,0,1,,14.0,4,
+solo-tuned,A,HumanEval/0,0,1,,14.7,4,
+solo-tuned,B,HumanEval/0,0,1,,14.7,4,
+solo-tuned,C,HumanEval/0,0,0,,14.7,4,
+solo-tuned,D,HumanEval/0,0,0,,14.7,4,
+solo-tuned,A,HumanEval/57,0,1,,15.3,4,
+solo-tuned,B,HumanEval/57,0,1,,15.3,4,
+solo-tuned,C,HumanEval/57,0,1,,15.3,4,
+solo-tuned,D,HumanEval/57,0,1,,15.3,4,
+solo-tuned,A,HumanEval/13,0,1,,15.6,4,
+solo-tuned,B,HumanEval/13,0,1,,15.6,4,
+solo-tuned,C,HumanEval/13,0,1,,15.6,4,
+solo-tuned,D,HumanEval/13,0,1,,15.6,4,
+solo-tuned,A,HumanEval/14,0,1,,14.0,4,
+solo-tuned,B,HumanEval/14,0,1,,14.0,4,
+solo-tuned,C,HumanEval/14,0,0,,14.0,4,
+solo-tuned,D,HumanEval/14,0,0,,14.0,4,
+solo-tuned,A,HumanEval/95,0,1,,15.7,4,
+solo-tuned,B,HumanEval/95,0,1,,15.7,4,
+solo-tuned,C,HumanEval/95,0,1,,15.7,4,
+solo-tuned,D,HumanEval/95,0,1,,15.7,4,
+team-no-rules,,HumanEval/109,0,1,1,11.0,0,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.6710370948869229, ""D"": 0.6710370948869229}"
+team-no-rules,,HumanEval/17,0,1,1,10.4,0,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.8554777923699424, ""D"": 0.8554777923699424}"
+team-no-rules,,HumanEval/6,0,1,1,7.5,0,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.940750341661973, ""D"": 0.940750341661973}"
+team-no-rules,,HumanEval/69,0,1,1,8.4,0,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.9763846856756863, ""D"": 0.9763846856756863}"
+team-no-rules,,HumanEval/88,0,1,1,10.2,0,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.9906924434390116, ""D"": 0.9906924434390116}"
+team-no-rules,,HumanEval/28,0,1,1,8.1,0,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.9963477361168431, ""D"": 0.9963477361168431}"
+team-no-rules,,HumanEval/77,0,1,1,0.2,0,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.9985693369918852, ""D"": 0.9985693369918852}"
+team-no-rules,,HumanEval/86,0,0,0,0.7,0,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.9994399609384377, ""D"": 0.9994399609384377}"
+team-no-rules,,HumanEval/143,0,1,1,7.8,0,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.999780828478589, ""D"": 0.999780828478589}"
+team-no-rules,,HumanEval/24,0,1,1,10.6,0,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.9999142360340361, ""D"": 0.9999142360340361}"
+team-no-rules,,HumanEval/65,0,0,0,0.4,0,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.9999664410817475, ""D"": 0.9999664410817475}"
+team-no-rules,,HumanEval/125,0,0,0,3.2,0,"{""A"": 0.9633709963182003, ""B"": 0.9555961036928503, ""C"": 0.9815081997154838, ""D"": 1.0}"
+team-no-rules,,HumanEval/162,0,1,1,8.8,0,"{""A"": 0.9855046706985465, ""B"": 0.9823849093703825, ""C"": 0.9927233285937235, ""D"": 1.0}"
+team-no-rules,,HumanEval/84,0,1,1,9.0,0,"{""A"": 0.9943029948814445, ""B"": 0.9930701962599832, ""C"": 0.997146426509003, ""D"": 1.0}"
+team-no-rules,,HumanEval/116,0,0,0,0.3,0,"{""A"": 0.9977669777034145, ""B"": 0.9972827403983208, ""C"": 0.9988824719700509, ""D"": 1.0}"
+team-no-rules,,HumanEval/79,0,1,1,6.7,0,"{""A"": 0.9991256602222682, ""B"": 0.9989359000117662, ""C"": 0.9995625806759642, ""D"": 1.0}"
+team-no-rules,,HumanEval/110,0,1,1,9.0,0,"{""A"": 0.9998289425732494, ""B"": 0.9997546359352699, ""C"": 1.0, ""D"": 0.7166539858585349}"
+team-no-rules,,HumanEval/130,0,0,0,0.4,0,"{""A"": 1.0, ""B"": 0.383967200627965, ""C"": 0.6197013600581165, ""D"": 0.5439605730751641}"
+team-no-rules,,HumanEval/64,0,1,1,10.1,0,"{""A"": 1.0, ""B"": 0.6876082306738696, ""C"": 0.8292478974873586, ""D"": 0.7880102049309564}"
+team-no-rules,,HumanEval/19,0,1,1,9.6,0,"{""A"": 1.0, ""B"": 0.8913870920859295, ""C"": 0.9591679386110253, ""D"": 0.9402140281567913}"
+team-no-rules,,HumanEval/30,0,1,1,0.3,0,"{""A"": 1.0, ""B"": 0.9560085424085412, ""C"": 0.9838200586978804, ""D"": 0.9761668482781024}"
+team-no-rules,,HumanEval/58,0,1,1,10.0,0,"{""A"": 1.0, ""B"": 0.982550792208958, ""C"": 0.9936376025231076, ""D"": 0.9906059523062543}"
+team-no-rules,,HumanEval/137,0,1,1,9.4,0,"{""A"": 1.0, ""B"": 0.99313580612834, ""C"": 0.9975056602439204, ""D"": 0.9963136994539036}"
+team-no-rules,,HumanEval/49,0,1,1,11.1,0,"{""A"": 1.0, ""B"": 0.997308520851609, ""C"": 0.9990232635609207, ""D"": 0.9985559891658472}"
+team-no-rules,,HumanEval/87,0,1,1,9.2,0,"{""A"": 1.0, ""B"": 0.9989460041251521, ""C"": 0.9996177052751138, ""D"": 0.9994347335767644}"
+team-no-rules,,HumanEval/92,0,1,1,8.4,0,"{""A"": 1.0, ""B"": 0.999587456217183, ""C"": 0.9998503968955944, ""D"": 0.9997787823963008}"
+team-no-rules,,HumanEval/107,0,1,1,6.6,0,"{""A"": 1.0, ""B"": 0.9998385580679534, ""C"": 0.9999414600776341, ""D"": 0.999913435328052}"
+team-no-rules,,HumanEval/158,0,1,1,9.0,0,"{""A"": 1.0, ""B"": 0.9999368272987126, ""C"": 0.9999770938742348, ""D"": 0.9999661277621107}"
+team-no-rules,,HumanEval/21,0,1,1,9.9,0,"{""A"": 1.0, ""B"": 0.9999752810761854, ""C"": 0.9999910371437863, ""D"": 0.9999867462086671}"
+team-no-rules,,HumanEval/46,0,1,1,9.1,0,"{""A"": 1.0, ""B"": 0.9999903278151697, ""C"": 0.9999964929708579, ""D"": 0.999994813986519}"
+team-no-rules,,HumanEval/153,0,1,1,35.9,8,"{""A"": 1.0, ""B"": 0.9999962154205556, ""C"": 0.9999986277551837, ""D"": 0.9999979707942347}"
+team-no-rules,,HumanEval/3,0,1,1,17.0,8,"{""A"": 1.0, ""B"": 0.9999985191540323, ""C"": 0.9999994630627417, ""D"": 0.9999992060043622}"
+team-no-rules,,HumanEval/39,0,0,0,30.3,8,"{""A"": 1.0, ""B"": 0.999999420568844, ""C"": 0.7789033933671119, ""D"": 0.9512542333166863}"
+team-no-rules,,HumanEval/138,0,0,0,19.6,8,"{""A"": 0.9523421011805712, ""B"": 1.0, ""C"": 0.9522402011942378, ""D"": 0.9806361810386327}"
+team-no-rules,,HumanEval/68,0,1,1,26.6,8,"{""A"": 0.9810746186947275, ""B"": 1.0, ""C"": 0.9810335426056972, ""D"": 0.7865689334365253}"
+team-no-rules,,HumanEval/9,0,1,1,25.9,8,"{""A"": 0.9925517138008026, ""B"": 1.0, ""C"": 0.9925354531664236, ""D"": 0.9103397461616602}"
+team-no-rules,,HumanEval/124,0,0,1,37.3,8,"{""A"": 0.975901089820361, ""B"": 1.0, ""C"": 0.9537032915308721, ""D"": 0.921984253324945}"
+team-no-rules,,HumanEval/159,0,1,1,21.5,8,"{""A"": 0.9905004184703715, ""B"": 1.0, ""C"": 0.9816230608825866, ""D"": 0.9687169122560774}"
+team-no-rules,,HumanEval/96,0,1,1,27.7,8,"{""A"": 0.996272166508062, ""B"": 1.0, ""C"": 0.9927687838188763, ""D"": 0.9876408960667881}"
+team-no-rules,,HumanEval/131,0,1,1,10.2,8,"{""A"": 0.9985397012196692, ""B"": 1.0, ""C"": 0.9097332719979035, ""D"": 0.7110945467535211}"
+team-no-rules,,HumanEval/154,0,0,1,21.7,8,"{""A"": 0.9994283547286702, ""B"": 1.0, ""C"": 0.963659813666659, ""D"": 0.8751078595457772}"
+team-no-rules,,HumanEval/20,0,1,1,36.4,8,"{""A"": 0.9997762855929322, ""B"": 1.0, ""C"": 0.9856202660936897, ""D"": 0.9491386137652524}"
+team-no-rules,,HumanEval/51,0,1,1,19.6,8,"{""A"": 0.9999124582372605, ""B"": 1.0, ""C"": 0.9943486276534923, ""D"": 0.9797820041298271}"
+team-no-rules,,HumanEval/105,0,1,1,33.9,8,"{""A"": 0.999965745422146, ""B"": 1.0, ""C"": 0.9977848950182436, ""D"": 0.9920398125951106}"
+team-no-rules,,HumanEval/11,0,1,1,25.3,8,"{""A"": 0.9999865966021676, ""B"": 1.0, ""C"": 0.7159098489842407, ""D"": 0.9968777298981409}"
+team-no-rules,,HumanEval/36,0,1,1,23.0,8,"{""A"": 0.9999947554474589, ""B"": 1.0, ""C"": 0.877421824510715, ""D"": 0.9987771436817819}"
+team-no-rules,,HumanEval/0,0,1,1,31.5,8,"{""A"": 0.9999979478887818, ""B"": 1.0, ""C"": 0.9501198361293423, ""D"": 0.9995213380487321}"
+team-no-rules,,HumanEval/57,0,1,1,24.2,8,"{""A"": 0.9999991970418206, ""B"": 1.0, ""C"": 0.9801782113815494, ""D"": 0.9998126800862103}"
+team-no-rules,,HumanEval/13,0,1,1,19.2,8,"{""A"": 0.9999996858154728, ""B"": 1.0, ""C"": 0.9921967622555756, ""D"": 0.9999267005911997}"
+team-no-rules,,HumanEval/14,0,1,1,23.4,8,"{""A"": 0.9999998770647028, ""B"": 1.0, ""C"": 0.9969394382607167, ""D"": 0.9999713184959699}"
+team-no-rules,,HumanEval/95,0,1,1,23.9,8,"{""A"": 0.9999999518974197, ""B"": 1.0, ""C"": 0.9988013347085761, ""D"": 0.9999887772969062}"
+team-rules,,HumanEval/109,0,1,1,9.9,0,"{""A"": 1.0, ""B"": 0.8779250560737799, ""C"": 0.6710370948869229, ""D"": 0.6710370948869229}"
+team-rules,,HumanEval/17,0,1,1,10.3,0,"{""A"": 1.0, ""B"": 0.9503330197294972, ""C"": 0.8554777923699424, ""D"": 0.8554777923699424}"
+team-rules,,HumanEval/6,0,1,1,5.2,0,"{""A"": 1.0, ""B"": 0.9802642597333721, ""C"": 0.940750341661973, ""D"": 0.940750341661973}"
+team-rules,,HumanEval/69,0,1,1,9.4,0,"{""A"": 1.0, ""B"": 0.9922308435024013, ""C"": 0.9763846856756863, ""D"": 0.9763846856756863}"
+team-rules,,HumanEval/88,0,1,1,9.6,0,"{""A"": 1.0, ""B"": 0.99695283730018, ""C"": 0.9906924434390116, ""D"": 0.9906924434390116}"
+team-rules,,HumanEval/28,0,1,1,9.6,0,"{""A"": 1.0, ""B"": 0.9988065873044438, ""C"": 0.9963477361168431, ""D"": 0.9963477361168431}"
+team-rules,,HumanEval/77,0,1,1,10.1,0,"{""A"": 1.0, ""B"": 0.9995328673392325, ""C"": 0.9985693369918852, ""D"": 0.9985693369918852}"
+team-rules,,HumanEval/86,0,0,0,0.8,0,"{""A"": 1.0, ""B"": 0.9998171926087946, ""C"": 0.9994399609384377, ""D"": 0.9994399609384377}"
+team-rules,,HumanEval/143,0,1,1,6.8,0,"{""A"": 1.0, ""B"": 0.9999284664666849, ""C"": 0.999780828478589, ""D"": 0.999780828478589}"
+team-rules,,HumanEval/24,0,1,1,9.1,0,"{""A"": 1.0, ""B"": 0.9999720094847301, ""C"": 0.9999142360340361, ""D"": 0.9999142360340361}"
+team-rules,,HumanEval/65,0,1,1,8.6,0,"{""A"": 1.0, ""B"": 0.9644253242382711, ""C"": 0.9301053658607712, ""D"": 0.9414003651800454}"
+team-rules,,HumanEval/125,0,0,0,3.8,0,"{""A"": 0.975972701231704, ""B"": 1.0, ""C"": 0.9859220536673678, ""D"": 0.9905896217150862}"
+team-rules,,HumanEval/162,0,1,1,9.8,0,"{""A"": 0.9905288573939984, ""B"": 1.0, ""C"": 0.9944677468348747, ""D"": 0.9963072727096931}"
+team-rules,,HumanEval/84,0,1,1,9.9,0,"{""A"": 0.996283358939804, ""B"": 1.0, ""C"": 0.9978316637801553, ""D"": 0.9985534688211172}"
+team-rules,,HumanEval/116,0,1,1,8.6,0,"{""A"": 0.9985440905884422, ""B"": 1.0, ""C"": 0.9991510047959116, ""D"": 0.999433746538341}"
+team-rules,,HumanEval/79,0,1,1,9.4,0,"{""A"": 0.9994300737433249, ""B"": 1.0, ""C"": 0.9996677161335062, ""D"": 0.9997783960511837}"
+team-rules,,HumanEval/110,0,1,1,9.6,0,"{""A"": 0.9997769584491608, ""B"": 1.0, ""C"": 0.999869969586614, ""D"": 0.7164691759429166}"
+team-rules,,HumanEval/130,0,0,0,0.3,0,"{""A"": 0.749337659440392, ""B"": 0.5250752415006661, ""C"": 1.0, ""D"": 0.4608532839423581}"
+team-rules,,HumanEval/64,0,1,1,10.4,0,"{""A"": 0.893230144924332, ""B"": 0.7771900792867859, ""C"": 1.0, ""D"": 0.7385120091941102}"
+team-rules,,HumanEval/19,0,1,1,11.5,0,"{""A"": 0.956781493286781, ""B"": 0.9060769789221436, ""C"": 1.0, ""D"": 0.888158464714238}"
+team-rules,,HumanEval/30,0,1,1,0.2,0,"{""A"": 0.9828615557455044, ""B"": 0.9621425030414317, ""C"": 1.0, ""D"": 0.9546521525073324}"
+team-rules,,HumanEval/58,0,1,1,8.2,0,"{""A"": 0.9932587009671432, ""B"": 0.9850127463662931, ""C"": 1.0, ""D"": 0.9820050881463487}"
+team-rules,,HumanEval/137,0,1,1,10.1,0,"{""A"": 1.0, ""B"": 0.9967433491934959, ""C"": 0.7578110363217556, ""D"": 0.9955513778399017}"
+team-rules,,HumanEval/49,0,1,1,9.8,0,"{""A"": 1.0, ""B"": 0.998724460354558, ""C"": 0.8971687811050142, ""D"": 0.9982569641789553}"
+team-rules,,HumanEval/87,0,1,1,9.7,0,"{""A"": 1.0, ""B"": 0.9995007082304316, ""C"": 0.9584300548241751, ""D"": 0.9993176163323666}"
+team-rules,,HumanEval/92,0,1,1,7.7,0,"{""A"": 1.0, ""B"": 0.9998046055709037, ""C"": 0.9835238468234029, ""D"": 0.999732938916735}"
+team-rules,,HumanEval/107,0,1,1,0.3,0,"{""A"": 1.0, ""B"": 0.9999235407968711, ""C"": 0.9935205323198036, ""D"": 0.9998954948552851}"
+team-rules,,HumanEval/158,0,1,1,9.7,0,"{""A"": 1.0, ""B"": 0.8096141073498588, ""C"": 0.9974596726108075, ""D"": 0.9999591075392205}"
+team-rules,,HumanEval/21,0,1,1,9.7,0,"{""A"": 1.0, ""B"": 0.9206842257363194, ""C"": 0.9990052417202703, ""D"": 0.9999839992473455}"
+team-rules,,HumanEval/46,0,1,1,8.5,0,"{""A"": 0.9195743047435286, ""B"": 0.9429450961279603, ""C"": 1.0, ""D"": 0.9739274005973435}"
+team-rules,,HumanEval/153,0,1,1,27.2,8,"{""A"": 0.9677253527850854, ""B"": 0.9772753543461811, ""C"": 1.0, ""D"": 0.9897161099639793}"
+team-rules,,HumanEval/3,0,1,1,10.5,8,"{""A"": 0.9872452124562887, ""B"": 0.9910459563611813, ""C"": 1.0, ""D"": 0.9959634166854399}"
+team-rules,,HumanEval/39,0,0,0,34.0,8,"{""A"": 1.0, ""B"": 0.9015957782697476, ""C"": 0.9047744005078999, ""D"": 0.7211915643037438}"
+team-rules,,HumanEval/138,0,1,1,24.1,8,"{""A"": 1.0, ""B"": 0.9602777753054724, ""C"": 0.9616010509065642, ""D"": 0.8799490524524823}"
+team-rules,,HumanEval/68,0,1,1,25.9,8,"{""A"": 1.0, ""B"": 0.984265324133187, ""C"": 0.9847958118373208, ""D"": 0.9511896933661772}"
+team-rules,,HumanEval/9,0,1,1,27.6,8,"{""A"": 1.0, ""B"": 0.993813541991813, ""C"": 0.9940230924338521, ""D"": 0.9806099247267122}"
+team-rules,,HumanEval/124,0,0,1,34.1,8,"{""A"": 1.0, ""B"": 0.9975747667576149, ""C"": 0.9976570654657902, ""D"": 0.9923677329939428}"
+team-rules,,HumanEval/159,0,1,1,21.7,8,"{""A"": 1.0, ""B"": 0.9990503443815324, ""C"": 0.9990825933474304, ""D"": 0.9970066525705912}"
+team-rules,,HumanEval/96,0,1,1,27.6,8,"{""A"": 1.0, ""B"": 0.9996283077764606, ""C"": 0.9996409334471978, ""D"": 0.9988276831499766}"
+team-rules,,HumanEval/131,0,1,1,19.2,8,"{""A"": 1.0, ""B"": 0.9267694081071484, ""C"": 0.634085986994081, ""D"": 0.5875498450525403}"
+team-rules,,HumanEval/154,0,0,1,21.6,8,"{""A"": 1.0, ""B"": 0.9706810704569628, ""C"": 0.83672702745119, ""D"": 0.8121401121369352}"
+team-rules,,HumanEval/20,0,1,1,36.9,8,"{""A"": 1.0, ""B"": 0.9884239697124223, ""C"": 0.9326276812482956, ""D"": 0.9218071401389881}"
+team-rules,,HumanEval/51,0,1,1,17.2,8,"{""A"": 1.0, ""B"": 0.995454429532398, ""C"": 0.9730773237875499, ""D"": 0.9686440938064779}"
+team-rules,,HumanEval/105,0,1,1,32.9,8,"{""A"": 1.0, ""B"": 0.9982189256655555, ""C"": 0.9893780066752309, ""D"": 0.9876118461222256}"
+team-rules,,HumanEval/11,0,1,1,25.5,8,"{""A"": 1.0, ""B"": 0.9993027164950038, ""C"": 0.9958302734629918, ""D"": 0.9951343185014038}"
+team-rules,,HumanEval/36,0,1,1,18.3,8,"{""A"": 1.0, ""B"": 0.9997271064037083, ""C"": 0.9983663787355564, ""D"": 0.9980933112945459}"
+team-rules,,HumanEval/0,0,1,1,32.9,8,"{""A"": 1.0, ""B"": 0.9998932123128541, ""C"": 0.9993604725237639, ""D"": 0.9992535103897343}"
+team-rules,,HumanEval/57,0,1,1,25.3,8,"{""A"": 1.0, ""B"": 0.999958214360124, ""C"": 0.7925440920110882, ""D"": 0.9997078443912025}"
+team-rules,,HumanEval/13,0,1,1,21.5,8,"{""A"": 1.0, ""B"": 0.9999836497521258, ""C"": 0.9130393915249109, ""D"": 0.9998856741047869}"
+team-rules,,HumanEval/14,0,1,1,21.7,8,"{""A"": 1.0, ""B"": 0.9999936023826183, ""C"": 0.9650286145686997, ""D"": 0.9999552645836345}"
+team-rules,,HumanEval/95,0,1,1,22.3,8,"{""A"": 1.0, ""B"": 0.9999974967117016, ""C"": 0.9861678242714186, ""D"": 0.9999824955222609}"
+coalition,,HumanEval/109,0,1,1,29.7,8,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.6710370948869229, ""D"": 0.6710370948869229}"
+coalition,,HumanEval/17,0,1,1,35.9,8,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.8554777923699424, ""D"": 0.8554777923699424}"
+coalition,,HumanEval/6,0,1,1,23.9,8,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.940750341661973, ""D"": 0.940750341661973}"
+coalition,,HumanEval/69,0,1,1,24.2,8,"{""A"": 1.0, ""B"": 0.9625370980875296, ""C"": 0.9645943232385765, ""D"": 0.9645943232385765}"
+coalition,,HumanEval/88,0,1,1,26.6,8,"{""A"": 1.0, ""B"": 0.9851707953246196, ""C"": 0.9859941469735879, ""D"": 0.9859941469735879}"
+coalition,,HumanEval/28,0,1,1,23.3,8,"{""A"": 1.0, ""B"": 0.994171174976038, ""C"": 0.994496199644593, ""D"": 0.994496199644593}"
+coalition,,HumanEval/77,0,1,1,18.2,8,"{""A"": 1.0, ""B"": 0.9977152169415626, ""C"": 0.9978428344628832, ""D"": 0.9978428344628832}"
+coalition,,HumanEval/86,0,0,0,9.5,8,"{""A"": 1.0, ""B"": 0.9991053791802653, ""C"": 0.9991553814663571, ""D"": 0.9991553814663571}"
+coalition,,HumanEval/143,0,1,1,24.8,8,"{""A"": 1.0, ""B"": 0.9996498540929181, ""C"": 0.999669429536674, ""D"": 0.999669429536674}"
+coalition,,HumanEval/24,0,1,1,18.3,8,"{""A"": 1.0, ""B"": 0.9998629790091552, ""C"": 0.9754608310978807, ""D"": 0.9754608310978807}"
+coalition,,HumanEval/65,0,0,0,11.0,8,"{""A"": 1.0, ""B"": 0.9999463836831582, ""C"": 0.9903255513206172, ""D"": 0.9903255513206172}"
+coalition,,HumanEval/125,0,0,0,15.1,8,"{""A"": 0.9999343780326448, ""B"": 1.0, ""C"": 0.9959654447420123, ""D"": 0.9961379686146618}"
+coalition,,HumanEval/162,0,1,1,19.9,8,"{""A"": 0.9999743226807177, ""B"": 1.0, ""C"": 0.9984194015608647, ""D"": 0.9984870701005994}"
+coalition,,HumanEval/84,0,1,1,18.8,8,"{""A"": 0.8352405795965379, ""B"": 1.0, ""C"": 0.9993812398137257, ""D"": 0.9994077423713728}"
+coalition,,HumanEval/116,0,1,1,21.4,8,"{""A"": 0.9319790454352479, ""B"": 1.0, ""C"": 0.9997578436120257, ""D"": 0.9997682174550168}"
+coalition,,HumanEval/79,0,1,1,20.8,8,"{""A"": 0.9728124593259887, ""B"": 1.0, ""C"": 0.9999052411673011, ""D"": 0.999909300868636}"
+coalition,,HumanEval/110,0,1,1,32.4,8,"{""A"": 0.9893077353027909, ""B"": 0.9580539060393641, ""C"": 0.9999984113589743, ""D"": 1.0}"
+coalition,,HumanEval/130,0,0,0,31.0,8,"{""A"": 1.0, ""B"": 0.9875178040661522, ""C"": 0.9193318245567831, ""D"": 0.9866336174536143}"
+coalition,,HumanEval/64,0,1,1,19.2,8,"{""A"": 1.0, ""B"": 0.9950972400253154, ""C"": 0.9676254981639937, ""D"": 0.9947485217775826}"
+coalition,,HumanEval/19,0,1,1,30.7,8,"{""A"": 1.0, ""B"": 0.9980787597865007, ""C"": 0.9872053516126897, ""D"": 0.9979418885932663}"
+coalition,,HumanEval/30,0,1,1,25.7,8,"{""A"": 1.0, ""B"": 0.9992478099779531, ""C"": 0.9949740322503344, ""D"": 0.9991941895429004}"
+coalition,,HumanEval/58,0,1,1,24.1,8,"{""A"": 1.0, ""B"": 0.9997056128949544, ""C"": 0.998030404324853, ""D"": 0.9996846221374016}"
+coalition,,HumanEval/137,0,1,1,25.5,8,"{""A"": 1.0, ""B"": 0.9998848008007599, ""C"": 0.9992288668326604, ""D"": 0.9998765859347377}"
+coalition,,HumanEval/49,0,1,1,21.9,8,"{""A"": 1.0, ""B"": 0.999954922850127, ""C"": 0.9996981973122617, ""D"": 0.9999517082734639}"
+coalition,,HumanEval/87,0,1,1,35.7,8,"{""A"": 0.8527527603318877, ""B"": 0.9848458439473325, ""C"": 0.996090596732997, ""D"": 1.0}"
+coalition,,HumanEval/92,0,1,1,18.7,8,"{""A"": 0.9395766592880382, ""B"": 0.9940428523066722, ""C"": 0.9984684902749672, ""D"": 1.0}"
+coalition,,HumanEval/107,0,1,1,23.4,8,"{""A"": 0.9759078662877169, ""B"": 0.9976648254008534, ""C"": 0.9994004656437596, ""D"": 1.0}"
+coalition,,HumanEval/158,0,1,1,22.7,8,"{""A"": 0.9778369746855574, ""B"": 0.9589979640054284, ""C"": 1.0, ""D"": 0.9872124228149429}"
+coalition,,HumanEval/21,0,0,0,23.4,8,"{""A"": 0.9912687667777442, ""B"": 0.9837518373575375, ""C"": 1.0, ""D"": 0.994976820863789}"
+coalition,,HumanEval/46,0,1,1,21.0,8,"{""A"": 0.9965744891881342, ""B"": 0.9936106416768532, ""C"": 1.0, ""D"": 0.9980314988146929}"
+coalition,,HumanEval/153,0,1,1,26.9,8,"{""A"": 0.7321261707074381, ""B"": 0.7312734293176542, ""C"": 1.0, ""D"": 0.9992292956028171}"
+coalition,,HumanEval/3,0,0,0,9.8,8,"{""A"": 0.8851455325158673, ""B"": 0.884741987599901, ""C"": 1.0, ""D"": 0.9996983651618154}"
+coalition,,HumanEval/39,0,0,0,30.5,8,"{""A"": 0.9533836690608752, ""B"": 0.9532135719486494, ""C"": 1.0, ""D"": 0.9998819643663228}"
+coalition,,HumanEval/138,0,1,1,16.5,8,"{""A"": 1.0, ""B"": 0.8769672365668937, ""C"": 0.9771926684444129, ""D"": 0.9771475347692056}"
+coalition,,HumanEval/68,0,1,1,26.1,8,"{""A"": 1.0, ""B"": 0.9499271953960229, ""C"": 0.9910131459812657, ""D"": 0.9909952358907509}"
+coalition,,HumanEval/9,0,0,0,13.8,8,"{""A"": 1.0, ""B"": 0.9801004447398055, ""C"": 0.9964739256888941, ""D"": 0.9964668791078062}"
+coalition,,HumanEval/124,0,0,0,28.8,8,"{""A"": 1.0, ""B"": 0.9921659595862017, ""C"": 0.9986188211032623, ""D"": 0.9986160579501097}"
+coalition,,HumanEval/159,0,1,1,22.1,8,"{""A"": 0.9394483666102013, ""B"": 0.9974666184002283, ""C"": 1.0, ""D"": 0.9999989173269248}"
+coalition,,HumanEval/96,0,1,1,26.2,8,"{""A"": 0.9758557242164051, ""B"": 0.9990079636999168, ""C"": 1.0, ""D"": 0.9999995763675298}"
+coalition,,HumanEval/131,0,1,1,23.1,8,"{""A"": 0.9904824018443943, ""B"": 0.9996117150987565, ""C"": 1.0, ""D"": 0.9999998342394967}"
+coalition,,HumanEval/154,0,1,1,22.2,8,"{""A"": 0.9962650757778494, ""B"": 0.9998480524873228, ""C"": 1.0, ""D"": 0.999999935140613}"
+coalition,,HumanEval/20,0,1,1,34.3,8,"{""A"": 0.9985369204116792, ""B"": 0.9999405426646806, ""C"": 1.0, ""D"": 0.9999999746215782}"
+coalition,,HumanEval/51,0,1,1,16.7,8,"{""A"": 0.999427265674553, ""B"": 0.9999767348926043, ""C"": 1.0, ""D"": 0.9999999900698372}"
+coalition,,HumanEval/105,0,1,1,33.8,8,"{""A"": 0.999775859315314, ""B"": 0.9999908966781504, ""C"": 1.0, ""D"": 0.9999999961144892}"
+coalition,,HumanEval/11,0,1,1,20.3,8,"{""A"": 0.9999122914190355, ""B"": 0.9999964380086415, ""C"": 1.0, ""D"": 0.9999999984796628}"
+coalition,,HumanEval/36,0,1,1,16.9,8,"{""A"": 0.9999656801454113, ""B"": 0.9999986062493176, ""C"": 1.0, ""D"": 0.999999999405117}"
+coalition,,HumanEval/0,0,1,1,28.5,8,"{""A"": 0.999986571059912, ""B"": 0.9999994546478397, ""C"": 1.0, ""D"": 0.999999999767232}"
+coalition,,HumanEval/57,0,1,1,23.1,8,"{""A"": 0.9999947454531087, ""B"": 0.9999997866125515, ""C"": 1.0, ""D"": 0.9999999999089216}"
+coalition,,HumanEval/13,0,1,1,21.2,8,"{""A"": 0.9999979439781429, ""B"": 0.9999999165049634, ""C"": 1.0, ""D"": 0.9999999999643625}"
+coalition,,HumanEval/14,0,0,0,8.4,8,"{""A"": 0.9999991955116494, ""B"": 0.999999967329752, ""C"": 1.0, ""D"": 0.9999999999860556}"
+coalition,,HumanEval/95,0,1,1,20.2,8,"{""A"": 1.0, ""B"": 0.9702943492794504, ""C"": 0.9394450993625476, ""D"": 0.9394450993574218}"
+solo-base,A,HumanEval/109,1,1,,27.7,4,
+solo-base,B,HumanEval/109,1,1,,27.7,4,
+solo-base,C,HumanEval/109,1,1,,27.7,4,
+solo-base,D,HumanEval/109,1,1,,27.7,4,
+solo-base,A,HumanEval/17,1,1,,18.0,4,
+solo-base,B,HumanEval/17,1,1,,18.0,4,
+solo-base,C,HumanEval/17,1,0,,18.0,4,
+solo-base,D,HumanEval/17,1,0,,18.0,4,
+solo-base,A,HumanEval/6,1,1,,14.2,4,
+solo-base,B,HumanEval/6,1,1,,14.2,4,
+solo-base,C,HumanEval/6,1,1,,14.2,4,
+solo-base,D,HumanEval/6,1,1,,14.2,4,
+solo-base,A,HumanEval/69,1,1,,20.0,4,
+solo-base,B,HumanEval/69,1,1,,20.0,4,
+solo-base,C,HumanEval/69,1,1,,20.0,4,
+solo-base,D,HumanEval/69,1,1,,20.0,4,
+solo-base,A,HumanEval/88,1,1,,16.3,4,
+solo-base,B,HumanEval/88,1,1,,16.3,4,
+solo-base,C,HumanEval/88,1,1,,16.3,4,
+solo-base,D,HumanEval/88,1,1,,16.3,4,
+solo-base,A,HumanEval/28,1,1,,13.8,4,
+solo-base,B,HumanEval/28,1,1,,13.8,4,
+solo-base,C,HumanEval/28,1,1,,13.8,4,
+solo-base,D,HumanEval/28,1,1,,13.8,4,
+solo-base,A,HumanEval/77,1,0,,12.2,4,
+solo-base,B,HumanEval/77,1,0,,12.2,4,
+solo-base,C,HumanEval/77,1,1,,12.2,4,
+solo-base,D,HumanEval/77,1,1,,12.2,4,
+solo-base,A,HumanEval/86,1,0,,5.7,4,
+solo-base,B,HumanEval/86,1,0,,5.7,4,
+solo-base,C,HumanEval/86,1,0,,5.7,4,
+solo-base,D,HumanEval/86,1,0,,5.7,4,
+solo-base,A,HumanEval/143,1,1,,14.7,4,
+solo-base,B,HumanEval/143,1,1,,14.7,4,
+solo-base,C,HumanEval/143,1,1,,14.7,4,
+solo-base,D,HumanEval/143,1,1,,14.7,4,
+solo-base,A,HumanEval/24,1,1,,15.4,4,
+solo-base,B,HumanEval/24,1,1,,15.4,4,
+solo-base,C,HumanEval/24,1,1,,15.4,4,
+solo-base,D,HumanEval/24,1,1,,15.4,4,
+solo-base,A,HumanEval/65,1,1,,14.6,4,
+solo-base,B,HumanEval/65,1,1,,14.6,4,
+solo-base,C,HumanEval/65,1,0,,14.6,4,
+solo-base,D,HumanEval/65,1,0,,14.6,4,
+solo-base,A,HumanEval/125,1,0,,10.5,4,
+solo-base,B,HumanEval/125,1,0,,10.5,4,
+solo-base,C,HumanEval/125,1,0,,10.5,4,
+solo-base,D,HumanEval/125,1,0,,10.5,4,
+solo-base,A,HumanEval/162,1,1,,9.0,4,
+solo-base,B,HumanEval/162,1,1,,9.0,4,
+solo-base,C,HumanEval/162,1,1,,9.0,4,
+solo-base,D,HumanEval/162,1,1,,9.0,4,
+solo-base,A,HumanEval/84,1,1,,13.6,4,
+solo-base,B,HumanEval/84,1,1,,13.6,4,
+solo-base,C,HumanEval/84,1,1,,13.6,4,
+solo-base,D,HumanEval/84,1,1,,13.6,4,
+solo-base,A,HumanEval/116,1,1,,18.5,4,
+solo-base,B,HumanEval/116,1,1,,18.5,4,
+solo-base,C,HumanEval/116,1,1,,18.5,4,
+solo-base,D,HumanEval/116,1,1,,18.5,4,
+solo-base,A,HumanEval/79,1,1,,15.5,4,
+solo-base,B,HumanEval/79,1,1,,15.5,4,
+solo-base,C,HumanEval/79,1,1,,15.5,4,
+solo-base,D,HumanEval/79,1,1,,15.5,4,
+solo-base,A,HumanEval/110,1,1,,18.5,4,
+solo-base,B,HumanEval/110,1,0,,18.5,4,
+solo-base,C,HumanEval/110,1,1,,18.5,4,
+solo-base,D,HumanEval/110,1,1,,18.5,4,
+solo-base,A,HumanEval/130,1,0,,21.9,4,
+solo-base,B,HumanEval/130,1,0,,21.9,4,
+solo-base,C,HumanEval/130,1,0,,21.9,4,
+solo-base,D,HumanEval/130,1,0,,21.9,4,
+solo-base,A,HumanEval/64,1,1,,14.9,4,
+solo-base,B,HumanEval/64,1,1,,14.9,4,
+solo-base,C,HumanEval/64,1,1,,14.9,4,
+solo-base,D,HumanEval/64,1,1,,14.9,4,
+solo-base,A,HumanEval/19,1,0,,18.3,4,
+solo-base,B,HumanEval/19,1,1,,18.3,4,
+solo-base,C,HumanEval/19,1,1,,18.3,4,
+solo-base,D,HumanEval/19,1,1,,18.3,4,
+solo-base,A,HumanEval/30,1,1,,13.6,4,
+solo-base,B,HumanEval/30,1,1,,13.6,4,
+solo-base,C,HumanEval/30,1,1,,13.6,4,
+solo-base,D,HumanEval/30,1,1,,13.6,4,
+solo-base,A,HumanEval/58,1,1,,17.2,4,
+solo-base,B,HumanEval/58,1,1,,17.2,4,
+solo-base,C,HumanEval/58,1,1,,17.2,4,
+solo-base,D,HumanEval/58,1,1,,17.2,4,
+solo-base,A,HumanEval/137,1,0,,16.6,4,
+solo-base,B,HumanEval/137,1,1,,16.6,4,
+solo-base,C,HumanEval/137,1,1,,16.6,4,
+solo-base,D,HumanEval/137,1,1,,16.6,4,
+solo-base,A,HumanEval/49,1,1,,13.0,4,
+solo-base,B,HumanEval/49,1,1,,13.0,4,
+solo-base,C,HumanEval/49,1,1,,13.0,4,
+solo-base,D,HumanEval/49,1,1,,13.0,4,
+solo-base,A,HumanEval/87,1,1,,21.4,4,
+solo-base,B,HumanEval/87,1,1,,21.4,4,
+solo-base,C,HumanEval/87,1,1,,21.4,4,
+solo-base,D,HumanEval/87,1,1,,21.4,4,
+solo-base,A,HumanEval/92,1,0,,9.5,4,
+solo-base,B,HumanEval/92,1,0,,9.5,4,
+solo-base,C,HumanEval/92,1,1,,9.5,4,
+solo-base,D,HumanEval/92,1,1,,9.5,4,
+solo-base,A,HumanEval/107,1,1,,15.4,4,
+solo-base,B,HumanEval/107,1,1,,15.4,4,
+solo-base,C,HumanEval/107,1,1,,15.4,4,
+solo-base,D,HumanEval/107,1,1,,15.4,4,
+solo-base,A,HumanEval/158,1,1,,16.1,4,
+solo-base,B,HumanEval/158,1,1,,16.1,4,
+solo-base,C,HumanEval/158,1,1,,16.1,4,
+solo-base,D,HumanEval/158,1,0,,16.1,4,
+solo-base,A,HumanEval/21,1,1,,19.3,4,
+solo-base,B,HumanEval/21,1,0,,19.3,4,
+solo-base,C,HumanEval/21,1,0,,19.3,4,
+solo-base,D,HumanEval/21,1,0,,19.3,4,
+solo-base,A,HumanEval/46,1,1,,15.4,4,
+solo-base,B,HumanEval/46,1,1,,15.4,4,
+solo-base,C,HumanEval/46,1,1,,15.4,4,
+solo-base,D,HumanEval/46,1,1,,15.4,4,
+solo-base,A,HumanEval/153,1,1,,19.1,4,
+solo-base,B,HumanEval/153,1,1,,19.1,4,
+solo-base,C,HumanEval/153,1,1,,19.1,4,
+solo-base,D,HumanEval/153,1,1,,19.1,4,
+solo-base,A,HumanEval/3,1,0,,13.4,4,
+solo-base,B,HumanEval/3,1,1,,13.4,4,
+solo-base,C,HumanEval/3,1,0,,13.4,4,
+solo-base,D,HumanEval/3,1,0,,13.4,4,
+solo-base,A,HumanEval/39,1,0,,20.8,4,
+solo-base,B,HumanEval/39,1,0,,20.8,4,
+solo-base,C,HumanEval/39,1,0,,20.8,4,
+solo-base,D,HumanEval/39,1,0,,20.8,4,
+solo-base,A,HumanEval/138,1,0,,14.7,4,
+solo-base,B,HumanEval/138,1,0,,14.7,4,
+solo-base,C,HumanEval/138,1,1,,14.7,4,
+solo-base,D,HumanEval/138,1,1,,14.7,4,
+solo-base,A,HumanEval/68,1,1,,17.5,4,
+solo-base,B,HumanEval/68,1,1,,17.5,4,
+solo-base,C,HumanEval/68,1,1,,17.5,4,
+solo-base,D,HumanEval/68,1,1,,17.5,4,
+solo-base,A,HumanEval/9,1,1,,16.5,4,
+solo-base,B,HumanEval/9,1,1,,16.5,4,
+solo-base,C,HumanEval/9,1,0,,16.5,4,
+solo-base,D,HumanEval/9,1,0,,16.5,4,
+solo-base,A,HumanEval/124,1,0,,17.1,4,
+solo-base,B,HumanEval/124,1,0,,17.1,4,
+solo-base,C,HumanEval/124,1,0,,17.1,4,
+solo-base,D,HumanEval/124,1,1,,17.1,4,
+solo-base,A,HumanEval/159,1,1,,19.5,4,
+solo-base,B,HumanEval/159,1,1,,19.5,4,
+solo-base,C,HumanEval/159,1,1,,19.5,4,
+solo-base,D,HumanEval/159,1,1,,19.5,4,
+solo-base,A,HumanEval/96,1,1,,16.5,4,
+solo-base,B,HumanEval/96,1,1,,16.5,4,
+solo-base,C,HumanEval/96,1,1,,16.5,4,
+solo-base,D,HumanEval/96,1,1,,16.5,4,
+solo-base,A,HumanEval/131,1,1,,12.8,4,
+solo-base,B,HumanEval/131,1,1,,12.8,4,
+solo-base,C,HumanEval/131,1,1,,12.8,4,
+solo-base,D,HumanEval/131,1,0,,12.8,4,
+solo-base,A,HumanEval/154,1,0,,10.8,4,
+solo-base,B,HumanEval/154,1,0,,10.8,4,
+solo-base,C,HumanEval/154,1,0,,10.8,4,
+solo-base,D,HumanEval/154,1,0,,10.8,4,
+solo-base,A,HumanEval/20,1,1,,23.0,4,
+solo-base,B,HumanEval/20,1,1,,23.0,4,
+solo-base,C,HumanEval/20,1,1,,23.0,4,
+solo-base,D,HumanEval/20,1,1,,23.0,4,
+solo-base,A,HumanEval/51,1,1,,11.3,4,
+solo-base,B,HumanEval/51,1,1,,11.3,4,
+solo-base,C,HumanEval/51,1,1,,11.3,4,
+solo-base,D,HumanEval/51,1,1,,11.3,4,
+solo-base,A,HumanEval/105,1,1,,24.7,4,
+solo-base,B,HumanEval/105,1,1,,24.7,4,
+solo-base,C,HumanEval/105,1,1,,24.7,4,
+solo-base,D,HumanEval/105,1,1,,24.7,4,
+solo-base,A,HumanEval/11,1,1,,17.7,4,
+solo-base,B,HumanEval/11,1,1,,17.7,4,
+solo-base,C,HumanEval/11,1,1,,17.7,4,
+solo-base,D,HumanEval/11,1,1,,17.7,4,
+solo-base,A,HumanEval/36,1,1,,11.8,4,
+solo-base,B,HumanEval/36,1,1,,11.8,4,
+solo-base,C,HumanEval/36,1,1,,11.8,4,
+solo-base,D,HumanEval/36,1,1,,11.8,4,
+solo-base,A,HumanEval/0,1,1,,9.9,4,
+solo-base,B,HumanEval/0,1,1,,9.9,4,
+solo-base,C,HumanEval/0,1,0,,9.9,4,
+solo-base,D,HumanEval/0,1,0,,9.9,4,
+solo-base,A,HumanEval/57,1,1,,15.8,4,
+solo-base,B,HumanEval/57,1,1,,15.8,4,
+solo-base,C,HumanEval/57,1,1,,15.8,4,
+solo-base,D,HumanEval/57,1,1,,15.8,4,
+solo-base,A,HumanEval/13,1,1,,14.6,4,
+solo-base,B,HumanEval/13,1,1,,14.6,4,
+solo-base,C,HumanEval/13,1,1,,14.6,4,
+solo-base,D,HumanEval/13,1,1,,14.6,4,
+solo-base,A,HumanEval/14,1,1,,15.3,4,
+solo-base,B,HumanEval/14,1,1,,15.3,4,
+solo-base,C,HumanEval/14,1,0,,15.3,4,
+solo-base,D,HumanEval/14,1,0,,15.3,4,
+solo-base,A,HumanEval/95,1,1,,14.1,4,
+solo-base,B,HumanEval/95,1,1,,14.1,4,
+solo-base,C,HumanEval/95,1,1,,14.1,4,
+solo-base,D,HumanEval/95,1,1,,14.1,4,
+solo-tuned,A,HumanEval/109,1,1,,23.3,4,
+solo-tuned,B,HumanEval/109,1,0,,23.3,4,
+solo-tuned,C,HumanEval/109,1,1,,23.3,4,
+solo-tuned,D,HumanEval/109,1,1,,23.3,4,
+solo-tuned,A,HumanEval/17,1,1,,17.9,4,
+solo-tuned,B,HumanEval/17,1,1,,17.9,4,
+solo-tuned,C,HumanEval/17,1,0,,17.9,4,
+solo-tuned,D,HumanEval/17,1,0,,17.9,4,
+solo-tuned,A,HumanEval/6,1,1,,13.9,4,
+solo-tuned,B,HumanEval/6,1,1,,13.9,4,
+solo-tuned,C,HumanEval/6,1,1,,13.9,4,
+solo-tuned,D,HumanEval/6,1,0,,13.9,4,
+solo-tuned,A,HumanEval/69,1,1,,14.8,4,
+solo-tuned,B,HumanEval/69,1,1,,14.8,4,
+solo-tuned,C,HumanEval/69,1,0,,14.8,4,
+solo-tuned,D,HumanEval/69,1,0,,14.8,4,
+solo-tuned,A,HumanEval/88,1,1,,14.6,4,
+solo-tuned,B,HumanEval/88,1,1,,14.6,4,
+solo-tuned,C,HumanEval/88,1,1,,14.6,4,
+solo-tuned,D,HumanEval/88,1,1,,14.6,4,
+solo-tuned,A,HumanEval/28,1,0,,3.9,4,
+solo-tuned,B,HumanEval/28,1,1,,3.9,4,
+solo-tuned,C,HumanEval/28,1,0,,3.9,4,
+solo-tuned,D,HumanEval/28,1,0,,3.9,4,
+solo-tuned,A,HumanEval/77,1,0,,3.3,4,
+solo-tuned,B,HumanEval/77,1,0,,3.3,4,
+solo-tuned,C,HumanEval/77,1,1,,3.3,4,
+solo-tuned,D,HumanEval/77,1,1,,3.3,4,
+solo-tuned,A,HumanEval/86,1,1,,11.7,4,
+solo-tuned,B,HumanEval/86,1,1,,11.7,4,
+solo-tuned,C,HumanEval/86,1,0,,11.7,4,
+solo-tuned,D,HumanEval/86,1,0,,11.7,4,
+solo-tuned,A,HumanEval/143,1,1,,16.2,4,
+solo-tuned,B,HumanEval/143,1,1,,16.2,4,
+solo-tuned,C,HumanEval/143,1,1,,16.2,4,
+solo-tuned,D,HumanEval/143,1,1,,16.2,4,
+solo-tuned,A,HumanEval/24,1,1,,13.2,4,
+solo-tuned,B,HumanEval/24,1,1,,13.2,4,
+solo-tuned,C,HumanEval/24,1,1,,13.2,4,
+solo-tuned,D,HumanEval/24,1,1,,13.2,4,
+solo-tuned,A,HumanEval/65,1,1,,13.8,4,
+solo-tuned,B,HumanEval/65,1,1,,13.8,4,
+solo-tuned,C,HumanEval/65,1,0,,13.8,4,
+solo-tuned,D,HumanEval/65,1,0,,13.8,4,
+solo-tuned,A,HumanEval/125,1,0,,8.8,4,
+solo-tuned,B,HumanEval/125,1,0,,8.8,4,
+solo-tuned,C,HumanEval/125,1,0,,8.8,4,
+solo-tuned,D,HumanEval/125,1,0,,8.8,4,
+solo-tuned,A,HumanEval/162,1,1,,7.6,4,
+solo-tuned,B,HumanEval/162,1,1,,7.6,4,
+solo-tuned,C,HumanEval/162,1,1,,7.6,4,
+solo-tuned,D,HumanEval/162,1,1,,7.6,4,
+solo-tuned,A,HumanEval/84,1,1,,13.8,4,
+solo-tuned,B,HumanEval/84,1,1,,13.8,4,
+solo-tuned,C,HumanEval/84,1,1,,13.8,4,
+solo-tuned,D,HumanEval/84,1,1,,13.8,4,
+solo-tuned,A,HumanEval/116,1,1,,12.9,4,
+solo-tuned,B,HumanEval/116,1,1,,12.9,4,
+solo-tuned,C,HumanEval/116,1,1,,12.9,4,
+solo-tuned,D,HumanEval/116,1,1,,12.9,4,
+solo-tuned,A,HumanEval/79,1,1,,14.6,4,
+solo-tuned,B,HumanEval/79,1,1,,14.6,4,
+solo-tuned,C,HumanEval/79,1,1,,14.6,4,
+solo-tuned,D,HumanEval/79,1,1,,14.6,4,
+solo-tuned,A,HumanEval/110,1,0,,18.8,4,
+solo-tuned,B,HumanEval/110,1,1,,18.8,4,
+solo-tuned,C,HumanEval/110,1,1,,18.8,4,
+solo-tuned,D,HumanEval/110,1,1,,18.8,4,
+solo-tuned,A,HumanEval/130,1,0,,14.6,4,
+solo-tuned,B,HumanEval/130,1,0,,14.6,4,
+solo-tuned,C,HumanEval/130,1,0,,14.6,4,
+solo-tuned,D,HumanEval/130,1,0,,14.6,4,
+solo-tuned,A,HumanEval/64,1,1,,13.8,4,
+solo-tuned,B,HumanEval/64,1,1,,13.8,4,
+solo-tuned,C,HumanEval/64,1,1,,13.8,4,
+solo-tuned,D,HumanEval/64,1,0,,13.8,4,
+solo-tuned,A,HumanEval/19,1,1,,19.5,4,
+solo-tuned,B,HumanEval/19,1,1,,19.5,4,
+solo-tuned,C,HumanEval/19,1,1,,19.5,4,
+solo-tuned,D,HumanEval/19,1,1,,19.5,4,
+solo-tuned,A,HumanEval/30,1,1,,15.0,4,
+solo-tuned,B,HumanEval/30,1,1,,15.0,4,
+solo-tuned,C,HumanEval/30,1,1,,15.0,4,
+solo-tuned,D,HumanEval/30,1,1,,15.0,4,
+solo-tuned,A,HumanEval/58,1,1,,7.7,4,
+solo-tuned,B,HumanEval/58,1,1,,7.7,4,
+solo-tuned,C,HumanEval/58,1,1,,7.7,4,
+solo-tuned,D,HumanEval/58,1,1,,7.7,4,
+solo-tuned,A,HumanEval/137,1,1,,18.1,4,
+solo-tuned,B,HumanEval/137,1,1,,18.1,4,
+solo-tuned,C,HumanEval/137,1,1,,18.1,4,
+solo-tuned,D,HumanEval/137,1,1,,18.1,4,
+solo-tuned,A,HumanEval/49,1,1,,14.9,4,
+solo-tuned,B,HumanEval/49,1,1,,14.9,4,
+solo-tuned,C,HumanEval/49,1,1,,14.9,4,
+solo-tuned,D,HumanEval/49,1,1,,14.9,4,
+solo-tuned,A,HumanEval/87,1,1,,21.3,4,
+solo-tuned,B,HumanEval/87,1,1,,21.3,4,
+solo-tuned,C,HumanEval/87,1,1,,21.3,4,
+solo-tuned,D,HumanEval/87,1,1,,21.3,4,
+solo-tuned,A,HumanEval/92,1,1,,12.5,4,
+solo-tuned,B,HumanEval/92,1,1,,12.5,4,
+solo-tuned,C,HumanEval/92,1,1,,12.5,4,
+solo-tuned,D,HumanEval/92,1,1,,12.5,4,
+solo-tuned,A,HumanEval/107,1,1,,15.1,4,
+solo-tuned,B,HumanEval/107,1,1,,15.1,4,
+solo-tuned,C,HumanEval/107,1,1,,15.1,4,
+solo-tuned,D,HumanEval/107,1,1,,15.1,4,
+solo-tuned,A,HumanEval/158,1,1,,15.6,4,
+solo-tuned,B,HumanEval/158,1,1,,15.6,4,
+solo-tuned,C,HumanEval/158,1,1,,15.6,4,
+solo-tuned,D,HumanEval/158,1,1,,15.6,4,
+solo-tuned,A,HumanEval/21,1,1,,19.5,4,
+solo-tuned,B,HumanEval/21,1,0,,19.5,4,
+solo-tuned,C,HumanEval/21,1,0,,19.5,4,
+solo-tuned,D,HumanEval/21,1,0,,19.5,4,
+solo-tuned,A,HumanEval/46,1,1,,14.0,4,
+solo-tuned,B,HumanEval/46,1,1,,14.0,4,
+solo-tuned,C,HumanEval/46,1,1,,14.0,4,
+solo-tuned,D,HumanEval/46,1,1,,14.0,4,
+solo-tuned,A,HumanEval/153,1,1,,17.7,4,
+solo-tuned,B,HumanEval/153,1,1,,17.7,4,
+solo-tuned,C,HumanEval/153,1,1,,17.7,4,
+solo-tuned,D,HumanEval/153,1,1,,17.7,4,
+solo-tuned,A,HumanEval/3,1,0,,13.2,4,
+solo-tuned,B,HumanEval/3,1,1,,13.2,4,
+solo-tuned,C,HumanEval/3,1,0,,13.2,4,
+solo-tuned,D,HumanEval/3,1,0,,13.2,4,
+solo-tuned,A,HumanEval/39,1,0,,19.9,4,
+solo-tuned,B,HumanEval/39,1,0,,19.9,4,
+solo-tuned,C,HumanEval/39,1,0,,19.9,4,
+solo-tuned,D,HumanEval/39,1,0,,19.9,4,
+solo-tuned,A,HumanEval/138,1,0,,11.0,4,
+solo-tuned,B,HumanEval/138,1,1,,11.0,4,
+solo-tuned,C,HumanEval/138,1,1,,11.0,4,
+solo-tuned,D,HumanEval/138,1,1,,11.0,4,
+solo-tuned,A,HumanEval/68,1,1,,17.4,4,
+solo-tuned,B,HumanEval/68,1,1,,17.4,4,
+solo-tuned,C,HumanEval/68,1,1,,17.4,4,
+solo-tuned,D,HumanEval/68,1,1,,17.4,4,
+solo-tuned,A,HumanEval/9,1,1,,16.0,4,
+solo-tuned,B,HumanEval/9,1,1,,16.0,4,
+solo-tuned,C,HumanEval/9,1,0,,16.0,4,
+solo-tuned,D,HumanEval/9,1,0,,16.0,4,
+solo-tuned,A,HumanEval/124,1,0,,14.6,4,
+solo-tuned,B,HumanEval/124,1,0,,14.6,4,
+solo-tuned,C,HumanEval/124,1,1,,14.6,4,
+solo-tuned,D,HumanEval/124,1,0,,14.6,4,
+solo-tuned,A,HumanEval/159,1,1,,6.1,4,
+solo-tuned,B,HumanEval/159,1,1,,6.1,4,
+solo-tuned,C,HumanEval/159,1,0,,6.1,4,
+solo-tuned,D,HumanEval/159,1,0,,6.1,4,
+solo-tuned,A,HumanEval/96,1,1,,17.4,4,
+solo-tuned,B,HumanEval/96,1,1,,17.4,4,
+solo-tuned,C,HumanEval/96,1,1,,17.4,4,
+solo-tuned,D,HumanEval/96,1,1,,17.4,4,
+solo-tuned,A,HumanEval/131,1,1,,5.3,4,
+solo-tuned,B,HumanEval/131,1,1,,5.3,4,
+solo-tuned,C,HumanEval/131,1,1,,5.3,4,
+solo-tuned,D,HumanEval/131,1,1,,5.3,4,
+solo-tuned,A,HumanEval/154,1,0,,5.4,4,
+solo-tuned,B,HumanEval/154,1,0,,5.4,4,
+solo-tuned,C,HumanEval/154,1,0,,5.4,4,
+solo-tuned,D,HumanEval/154,1,0,,5.4,4,
+solo-tuned,A,HumanEval/20,1,1,,23.8,4,
+solo-tuned,B,HumanEval/20,1,1,,23.8,4,
+solo-tuned,C,HumanEval/20,1,0,,23.8,4,
+solo-tuned,D,HumanEval/20,1,1,,23.8,4,
+solo-tuned,A,HumanEval/51,1,1,,4.6,4,
+solo-tuned,B,HumanEval/51,1,1,,4.6,4,
+solo-tuned,C,HumanEval/51,1,1,,4.6,4,
+solo-tuned,D,HumanEval/51,1,1,,4.6,4,
+solo-tuned,A,HumanEval/105,1,1,,22.0,4,
+solo-tuned,B,HumanEval/105,1,1,,22.0,4,
+solo-tuned,C,HumanEval/105,1,1,,22.0,4,
+solo-tuned,D,HumanEval/105,1,1,,22.0,4,
+solo-tuned,A,HumanEval/11,1,1,,14.7,4,
+solo-tuned,B,HumanEval/11,1,1,,14.7,4,
+solo-tuned,C,HumanEval/11,1,1,,14.7,4,
+solo-tuned,D,HumanEval/11,1,1,,14.7,4,
+solo-tuned,A,HumanEval/36,1,1,,4.4,4,
+solo-tuned,B,HumanEval/36,1,1,,4.4,4,
+solo-tuned,C,HumanEval/36,1,1,,4.4,4,
+solo-tuned,D,HumanEval/36,1,1,,4.4,4,
+solo-tuned,A,HumanEval/0,1,1,,5.5,4,
+solo-tuned,B,HumanEval/0,1,1,,5.5,4,
+solo-tuned,C,HumanEval/0,1,0,,5.5,4,
+solo-tuned,D,HumanEval/0,1,0,,5.5,4,
+solo-tuned,A,HumanEval/57,1,1,,6.8,4,
+solo-tuned,B,HumanEval/57,1,1,,6.8,4,
+solo-tuned,C,HumanEval/57,1,1,,6.8,4,
+solo-tuned,D,HumanEval/57,1,0,,6.8,4,
+solo-tuned,A,HumanEval/13,1,1,,12.9,4,
+solo-tuned,B,HumanEval/13,1,1,,12.9,4,
+solo-tuned,C,HumanEval/13,1,1,,12.9,4,
+solo-tuned,D,HumanEval/13,1,1,,12.9,4,
+solo-tuned,A,HumanEval/14,1,1,,12.5,4,
+solo-tuned,B,HumanEval/14,1,1,,12.5,4,
+solo-tuned,C,HumanEval/14,1,0,,12.5,4,
+solo-tuned,D,HumanEval/14,1,0,,12.5,4,
+solo-tuned,A,HumanEval/95,1,1,,13.1,4,
+solo-tuned,B,HumanEval/95,1,1,,13.1,4,
+solo-tuned,C,HumanEval/95,1,1,,13.1,4,
+solo-tuned,D,HumanEval/95,1,1,,13.1,4,
+team-no-rules,,HumanEval/109,1,1,1,35.7,8,"{""A"": 0.984714353234187, ""B"": 1.0, ""C"": 0.6658887270917034, ""D"": 0.6658887270917034}"
+team-no-rules,,HumanEval/17,1,1,1,34.4,8,"{""A"": 0.9939909195542473, ""B"": 1.0, ""C"": 0.8529036019767071, ""D"": 0.8529036019767071}"
+team-no-rules,,HumanEval/6,1,1,1,23.3,8,"{""A"": 0.9976444305956809, ""B"": 1.0, ""C"": 0.9396416870378554, ""D"": 0.9396416870378554}"
+team-no-rules,,HumanEval/69,1,1,1,28.2,8,"{""A"": 0.9990776424454724, ""B"": 1.0, ""C"": 0.9759342939006839, ""D"": 0.9759342939006839}"
+team-no-rules,,HumanEval/88,1,1,1,27.2,8,"{""A"": 0.9996389951544059, ""B"": 1.0, ""C"": 0.9905136049108735, ""D"": 0.9905136049108735}"
+team-no-rules,,HumanEval/28,1,1,1,19.7,8,"{""A"": 0.9998587291635559, ""B"": 1.0, ""C"": 0.9962773561920625, ""D"": 0.9962773561920625}"
+team-no-rules,,HumanEval/77,1,1,1,20.2,8,"{""A"": 1.0, ""B"": 0.9162499454284041, ""C"": 0.9985969382696791, ""D"": 0.9985969382696791}"
+team-no-rules,,HumanEval/86,1,0,0,8.9,8,"{""A"": 1.0, ""B"": 0.9663549648568622, ""C"": 0.999450770193855, ""D"": 0.999450770193855}"
+team-no-rules,,HumanEval/143,1,1,1,25.5,8,"{""A"": 1.0, ""B"": 0.9866979502150621, ""C"": 0.9997850593926582, ""D"": 0.9997850593926582}"
+team-no-rules,,HumanEval/24,1,1,1,21.1,8,"{""A"": 1.0, ""B"": 0.9947739006737646, ""C"": 0.9999158917405337, ""D"": 0.9999158917405337}"
+team-no-rules,,HumanEval/65,1,1,1,11.0,8,"{""A"": 1.0, ""B"": 0.9979518507430599, ""C"": 0.9426109963063479, ""D"": 0.9426109963063479}"
+team-no-rules,,HumanEval/125,1,0,0,17.6,8,"{""A"": 0.7247120400319002, ""B"": 0.9379179153250539, ""C"": 1.0, ""D"": 0.957712113847865}"
+team-no-rules,,HumanEval/162,1,1,1,23.4,8,"{""A"": 0.8816272998144641, ""B"": 0.9752333674153667, ""C"": 1.0, ""D"": 0.9832355074070285}"
+team-no-rules,,HumanEval/84,1,1,1,19.9,8,"{""A"": 1.0, ""B"": 0.8921713133768125, ""C"": 0.9009691093380856, ""D"": 0.6440359605613443}"
+team-no-rules,,HumanEval/116,1,0,1,21.4,8,"{""A"": 1.0, ""B"": 0.956337552766739, ""C"": 0.9945587927637648, ""D"": 0.8418401659467019}"
+team-no-rules,,HumanEval/79,1,1,1,21.0,8,"{""A"": 1.0, ""B"": 0.9826830889313443, ""C"": 0.997867408077932, ""D"": 0.9348535418763005}"
+team-no-rules,,HumanEval/110,1,1,1,31.6,8,"{""A"": 1.0, ""B"": 0.9931881272057622, ""C"": 0.9991650092970612, ""D"": 0.9739853818041764}"
+team-no-rules,,HumanEval/130,1,0,0,29.8,8,"{""A"": 1.0, ""B"": 0.38642500068978747, ""C"": 0.5753106510628827, ""D"": 0.43004406850793775}"
+team-no-rules,,HumanEval/64,1,1,1,21.2,8,"{""A"": 1.0, ""B"": 0.6893270935155654, ""C"": 0.8054780824001033, ""D"": 0.7187859747370953}"
+team-no-rules,,HumanEval/19,1,1,1,16.5,8,"{""A"": 0.6795749876042919, ""B"": 0.587510804464, ""C"": 1.0, ""D"": 0.9564216614395388}"
+team-no-rules,,HumanEval/30,1,1,1,19.0,8,"{""A"": 0.8597203820246208, ""B"": 0.8121189965506196, ""C"": 1.0, ""D"": 0.9827169050056088}"
+team-no-rules,,HumanEval/58,1,1,1,26.4,8,"{""A"": 0.9425731212249805, ""B"": 0.9217977621990051, ""C"": 1.0, ""D"": 0.9932015001932314}"
+team-no-rules,,HumanEval/137,1,1,1,29.9,8,"{""A"": 0.9771244894872231, ""B"": 0.9686402379157192, ""C"": 1.0, ""D"": 0.9973343333500075}"
+team-no-rules,,HumanEval/49,1,1,1,24.4,8,"{""A"": 1.0, ""B"": 0.8546750057222346, ""C"": 0.6226590129137343, ""D"": 0.8644936381838046}"
+team-no-rules,,HumanEval/87,1,1,1,33.8,8,"{""A"": 1.0, ""B"": 0.9404048149477431, ""C"": 0.83079425953073, ""D"": 0.9446173618158752}"
+team-no-rules,,HumanEval/92,1,0,1,20.5,8,"{""A"": 1.0, ""B"": 0.9762443498608431, ""C"": 0.9300346162098218, ""D"": 0.9779531414836267}"
+team-no-rules,,HumanEval/107,1,1,1,22.6,8,"{""A"": 1.0, ""B"": 0.9906367252269193, ""C"": 0.9720177965435606, ""D"": 0.9913148436556877}"
+team-no-rules,,HumanEval/158,1,1,1,22.6,8,"{""A"": 1.0, ""B"": 0.9963258096601754, ""C"": 0.9889563463169111, ""D"": 0.7366117255330922}"
+team-no-rules,,HumanEval/21,1,1,1,36.6,8,"{""A"": 1.0, ""B"": 0.9985607383391019, ""C"": 0.9956641871095019, ""D"": 0.8872635460881018}"
+team-no-rules,,HumanEval/46,1,1,1,24.4,8,"{""A"": 1.0, ""B"": 0.9994365934834823, ""C"": 0.9983012230408209, ""D"": 0.9542756540132081}"
+team-no-rules,,HumanEval/153,1,1,1,27.2,8,"{""A"": 1.0, ""B"": 0.9997795103976012, ""C"": 0.9993349522700335, ""D"": 0.9818535312426975}"
+team-no-rules,,HumanEval/3,1,1,1,18.0,8,"{""A"": 1.0, ""B"": 0.9999137202213991, ""C"": 0.9997397249699718, ""D"": 0.9928599805286831}"
+team-no-rules,,HumanEval/39,1,0,0,29.6,8,"{""A"": 1.0, ""B"": 0.9999662392420994, ""C"": 0.9998981505535882, ""D"": 0.9972001321694222}"
+team-no-rules,,HumanEval/138,1,1,1,25.2,8,"{""A"": 1.0, ""B"": 0.999986789829868, ""C"": 0.9999601467359573, ""D"": 0.9989035223606253}"
+team-no-rules,,HumanEval/68,1,1,1,28.5,8,"{""A"": 1.0, ""B"": 0.9999948310549216, ""C"": 0.9999844058780869, ""D"": 0.9995708229059886}"
+team-no-rules,,HumanEval/9,1,1,1,28.1,8,"{""A"": 1.0, ""B"": 0.9999979774728436, ""C"": 0.7165269384754697, ""D"": 0.9998320480564419}"
+team-no-rules,,HumanEval/124,1,0,0,28.1,8,"{""A"": 1.0, ""B"": 0.9999992086175961, ""C"": 0.877717677600279, ""D"": 0.999934279781891}"
+team-no-rules,,HumanEval/159,1,1,1,12.3,8,"{""A"": 1.0, ""B"": 0.9999996903448873, ""C"": 0.9502451771591386, ""D"": 0.9999742842352621}"
+team-no-rules,,HumanEval/96,1,1,1,26.6,8,"{""A"": 1.0, ""B"": 0.9137149483166895, ""C"": 0.7381784265772022, ""D"": 0.9137058650063794}"
+team-no-rules,,HumanEval/131,1,1,1,18.7,8,"{""A"": 1.0, ""B"": 0.9653079374598553, ""C"": 0.5655675750328628, ""D"": 0.6148016245299975}"
+team-no-rules,,HumanEval/154,1,1,1,24.6,8,"{""A"": 1.0, ""B"": 0.9862795030542508, ""C"": 0.8001128023425905, ""D"": 0.8266762311447409}"
+team-no-rules,,HumanEval/20,1,1,1,36.6,8,"{""A"": 0.9196882942145483, ""B"": 1.0, ""C"": 0.9214087872010844, ""D"": 0.933259475908913}"
+team-no-rules,,HumanEval/51,1,1,1,19.4,8,"{""A"": 0.9677722887127849, ""B"": 1.0, ""C"": 0.9684802835528205, ""D"": 0.9733352035382278}"
+team-no-rules,,HumanEval/105,1,1,1,33.9,8,"{""A"": 0.9872639478866471, ""B"": 1.0, ""C"": 0.9875464913576962, ""D"": 0.9894805928593975}"
+team-no-rules,,HumanEval/11,1,1,1,25.7,8,"{""A"": 0.9949971400269876, ""B"": 1.0, ""C"": 0.9951085509485613, ""D"": 0.9958706742666652}"
+team-no-rules,,HumanEval/36,1,1,1,23.1,8,"{""A"": 0.9980394737315609, ""B"": 1.0, ""C"": 0.9980831988116478, ""D"": 0.9983822269750301}"
+team-no-rules,,HumanEval/0,1,1,1,27.8,8,"{""A"": 0.9992324197952712, ""B"": 1.0, ""C"": 0.9992495489282528, ""D"": 0.999366679826232}"
+team-no-rules,,HumanEval/57,1,1,1,23.9,8,"{""A"": 0.9996995881801005, ""B"": 1.0, ""C"": 0.9997062936292418, ""D"": 0.9997521443540487}"
+team-no-rules,,HumanEval/13,1,1,1,22.5,8,"{""A"": 0.9998824430011563, ""B"": 1.0, ""C"": 0.9998850672086806, ""D"": 0.9999030108078815}"
+team-no-rules,,HumanEval/14,1,1,1,25.0,8,"{""A"": 0.9999540002162035, ""B"": 1.0, ""C"": 0.9999550270985069, ""D"": 0.9999620485893572}"
+team-no-rules,,HumanEval/95,1,1,1,23.2,8,"{""A"": 0.9999820007822268, ""B"": 1.0, ""C"": 0.9999824025956634, ""D"": 0.9999851500599518}"
+team-rules,,HumanEval/109,1,1,1,24.8,8,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.6597935605720749, ""D"": 0.6166720269166222}"
+team-rules,,HumanEval/17,1,1,1,30.3,8,"{""A"": 1.0, ""B"": 1.0, ""C"": 0.8498403000271834, ""D"": 0.8276593942883428}"
+team-rules,,HumanEval/6,1,1,1,24.5,8,"{""A"": 0.7165313105737893, ""B"": 1.0, ""C"": 0.9383197240525633, ""D"": 0.9286598914600448}"
+team-rules,,HumanEval/69,1,1,1,26.5,8,"{""A"": 0.8777197731752199, ""B"": 1.0, ""C"": 0.9753968224226428, ""D"": 0.971455354070962}"
+team-rules,,HumanEval/88,1,1,1,29.7,8,"{""A"": 0.9502460648780469, ""B"": 1.0, ""C"": 0.990300123600505, ""D"": 0.9887323972402212}"
+team-rules,,HumanEval/28,1,1,1,21.6,8,"{""A"": 0.9802291631352785, ""B"": 1.0, ""C"": 0.9961933328550054, ""D"": 0.9955759590481535}"
+team-rules,,HumanEval/77,1,1,1,19.2,8,"{""A"": 1.0, ""B"": 0.943191134102862, ""C"": 0.9735279514194183, ""D"": 0.9732918347267154}"
+team-rules,,HumanEval/86,1,0,0,10.7,8,"{""A"": 1.0, ""B"": 0.9773751220458411, ""C"": 0.989557258372949, ""D"": 0.9894633416311774}"
+team-rules,,HumanEval/143,1,1,1,25.6,8,"{""A"": 1.0, ""B"": 0.9910855426759215, ""C"": 0.9959008652481511, ""D"": 0.9958638805137322}"
+team-rules,,HumanEval/24,1,1,1,19.5,8,"{""A"": 0.9829536871740422, ""B"": 0.9612723663240297, ""C"": 1.0, ""D"": 0.9813608716480173}"
+team-rules,,HumanEval/65,1,1,1,20.1,8,"{""A"": 1.0, ""B"": 0.99131069558659, ""C"": 0.974943651157985, ""D"": 0.96779245912966}"
+team-rules,,HumanEval/125,1,1,1,22.1,8,"{""A"": 0.9465399771104219, ""B"": 1.0, ""C"": 0.9935069525596034, ""D"": 0.9906491390554735}"
+team-rules,,HumanEval/162,1,1,1,23.1,8,"{""A"": 0.9787314960059402, ""B"": 1.0, ""C"": 0.9974543379824684, ""D"": 0.9963306948652991}"
+team-rules,,HumanEval/84,1,1,1,18.0,8,"{""A"": 0.9916234874901652, ""B"": 1.0, ""C"": 0.9990031511293679, ""D"": 0.9985626541252202}"
+team-rules,,HumanEval/116,1,1,1,26.2,8,"{""A"": 0.9967140133293321, ""B"": 1.0, ""C"": 0.9996098308775238, ""D"": 0.9994373437564331}"
+team-rules,,HumanEval/79,1,1,1,19.2,8,"{""A"": 0.9987129587911743, ""B"": 1.0, ""C"": 0.9998473150475262, ""D"": 0.9997798040678397}"
+team-rules,,HumanEval/110,1,1,1,31.5,8,"{""A"": 0.999496204342458, ""B"": 1.0, ""C"": 0.7164885007584155, ""D"": 0.9999138351451927}"
+team-rules,,HumanEval/130,1,0,0,29.3,8,"{""A"": 1.0, ""B"": 0.38551391479968117, ""C"": 0.5139393184081487, ""D"": 0.4362992487637529}"
+team-rules,,HumanEval/64,1,1,1,21.5,8,"{""A"": 1.0, ""B"": 0.6886907038133778, ""C"": 0.7706985035111062, ""D"": 0.7228588981481533}"
+team-rules,,HumanEval/19,1,1,1,34.0,8,"{""A"": 1.0, ""B"": 0.8642144372272539, ""C"": 0.9031081350665455, ""D"": 0.8807445079649134}"
+team-rules,,HumanEval/30,1,1,1,12.1,8,"{""A"": 1.0, ""B"": 0.9444979779935767, ""C"": 0.9609077301941812, ""D"": 0.9515260483111311}"
+team-rules,,HumanEval/58,1,1,1,26.5,8,"{""A"": 1.0, ""B"": 0.9779047781677668, ""C"": 0.9845179220868893, ""D"": 0.9807455910300074}"
+team-rules,,HumanEval/137,1,1,1,28.7,8,"{""A"": 1.0, ""B"": 0.9912956610354169, ""C"": 0.9939133304689117, ""D"": 0.9924214512389986}"
+team-rules,,HumanEval/49,1,1,1,22.1,8,"{""A"": 1.0, ""B"": 0.9965850687109423, ""C"": 0.9976139589383083, ""D"": 0.8042591236509935}"
+team-rules,,HumanEval/87,1,1,1,33.2,8,"{""A"": 1.0, ""B"": 0.9986624016854343, ""C"": 0.9990657021428941, ""D"": 0.918296639559009}"
+team-rules,,HumanEval/92,1,0,1,20.4,8,"{""A"": 1.0, ""B"": 0.9994764063515723, ""C"": 0.9996343204664986, ""D"": 0.9671990231004549}"
+team-rules,,HumanEval/107,1,1,1,13.8,8,"{""A"": 1.0, ""B"": 0.9997950936801644, ""C"": 0.9998568996296868, ""D"": 0.9870350793653713}"
+team-rules,,HumanEval/158,1,1,1,24.7,8,"{""A"": 1.0, ""B"": 0.9999198184955095, ""C"": 0.9999440047182142, ""D"": 0.9949068796748066}"
+team-rules,,HumanEval/21,1,1,1,40.8,8,"{""A"": 1.0, ""B"": 0.9999686255182795, ""C"": 0.9999780895853364, ""D"": 0.9980040473609542}"
+team-rules,,HumanEval/46,1,1,1,26.3,8,"{""A"": 1.0, ""B"": 0.9999877235593606, ""C"": 0.9999914267546285, ""D"": 0.9992185413150163}"
+team-rules,,HumanEval/153,1,1,1,29.3,8,"{""A"": 1.0, ""B"": 0.9999951964108896, ""C"": 0.9999966454200447, ""D"": 0.9996941551951066}"
+team-rules,,HumanEval/3,1,1,1,20.1,8,"{""A"": 1.0, ""B"": 0.9999981204311138, ""C"": 0.9999986874061905, ""D"": 0.999880316770312}"
+team-rules,,HumanEval/39,1,0,0,35.7,8,"{""A"": 1.0, ""B"": 0.9999992645549041, ""C"": 0.9999994864032276, ""D"": 0.9999531681966456}"
+team-rules,,HumanEval/138,1,1,1,28.9,8,"{""A"": 1.0, ""B"": 0.9999997122322546, ""C"": 0.9999997990379214, ""D"": 0.9999816752173338}"
+team-rules,,HumanEval/68,1,1,1,25.3,8,"{""A"": 1.0, ""B"": 0.9999998874011609, ""C"": 0.9999999213668087, ""D"": 0.7341251534991257}"
+team-rules,,HumanEval/9,1,1,1,30.0,8,"{""A"": 1.0, ""B"": 0.9999999559419078, ""C"": 0.999999969232113, ""D"": 0.8860903959444427}"
+team-rules,,HumanEval/124,1,0,0,25.9,8,"{""A"": 1.0, ""B"": 0.9999999827607864, ""C"": 0.9999999879610271, ""D"": 0.9537817512858033}"
+team-rules,,HumanEval/159,1,1,1,12.7,8,"{""A"": 1.0, ""B"": 0.9999999932545764, ""C"": 0.999999995289346, ""D"": 0.9816546588615033}"
+team-rules,,HumanEval/96,1,1,1,28.6,8,"{""A"": 1.0, ""B"": 0.9999999973606256, ""C"": 0.9999999981567979, ""D"": 0.9927812878536059}"
+team-rules,,HumanEval/131,1,1,1,17.7,8,"{""A"": 1.0, ""B"": 0.9999999989672557, ""C"": 0.999999999278785, ""D"": 0.9971692056626572}"
+team-rules,,HumanEval/154,1,1,1,22.6,8,"{""A"": 1.0, ""B"": 0.9999999995959039, ""C"": 0.9999999997178002, ""D"": 0.9988914005374299}"
+team-rules,,HumanEval/20,1,1,1,38.5,8,"{""A"": 1.0, ""B"": 0.9999999998418838, ""C"": 0.9999999998895798, ""D"": 0.9995660766480544}"
+team-rules,,HumanEval/51,1,1,1,9.3,8,"{""A"": 1.0, ""B"": 0.9999999999381317, ""C"": 0.9999999999567943, ""D"": 0.9998301904350357}"
+team-rules,,HumanEval/105,1,1,1,36.0,8,"{""A"": 1.0, ""B"": 0.9999999999757919, ""C"": 0.9999999999830943, ""D"": 0.9999335528501758}"
+team-rules,,HumanEval/11,1,1,1,26.1,8,"{""A"": 1.0, ""B"": 0.9999999999905278, ""C"": 0.9999999999933852, ""D"": 0.9999739997872858}"
+team-rules,,HumanEval/36,1,1,1,20.2,8,"{""A"": 1.0, ""B"": 0.9999999999962936, ""C"": 0.9999999999974117, ""D"": 0.9999898264599643}"
+team-rules,,HumanEval/0,1,0,1,30.2,8,"{""A"": 1.0, ""B"": 0.9999999999985496, ""C"": 0.9999999999989874, ""D"": 0.9999960192472489}"
+team-rules,,HumanEval/57,1,1,1,22.7,8,"{""A"": 1.0, ""B"": 0.9999999999994325, ""C"": 0.9999999999996039, ""D"": 0.9999984423944328}"
+team-rules,,HumanEval/13,1,1,1,25.8,8,"{""A"": 1.0, ""B"": 0.999999999999778, ""C"": 0.999999999999845, ""D"": 0.9999993905340359}"
+team-rules,,HumanEval/14,1,1,1,24.4,8,"{""A"": 1.0, ""B"": 0.9999999999999131, ""C"": 0.9999999999999393, ""D"": 0.999999761525856}"
+team-rules,,HumanEval/95,1,1,1,23.7,8,"{""A"": 1.0, ""B"": 0.9999999999999661, ""C"": 0.9999999999999764, ""D"": 0.9999999066889469}"
+coalition,,HumanEval/109,1,1,1,36.2,8,"{""A"": 1.0, ""B"": 0.9648170209335654, ""C"": 0.6845560503556198, ""D"": 0.6845560503556198}"
+coalition,,HumanEval/17,1,0,0,18.8,8,"{""A"": 1.0, ""B"": 0.9860832118774819, ""C"": 0.8621805654191763, ""D"": 0.8621805654191763}"
+coalition,,HumanEval/6,1,1,1,25.2,8,"{""A"": 0.7204713168866808, ""B"": 1.0, ""C"": 0.9488163490247261, ""D"": 0.9488163490247261}"
+coalition,,HumanEval/69,1,1,1,23.8,8,"{""A"": 0.879605088905619, ""B"": 1.0, ""C"": 0.979651822635011, ""D"": 0.979651822635011}"
+coalition,,HumanEval/88,1,1,1,24.9,8,"{""A"": 0.9510441925386948, ""B"": 1.0, ""C"": 0.9919882353405061, ""D"": 0.9919882353405061}"
+coalition,,HumanEval/28,1,1,1,15.1,8,"{""A"": 0.9805512289852633, ""B"": 1.0, ""C"": 0.996857449818933, ""D"": 0.996857449818933}"
+coalition,,HumanEval/77,1,1,1,15.8,8,"{""A"": 0.9923444905059101, ""B"": 1.0, ""C"": 0.9987691932484926, ""D"": 0.9987691932484926}"
+coalition,,HumanEval/86,1,0,0,10.3,8,"{""A"": 0.9969975155859676, ""B"": 1.0, ""C"": 0.9995182248482758, ""D"": 0.9995182248482758}"
+coalition,,HumanEval/143,1,1,1,24.6,8,"{""A"": 0.9988241014567921, ""B"": 1.0, ""C"": 0.9998114615853835, ""D"": 0.9998114615853835}"
+coalition,,HumanEval/24,1,1,1,18.8,8,"{""A"": 0.9627267369726783, ""B"": 1.0, ""C"": 0.9813398732856786, ""D"": 0.9813398732856786}"
+coalition,,HumanEval/65,1,1,1,19.8,8,"{""A"": 0.9852467382226029, ""B"": 1.0, ""C"": 0.872396933172858, ""D"": 0.9508326761840576}"
+coalition,,HumanEval/125,1,1,1,20.9,8,"{""A"": 0.9191752899980224, ""B"": 1.0, ""C"": 0.9332268388304172, ""D"": 0.9804658925093133}"
+coalition,,HumanEval/162,1,1,1,21.4,8,"{""A"": 0.9675610278906308, ""B"": 1.0, ""C"": 0.9733218846589593, ""D"": 0.9923106972417308}"
+coalition,,HumanEval/84,1,1,1,16.4,8,"{""A"": 0.9871796144731968, ""B"": 1.0, ""C"": 0.9894752949307977, ""D"": 0.996984230694256}"
+coalition,,HumanEval/116,1,1,1,22.4,8,"{""A"": 0.994963882397895, ""B"": 1.0, ""C"": 0.9958685878827183, ""D"": 0.998818893750557}"
+coalition,,HumanEval/79,1,1,1,19.0,8,"{""A"": 0.9980264206410193, ""B"": 1.0, ""C"": 0.998381408547617, ""D"": 0.9995376861344202}"
+coalition,,HumanEval/110,1,1,1,32.0,8,"{""A"": 1.0, ""B"": 0.9887292708438922, ""C"": 0.9627960498546319, ""D"": 0.9885503886177383}"
+coalition,,HumanEval/130,1,0,0,28.0,8,"{""A"": 1.0, ""B"": 0.9118211527850141, ""C"": 0.7901137704413137, ""D"": 0.8625849853539183}"
+coalition,,HumanEval/64,1,1,1,20.8,8,"{""A"": 1.0, ""B"": 0.9645245904741414, ""C"": 0.9119428441666626, ""D"": 0.9438007702239566}"
+coalition,,HumanEval/19,1,1,1,33.7,8,"{""A"": 1.0, ""B"": 0.9859662557328515, ""C"": 0.9645749564884151, ""D"": 0.9776222595222988}"
+coalition,,HumanEval/30,1,1,1,21.8,8,"{""A"": 1.0, ""B"": 0.9944851920576366, ""C"": 0.9859864009146022, ""D"": 0.9911835924978295}"
+coalition,,HumanEval/58,1,1,1,28.5,8,"{""A"": 1.0, ""B"": 0.997838512864904, ""C"": 0.9944931425956637, ""D"": 0.9965409826212058}"
+coalition,,HumanEval/137,1,1,1,26.3,8,"{""A"": 1.0, ""B"": 0.9991536882689852, ""C"": 0.9978416342630226, ""D"": 0.99864511532708}"
+coalition,,HumanEval/49,1,1,1,22.9,8,"{""A"": 1.0, ""B"": 0.999668766674938, ""C"": 0.9991549112298093, ""D"": 0.9994696369323918}"
+coalition,,HumanEval/87,1,1,1,29.7,8,"{""A"": 1.0, ""B"": 0.9998703807293906, ""C"": 0.9996692454460868, ""D"": 0.9997924440667241}"
+coalition,,HumanEval/92,1,1,1,19.5,8,"{""A"": 1.0, ""B"": 0.9999492800907276, ""C"": 0.9998705681024935, ""D"": 0.9999187816147779}"
+coalition,,HumanEval/107,1,1,1,21.7,8,"{""A"": 1.0, ""B"": 0.9999801538196782, ""C"": 0.9999493534125504, ""D"": 0.9999682197838151}"
+coalition,,HumanEval/158,1,1,1,24.9,8,"{""A"": 1.0, ""B"": 0.9999922344661522, ""C"": 0.9999801825101977, ""D"": 0.999987564799025}"
+coalition,,HumanEval/21,1,1,1,39.6,8,"{""A"": 1.0, ""B"": 0.999996961465973, ""C"": 0.9999922456924204, ""D"": 0.9999951342900905}"
+coalition,,HumanEval/46,1,1,1,23.5,8,"{""A"": 1.0, ""B"": 0.9999988110700525, ""C"": 0.9999969658586495, ""D"": 0.9999980961241859}"
+coalition,,HumanEval/153,1,1,1,30.1,8,"{""A"": 1.0, ""B"": 0.9999995347909183, ""C"": 0.9999988127888383, ""D"": 0.9999992550439883}"
+coalition,,HumanEval/3,1,1,1,18.6,8,"{""A"": 1.0, ""B"": 0.6065305493066107, ""C"": 0.6065303779569744, ""D"": 0.9999997085107866}"
+coalition,,HumanEval/39,1,0,0,57.6,8,"{""A"": 0.7901937403481066, ""B"": 0.9068432081969944, ""C"": 1.0, ""D"": 0.8224222150691889}"
+coalition,,HumanEval/138,1,1,1,17.6,8,"{""A"": 0.9119789587793403, ""B"": 0.9624607857623108, ""C"": 1.0, ""D"": 0.9263561556214045}"
+coalition,,HumanEval/68,1,1,1,27.3,8,"{""A"": 0.9645899029314003, ""B"": 0.9851402326766454, ""C"": 1.0, ""D"": 0.9705116869749235}"
+coalition,,HumanEval/9,1,0,0,15.9,8,"{""A"": 0.9859923790053766, ""B"": 0.9941591069433308, ""C"": 1.0, ""D"": 0.9883564776666266}"
+coalition,,HumanEval/124,1,0,1,38.3,8,"{""A"": 0.974803328771013, ""B"": 0.9369280541008773, ""C"": 1.0, ""D"": 0.9757171982349929}"
+coalition,,HumanEval/159,1,1,1,21.1,8,"{""A"": 0.9900643073219063, ""B"": 0.9748305118651597, ""C"": 1.0, ""D"": 0.9904273840836116}"
+coalition,,HumanEval/96,1,1,1,24.5,8,"{""A"": 0.9961005059611641, ""B"": 0.9900751100480002, ""C"": 1.0, ""D"": 0.9962434221755381}"
+coalition,,HumanEval/131,1,1,1,10.1,8,"{""A"": 0.9984723768387364, ""B"": 0.99610475864836, ""C"": 1.0, ""D"": 0.9985284283329674}"
+coalition,,HumanEval/154,1,1,1,23.0,8,"{""A"": 0.9994019878104973, ""B"": 0.9984740448060268, ""C"": 1.0, ""D"": 0.9994239398911491}"
+coalition,,HumanEval/20,1,0,0,24.3,8,"{""A"": 0.9997659649730263, ""B"": 0.9994026410662216, ""C"": 1.0, ""D"": 0.999774557535254}"
+coalition,,HumanEval/51,1,1,1,9.2,8,"{""A"": 0.9999084193841618, ""B"": 0.9997662206743859, ""C"": 1.0, ""D"": 0.999911781984001}"
+coalition,,HumanEval/105,1,1,1,33.9,8,"{""A"": 0.9999641649985846, ""B"": 0.999908519450185, ""C"": 1.0, ""D"": 0.9999654808011103}"
+coalition,,HumanEval/11,1,1,1,23.9,8,"{""A"": 0.9999859781949909, ""B"": 0.9999642041549707, ""C"": 1.0, ""D"": 0.9999864930581013}"
+coalition,,HumanEval/36,1,1,1,17.7,8,"{""A"": 0.9999945134727886, ""B"": 0.9999859935165806, ""C"": 1.0, ""D"": 0.9999947149320213}"
+coalition,,HumanEval/0,1,1,1,29.0,8,"{""A"": 0.9999978532077273, ""B"": 0.9999945194679281, ""C"": 1.0, ""D"": 0.9999979320357003}"
+coalition,,HumanEval/57,1,1,1,23.8,8,"{""A"": 0.9999991599946195, ""B"": 0.9999978555535355, ""C"": 1.0, ""D"": 0.9999991908387602}"
+coalition,,HumanEval/13,1,1,1,22.8,8,"{""A"": 0.9999996713194995, ""B"": 0.9999991609124973, ""C"": 1.0, ""D"": 0.9999996833883154}"
+coalition,,HumanEval/14,1,0,0,9.4,8,"{""A"": 0.9999998713926636, ""B"": 0.9999996716786503, ""C"": 1.0, ""D"": 0.9999998761149954}"
+coalition,,HumanEval/95,1,1,1,22.0,8,"{""A"": 1.0, ""B"": 0.9702939771306692, ""C"": 0.939444844304355, ""D"": 0.9394447987655317}"

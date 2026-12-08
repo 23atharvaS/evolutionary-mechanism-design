@@ -1,0 +1,115 @@
+rules configs/team_tuned.yaml, coalition configs/team_models.yaml, 51 held-out tasks, seeds [0, 1], conditions team-rules, quality inputs 100
+seed 0 team-rules    1/51 HumanEval/109  team1  13 s  total 13 s
+seed 0 team-rules    2/51 HumanEval/17   team1  14 s  total 26 s
+seed 0 team-rules    3/51 HumanEval/6    team1  8 s  total 35 s
+seed 0 team-rules    4/51 HumanEval/69   team1  12 s  total 47 s
+seed 0 team-rules    5/51 HumanEval/88   team1  15 s  total 61 s
+seed 0 team-rules    6/51 HumanEval/28   team1  14 s  total 75 s
+seed 0 team-rules    7/51 HumanEval/77   team1  14 s  total 89 s
+seed 0 team-rules    8/51 HumanEval/86   team0  1 s  total 90 s
+seed 0 team-rules    9/51 HumanEval/143  team1  13 s  total 103 s
+seed 0 team-rules    10/51 HumanEval/24   team1  14 s  total 117 s
+seed 0 team-rules    11/51 HumanEval/65   team1  12 s  total 128 s
+seed 0 team-rules    12/51 HumanEval/125  team0  5 s  total 133 s
+seed 0 team-rules    13/51 HumanEval/162  team1  13 s  total 146 s
+seed 0 team-rules    14/51 HumanEval/84   team1  13 s  total 160 s
+seed 0 team-rules    15/51 HumanEval/116  team1  13 s  total 173 s
+seed 0 team-rules    16/51 HumanEval/79   team1  13 s  total 186 s
+seed 0 team-rules    17/51 HumanEval/110  team1  13 s  total 199 s
+seed 0 team-rules    18/51 HumanEval/130  team0  0 s  total 199 s
+seed 0 team-rules    19/51 HumanEval/64   team1  15 s  total 214 s
+seed 0 team-rules    20/51 HumanEval/19   team1  15 s  total 229 s
+seed 0 team-rules    21/51 HumanEval/30   team1  11 s  total 240 s
+seed 0 team-rules    22/51 HumanEval/58   team1  13 s  total 253 s
+seed 0 team-rules    23/51 HumanEval/137  team1  13 s  total 266 s
+seed 0 team-rules    24/51 HumanEval/49   team1  13 s  total 279 s
+seed 0 team-rules    25/51 HumanEval/87   team1  13 s  total 292 s
+seed 0 team-rules    26/51 HumanEval/92   team1  12 s  total 303 s
+seed 0 team-rules    27/51 HumanEval/107  team1  12 s  total 316 s
+seed 0 team-rules    28/51 HumanEval/158  team1  13 s  total 329 s
+seed 0 team-rules    29/51 HumanEval/21   team1  13 s  total 342 s
+seed 0 team-rules    30/51 HumanEval/46   team1  12 s  total 354 s
+seed 0 team-rules    31/51 HumanEval/153  team1  14 s  total 368 s
+seed 0 team-rules    32/51 HumanEval/3    team1  12 s  total 380 s
+seed 0 team-rules    33/51 HumanEval/39   team0  12 s  total 391 s
+seed 0 team-rules    34/51 HumanEval/138  team1  13 s  total 405 s
+seed 0 team-rules    35/51 HumanEval/68   team1  13 s  total 418 s
+seed 0 team-rules    36/51 HumanEval/9    team1  14 s  total 432 s
+seed 0 team-rules    37/51 HumanEval/124  team0  10 s  total 442 s
+seed 0 team-rules    38/51 HumanEval/159  team1  13 s  total 455 s
+seed 0 team-rules    39/51 HumanEval/96   team1  13 s  total 468 s
+seed 0 team-rules    40/51 HumanEval/131  team1  12 s  total 480 s
+seed 0 team-rules    41/51 HumanEval/154  team0  12 s  total 492 s
+seed 0 team-rules    42/51 HumanEval/20   team1  14 s  total 506 s
+seed 0 team-rules    43/51 HumanEval/51   team1  13 s  total 519 s
+seed 0 team-rules    44/51 HumanEval/105  team1  14 s  total 533 s
+seed 0 team-rules    45/51 HumanEval/11   team1  13 s  total 546 s
+seed 0 team-rules    46/51 HumanEval/36   team1  13 s  total 558 s
+seed 0 team-rules    47/51 HumanEval/0    team1  13 s  total 572 s
+seed 0 team-rules    48/51 HumanEval/57   team1  14 s  total 585 s
+seed 0 team-rules    49/51 HumanEval/13   team1  14 s  total 599 s
+seed 0 team-rules    50/51 HumanEval/14   team1  14 s  total 613 s
+seed 0 team-rules    51/51 HumanEval/95   team1  13 s  total 627 s
+seed 1 team-rules    1/51 HumanEval/109  team1  13 s  total 640 s
+seed 1 team-rules    2/51 HumanEval/17   team1  13 s  total 653 s
+seed 1 team-rules    3/51 HumanEval/6    team1  8 s  total 661 s
+seed 1 team-rules    4/51 HumanEval/69   team1  14 s  total 675 s
+seed 1 team-rules    5/51 HumanEval/88   team1  14 s  total 688 s
+seed 1 team-rules    6/51 HumanEval/28   team1  14 s  total 703 s
+seed 1 team-rules    7/51 HumanEval/77   team1  11 s  total 714 s
+seed 1 team-rules    8/51 HumanEval/86   team0  1 s  total 715 s
+seed 1 team-rules    9/51 HumanEval/143  team1  12 s  total 726 s
+seed 1 team-rules    10/51 HumanEval/24   team1  11 s  total 738 s
+seed 1 team-rules    11/51 HumanEval/65   team1  10 s  total 748 s
+seed 1 team-rules    12/51 HumanEval/125  team1  11 s  total 758 s
+seed 1 team-rules    13/51 HumanEval/162  team1  12 s  total 771 s
+seed 1 team-rules    14/51 HumanEval/84   team1  13 s  total 784 s
+seed 1 team-rules    15/51 HumanEval/116  team1  13 s  total 796 s
+seed 1 team-rules    16/51 HumanEval/79   team1  12 s  total 808 s
+seed 1 team-rules    17/51 HumanEval/110  team1  14 s  total 822 s
+seed 1 team-rules    18/51 HumanEval/130  team0  11 s  total 833 s
+seed 1 team-rules    19/51 HumanEval/64   team1  14 s  total 846 s
+seed 1 team-rules    20/51 HumanEval/19   team1  16 s  total 862 s
+seed 1 team-rules    21/51 HumanEval/30   team1  10 s  total 872 s
+seed 1 team-rules    22/51 HumanEval/58   team1  14 s  total 886 s
+seed 1 team-rules    23/51 HumanEval/137  team1  13 s  total 899 s
+seed 1 team-rules    24/51 HumanEval/49   team1  10 s  total 909 s
+seed 1 team-rules    25/51 HumanEval/87   team1  11 s  total 921 s
+seed 1 team-rules    26/51 HumanEval/92   team0  9 s  total 929 s
+seed 1 team-rules    27/51 HumanEval/107  team1  10 s  total 939 s
+seed 1 team-rules    28/51 HumanEval/158  team1  12 s  total 951 s
+seed 1 team-rules    29/51 HumanEval/21   team1  12 s  total 963 s
+seed 1 team-rules    30/51 HumanEval/46   team1  13 s  total 976 s
+seed 1 team-rules    31/51 HumanEval/153  team1  13 s  total 989 s
+seed 1 team-rules    32/51 HumanEval/3    team1  10 s  total 999 s
+seed 1 team-rules    33/51 HumanEval/39   team0  12 s  total 1011 s
+seed 1 team-rules    34/51 HumanEval/138  team1  11 s  total 1022 s
+seed 1 team-rules    35/51 HumanEval/68   team1  10 s  total 1032 s
+seed 1 team-rules    36/51 HumanEval/9    team1  12 s  total 1044 s
+seed 1 team-rules    37/51 HumanEval/124  team0  1 s  total 1045 s
+seed 1 team-rules    38/51 HumanEval/159  team1  10 s  total 1055 s
+seed 1 team-rules    39/51 HumanEval/96   team1  10 s  total 1065 s
+seed 1 team-rules    40/51 HumanEval/131  team1  10 s  total 1074 s
+seed 1 team-rules    41/51 HumanEval/154  team1  11 s  total 1085 s
+seed 1 team-rules    42/51 HumanEval/20   team1  12 s  total 1097 s
+seed 1 team-rules    43/51 HumanEval/51   team1  11 s  total 1108 s
+seed 1 team-rules    44/51 HumanEval/105  team1  14 s  total 1122 s
+seed 1 team-rules    45/51 HumanEval/11   team1  14 s  total 1136 s
+seed 1 team-rules    46/51 HumanEval/36   team1  15 s  total 1151 s
+seed 1 team-rules    47/51 HumanEval/0    team0  15 s  total 1166 s
+seed 1 team-rules    48/51 HumanEval/57   team1  17 s  total 1184 s
+seed 1 team-rules    49/51 HumanEval/13   team1  14 s  total 1198 s
+seed 1 team-rules    50/51 HumanEval/14   team1  16 s  total 1215 s
+seed 1 team-rules    51/51 HumanEval/95   team1  21 s  total 1235 s
+
+| condition (51 tasks x 2 seeds) | runs | pass share | 95% CI | oracle |seed 1 team-rules    51/51 HumanEval/95   team1  18 s  total 18 s
+
+| condition (51 tasks x 2 seeds) | runs | pass share | 95% CI | oracle | wall s/task |
+|---|---|---|---|---|---|
+| team-rules  | 103 | 0.88 | 0.80 to 0.95 | 0.92 |  |
+
+| comparison | pairs | wins | losses | p | diff | 95% CI |
+|---|---|---|---|---|---|---|
+
+
+saved per_task.csv, summary.csv and comparisons.csv in results\team\eval_v3_base

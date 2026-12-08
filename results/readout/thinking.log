@@ -1,0 +1,5 @@
+   delta  seconds  fallback  c_logit_A0  c_logit_A1  bound_A0  bound_A1           p_c  label_bias  attempts
+0  -1.00    288.3     False  -18.640560  -17.435297     False     False  1.466315e-08    0.602632         1
+1  -0.25    274.3     False  -17.962227  -17.004406     False     False  2.553243e-08    0.478910         1
+2   0.25    359.1     False   19.528097   18.540335     False     False  1.000000e+00   -0.493881         1
+3   1.00    396.2     False  -15.503095   17.631348     False     False  7.434783e-01   16.567222         1

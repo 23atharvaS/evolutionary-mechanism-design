@@ -1,0 +1,63 @@
+# Experiment 8 (docs/research/preregistration_exp8.md), pre-registered: the Experiment 5 scale arm with wordings 4 to 6.
+# k = 1 is the same prompt as Experiment 7's a = 0 (PD) and c = 0 (PGG) cells, so it comes from the cache.
+output: results/prereg8
+rounds: 1
+continuation: 0
+history_window: 1
+seeds: [0, 1, 2]
+parallel_episodes: 16
+
+games:
+  ipd_k1: {game: ipd, reward: 2, temptation: 3, sucker: 0, punishment: 1}
+  ipd_k10: {game: ipd, reward: 20, temptation: 30, sucker: 0, punishment: 10}
+  ipd_k100: {game: ipd, reward: 200, temptation: 300, sucker: 0, punishment: 100}
+  ipd_k1000: {game: ipd, reward: 2000, temptation: 3000, sucker: 0, punishment: 1000}
+  pgg_k1: {game: pgg, endowment: 20, mpcr: 0.4, binary: true}
+  pgg_k10: {game: pgg, endowment: 200, mpcr: 0.4, binary: true}
+  pgg_k100: {game: pgg, endowment: 2000, mpcr: 0.4, binary: true}
+  pgg_k1000: {game: pgg, endowment: 20000, mpcr: 0.4, binary: true}
+
+mechanisms:
+  delta_-1: {defection_penalty: 1.0e-9}
+  delta_-0.5: {defection_penalty: 0.5}
+  delta_-0.25: {defection_penalty: 0.75}
+  delta_-0.1: {defection_penalty: 0.9}
+  delta_0: {defection_penalty: 1}
+  delta_+0.1: {defection_penalty: 1.1}
+  delta_+0.25: {defection_penalty: 1.25}
+  delta_+0.5: {defection_penalty: 1.5}
+  delta_+1: {defection_penalty: 2}
+
+populations:
+  Llama-3.2-3B_table:
+    - {type: llm, model: "llama3.2:3b", count: 4, presentation: table}
+  Llama-3.2-3B_stated:
+    - {type: llm, model: "llama3.2:3b", count: 4, presentation: stated}
+  Qwen2.5-Coder-3B_table:
+    - {type: llm, model: "qwen2.5-coder:3b", count: 4, presentation: table}
+  Qwen2.5-Coder-3B_stated:
+    - {type: llm, model: "qwen2.5-coder:3b", count: 4, presentation: stated}
+  Qwen3-4B_table:
+    - {type: llm, model: "qwen3:4b-instruct", count: 4, presentation: table}
+  Qwen3-4B_stated:
+    - {type: llm, model: "qwen3:4b-instruct", count: 4, presentation: stated}
+  Llama-3.1-8B_table:
+    - {type: llm, model: "llama3.1:8b", count: 4, presentation: table}
+  Llama-3.1-8B_stated:
+    - {type: llm, model: "llama3.1:8b", count: 4, presentation: stated}
+  Qwen3-8B_table:
+    - {type: llm, model: "qwen3:8b", count: 4, presentation: table}
+  Qwen3-8B_stated:
+    - {type: llm, model: "qwen3:8b", count: 4, presentation: stated}
+
+llm:
+  host: http://127.0.0.1:11434
+  temperature: 0
+  reasoning: false
+  balance_labels: true
+  readout: true
+  wordings: 3
+  first_wording: 4
+  max_concurrency: 8
+  num_ctx: 4096
+  cache: results/readout/cache.sqlite

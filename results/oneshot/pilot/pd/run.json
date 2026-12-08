@@ -1,0 +1,77 @@
+{
+  "config": {
+    "output": "results/oneshot/pd",
+    "rounds": 1,
+    "continuation": 0,
+    "history_window": 1,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "parallel_episodes": 16,
+    "games": {
+      "ipd": {}
+    },
+    "mechanisms": {
+      "no_fine": "none",
+      "delta_-1": {
+        "defection_penalty": 1e-09
+      },
+      "delta_-0.5": {
+        "defection_penalty": 0.5
+      },
+      "delta_-0.25": {
+        "defection_penalty": 0.75
+      },
+      "delta_-0.1": {
+        "defection_penalty": 0.9
+      },
+      "delta_0": {
+        "defection_penalty": 1
+      },
+      "delta_+0.1": {
+        "defection_penalty": 1.1
+      },
+      "delta_+0.25": {
+        "defection_penalty": 1.25
+      },
+      "delta_+0.5": {
+        "defection_penalty": 1.5
+      },
+      "delta_+1": {
+        "defection_penalty": 2
+      }
+    },
+    "populations": {
+      "Llama-3.2-3B_text": [
+        {
+          "type": "llm",
+          "model": "llama3.2:3b",
+          "count": 4,
+          "presentation": "text"
+        }
+      ],
+      "Llama-3.2-3B_table": [
+        {
+          "type": "llm",
+          "model": "llama3.2:3b",
+          "count": 4,
+          "presentation": "table"
+        }
+      ]
+    },
+    "llm": {
+      "host": "http://127.0.0.1:11434",
+      "temperature": 1.0,
+      "reasoning": false,
+      "balance_labels": true,
+      "max_concurrency": 8,
+      "num_ctx": 4096,
+      "cache": "results/oneshot/cache.sqlite"
+    }
+  },
+  "episodes": 60,
+  "seconds": 15.1,
+  "llm_requests": 216
+}

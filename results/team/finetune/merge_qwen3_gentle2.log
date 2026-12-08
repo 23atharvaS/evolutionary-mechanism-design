@@ -1,0 +1,4 @@
+wrote models\merged\coalition-qwen3-4b-gentle.bf16.gguf with the metadata of C:\Users\Atharva\.ollama\models\blobs\sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9
+wrote models\merged\coalition-qwen3-4b-gentle.gguf (Q4_K_M)
+wrote models\merged\coalition-qwen3-4b-gentle.Modelfile
+created coalition-qwen3-4b-gentle (Q4_K_M)

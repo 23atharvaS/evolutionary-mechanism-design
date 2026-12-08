@@ -10,10 +10,13 @@ def main():
     run = sub.add_parser("run", help="run every episode in a config grid")
     run.add_argument("config")
     run.add_argument("--out", help="output folder (default: output in the config)")
+    run.add_argument("--populations", help="comma list of populations to run (default: all)")
     args = parser.parse_args()
 
     if args.command == "run":
         cfg = load_config(args.config)
+        if args.populations:
+            cfg["populations"] = {p: cfg["populations"][p] for p in args.populations.split(",")}
         out = args.out or cfg.get("output", "results/scratch")
         df = asyncio.run(run_grid(cfg, out))
         cols = [c for c in ("cooperation", "welfare", "fairness", "exploitability") if c in df]

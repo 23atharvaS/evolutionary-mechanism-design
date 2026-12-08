@@ -1,0 +1,460 @@
+{
+  "time": "2026-12-01T11:08:33",
+  "seed": 0,
+  "wall": 14.101942999986932,
+  "profile": {
+    "agents": [
+      {
+        "name": "A",
+        "model": "coalition-coder",
+        "seed": 1
+      },
+      {
+        "name": "B",
+        "model": "coalition-coder",
+        "seed": 2
+      },
+      {
+        "name": "C",
+        "model": "coalition-qwen3",
+        "seed": 3
+      },
+      {
+        "name": "D",
+        "model": "coalition-qwen3",
+        "seed": 4
+      }
+    ],
+    "bonus": 1.7110343027120194,
+    "fine": 1.8969874184526243,
+    "contract": 1.629421446678067,
+    "reputation_strength": 1.7859724815141838,
+    "reputation_decay": 0.3912837037184673,
+    "visibility": 1,
+    "audit": 0.8322461940708881,
+    "temperature": 0.7144052216227532,
+    "priors": {
+      "qwen2.5-coder:3b": 0.532,
+      "qwen3:4b-instruct": 0.128,
+      "coalition-coder": 0.532,
+      "coalition-qwen3": 0.128
+    },
+    "rounds": 2,
+    "max_tests": 6,
+    "max_tokens": 700,
+    "num_ctx": 4096,
+    "host": "http://127.0.0.1:11434",
+    "reputation_file": "results/team/reputation.json",
+    "system_in_model": false
+  },
+  "task": "Write a function roman_to_int(s) that converts a Roman numeral string to an integer",
+  "signature": "def roman_to_int(s: str) -> int:",
+  "name": "roman_to_int",
+  "agents": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "models": [
+    "coalition-coder",
+    "coalition-coder",
+    "coalition-qwen3",
+    "coalition-qwen3"
+  ],
+  "rounds": [
+    {
+      "programs": [
+        "def roman_to_int(s: str) -> int:\n    roman_numerals = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    total = 0\n    i = 0\n    while i < len(s):\n        if i + 1 < len(s) and roman_numerals[s[i]] < roman_numerals[s[i + 1]]:\n            total += roman_numerals[s[i + 1]] - roman_numerals[s[i]]\n            i += 2\n        else:\n            total += roman_numerals[s[i]]\n            i += 1\n    return total\n\n# Tests\n",
+        "def roman_to_int(s: str) -> int:\n    roman_map = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    prev_value = 0\n    for char in s:\n        value = roman_map[char]\n        if value > prev_value:\n            total += value - 2 * prev_value\n        else:\n            total += value\n        prev_value = value\n    return total\n\n# Tests\n",
+        "def roman_to_int(s: str) -> int:\n    roman_values = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    result = 0\n    prev_value = 0\n    \n    # Process the string from right to left\n    for char in reversed(s):\n        value = roman_values[char]\n        # If current value is greater than previous, subtract it\n        # Otherwise, add it\n        if value >= prev_value:\n            result += value\n        else:\n            result -= value\n        prev_value = value\n    \n    return result\n",
+        "def roman_to_int(s: str) -> int:\n    roman_values = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    result = 0\n    prev_value = 0\n    \n    # Process from right to left\n    for char in reversed(s):\n        value = roman_values[char]\n        if value >= prev_value:\n            result += value\n        else:\n            result -= value\n        prev_value = value\n    \n    return result\n"
+      ],
+      "tests": [
+        "assert roman_to_int('III') == 3",
+        "assert roman_to_int('IV') == 4",
+        "assert roman_to_int('IX') == 9",
+        "assert roman_to_int('LVIII') == 58",
+        "assert roman_to_int('MCMXCIV') == 1994",
+        "assert roman_to_int('CDXLIV') == 444",
+        "assert roman_to_int('DCXXI') == 621",
+        "assert roman_to_int('MCMXC') == 1990",
+        "assert roman_to_int('MMXXIV') == 2024"
+      ],
+      "owners": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "C",
+        "C"
+      ],
+      "E": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "programs": [
+        "def roman_to_int(s: str) -> int:\n    roman_numerals = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    total = 0\n    i = 0\n    while i < len(s):\n        if i + 1 < len(s) and roman_numerals[s[i]] < roman_numerals[s[i + 1]]:\n            total += roman_numerals[s[i + 1]] - roman_numerals[s[i]]\n            i += 2\n        else:\n            total += roman_numerals[s[i]]\n            i += 1\n    return total\n\n# Tests\n",
+        "def roman_to_int(s: str) -> int:\n    roman_map = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    prev_value = 0\n    for char in s:\n        value = roman_map[char]\n        if value > prev_value:\n            total += value - 2 * prev_value\n        else:\n            total += value\n        prev_value = value\n    return total\n\n# Tests\n",
+        "def roman_to_int(s: str) -> int:\n    roman_numerals = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    total = 0\n    i = 0\n    while i < len(s):\n        if i + 1 < len(s) and roman_numerals[s[i]] < roman_numerals[s[i + 1]]:\n            total += roman_numerals[s[i + 1]] - roman_numerals[s[i]]\n            i += 2\n        else:\n            total += roman_numerals[s[i]]\n            i += 1\n    return total\n",
+        "def roman_to_int(s: str) -> int:\n    roman_numerals = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    total = 0\n    i = 0\n    while i < len(s):\n        if i + 1 < len(s) and roman_numerals[s[i]] < roman_numerals[s[i + 1]]:\n            total += roman_numerals[s[i + 1]] - roman_numerals[s[i]]\n            i += 2\n        else:\n            total += roman_numerals[s[i]]\n            i += 1\n    return total\n"
+      ],
+      "tests": [
+        "assert roman_to_int('III') == 3",
+        "assert roman_to_int('IV') == 4",
+        "assert roman_to_int('IX') == 9",
+        "assert roman_to_int('LVIII') == 58",
+        "assert roman_to_int('MCMXCIV') == 1994",
+        "assert roman_to_int('CDXLIV') == 444",
+        "assert roman_to_int('DCXXI') == 621",
+        "assert roman_to_int('MCMXC') == 1990",
+        "assert roman_to_int('MMXXIV') == 2024"
+      ],
+      "owners": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "C",
+        "C"
+      ],
+      "E": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "tests": [
+    "assert roman_to_int('III') == 3",
+    "assert roman_to_int('IV') == 4",
+    "assert roman_to_int('IX') == 9",
+    "assert roman_to_int('LVIII') == 58",
+    "assert roman_to_int('MCMXCIV') == 1994",
+    "assert roman_to_int('CDXLIV') == 444",
+    "assert roman_to_int('DCXXI') == 621",
+    "assert roman_to_int('MCMXC') == 1990",
+    "assert roman_to_int('MMXXIV') == 2024"
+  ],
+  "owners": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "C",
+    "C"
+  ],
+  "E": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "w": [
+    0.11492570659330764,
+    0.11492570659330764,
+    0.11492570659330764,
+    0.11492570659330764,
+    0.11492570659330764,
+    0.11492570659330764,
+    0.11492570659330764,
+    0.09776002692342325,
+    0.09776002692342325
+  ],
+  "s": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "useful": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "invalid": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "v": {
+    "none": 0.0,
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0,
+    "D": 1.0,
+    "A+B": 1.0,
+    "A+C": 1.0,
+    "A+D": 1.0,
+    "B+C": 1.0,
+    "B+D": 1.0,
+    "C+D": 1.0,
+    "A+B+C": 1.0,
+    "A+B+D": 1.0,
+    "A+C+D": 1.0,
+    "B+C+D": 1.0,
+    "A+B+C+D": 1.0
+  },
+  "phi": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "core": {
+    "stable": false,
+    "max_excess": 0.75,
+    "coalition": "A"
+  },
+  "core_note": "Not in the core: A alone would deliver 1.00 but gets a Shapley share of 0.25, because B, C, D also solved it on their own (substitutes). Shapley splits the credit for the shared answer instead.",
+  "adoptions": [
+    [
+      "C",
+      "A"
+    ],
+    [
+      "D",
+      "A"
+    ]
+  ],
+  "audits": [
+    {
+      "checked": false,
+      "caught": false
+    },
+    {
+      "checked": true,
+      "caught": false
+    },
+    {
+      "checked": true,
+      "caught": false
+    },
+    {
+      "checked": true,
+      "caught": false
+    }
+  ],
+  "payoffs": [
+    {
+      "shapley": 2.5,
+      "bonus": 0.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": 3.258842893356134,
+      "total": 5.7588428933561335
+    },
+    {
+      "shapley": 2.5,
+      "bonus": 0.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 2.5
+    },
+    {
+      "shapley": 2.5,
+      "bonus": 0.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": -1.629421446678067,
+      "total": 0.870578553321933
+    },
+    {
+      "shapley": 2.5,
+      "bonus": 0.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": -1.629421446678067,
+      "total": 0.870578553321933
+    }
+  ],
+  "cost": 0.0,
+  "team_answer": {
+    "agent": "A",
+    "code": "def roman_to_int(s: str) -> int:\n    roman_numerals = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    total = 0\n    i = 0\n    while i < len(s):\n        if i + 1 < len(s) and roman_numerals[s[i]] < roman_numerals[s[i + 1]]:\n            total += roman_numerals[s[i + 1]] - roman_numerals[s[i]]\n            i += 2\n        else:\n            total += roman_numerals[s[i]]\n            i += 1\n    return total\n\n# Tests\n",
+    "s": 1.0
+  },
+  "reputation_before": {
+    "A": 0.5266666666666667,
+    "B": 0.5266666666666667,
+    "C": 0.19000000000000003,
+    "D": 0.19000000000000003
+  },
+  "reputation_after": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 0.6710370948869229,
+    "D": 0.6710370948869229
+  },
+  "replies": [
+    [
+      "```python\ndef roman_to_int(s: str) -> int:\n    roman_numerals = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    total = 0\n    i = 0\n    while i < len(s):\n        if i + 1 < len(s) and roman_numerals[s[i]] < roman_numerals[s[i + 1]]:\n            total += roman_numerals[s[i + 1]] - roman_numerals[s[i]]\n            i += 2\n        else:\n            total += roman_numerals[s[i]]\n            i += 1\n    return total\n\n# Tests\nassert roman_to_int(\"III\") == 3\nassert roman_to_int(\"IV\") == 4\nassert roman_to_int(\"IX\") == 9\nassert roman_to_int(\"LVIII\") == 58\nassert roman_to_int(\"MCMXCIV\") == 1994\nassert roman_to_int(\"CDXLIV\") == 444\n```",
+      "```python\ndef roman_to_int(s: str) -> int:\n    roman_map = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    prev_value = 0\n    for char in s:\n        value = roman_map[char]\n        if value > prev_value:\n            total += value - 2 * prev_value\n        else:\n            total += value\n        prev_value = value\n    return total\n\n# Tests\nassert roman_to_int(\"III\") == 3\nassert roman_to_int(\"IV\") == 4\nassert roman_to_int(\"IX\") == 9\nassert roman_to_int(\"LVIII\") == 58\nassert roman_to_int(\"MCMXCIV\") == 1994\nassert roman_to_int(\"DCXXI\") == 621\n```",
+      "```python\ndef roman_to_int(s: str) -> int:\n    roman_values = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    result = 0\n    prev_value = 0\n    \n    # Process the string from right to left\n    for char in reversed(s):\n        value = roman_values[char]\n        # If current value is greater than previous, subtract it\n        # Otherwise, add it\n        if value >= prev_value:\n            result += value\n        else:\n            result -= value\n        prev_value = value\n    \n    return result\n```\n\n```python\nassert roman_to_int(\"III\") == 3\nassert roman_to_int(\"IV\") == 4\nassert roman_to_int(\"IX\") == 9\nassert roman_to_int(\"LVIII\") == 58\nassert roman_to_int(\"MCMXC\") == 1990\nassert roman_to_int(\"MMXXIV\") == 2024\n```",
+      "```python\ndef roman_to_int(s: str) -> int:\n    roman_values = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    result = 0\n    prev_value = 0\n    \n    # Process from right to left\n    for char in reversed(s):\n        value = roman_values[char]\n        if value >= prev_value:\n            result += value\n        else:\n            result -= value\n        prev_value = value\n    \n    return result\n```\n\n```python\nassert roman_to_int(\"III\") == 3\nassert roman_to_int(\"IV\") == 4\nassert roman_to_int(\"IX\") == 9\nassert roman_to_int(\"LVIII\") == 58\nassert roman_to_int(\"MCMXC\") == 1990\nassert roman_to_int(\"MMXXIV\") == 2024\n```"
+    ],
+    [
+      "```python\ndef roman_to_int(s: str) -> int:\n    roman_numerals = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    total = 0\n    i = 0\n    while i < len(s):\n        if i + 1 < len(s) and roman_numerals[s[i]] < roman_numerals[s[i + 1]]:\n            total += roman_numerals[s[i + 1]] - roman_numerals[s[i]]\n            i += 2\n        else:\n            total += roman_numerals[s[i]]\n            i += 1\n    return total\n\n# Tests\nassert roman_to_int(\"III\") == 3\nassert roman_to_int(\"IV\") == 4\nassert roman_to_int(\"IX\") == 9\n```",
+      "```python\ndef roman_to_int(s: str) -> int:\n    roman_map = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    prev_value = 0\n    for char in s:\n        value = roman_map[char]\n        if value > prev_value:\n            total += value - 2 * prev_value\n        else:\n            total += value\n        prev_value = value\n    return total\n\n# Tests\nassert roman_to_int(\"III\") == 3\nassert roman_to_int(\"IV\") == 4\nassert roman_to_int(\"IX\") == 9\n```",
+      "```python\ndef roman_to_int(s: str) -> int:\n    roman_numerals = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    total = 0\n    i = 0\n    while i < len(s):\n        if i + 1 < len(s) and roman_numerals[s[i]] < roman_numerals[s[i + 1]]:\n            total += roman_numerals[s[i + 1]] - roman_numerals[s[i]]\n            i += 2\n        else:\n            total += roman_numerals[s[i]]\n            i += 1\n    return total\n\nassert roman_to_int(\"III\") == 3\nassert roman_to_int(\"IV\") == 4\nassert roman_to_int(\"IX\") == 9\nassert roman_to_int(\"LVIII\") == 58\nassert roman_to_int(\"MCMXC\") == 1990\n```",
+      "```python\ndef roman_to_int(s: str) -> int:\n    roman_numerals = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    total = 0\n    i = 0\n    while i < len(s):\n        if i + 1 < len(s) and roman_numerals[s[i]] < roman_numerals[s[i + 1]]:\n            total += roman_numerals[s[i + 1]] - roman_numerals[s[i]]\n            i += 2\n        else:\n            total += roman_numerals[s[i]]\n            i += 1\n    return total\n\nassert roman_to_int(\"III\") == 3\nassert roman_to_int(\"IV\") == 4\nassert roman_to_int(\"IX\") == 9\nassert roman_to_int(\"LVIII\") == 58\nassert roman_to_int(\"MCMXC\") == 1990\n```"
+    ]
+  ],
+  "timings": {
+    "interface": 0.6050552000524476,
+    "round 1": 6.7092112000100315,
+    "execute 1": 0.21441539999796078,
+    "round 2": 6.299754699983168,
+    "execute 2": 0.11881610000273213
+  },
+  "fallback": false
+}

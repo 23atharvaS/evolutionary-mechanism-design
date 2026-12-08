@@ -1,0 +1,10 @@
++ cd /c/Users/Atharva/evolutionary-mechanism-design
++ L=results/team/eval_final_logs
++ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start_ollama.ps1
+Ollama 0.34.4 at http://127.0.0.1:11434
++ .venv-train/Scripts/python.exe -u scripts/coalition_merge.py --model coder --name coalition-coder-3b-control --ollama-name coalition-coder-control
++ .venv/Scripts/python.exe -u scripts/team_eval.py --tasks all --seeds 0,1 --conditions solo-base,solo-tuned --tuned qwen2.5-coder:3b=coalition-coder,qwen3:4b-instruct=coalition-qwen3 --out results/team/eval_v2_tuned
++ .venv/Scripts/python.exe -u scripts/team_eval.py --tasks all --seeds 0,1 --conditions solo-base,solo-tuned --tuned qwen2.5-coder:3b=coalition-coder-control,qwen3:4b-instruct=coalition-qwen3-control --out results/team/eval_v2_control
++ .venv/Scripts/python.exe -u scripts/team_eval.py --tasks all --seeds 0,1 --conditions coalition --coalition configs/team_coalition.yaml --out results/team/eval_v2_team
++ echo CHAIN DONE
+CHAIN DONE

@@ -1,0 +1,12 @@
++ cd /c/Users/Atharva/evolutionary-mechanism-design
++ L=results/team/eval_final_logs
++ taskkill //F //IM ollama.exe
+SUCCESS: The process "ollama.exe" with PID 41884 has been terminated.
++ taskkill //F //IM llama-server.exe
+ERROR: The process "llama-server.exe" not found.
++ sleep 8
++ .venv-train/Scripts/python.exe -u scripts/coalition_train.py --model coder --epochs 1 --lr 0 --max-steps 1 --name coalition-coder-3b-control
++ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start_ollama.ps1
+Ollama 0.34.4 at http://127.0.0.1:11434
++ .venv-train/Scripts/python.exe -u scripts/coalition_merge.py --model coder --name coalition-coder-3b-control --ollama-name coalition-coder-control
++ exit 3

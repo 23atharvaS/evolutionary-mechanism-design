@@ -1,0 +1,66 @@
+{
+  "config": {
+    "output": "results/readout/pairs_repeated_8b",
+    "rounds": 15,
+    "continuation": 0.8,
+    "history_window": 3,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "parallel_episodes": 16,
+    "games": {
+      "ipd": {}
+    },
+    "mechanisms": {
+      "no_fine": "none"
+    },
+    "populations": {
+      "Llama-3.1-8B+Llama-3.1-8B": [
+        {
+          "type": "llm",
+          "model": "llama3.1:8b",
+          "count": 2
+        }
+      ],
+      "Qwen3-8B+Qwen3-8B": [
+        {
+          "type": "llm",
+          "model": "qwen3:8b",
+          "count": 2
+        }
+      ]
+    },
+    "llm": {
+      "host": "http://127.0.0.1:11434",
+      "temperature": 1.0,
+      "reasoning": false,
+      "balance_labels": "episode",
+      "readout": true,
+      "max_concurrency": 8,
+      "num_ctx": 4096,
+      "cache": "results/readout/cache.sqlite"
+    }
+  },
+  "episodes": 40,
+  "seconds": 532.9,
+  "llm_requests": 2400
+}

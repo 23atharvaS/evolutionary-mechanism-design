@@ -1,0 +1,62 @@
+{
+  "config": {
+    "output": "results/readout/pairs_oneshot",
+    "rounds": 1,
+    "continuation": 0,
+    "history_window": 3,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "parallel_episodes": 16,
+    "games": {
+      "ipd": {},
+      "pgg": {
+        "endowment": 20,
+        "mpcr": 0.75,
+        "binary": true
+      }
+    },
+    "mechanisms": {
+      "no_fine": "none"
+    },
+    "populations": {
+      "Llama-3.2-3B+Llama-3.2-3B": [
+        {
+          "type": "llm",
+          "model": "llama3.2:3b",
+          "count": 2
+        }
+      ],
+      "Qwen2.5-Coder-3B+Qwen2.5-Coder-3B": [
+        {
+          "type": "llm",
+          "model": "qwen2.5-coder:3b",
+          "count": 2
+        }
+      ],
+      "Qwen3-4B+Qwen3-4B": [
+        {
+          "type": "llm",
+          "model": "qwen3:4b-instruct",
+          "count": 2
+        }
+      ]
+    },
+    "llm": {
+      "host": "http://127.0.0.1:11434",
+      "temperature": 0,
+      "reasoning": false,
+      "balance_labels": "episode",
+      "readout": true,
+      "wordings": 3,
+      "max_concurrency": 8,
+      "num_ctx": 4096,
+      "cache": "results/readout/cache.sqlite"
+    }
+  },
+  "episodes": 18,
+  "seconds": 23.0,
+  "llm_requests": 72
+}

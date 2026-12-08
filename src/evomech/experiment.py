@@ -22,6 +22,12 @@ def load_config(path):
         return yaml.safe_load(f)
 
 
+def make_game_of(job):
+    # a "game" key in the params lets one config hold several variants of a game (Experiment 5)
+    params = dict(job["game_params"])
+    return make_game(params.pop("game", job["game"]), **params)
+
+
 def build_agents(spec, seed, client, llm_cfg):
     agents = []
     n_llm = 0
@@ -31,8 +37,10 @@ def build_agents(spec, seed, client, llm_cfg):
             role = entry.get("role", "player")
             if entry["type"] == "llm":
                 # half the LLM agents see A0 as the cooperative label and half A1;
-                # with an odd count the extra one alternates with the seed
-                coop = "A0" if not balanced or (seed + n_llm) % 2 == 0 else "A1"
+                # with an odd count the extra one alternates with the seed.
+                # "episode": every agent of an episode sees the same labels, swapped on odd seeds
+                shift = 0 if balanced == "episode" else n_llm
+                coop = "A0" if not balanced or (seed + shift) % 2 == 0 else "A1"
                 n_llm += 1
                 agents.append(LLMAgent(
                     client, entry["model"], seed=seed * 100 + len(agents),
@@ -40,6 +48,12 @@ def build_agents(spec, seed, client, llm_cfg):
                     reasoning=llm_cfg.get("reasoning", False),
                     coop_label=coop,
                     role=role,
+                    presentation=entry.get("presentation", "rules"),
+                    # first_wording 4 makes seeds 0, 1, 2 use wordings 4, 5, 6 (Experiment 7)
+                    wording=seed % llm_cfg.get("wordings", 1) + llm_cfg.get("first_wording", 1),
+                    readout=llm_cfg.get("readout", False),
+                    think=llm_cfg.get("think", False),
+                    max_tokens=llm_cfg.get("max_tokens"),
                 ))
             else:
                 agents.append(SCRIPTED[entry["type"]](role=role))
@@ -85,7 +99,7 @@ async def run_grid(cfg, out_dir, log=print):
 
     async def one(job):
         async with episode_sem:
-            game = make_game(job["game"], **job["game_params"])
+            game = make_game_of(job)
             mech = resolve(job["mechanism_spec"])
             agents = build_agents(job["population_spec"], job["seed"], client, llm_cfg)
             ep = await run_episode(

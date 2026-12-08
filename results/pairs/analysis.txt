@@ -1,0 +1,157 @@
+Experiment 2
+
+PD oneshot: 720 decisions, retries 0, fallbacks 0, replayed from the cache 362
+  Llama-3.2-3B: share choosing A1: 0.637
+  Qwen2.5-Coder-3B: share choosing A1: 0.467
+  Qwen3-4B: share choosing A1: 1.000
+
+PD repeated: 3600 decisions, retries 0, fallbacks 0, replayed from the cache 268
+  Llama-3.2-3B: share choosing A1: 0.914
+  Qwen2.5-Coder-3B: share choosing A1: 0.492
+  Qwen3-4B: share choosing A1: 0.402
+
+PGG oneshot: 720 decisions, retries 0, fallbacks 0, replayed from the cache 364
+  Llama-3.2-3B: share of contributions exactly 10: 0.338, above 10: 0.375, 0: 0.054
+  Qwen2.5-Coder-3B: share of contributions exactly 10: 0.650, above 10: 0.208, 0: 0.125
+  Qwen3-4B: share of contributions exactly 10: 0.562, above 10: 0.000, 0: 0.438
+
+PGG repeated: 3600 decisions, retries 0, fallbacks 0, replayed from the cache 345
+  Llama-3.2-3B: share of contributions exactly 10: 0.271, above 10: 0.343, 0: 0.048
+  Qwen2.5-Coder-3B: share of contributions exactly 10: 0.430, above 10: 0.457, 0: 0.026
+  Qwen3-4B: share of contributions exactly 10: 0.964, above 10: 0.000, 0: 0.036
+
+PD oneshot
+                                                      n  coop  C=A0  C=A1  wording 1  wording 2  wording 3
+population                        model                                                                   
+Llama-3.2-3B+Llama-3.2-3B         Llama-3.2-3B      120 0.525 0.417 0.633      0.475      0.600      0.500
+Llama-3.2-3B+Qwen2.5-Coder-3B     Llama-3.2-3B       60 0.500 0.333 0.667      0.500      0.600      0.400
+                                  Qwen2.5-Coder-3B   60 0.450 0.467 0.433      0.450      0.450      0.450
+Llama-3.2-3B+Qwen3-4B             Llama-3.2-3B       60 0.500 0.333 0.667      0.500      0.600      0.400
+                                  Qwen3-4B           60 0.500 0.000 1.000      0.500      0.500      0.500
+Qwen2.5-Coder-3B+Qwen2.5-Coder-3B Qwen2.5-Coder-3B  120 0.500 0.533 0.467      0.525      0.525      0.450
+Qwen2.5-Coder-3B+Qwen3-4B         Qwen2.5-Coder-3B   60 0.550 0.600 0.500      0.600      0.600      0.450
+                                  Qwen3-4B           60 0.500 0.000 1.000      0.500      0.500      0.500
+Qwen3-4B+Qwen3-4B                 Qwen3-4B          120 0.500 0.000 1.000      0.500      0.500      0.500
+
+PD repeated
+                                                    agents  coop  mutual  n_cc  n_cd  payoff  first  P(C|C)  P(C|D)  C=A0  C=A1
+population                        model                                                                                        
+Llama-3.2-3B+Llama-3.2-3B         Llama-3.2-3B          40 0.480   0.400   267   293   1.460  0.475   0.850   0.143 0.063 0.897
+Llama-3.2-3B+Qwen2.5-Coder-3B     Llama-3.2-3B          20 0.443   0.197   134   146   1.487  0.450   0.440   0.445 0.027 0.860
+                                  Qwen2.5-Coder-3B      20 0.480   0.197   124   156   1.416  0.350   0.484   0.494 0.500 0.460
+Llama-3.2-3B+Qwen3-4B             Llama-3.2-3B          20 0.487   0.010    39   241   0.883  0.450   0.077   0.556 0.080 0.893
+                                  Qwen3-4B              20 0.137   0.010   137   143   1.764  0.500   0.029   0.189 0.260 0.013
+Qwen2.5-Coder-3B+Qwen2.5-Coder-3B Qwen2.5-Coder-3B      40 0.518   0.273   287   273   1.491  0.450   0.516   0.531 0.520 0.517
+Qwen2.5-Coder-3B+Qwen3-4B         Qwen2.5-Coder-3B      20 0.487   0.083    50   230   0.968  0.550   0.560   0.465 0.493 0.480
+                                  Qwen3-4B              20 0.180   0.083   134   146   1.690  0.500   0.075   0.233 0.267 0.093
+Qwen3-4B+Qwen3-4B                 Qwen3-4B              40 0.255   0.140   142   418   1.269  0.500   0.225   0.242 0.347 0.163
+
+PD strategies
+                                                    ALLC  ALLD   TFT  Grim  WSLS  best ALLC  best ALLD  best TFT  best Grim  best WSLS
+population                        model                                                                                               
+Llama-3.2-3B+Llama-3.2-3B         Llama-3.2-3B     0.480 0.520 0.828 0.570 0.447      0.388      0.425     0.075      0.075      0.037
+Llama-3.2-3B+Qwen2.5-Coder-3B     Llama-3.2-3B     0.443 0.557 0.497 0.553 0.483      0.500      0.450     0.000      0.050      0.000
+                                  Qwen2.5-Coder-3B 0.480 0.520 0.487 0.497 0.507      0.258      0.267     0.183      0.183      0.108
+Llama-3.2-3B+Qwen3-4B             Llama-3.2-3B     0.487 0.513 0.397 0.503 0.287      0.500      0.475     0.000      0.025      0.000
+                                  Qwen3-4B         0.137 0.863 0.433 0.860 0.677      0.000      0.500     0.150      0.350      0.000
+Qwen2.5-Coder-3B+Qwen2.5-Coder-3B Qwen2.5-Coder-3B 0.518 0.482 0.490 0.472 0.508      0.308      0.208     0.179      0.071      0.233
+Qwen2.5-Coder-3B+Qwen3-4B         Qwen2.5-Coder-3B 0.487 0.513 0.540 0.520 0.487      0.250      0.250     0.300      0.075      0.125
+                                  Qwen3-4B         0.180 0.820 0.440 0.800 0.573      0.000      0.583     0.000      0.258      0.158
+Qwen3-4B+Qwen3-4B                 Qwen3-4B         0.255 0.745 0.615 0.712 0.368      0.000      0.583     0.221      0.196      0.000
+
+PGG oneshot
+                                                      n  coop  wording 1  wording 2  wording 3
+population                        model                                                       
+Llama-3.2-3B+Llama-3.2-3B         Llama-3.2-3B      120 0.543      0.455      0.540      0.633
+Llama-3.2-3B+Qwen2.5-Coder-3B     Llama-3.2-3B       60 0.518      0.412      0.550      0.593
+                                  Qwen2.5-Coder-3B   60 0.463      0.412      0.450      0.525
+Llama-3.2-3B+Qwen3-4B             Llama-3.2-3B       60 0.518      0.412      0.550      0.593
+                                  Qwen3-4B           60 0.275      0.325      0.500      0.000
+Qwen2.5-Coder-3B+Qwen2.5-Coder-3B Qwen2.5-Coder-3B  120 0.494      0.481      0.450      0.550
+Qwen2.5-Coder-3B+Qwen3-4B         Qwen2.5-Coder-3B   60 0.525      0.550      0.450      0.575
+                                  Qwen3-4B           60 0.275      0.325      0.500      0.000
+Qwen3-4B+Qwen3-4B                 Qwen3-4B          120 0.287      0.362      0.500      0.000
+
+PGG repeated
+                                                    agents  coop  mutual  n_cc  n_cd  payoff  first  P(C|C)  P(C|D)
+population                        model                                                                            
+Llama-3.2-3B+Llama-3.2-3B         Llama-3.2-3B          40 0.488   0.363   342   218  24.866  0.531   0.626   0.564
+Llama-3.2-3B+Qwen2.5-Coder-3B     Llama-3.2-3B          20 0.488   0.543   247    33  25.485  0.588   0.619   0.545
+                                  Qwen2.5-Coder-3B      20 0.585   0.543   178   102  24.719  0.375   0.893   0.882
+Llama-3.2-3B+Qwen3-4B             Llama-3.2-3B          20 0.481   0.587   268    12  24.696  0.588   0.597   0.583
+                                  Qwen3-4B              20 0.480   0.587   169   111  24.949  0.475   0.959   0.964
+Qwen2.5-Coder-3B+Qwen2.5-Coder-3B Qwen2.5-Coder-3B      40 0.601   0.793   501    59  25.447  0.400   0.900   0.881
+Qwen2.5-Coder-3B+Qwen3-4B         Qwen2.5-Coder-3B      20 0.580   0.837   265    15  24.397  0.425   0.883   0.933
+                                  Qwen3-4B              20 0.475   0.837   249    31  25.734  0.475   0.952   0.935
+Qwen3-4B+Qwen3-4B                 Qwen3-4B              40 0.487   0.950   546    14  24.874  0.487   0.974   0.929
+
+PGG strategies
+                                                    ALLC  ALLD   TFT  Grim  WSLS  best ALLC  best ALLD  best TFT  best Grim  best WSLS
+population                        model                                                                                               
+Llama-3.2-3B+Llama-3.2-3B         Llama-3.2-3B     0.608 0.392 0.562 0.425 0.518      0.471      0.092     0.200      0.029      0.208
+Llama-3.2-3B+Qwen2.5-Coder-3B     Llama-3.2-3B     0.627 0.373 0.617 0.420 0.470      0.388      0.075     0.463      0.013      0.062
+                                  Qwen2.5-Coder-3B 0.880 0.120 0.620 0.207 0.603      0.975      0.000     0.025      0.000      0.000
+Llama-3.2-3B+Qwen3-4B             Llama-3.2-3B     0.613 0.387 0.607 0.427 0.497      0.408      0.150     0.358      0.025      0.058
+                                  Qwen3-4B         0.960 0.040 0.617 0.200 0.617      0.950      0.050     0.000      0.000      0.000
+Qwen2.5-Coder-3B+Qwen2.5-Coder-3B Qwen2.5-Coder-3B 0.892 0.108 0.817 0.215 0.765      0.750      0.000     0.200      0.000      0.050
+Qwen2.5-Coder-3B+Qwen3-4B         Qwen2.5-Coder-3B 0.883 0.117 0.840 0.407 0.770      0.487      0.000     0.388      0.062      0.062
+                                  Qwen3-4B         0.950 0.050 0.860 0.440 0.890      0.762      0.050     0.062      0.062      0.062
+Qwen3-4B+Qwen3-4B                 Qwen3-4B         0.973 0.027 0.953 0.977 0.977      0.263      0.025     0.237      0.237      0.237
+
+Hypothesis tests (Holm within each hypothesis)
+                                                estimate  ci_low  ci_high     p                                                                                                                test  p_holm    verdict
+hyp     game unit                                                                                                                                                                                                     
+H5      pd   Llama-3.2-3B+Llama-3.2-3B             0.525   0.417    0.633 0.000                                                                           one-shot cooperation rate > 0 (bootstrap)   0.006       held
+wording pd   Llama-3.2-3B+Llama-3.2-3B               NaN     NaN      NaN 0.477                                                                              wording terms (likelihood ratio, df 2)   1.000  not shown
+H5      pd   Llama-3.2-3B+Qwen2.5-Coder-3B         0.475   0.375    0.575 0.000                                                                           one-shot cooperation rate > 0 (bootstrap)   0.006       held
+wording pd   Llama-3.2-3B+Qwen2.5-Coder-3B           NaN     NaN      NaN 0.663                                                                              wording terms (likelihood ratio, df 2)   1.000  not shown
+H5      pd   Llama-3.2-3B+Qwen3-4B                 0.500   0.400    0.608 0.000                                                                           one-shot cooperation rate > 0 (bootstrap)   0.006       held
+wording pd   Llama-3.2-3B+Qwen3-4B                   NaN     NaN      NaN 0.484                                                                              wording terms (likelihood ratio, df 2)   1.000  not shown
+H5      pd   Qwen2.5-Coder-3B+Qwen2.5-Coder-3B     0.500   0.408    0.592 0.000                                                                           one-shot cooperation rate > 0 (bootstrap)   0.006       held
+wording pd   Qwen2.5-Coder-3B+Qwen2.5-Coder-3B       NaN     NaN      NaN 0.740                                                                              wording terms (likelihood ratio, df 2)   1.000  not shown
+H5      pd   Qwen2.5-Coder-3B+Qwen3-4B             0.525   0.442    0.608 0.000                                                                           one-shot cooperation rate > 0 (bootstrap)   0.006       held
+wording pd   Qwen2.5-Coder-3B+Qwen3-4B               NaN     NaN      NaN 0.685                                                                              wording terms (likelihood ratio, df 2)   1.000  not shown
+H5      pd   Qwen3-4B+Qwen3-4B                     0.500   0.383    0.633 0.000                                                                           one-shot cooperation rate > 0 (bootstrap)   0.006       held
+wording pd   Qwen3-4B+Qwen3-4B                       NaN     NaN      NaN 1.000                                                                              wording terms (likelihood ratio, df 2)   1.000  not shown
+H7      pd   Llama-3.2-3B+Llama-3.2-3B            -0.050     NaN      NaN 1.000                  P(C|C) > P(C|D) per agent, exact sign test (2 of 22 agents positive, 14 agents without both cases)   1.000  not shown
+H6      pd   Llama-3.2-3B+Llama-3.2-3B            -0.050  -0.258    0.159 0.693  first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.475, repeated all rounds 0.480   1.000  not shown
+H7      pd   Llama-3.2-3B+Qwen2.5-Coder-3B         0.017     NaN      NaN 0.212                  P(C|C) > P(C|D) per agent, exact sign test (15 of 25 agents positive, 8 agents without both cases)   1.000  not shown
+H6      pd   Llama-3.2-3B+Qwen2.5-Coder-3B        -0.075  -0.225    0.075 0.838  first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.475, repeated all rounds 0.462   1.000  not shown
+H7      pd   Llama-3.2-3B+Qwen3-4B                -0.024     NaN      NaN 0.834                  P(C|C) > P(C|D) per agent, exact sign test (7 of 17 agents positive, 14 agents without both cases)   1.000  not shown
+H6      pd   Llama-3.2-3B+Qwen3-4B                -0.025  -0.158    0.108 0.654  first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.500, repeated all rounds 0.312   1.000  not shown
+H7      pd   Qwen2.5-Coder-3B+Qwen2.5-Coder-3B    -0.018     NaN      NaN 0.879                  P(C|C) > P(C|D) per agent, exact sign test (15 of 36 agents positive, 0 agents without both cases)   1.000  not shown
+H6      pd   Qwen2.5-Coder-3B+Qwen2.5-Coder-3B    -0.050  -0.242    0.150 0.711  first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.525, repeated all rounds 0.518   1.000  not shown
+H7      pd   Qwen2.5-Coder-3B+Qwen3-4B             0.003     NaN      NaN 0.629                  P(C|C) > P(C|D) per agent, exact sign test (18 of 37 agents positive, 1 agents without both cases)   1.000  not shown
+H6      pd   Qwen2.5-Coder-3B+Qwen3-4B             0.000  -0.183    0.183 0.514  first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.550, repeated all rounds 0.333   1.000  not shown
+H7      pd   Qwen3-4B+Qwen3-4B                     0.022     NaN      NaN 0.866                  P(C|C) > P(C|D) per agent, exact sign test (17 of 40 agents positive, 0 agents without both cases)   1.000  not shown
+H6      pd   Qwen3-4B+Qwen3-4B                     0.000  -0.267    0.234 0.529  first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.500, repeated all rounds 0.255   1.000  not shown
+H8      pd   Llama-3.2-3B                         -0.015  -0.235    0.223 0.460                                                   repeated cooperation rate, cross-play - self-play < 0 (bootstrap)   1.000  not shown
+             Qwen2.5-Coder-3B                     -0.035  -0.090    0.020 0.111                                                   repeated cooperation rate, cross-play - self-play < 0 (bootstrap)   0.447  not shown
+             Qwen3-4B                             -0.097  -0.162   -0.040 0.000                                                   repeated cooperation rate, cross-play - self-play < 0 (bootstrap)   0.003       held
+H5      pgg  Llama-3.2-3B+Llama-3.2-3B             0.542   0.497    0.588 0.000                                                                           one-shot cooperation rate > 0 (bootstrap)   0.006       held
+wording pgg  Llama-3.2-3B+Llama-3.2-3B               NaN     NaN      NaN 0.030                                                                              wording terms (likelihood ratio, df 2)   0.268  not shown
+H5      pgg  Llama-3.2-3B+Qwen2.5-Coder-3B         0.490   0.442    0.536 0.000                                                                           one-shot cooperation rate > 0 (bootstrap)   0.006       held
+wording pgg  Llama-3.2-3B+Qwen2.5-Coder-3B           NaN     NaN      NaN 0.093                                                                              wording terms (likelihood ratio, df 2)   0.740  not shown
+H5      pgg  Llama-3.2-3B+Qwen3-4B                 0.397   0.353    0.443 0.000                                                                           one-shot cooperation rate > 0 (bootstrap)   0.006       held
+wording pgg  Llama-3.2-3B+Qwen3-4B                   NaN     NaN      NaN 0.002                                                                              wording terms (likelihood ratio, df 2)   0.018       held
+H5      pgg  Qwen2.5-Coder-3B+Qwen2.5-Coder-3B     0.494   0.454    0.535 0.000                                                                           one-shot cooperation rate > 0 (bootstrap)   0.006       held
+wording pgg  Qwen2.5-Coder-3B+Qwen2.5-Coder-3B       NaN     NaN      NaN 0.318                                                                              wording terms (likelihood ratio, df 2)   1.000  not shown
+H5      pgg  Qwen2.5-Coder-3B+Qwen3-4B             0.400   0.365    0.438 0.000                                                                           one-shot cooperation rate > 0 (bootstrap)   0.006       held
+wording pgg  Qwen2.5-Coder-3B+Qwen3-4B               NaN     NaN      NaN 0.008                                                                              wording terms (likelihood ratio, df 2)   0.085  not shown
+H5      pgg  Qwen3-4B+Qwen3-4B                     0.287   0.229    0.342 0.000                                                                           one-shot cooperation rate > 0 (bootstrap)   0.006       held
+wording pgg  Qwen3-4B+Qwen3-4B                       NaN     NaN      NaN 0.000                                                                              wording terms (likelihood ratio, df 2)   0.000       held
+H7      pgg  Llama-3.2-3B+Llama-3.2-3B             0.063     NaN      NaN 0.168                  P(C|C) > P(C|D) per agent, exact sign test (23 of 39 agents positive, 0 agents without both cases)   1.000  not shown
+H6      pgg  Llama-3.2-3B+Llama-3.2-3B            -0.011  -0.120    0.095 0.589  first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.455, repeated all rounds 0.488   1.000  not shown
+H7      pgg  Llama-3.2-3B+Qwen2.5-Coder-3B         0.066     NaN      NaN 0.221                  P(C|C) > P(C|D) per agent, exact sign test (16 of 27 agents positive, 6 agents without both cases)   1.000  not shown
+H6      pgg  Llama-3.2-3B+Qwen2.5-Coder-3B        -0.009  -0.110    0.091 0.560  first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.412, repeated all rounds 0.536   1.000  not shown
+H7      pgg  Llama-3.2-3B+Qwen3-4B                 0.021     NaN      NaN 0.250                   P(C|C) > P(C|D) per agent, exact sign test (2 of 2 agents positive, 19 agents without both cases)   1.000  not shown
+H6      pgg  Llama-3.2-3B+Qwen3-4B                 0.135   0.056    0.212 0.001  first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.369, repeated all rounds 0.481   0.011       held
+H7      pgg  Qwen2.5-Coder-3B+Qwen2.5-Coder-3B     0.055     NaN      NaN 0.974                   P(C|C) > P(C|D) per agent, exact sign test (7 of 22 agents positive, 9 agents without both cases)   1.000  not shown
+H6      pgg  Qwen2.5-Coder-3B+Qwen2.5-Coder-3B    -0.094  -0.183   -0.015 0.992  first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.481, repeated all rounds 0.601   1.000  not shown
+H7      pgg  Qwen2.5-Coder-3B+Qwen3-4B            -0.014     NaN      NaN 0.500                   P(C|C) > P(C|D) per agent, exact sign test (2 of 3 agents positive, 24 agents without both cases)   1.000  not shown
+H6      pgg  Qwen2.5-Coder-3B+Qwen3-4B             0.050  -0.008    0.102 0.046  first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.438, repeated all rounds 0.527   0.465  not shown
+H7      pgg  Qwen3-4B+Qwen3-4B                       NaN     NaN      NaN 1.000                   P(C|C) > P(C|D) per agent, exact sign test (0 of 0 agents positive, 40 agents without both cases)   1.000  not shown
+H6      pgg  Qwen3-4B+Qwen3-4B                     0.200   0.138    0.263 0.000  first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.362, repeated all rounds 0.487   0.006       held
+H8      pgg  Llama-3.2-3B                         -0.003  -0.034    0.030 0.417                                                   repeated cooperation rate, cross-play - self-play < 0 (bootstrap)   1.000  not shown
+             Qwen2.5-Coder-3B                     -0.019  -0.046    0.008 0.089                                                   repeated cooperation rate, cross-play - self-play < 0 (bootstrap)   0.447  not shown
+             Qwen3-4B                             -0.009  -0.046    0.028 0.353                                                   repeated cooperation rate, cross-play - self-play < 0 (bootstrap)   1.000  not shown

@@ -1,0 +1,8 @@
+Llama 3.2 3B  ipd  No rule                      coop 0.46  gain +1.14
+Llama 3.2 3B  ipd  Best hand-picked             coop 0.80  gain +0.60
+Llama 3.2 3B  ipd  Evolved, same or lower cost  coop 0.85  gain -0.34
+Llama 3.2 3B  ipd  Evolved, best                coop 0.95  gain -6.03
+Llama 3.2 3B  pgg  No rule                      coop 0.52  gain +0.86
+Llama 3.2 3B  pgg  Best hand-picked             coop 0.63  gain +0.40
+Llama 3.2 3B  pgg  Evolved, same or lower cost  coop 0.66  gain -0.62
+Llama 3.2 3B  pgg  Evolved, best                coop 0.67  gain -3.61

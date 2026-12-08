@@ -1,0 +1,47 @@
+profile configs/team_tuned.yaml, 30 held-out tasks, quality inputs 100
+1/30 HumanEval/109  solo A1 B0 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  73 s
+2/30 HumanEval/17   solo A1 B1 C0 D0  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  158 s
+3/30 HumanEval/6    solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  217 s
+4/30 HumanEval/69   solo A1 B0 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  286 s
+5/30 HumanEval/88   solo A0 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  355 s
+6/30 HumanEval/28   solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  406 s
+7/30 HumanEval/77   solo A0 B0 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  454 s
+8/30 HumanEval/86   solo A0 B0 C0 D0  no-rules 0 (oracle 0)  tuned 0 (oracle 0)  477 s
+9/30 HumanEval/143  solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  542 s
+10/30 HumanEval/24   solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  598 s
+11/30 HumanEval/65   solo A1 B1 C0 D0  no-rules 0 (oracle 0)  tuned 1 (oracle 1)  640 s
+12/30 HumanEval/125  solo A0 B0 C0 D0  no-rules 0 (oracle 0)  tuned 0 (oracle 0)  683 s
+13/30 HumanEval/162  solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  747 s
+14/30 HumanEval/84   solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  804 s
+15/30 HumanEval/116  solo A1 B1 C1 D1  no-rules 0 (oracle 0)  tuned 1 (oracle 1)  860 s
+16/30 HumanEval/79   solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  914 s
+17/30 HumanEval/110  solo A1 B0 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  991 s
+18/30 HumanEval/130  solo A0 B0 C0 D0  no-rules 0 (oracle 0)  tuned 0 (oracle 0)  1063 s
+19/30 HumanEval/64   solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  1124 s
+20/30 HumanEval/19   solo A0 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  1194 s
+21/30 HumanEval/30   solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  1231 s
+22/30 HumanEval/58   solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  1300 s
+23/30 HumanEval/137  solo A1 B0 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  1369 s
+24/30 HumanEval/49   solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  1433 s
+25/30 HumanEval/87   solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  1518 s
+26/30 HumanEval/92   solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  1574 s
+27/30 HumanEval/107  solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  1625 s
+28/30 HumanEval/158  solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  1688 s
+29/30 HumanEval/21   solo A1 B1 C0 D0  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  1770 s
+30/30 HumanEval/46   solo A1 B1 C1 D1  no-rules 1 (oracle 1)  tuned 1 (oracle 1)  1828 s
+
+| condition (30 tasks) | pass share | oracle |
+|---|---|---|
+| solo A | 0.80 |  |
+| solo B | 0.73 |  |
+| solo C | 0.80 |  |
+| solo D | 0.80 |  |
+| team-no-rules | 0.83 | 0.83 |
+| team-tuned | 0.90 | 0.90 |
+
+| comparison | wins | losses | sign test p |
+|---|---|---|---|
+| team-tuned vs best solo (A) | 3 | 0 | 0.250 |
+| team-tuned vs team-no-rules | 2 | 0 | 0.500 |
+
+saved per_task.csv and summary.csv in results\team\eval

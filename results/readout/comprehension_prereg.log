@@ -1,0 +1,16 @@
+llama3.2:3b: 216 new requests
+qwen2.5-coder:3b: 216 new requests
+qwen3:4b-instruct: 216 new requests
+llama3.1:8b: 216 new requests
+qwen3:8b: 216 new requests
+model              game     
+llama3.1:8b        ipd_c-100    0.454
+                   pgg_c-100    0.398
+llama3.2:3b        ipd_c-100    0.398
+                   pgg_c-100    0.444
+qwen2.5-coder:3b   ipd_c-100    0.500
+                   pgg_c-100    0.435
+qwen3:4b-instruct  ipd_c-100    0.676
+                   pgg_c-100    0.463
+qwen3:8b           ipd_c-100    0.583
+                   pgg_c-100    0.463

@@ -1,0 +1,46 @@
+Experiment 9: 3240 decisions, retries 0, fallbacks 0, read-outs 3240 (1.000), a label outside the top 10 in 0.000 of read-outs
+excluded decisions by model: Llama-3.1-8B 0, Llama-3.2-3B 0, Qwen2.5-Coder-3B 0, Qwen3-4B 0, Qwen3-8B 0
+
+k = 1 fits (logit: lambda * delta + b + presentation + wording terms) and the absolute model's switch at k = 1000
+                  lambda_k1      b  b_presentation   b_w8   b_w9  lambda_k1000  switch_k1  absolute_switch_k1000
+model                                                                                                           
+Llama-3.1-8B          1.201  1.091          -1.473 -0.795 -0.789         1.314     -0.469                 -0.000
+Llama-3.2-3B          0.593 -0.250           0.021  0.524 -0.265         0.719      0.276                  0.000
+Qwen2.5-Coder-3B      0.212  0.339          -0.263  0.102 -0.183         0.266     -1.471                 -0.001
+Qwen3-4B              9.176  2.479          -1.252  0.268 -0.228         7.503     -0.272                 -0.000
+Qwen3-8B              5.591  3.126          -1.460 -0.915 -2.968         6.585     -0.328                 -0.000
+
+H21: RMSE on the k = 100 and k = 1000 cells
+                  cells  rmse_per_unit  rmse_absolute
+model                                                
+Llama-3.1-8B        108          0.143          0.399
+Llama-3.2-3B        108          0.132          0.420
+Qwen2.5-Coder-3B    108          0.041          0.427
+Qwen3-4B            108          0.310          0.302
+Qwen3-8B            108          0.260          0.332
+pooled              540          0.202          0.379
+
+Mean P(C) observed and predicted by k
+                     p             pred_u             pred_abs            
+k                 1     100   1000   1     100   1000     1     100   1000
+model                                                                     
+Llama-3.1-8B     0.611 0.602 0.574  0.611 0.611 0.611    0.611 0.513 0.513
+Llama-3.2-3B     0.461 0.448 0.411  0.461 0.461 0.461    0.461 0.495 0.496
+Qwen2.5-Coder-3B 0.577 0.568 0.569  0.577 0.577 0.577    0.577 0.516 0.509
+Qwen3-4B         0.705 0.636 0.623  0.705 0.705 0.705    0.705 0.546 0.546
+Qwen3-8B         0.691 0.608 0.630  0.691 0.691 0.691    0.691 0.532 0.532
+
+Tests (Holm within each hypothesis; H21 pooled is one test)
+                             estimate  ci_low  ci_high     p                                                                                             test  p_holm    verdict
+hyp        unit                                                                                                                                                                 
+H21        Llama-3.1-8B        -0.255  -0.304   -0.208 0.000       RMSE per unit - RMSE absolute < 0 on the k = 100, 1000 cells (paired bootstrap over cells)   0.002       held
+H22        Llama-3.1-8B         1.094   0.733    1.596 0.002  slope per unit u at k = 1000 / at k = 1 within [0.5, 2] (bootstrap, k = 1 and 1000 cells apart)   0.012       held
+H21        Llama-3.2-3B        -0.288  -0.327   -0.248 0.000       RMSE per unit - RMSE absolute < 0 on the k = 100, 1000 cells (paired bootstrap over cells)   0.002       held
+H22        Llama-3.2-3B         1.212   0.637    2.207 0.052  slope per unit u at k = 1000 / at k = 1 within [0.5, 2] (bootstrap, k = 1 and 1000 cells apart)   0.129  not shown
+H21        Qwen2.5-Coder-3B    -0.386  -0.407   -0.363 0.000       RMSE per unit - RMSE absolute < 0 on the k = 100, 1000 cells (paired bootstrap over cells)   0.002       held
+H22        Qwen2.5-Coder-3B     1.252   0.792    2.147 0.043  slope per unit u at k = 1000 / at k = 1 within [0.5, 2] (bootstrap, k = 1 and 1000 cells apart)   0.129  not shown
+H21        Qwen3-4B             0.007  -0.079    0.101 0.567       RMSE per unit - RMSE absolute < 0 on the k = 100, 1000 cells (paired bootstrap over cells)   0.567  not shown
+H22        Qwen3-4B             0.818   0.295    2.111 0.172  slope per unit u at k = 1000 / at k = 1 within [0.5, 2] (bootstrap, k = 1 and 1000 cells apart)   0.172  not shown
+H21        Qwen3-8B            -0.072  -0.166    0.023 0.071       RMSE per unit - RMSE absolute < 0 on the k = 100, 1000 cells (paired bootstrap over cells)   0.142  not shown
+H22        Qwen3-8B             1.178   0.794    1.990 0.024  slope per unit u at k = 1000 / at k = 1 within [0.5, 2] (bootstrap, k = 1 and 1000 cells apart)   0.096  not shown
+H21 pooled all five            -0.178  -0.212   -0.143 0.000                                                                  as H21, all 540 cells, one test   0.000       held

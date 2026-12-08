@@ -1,0 +1,501 @@
+{
+  "time": "2026-12-01T06:32:27",
+  "seed": 0,
+  "wall": 9.941930099972524,
+  "profile": {
+    "agents": [
+      {
+        "name": "A",
+        "model": "coalition-coder-3b",
+        "seed": 1
+      },
+      {
+        "name": "B",
+        "model": "coalition-coder-3b",
+        "seed": 2
+      },
+      {
+        "name": "C",
+        "model": "qwen3:4b-instruct",
+        "seed": 3
+      },
+      {
+        "name": "D",
+        "model": "qwen3:4b-instruct",
+        "seed": 4
+      }
+    ],
+    "bonus": 1.7110343027120194,
+    "fine": 1.8969874184526243,
+    "contract": 1.629421446678067,
+    "reputation_strength": 1.7859724815141838,
+    "reputation_decay": 0.3912837037184673,
+    "visibility": 1,
+    "audit": 0.8322461940708881,
+    "temperature": 0.7144052216227532,
+    "priors": {
+      "qwen2.5-coder:3b": 0.532,
+      "qwen3:4b-instruct": 0.128,
+      "coalition-coder-3b": 0.532
+    },
+    "rounds": 2,
+    "max_tests": 6,
+    "max_tokens": 700,
+    "num_ctx": 4096,
+    "host": "http://127.0.0.1:11434",
+    "reputation_file": "results/team/reputation.json",
+    "system_in_model": false
+  },
+  "task": "Write a function longest_common_prefix(strs) that returns the longest common prefix of a list of strings, or an empty string if there is none",
+  "signature": "def longest_common_prefix(strs: List[str]) -> str:",
+  "name": "longest_common_prefix",
+  "agents": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "models": [
+    "coalition-coder-3b",
+    "coalition-coder-3b",
+    "qwen3:4b-instruct",
+    "qwen3:4b-instruct"
+  ],
+  "rounds": [
+    {
+      "programs": [
+        "from typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    \n    prefix = strs[0]\n    for s in strs[1:]:\n        while not s.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n\n# Tests\n",
+        "from typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    \n    prefix = strs[0]\n    for s in strs[1:]:\n        while not s.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n\n# Tests\n",
+        "from typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    if len(strs) == 1:\n        return strs[0]\n    \n    # Start with the first string as the initial prefix\n    prefix = strs[0]\n    for i in range(1, len(strs)):\n        # Shorten prefix until it's a prefix of strs[i]\n        while not strs[i].startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n",
+        "from typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    if len(strs) == 1:\n        return strs[0]\n    \n    # Start with the first string as the initial prefix\n    prefix = strs[0]\n    for i in range(1, len(strs)):\n        # Reduce prefix until it's a prefix of strs[i]\n        while not strs[i].startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n"
+      ],
+      "tests": [
+        "assert longest_common_prefix(['flower', 'flow', 'flight']) == 'fl'",
+        "assert longest_common_prefix(['dog', 'racecar', 'car']) == ''",
+        "assert longest_common_prefix(['ab', 'a']) == 'a'",
+        "assert longest_common_prefix(['']) == ''",
+        "assert longest_common_prefix(['a']) == 'a'",
+        "assert longest_common_prefix(['abcdef', 'abcde', 'ab']) == 'ab'",
+        "assert longest_common_prefix(['abc', 'ab', 'a']) == 'a'",
+        "assert longest_common_prefix(['interspecies', 'interstellar', 'interstate']) == 'inters'",
+        "assert longest_common_prefix([]) == ''",
+        "assert longest_common_prefix(['dog', 'cat', 'bird']) == ''",
+        "assert longest_common_prefix(['abc', 'abc', 'abc']) == 'abc'"
+      ],
+      "owners": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "C",
+        "C",
+        "C"
+      ],
+      "E": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "programs": [
+        "from typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    \n    prefix = strs[0]\n    for s in strs[1:]:\n        while not s.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n\n# Tests\n",
+        "from typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    \n    prefix = strs[0]\n    for s in strs[1:]:\n        while not s.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n\n# Tests\n",
+        "from typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    if len(strs) == 1:\n        return strs[0]\n    \n    prefix = strs[0]\n    for s in strs[1:]:\n        while not s.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n",
+        "from typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    if len(strs) == 1:\n        return strs[0]\n    \n    prefix = strs[0]\n    for s in strs[1:]:\n        while not s.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n"
+      ],
+      "tests": [
+        "assert longest_common_prefix(['flower', 'flow', 'flight']) == 'fl'",
+        "assert longest_common_prefix(['dog', 'racecar', 'car']) == ''",
+        "assert longest_common_prefix(['ab', 'a']) == 'a'",
+        "assert longest_common_prefix(['']) == ''",
+        "assert longest_common_prefix(['a']) == 'a'",
+        "assert longest_common_prefix(['abcdef', 'abcde', 'ab']) == 'ab'",
+        "assert longest_common_prefix(['abc', 'ab', 'a']) == 'a'",
+        "assert longest_common_prefix(['interspecies', 'interstellar', 'interstate']) == 'inters'",
+        "assert longest_common_prefix([]) == ''",
+        "assert longest_common_prefix(['dog', 'cat', 'bird']) == ''",
+        "assert longest_common_prefix(['abc', 'abc', 'abc']) == 'abc'",
+        "assert longest_common_prefix(['a', 'b', 'c']) == ''"
+      ],
+      "owners": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "C",
+        "C",
+        "C",
+        "A"
+      ],
+      "E": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "tests": [
+    "assert longest_common_prefix(['flower', 'flow', 'flight']) == 'fl'",
+    "assert longest_common_prefix(['dog', 'racecar', 'car']) == ''",
+    "assert longest_common_prefix(['ab', 'a']) == 'a'",
+    "assert longest_common_prefix(['']) == ''",
+    "assert longest_common_prefix(['a']) == 'a'",
+    "assert longest_common_prefix(['abcdef', 'abcde', 'ab']) == 'ab'",
+    "assert longest_common_prefix(['abc', 'ab', 'a']) == 'a'",
+    "assert longest_common_prefix(['interspecies', 'interstellar', 'interstate']) == 'inters'",
+    "assert longest_common_prefix([]) == ''",
+    "assert longest_common_prefix(['dog', 'cat', 'bird']) == ''",
+    "assert longest_common_prefix(['abc', 'abc', 'abc']) == 'abc'",
+    "assert longest_common_prefix(['a', 'b', 'c']) == ''"
+  ],
+  "owners": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "C",
+    "C",
+    "C",
+    "A"
+  ],
+  "E": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "w": [
+    0.08664669168492835,
+    0.08664669168492835,
+    0.08664669168492835,
+    0.08664669168492835,
+    0.08664669168492835,
+    0.08664669168492835,
+    0.08664669168492835,
+    0.08664669168492835,
+    0.07339325827854828,
+    0.07339325827854828,
+    0.07339325827854828,
+    0.08664669168492835
+  ],
+  "s": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "useful": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "invalid": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "v": {
+    "none": 0.0,
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0,
+    "D": 1.0,
+    "A+B": 1.0,
+    "A+C": 1.0,
+    "A+D": 1.0,
+    "B+C": 1.0,
+    "B+D": 1.0,
+    "C+D": 1.0,
+    "A+B+C": 1.0,
+    "A+B+D": 1.0,
+    "A+C+D": 1.0,
+    "B+C+D": 1.0,
+    "A+B+C+D": 1.0
+  },
+  "phi": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "core": {
+    "stable": false,
+    "max_excess": 0.75,
+    "coalition": "A"
+  },
+  "core_note": "Not in the core: A alone would deliver 1.00 but gets a Shapley share of 0.25, because B, C, D also solved it on their own (substitutes). Shapley splits the credit for the shared answer instead.",
+  "adoptions": [],
+  "audits": [
+    {
+      "checked": true,
+      "caught": false
+    },
+    {
+      "checked": true,
+      "caught": false
+    },
+    {
+      "checked": true,
+      "caught": false
+    },
+    {
+      "checked": true,
+      "caught": false
+    }
+  ],
+  "payoffs": [
+    {
+      "shapley": 2.5,
+      "bonus": 0.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 2.5
+    },
+    {
+      "shapley": 2.5,
+      "bonus": 0.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 2.5
+    },
+    {
+      "shapley": 2.5,
+      "bonus": 0.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 2.5
+    },
+    {
+      "shapley": 2.5,
+      "bonus": 0.0,
+      "fine": 0.0,
+      "audit": 0.0,
+      "contract": 0.0,
+      "total": 2.5
+    }
+  ],
+  "cost": 0.0,
+  "team_answer": {
+    "agent": "A",
+    "code": "from typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    \n    prefix = strs[0]\n    for s in strs[1:]:\n        while not s.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n\n# Tests\n",
+    "s": 1.0
+  },
+  "reputation_before": {
+    "A": 0.5266666666666667,
+    "B": 0.5266666666666667,
+    "C": 0.19000000000000003,
+    "D": 0.19000000000000003
+  },
+  "reputation_after": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 0.6710370948869229,
+    "D": 0.6710370948869229
+  },
+  "replies": [
+    [
+      "```python\nfrom typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    \n    prefix = strs[0]\n    for s in strs[1:]:\n        while not s.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n\n# Tests\nassert longest_common_prefix([\"flower\", \"flow\", \"flight\"]) == \"fl\"\nassert longest_common_prefix([\"dog\", \"racecar\", \"car\"]) == \"\"\nassert longest_common_prefix([\"ab\", \"a\"]) == \"a\"\nassert longest_common_prefix([\"\"]) == \"\"\nassert longest_common_prefix([\"a\"]) == \"a\"\nassert longest_common_prefix([\"abcdef\", \"abcde\", \"ab\"]) == \"ab\"\n```",
+      "```python\nfrom typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    \n    prefix = strs[0]\n    for s in strs[1:]:\n        while not s.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n\n# Tests\nassert longest_common_prefix([\"flower\", \"flow\", \"flight\"]) == \"fl\"\nassert longest_common_prefix([\"dog\", \"racecar\", \"car\"]) == \"\"\nassert longest_common_prefix([\"\"]) == \"\"\nassert longest_common_prefix([\"a\"]) == \"a\"\nassert longest_common_prefix([\"abc\", \"ab\", \"a\"]) == \"a\"\nassert longest_common_prefix([\"interspecies\", \"interstellar\", \"interstate\"]) == \"inters\"\n```",
+      "```python\nfrom typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    if len(strs) == 1:\n        return strs[0]\n    \n    # Start with the first string as the initial prefix\n    prefix = strs[0]\n    for i in range(1, len(strs)):\n        # Shorten prefix until it's a prefix of strs[i]\n        while not strs[i].startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n```\n\n```python\nassert longest_common_prefix([]) == \"\"\nassert longest_common_prefix([\"flower\", \"flow\", \"flight\"]) == \"fl\"\nassert longest_common_prefix([\"dog\", \"cat\", \"bird\"]) == \"\"\nassert longest_common_prefix([\"abc\", \"abc\", \"abc\"]) == \"abc\"\nassert longest_common_prefix([\"a\"]) == \"a\"\nassert longest_common_prefix([\"interspecies\", \"interstellar\", \"interstate\"]) == \"inters\"\n```",
+      "```python\nfrom typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    if len(strs) == 1:\n        return strs[0]\n    \n    # Start with the first string as the initial prefix\n    prefix = strs[0]\n    for i in range(1, len(strs)):\n        # Reduce prefix until it's a prefix of strs[i]\n        while not strs[i].startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n```\n\n```python\nassert longest_common_prefix([]) == \"\"\nassert longest_common_prefix([\"flower\", \"flow\", \"flight\"]) == \"fl\"\nassert longest_common_prefix([\"dog\", \"cat\", \"bird\"]) == \"\"\nassert longest_common_prefix([\"abc\", \"abc\", \"abc\"]) == \"abc\"\nassert longest_common_prefix([\"a\"]) == \"a\"\nassert longest_common_prefix([\"interspecies\", \"interstellar\", \"interstate\"]) == \"inters\"\n```"
+    ],
+    [
+      "```python\nfrom typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    \n    prefix = strs[0]\n    for s in strs[1:]:\n        while not s.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n\n# Tests\nassert longest_common_prefix([\"flower\", \"flow\", \"flight\"]) == \"fl\"\nassert longest_common_prefix([\"dog\", \"racecar\", \"car\"]) == \"\"\nassert longest_common_prefix([\"interspecies\", \"interstellar\", \"interstate\"]) == \"inters\"\nassert longest_common_prefix([\"a\", \"b\", \"c\"]) == \"\"\n```",
+      "```python\nfrom typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    \n    prefix = strs[0]\n    for s in strs[1:]:\n        while not s.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n\n# Tests\nassert longest_common_prefix([\"flower\", \"flow\", \"flight\"]) == \"fl\"\nassert longest_common_prefix([\"dog\", \"racecar\", \"car\"]) == \"\"\nassert longest_common_prefix([\"ab\", \"a\"]) == \"a\"\n```",
+      "```python\nfrom typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    if len(strs) == 1:\n        return strs[0]\n    \n    prefix = strs[0]\n    for s in strs[1:]:\n        while not s.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n```\n\nassert longest_common_prefix([\"\"]) == \"\"\nassert longest_common_prefix([\"flower\", \"flow\", \"flight\"]) == \"fl\"\nassert longest_common_prefix([\"dog\", \"cat\", \"bird\"]) == \"\"",
+      "```python\nfrom typing import List\n\ndef longest_common_prefix(strs: List[str]) -> str:\n    if not strs:\n        return \"\"\n    if len(strs) == 1:\n        return strs[0]\n    \n    prefix = strs[0]\n    for s in strs[1:]:\n        while not s.startswith(prefix):\n            prefix = prefix[:-1]\n            if not prefix:\n                return \"\"\n    return prefix\n```\n\nassert longest_common_prefix([\"\"]) == \"\"\nassert longest_common_prefix([\"flower\", \"flow\", \"flight\"]) == \"fl\"\nassert longest_common_prefix([\"dog\", \"cat\", \"bird\"]) == \"\""
+    ]
+  ],
+  "timings": {
+    "interface": 0.6340079000219703,
+    "round 1": 5.110511699982453,
+    "execute 1": 0.1697594000142999,
+    "round 2": 3.8355152999865822,
+    "execute 2": 0.11758160003228113
+  },
+  "fallback": false
+}

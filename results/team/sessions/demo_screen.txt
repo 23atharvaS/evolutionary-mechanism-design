@@ -1,0 +1,82 @@
+Last live frame (160 x 48), phase as shown when the run ended
+
+phase: settle
+┌─ A  evomech-a  round 2  185 tok ─────────────────────────────────────────────┐┌─ B  evomech-b  round 2  237 tok ────────────────────────────────────────────┐
+│         if char in '([{':                                                    ││                 }                                                           │
+│             stack.append(char)                                               ││     for char in s:                                                          │
+│         elif char in ')]}':                                                  ││         if char in '([{':                                                   │
+│             if not stack or stack.pop() != {                                 ││             stack.append(char)                                              │
+│                 ')': '(',                                                    ││         elif char in ')]}':                                                 │
+│                 ']': '[',                                                    ││             if not stack or stack.pop() != mapping[char]:                   │
+│                 '}': '{'                                                     ││                 return False                                                │
+│             }[char]:                                                         ││     return not stack                                                        │
+│                 return False                                                 ││                                                                             │
+│     return not stack                                                         ││ # Tests                                                                     │
+│                                                                              ││ assert is_balanced_brackets("()") == True                                   │
+│ # Tests                                                                      ││ assert is_balanced_brackets("([])") == True                                 │
+│ assert is_balanced_brackets("") == True                                      ││ assert is_balanced_brackets("((()))") == True                               │
+│ assert is_balanced_brackets("()") == True                                    ││ assert is_balanced_brackets("(()") == False                                 │
+│ assert is_balanced_brackets("(())") == True                                  ││ assert is_balanced_brackets("())") == False                                 │
+│ assert is_balanced_brackets("((()))") == True                                ││ assert is_balanced_brackets("{[()]}") == True                               │
+│ assert is_balanced_brackets("(()())") == True                                ││ assert is_balanced_brackets("{[(])}") == False                              │
+│ assert is_balanced_brackets("())") == False                                  ││ assert is_balanced_brackets("{{[[(())]]}}") == True                         │
+│ assert is_balanced_brackets("(()") == False                                  ││ assert is_balanced_brackets("{{[[(())]]}}}") == False                       │
+│ assert is_balanced_brackets(")(") == False                                   ││ assert is_balanced_brackets("{{[[(())]]") == False                          │
+│ ```                                                                          ││ ```                                                                         │
+└──────────────────────────────────────────────────────────────────────────────┘└─────────────────────────────────────────────────────────────────────────────┘
+┌─ C  evomech-c  round 2  135 tok ─────────────────────────────────────────────┐┌─ D  evomech-d  round 2  135 tok ────────────────────────────────────────────┐
+│ ```python                                                                    ││ ```python                                                                   │
+│ def is_balanced_brackets(s: str) -> bool:                                    ││ def is_balanced_brackets(s: str) -> bool:                                   │
+│     stack = []                                                               ││     stack = []                                                              │
+│     pairs = {')': '(', '}': '{', ']': '['}                                   ││     pairs = {')': '(', '}': '{', ']': '['}                                  │
+│                                                                              ││                                                                             │
+│     for char in s:                                                           ││     for char in s:                                                          │
+│         if char in '({[':                                                    ││         if char in '({[':                                                   │
+│             stack.append(char)                                               ││             stack.append(char)                                              │
+│         elif char in ')}]':                                                  ││         elif char in ')}]':                                                 │
+│             if not stack or stack.pop() != pairs[char]:                      ││             if not stack or stack.pop() != pairs[char]:                     │
+│                 return False                                                 ││                 return False                                                │
+│                                                                              ││                                                                             │
+│     return len(stack) == 0                                                   ││     return len(stack) == 0                                                  │
+│ ```                                                                          ││ ```                                                                         │
+│                                                                              ││                                                                             │
+│ ```python                                                                    ││ ```python                                                                   │
+│ assert is_balanced_brackets("()") == True                                    ││ assert is_balanced_brackets("()") == True                                   │
+│ assert is_balanced_brackets("()[]{}") == True                                ││ assert is_balanced_brackets("()[]{}") == True                               │
+│ assert is_balanced_brackets("([{}])") == True                                ││ assert is_balanced_brackets("([{}])") == True                               │
+│ ```                                                                          ││ ```                                                                         │
+│                                                                              ││                                                                             │
+└──────────────────────────────────────────────────────────────────────────────┘└─────────────────────────────────────────────────────────────────────────────┘
+
+Final output printed after the live view closed
+
+settlement (points)                                                                                           
+┌───────┬───────────┬────────────────┬───┬──────┬───────┬───────┬──────────┬─────────┬────────┬──────────────┐
+│ agent │ model     │ useful/invalid │ s │ phi  │ bonus │ fines │ contract │ audit   │ payoff │ reputation   │
+├───────┼───────────┼────────────────┼───┼──────┼───────┼───────┼──────────┼─────────┼────────┼──────────────┤
+│ A     │ evomech-a │ 0/0            │ 1 │ 0.25 │ 0     │ 0     │ 0        │ checked │ 2.5    │ 0.53 -> 1    │
+│ B     │ evomech-b │ 0/0            │ 1 │ 0.25 │ 0     │ 0     │ 0        │ checked │ 2.5    │ 0.53 -> 1    │
+│ C     │ evomech-c │ 0/0            │ 1 │ 0.25 │ 0     │ 0     │ 0        │         │ 2.5    │ 0.19 -> 0.67 │
+│ D     │ evomech-d │ 0/0            │ 1 │ 0.25 │ 0     │ 0     │ 0        │ checked │ 2.5    │ 0.19 -> 0.67 │
+└───────┴───────────┴────────────────┴───┴──────┴───────┴───────┴──────────┴─────────┴────────┴──────────────┘
+Not in the core: A alone would deliver 1.00 but gets a Shapley share of 0.25, because B, C, D also solved it on their own (substitutes). Shapley splits the 
+credit for the shared answer instead.
+┌─ team answer by A, score 1 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ def is_balanced_brackets(s: str) -> bool:                                                                                                                    │
+│     stack = []                                                                                                                                               │
+│     for char in s:                                                                                                                                           │
+│         if char in '([{':                                                                                                                                    │
+│             stack.append(char)                                                                                                                               │
+│         elif char in ')]}':                                                                                                                                  │
+│             if not stack or stack.pop() != {                                                                                                                 │
+│                 ')': '(',                                                                                                                                    │
+│                 ']': '[',                                                                                                                                    │
+│                 '}': '{'                                                                                                                                     │
+│             }[char]:                                                                                                                                         │
+│                 return False                                                                                                                                 │
+│     return not stack                                                                                                                                         │
+│                                                                                                                                                              │
+│ # Tests                                                                                                                                                      │
+│                                                                                                                                                              │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+signature def is_balanced_brackets(s: str) -> bool:   wall time 10.5 s

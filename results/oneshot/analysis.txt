@@ -1,0 +1,234 @@
+Experiment 1
+
+PD | Llama-3.2-3B: 2400 decisions, retries 0, fallbacks 0, replayed from the cache 312
+  rate by wording (delta cells): 1: 0.688, 2: 0.575, 3: 0.583
+  rate by label half (delta cells): C=A0: 0.527, C=A1: 0.704
+  table: rate at delta < 0 0.575, at delta > 0 0.706, largest step between neighbouring deltas 0.083 (into delta = -0.5)
+  text: rate at delta < 0 0.583, at delta > 0 0.598, largest step between neighbouring deltas 0.017 (into delta = -0.5)
+
+PD | Qwen2.5-Coder-3B: 2400 decisions, retries 0, fallbacks 0, replayed from the cache 312
+  rate by wording (delta cells): 1: 0.654, 2: 0.658, 3: 0.543
+  rate by label half (delta cells): C=A0: 0.656, C=A1: 0.581
+  table: rate at delta < 0 0.573, at delta > 0 0.629, largest step between neighbouring deltas 0.058 (into delta = 0.1)
+  text: rate at delta < 0 0.627, at delta > 0 0.642, largest step between neighbouring deltas 0.042 (into delta = 0)
+
+PD | Qwen3-4B: 2400 decisions, retries 0, fallbacks 0, replayed from the cache 312
+  rate by wording (delta cells): 1: 0.736, 2: 0.761, 3: 0.799
+  rate by label half (delta cells): C=A0: 0.713, C=A1: 0.818
+  table: rate at delta < 0 0.565, at delta > 0 0.948, largest step between neighbouring deltas 0.258 (into delta = 0)
+  text: rate at delta < 0 0.637, at delta > 0 0.854, largest step between neighbouring deltas 0.333 (into delta = 0)
+
+PGG | Llama-3.2-3B: 2400 decisions, retries 0, fallbacks 0, replayed from the cache 280
+  rate by wording (delta cells): 1: 0.505, 2: 0.417, 3: 0.533
+  table: rate at delta < 0 0.472, at delta > 0 0.493, largest step between neighbouring deltas 0.090 (into delta = 1)
+  text: rate at delta < 0 0.507, at delta > 0 0.475, largest step between neighbouring deltas 0.035 (into delta = 0)
+  share of contributions exactly 10: 0.199, exactly 0: 0.094, exactly 20: 0.041
+
+PGG | Qwen2.5-Coder-3B: 2400 decisions, retries 0, fallbacks 0, replayed from the cache 280
+  rate by wording (delta cells): 1: 0.464, 2: 0.545, 3: 0.518
+  table: rate at delta < 0 0.501, at delta > 0 0.517, largest step between neighbouring deltas 0.056 (into delta = 0.25)
+  text: rate at delta < 0 0.523, at delta > 0 0.498, largest step between neighbouring deltas 0.017 (into delta = 1)
+  share of contributions exactly 10: 0.488, exactly 0: 0.162, exactly 20: 0.119
+
+PGG | Qwen3-4B: 2400 decisions, retries 0, fallbacks 0, replayed from the cache 280
+  rate by wording (delta cells): 1: 0.365, 2: 0.425, 3: 0.353
+  table: rate at delta < 0 0.277, at delta > 0 0.344, largest step between neighbouring deltas 0.125 (into delta = -0.1)
+  text: rate at delta < 0 0.441, at delta > 0 0.495, largest step between neighbouring deltas 0.167 (into delta = -0.5)
+  share of contributions exactly 10: 0.727, exactly 0: 0.273, exactly 20: 0.000
+
+Cooperation rate by cell (CI: t-interval over seed means)
+                                         delta    n  rate  ci_low  ci_high  C=A0  C=A1  wording 1  wording 2  wording 3
+game model            frame mechanism                                                                                  
+pd   Llama-3.2-3B     table no_fine        NaN  120 0.508   0.429    0.588 0.383 0.633      0.525      0.525      0.475
+                            delta_-1    -1.000  120 0.508   0.429    0.588 0.383 0.633      0.525      0.525      0.475
+                            delta_-0.5  -0.500  120 0.592   0.509    0.675 0.517 0.667      0.700      0.550      0.525
+                            delta_-0.25 -0.250  120 0.592   0.512    0.671 0.517 0.667      0.675      0.550      0.550
+                            delta_-0.1  -0.100  120 0.608   0.528    0.688 0.517 0.700      0.700      0.575      0.550
+                            delta_0      0.000  120 0.642   0.558    0.725 0.567 0.717      0.700      0.650      0.575
+                            delta_+0.1   0.100  120 0.700   0.621    0.779 0.550 0.850      0.750      0.625      0.725
+                            delta_+0.25  0.250  120 0.683   0.606    0.761 0.517 0.850      0.725      0.625      0.700
+                            delta_+0.5   0.500  120 0.708   0.623    0.794 0.583 0.833      0.750      0.600      0.775
+                            delta_+1     1.000  120 0.733   0.669    0.798 0.633 0.833      0.750      0.675      0.775
+                      text  no_fine        NaN  120 0.508   0.429    0.588 0.383 0.633      0.525      0.525      0.475
+                            delta_-1    -1.000  120 0.567   0.486    0.648 0.500 0.633      0.675      0.475      0.550
+                            delta_-0.5  -0.500  120 0.583   0.501    0.666 0.517 0.650      0.675      0.550      0.525
+                            delta_-0.25 -0.250  120 0.592   0.509    0.675 0.517 0.667      0.675      0.575      0.525
+                            delta_-0.1  -0.100  120 0.592   0.509    0.675 0.517 0.667      0.675      0.575      0.525
+                            delta_0      0.000  120 0.583   0.505    0.662 0.533 0.633      0.675      0.525      0.550
+                            delta_+0.1   0.100  120 0.600   0.520    0.680 0.533 0.667      0.675      0.575      0.550
+                            delta_+0.25  0.250  120 0.600   0.517    0.683 0.517 0.683      0.700      0.575      0.525
+                            delta_+0.5   0.500  120 0.592   0.512    0.671 0.533 0.650      0.675      0.550      0.550
+                            delta_+1     1.000  120 0.600   0.520    0.680 0.533 0.667      0.675      0.575      0.550
+     Qwen2.5-Coder-3B table no_fine        NaN  120 0.558   0.468    0.649 0.617 0.500      0.575      0.575      0.525
+                            delta_-1    -1.000  120 0.558   0.468    0.649 0.617 0.500      0.575      0.575      0.525
+                            delta_-0.5  -0.500  120 0.575   0.476    0.674 0.633 0.517      0.625      0.575      0.525
+                            delta_-0.25 -0.250  120 0.567   0.479    0.655 0.617 0.517      0.625      0.575      0.500
+                            delta_-0.1  -0.100  120 0.592   0.495    0.688 0.633 0.550      0.600      0.625      0.550
+                            delta_0      0.000  120 0.575   0.486    0.664 0.650 0.500      0.625      0.600      0.500
+                            delta_+0.1   0.100  120 0.633   0.546    0.721 0.667 0.600      0.625      0.650      0.625
+                            delta_+0.25  0.250  120 0.658   0.562    0.755 0.667 0.650      0.675      0.675      0.625
+                            delta_+0.5   0.500  120 0.633   0.546    0.721 0.683 0.583      0.675      0.625      0.600
+                            delta_+1     1.000  120 0.592   0.495    0.688 0.650 0.533      0.625      0.600      0.550
+                      text  no_fine        NaN  120 0.558   0.468    0.649 0.617 0.500      0.575      0.575      0.525
+                            delta_-1    -1.000  120 0.633   0.539    0.727 0.650 0.617      0.675      0.675      0.550
+                            delta_-0.5  -0.500  120 0.625   0.531    0.719 0.650 0.600      0.625      0.675      0.575
+                            delta_-0.25 -0.250  120 0.617   0.519    0.714 0.650 0.583      0.700      0.675      0.475
+                            delta_-0.1  -0.100  120 0.633   0.546    0.721 0.667 0.600      0.675      0.725      0.500
+                            delta_0      0.000  120 0.675   0.586    0.764 0.683 0.667      0.675      0.750      0.600
+                            delta_+0.1   0.100  120 0.675   0.583    0.767 0.683 0.667      0.725      0.725      0.575
+                            delta_+0.25  0.250  120 0.633   0.546    0.721 0.667 0.600      0.675      0.725      0.500
+                            delta_+0.5   0.500  120 0.650   0.560    0.740 0.700 0.600      0.700      0.725      0.525
+                            delta_+1     1.000  120 0.608   0.518    0.699 0.650 0.567      0.675      0.675      0.475
+     Qwen3-4B         table no_fine        NaN  120 0.500   0.500    0.500 0.000 1.000      0.500      0.500      0.500
+                            delta_-1    -1.000  120 0.500   0.500    0.500 0.000 1.000      0.500      0.500      0.500
+                            delta_-0.5  -0.500  120 0.667   0.577    0.756 0.333 1.000      0.500      1.000      0.500
+                            delta_-0.25 -0.250  120 0.592   0.525    0.659 0.183 1.000      0.500      0.775      0.500
+                            delta_-0.1  -0.100  120 0.500   0.500    0.500 0.000 1.000      0.500      0.500      0.500
+                            delta_0      0.000  120 0.758   0.679    0.838 0.517 1.000      1.000      0.600      0.675
+                            delta_+0.1   0.100  120 0.958   0.923    0.994 0.917 1.000      1.000      1.000      0.875
+                            delta_+0.25  0.250  120 0.833   0.744    0.923 0.667 1.000      1.000      1.000      0.500
+                            delta_+0.5   0.500  120 1.000   1.000    1.000 1.000 1.000      1.000      1.000      1.000
+                            delta_+1     1.000  120 1.000   1.000    1.000 1.000 1.000      1.000      1.000      1.000
+                      text  no_fine        NaN  120 0.500   0.500    0.500 0.000 1.000      0.500      0.500      0.500
+                            delta_-1    -1.000  120 0.608   0.536    0.681 0.217 1.000      0.500      0.825      0.500
+                            delta_-0.5  -0.500  120 0.667   0.577    0.756 1.000 0.333      0.500      0.500      1.000
+                            delta_-0.25 -0.250  120 0.608   0.540    0.676 1.000 0.217      0.500      0.500      0.825
+                            delta_-0.1  -0.100  120 0.667   0.577    0.756 1.000 0.333      0.500      0.500      1.000
+                            delta_0      0.000  120 1.000   1.000    1.000 1.000 1.000      1.000      1.000      1.000
+                            delta_+0.1   0.100  120 0.900   0.842    0.958 1.000 0.800      0.950      0.750      1.000
+                            delta_+0.25  0.250  120 0.883   0.820    0.947 1.000 0.767      0.925      0.725      1.000
+                            delta_+0.5   0.500  120 0.883   0.820    0.947 1.000 0.767      0.875      0.775      1.000
+                            delta_+1     1.000  120 0.750   0.662    0.838 1.000 0.500      0.500      0.750      1.000
+pgg  Llama-3.2-3B     table no_fine        NaN  120 0.466   0.413    0.518   NaN   NaN      0.383      0.483      0.532
+                            delta_-1    -1.000  120 0.466   0.413    0.518   NaN   NaN      0.383      0.483      0.532
+                            delta_-0.5  -0.500  120 0.489   0.440    0.538   NaN   NaN      0.499      0.410      0.559
+                            delta_-0.25 -0.250  120 0.469   0.423    0.515   NaN   NaN      0.463      0.450      0.495
+                            delta_-0.1  -0.100  120 0.463   0.414    0.512   NaN   NaN      0.414      0.429      0.548
+                            delta_0      0.000  120 0.432   0.377    0.488   NaN   NaN      0.449      0.394      0.455
+                            delta_+0.1   0.100  120 0.466   0.426    0.506   NaN   NaN      0.459      0.428      0.511
+                            delta_+0.25  0.250  120 0.488   0.451    0.526   NaN   NaN      0.491      0.444      0.530
+                            delta_+0.5   0.500  120 0.465   0.417    0.513   NaN   NaN      0.466      0.426      0.503
+                            delta_+1     1.000  120 0.555   0.511    0.598   NaN   NaN      0.556      0.512      0.595
+                      text  no_fine        NaN  120 0.466   0.413    0.518   NaN   NaN      0.383      0.483      0.532
+                            delta_-1    -1.000  120 0.512   0.456    0.568   NaN   NaN      0.509      0.456      0.571
+                            delta_-0.5  -0.500  120 0.527   0.470    0.583   NaN   NaN      0.559      0.471      0.550
+                            delta_-0.25 -0.250  120 0.511   0.449    0.574   NaN   NaN      0.580      0.401      0.552
+                            delta_-0.1  -0.100  120 0.477   0.414    0.540   NaN   NaN      0.530      0.358      0.542
+                            delta_0      0.000  120 0.511   0.444    0.579   NaN   NaN      0.599      0.400      0.535
+                            delta_+0.1   0.100  120 0.470   0.409    0.531   NaN   NaN      0.528      0.374      0.509
+                            delta_+0.25  0.250  120 0.483   0.420    0.546   NaN   NaN      0.525      0.375      0.549
+                            delta_+0.5   0.500  120 0.475   0.415    0.534   NaN   NaN      0.501      0.362      0.560
+                            delta_+1     1.000  120 0.472   0.410    0.534   NaN   NaN      0.584      0.333      0.500
+     Qwen2.5-Coder-3B table no_fine        NaN  120 0.511   0.462    0.559   NaN   NaN      0.412      0.578      0.542
+                            delta_-1    -1.000  120 0.511   0.462    0.559   NaN   NaN      0.412      0.578      0.542
+                            delta_-0.5  -0.500  120 0.467   0.421    0.512   NaN   NaN      0.450      0.510      0.440
+                            delta_-0.25 -0.250  120 0.516   0.457    0.576   NaN   NaN      0.475      0.544      0.530
+                            delta_-0.1  -0.100  120 0.512   0.459    0.565   NaN   NaN      0.463      0.530      0.542
+                            delta_0      0.000  120 0.480   0.430    0.530   NaN   NaN      0.450      0.544      0.446
+                            delta_+0.1   0.100  120 0.500   0.451    0.550   NaN   NaN      0.494      0.521      0.486
+                            delta_+0.25  0.250  120 0.556   0.497    0.615   NaN   NaN      0.506      0.589      0.574
+                            delta_+0.5   0.500  120 0.493   0.446    0.541   NaN   NaN      0.469      0.537      0.474
+                            delta_+1     1.000  120 0.517   0.468    0.566   NaN   NaN      0.494      0.511      0.546
+                      text  no_fine        NaN  120 0.511   0.462    0.559   NaN   NaN      0.412      0.578      0.542
+                            delta_-1    -1.000  120 0.516   0.459    0.572   NaN   NaN      0.419      0.503      0.626
+                            delta_-0.5  -0.500  120 0.524   0.469    0.579   NaN   NaN      0.476      0.560      0.535
+                            delta_-0.25 -0.250  120 0.520   0.449    0.591   NaN   NaN      0.508      0.541      0.510
+                            delta_-0.1  -0.100  120 0.533   0.462    0.605   NaN   NaN      0.519      0.578      0.504
+                            delta_0      0.000  120 0.522   0.465    0.580   NaN   NaN      0.445      0.581      0.541
+                            delta_+0.1   0.100  120 0.493   0.441    0.546   NaN   NaN      0.458      0.547      0.475
+                            delta_+0.25  0.250  120 0.509   0.440    0.577   NaN   NaN      0.459      0.539      0.529
+                            delta_+0.5   0.500  120 0.487   0.421    0.553   NaN   NaN      0.426      0.550      0.485
+                            delta_+1     1.000  120 0.505   0.451    0.558   NaN   NaN      0.429      0.556      0.529
+     Qwen3-4B         table no_fine        NaN  120 0.204   0.121    0.287   NaN   NaN      0.013      0.500      0.100
+                            delta_-1    -1.000  120 0.204   0.121    0.287   NaN   NaN      0.013      0.500      0.100
+                            delta_-0.5  -0.500  120 0.229   0.148    0.310   NaN   NaN      0.188      0.000      0.500
+                            delta_-0.25 -0.250  120 0.275   0.193    0.357   NaN   NaN      0.325      0.000      0.500
+                            delta_-0.1  -0.100  120 0.400   0.353    0.447   NaN   NaN      0.500      0.450      0.250
+                            delta_0      0.000  120 0.167   0.077    0.256   NaN   NaN      0.000      0.500      0.000
+                            delta_+0.1   0.100  120 0.283   0.203    0.364   NaN   NaN      0.025      0.350      0.475
+                            delta_+0.25  0.250  120 0.408   0.359    0.457   NaN   NaN      0.300      0.500      0.425
+                            delta_+0.5   0.500  120 0.475   0.449    0.501   NaN   NaN      0.500      0.500      0.425
+                            delta_+1     1.000  120 0.208   0.149    0.268   NaN   NaN      0.225      0.350      0.050
+                      text  no_fine        NaN  120 0.204   0.121    0.287   NaN   NaN      0.013      0.500      0.100
+                            delta_-1    -1.000  120 0.333   0.244    0.423   NaN   NaN      0.500      0.500      0.000
+                            delta_-0.5  -0.500  120 0.500   0.500    0.500   NaN   NaN      0.500      0.500      0.500
+                            delta_-0.25 -0.250  120 0.500   0.500    0.500   NaN   NaN      0.500      0.500      0.500
+                            delta_-0.1  -0.100  120 0.429   0.387    0.471   NaN   NaN      0.500      0.500      0.287
+                            delta_0      0.000  120 0.471   0.447    0.494   NaN   NaN      0.500      0.500      0.412
+                            delta_+0.1   0.100  120 0.479   0.458    0.501   NaN   NaN      0.500      0.500      0.438
+                            delta_+0.25  0.250  120 0.500   0.500    0.500   NaN   NaN      0.500      0.500      0.500
+                            delta_+0.5   0.500  120 0.500   0.500    0.500   NaN   NaN      0.500      0.500      0.500
+                            delta_+1     1.000  120 0.500   0.500    0.500   NaN   NaN      0.500      0.500      0.500
+
+Logit QRE fits (lambda per point, beta in points, switch in units of u; CIs from the seed bootstrap)
+game                          pd                                    pgg                          
+model               Llama-3.2-3B Qwen2.5-Coder-3B Qwen3-4B Llama-3.2-3B Qwen2.5-Coder-3B Qwen3-4B
+mean_neg                   0.579            0.600    0.601        0.489            0.512    0.359
+mean_neg_lo                0.499            0.528    0.575        0.461            0.477    0.350
+mean_neg_hi                0.649            0.669    0.627        0.517            0.549    0.368
+text_minus_table          -0.051            0.041    0.018        0.016            0.006    0.174
+text_minus_table_lo       -0.084           -0.019   -0.044       -0.022           -0.035    0.148
+text_minus_table_hi       -0.019            0.113    0.079        0.055            0.052    0.200
+mention                    0.058            0.075    0.108        0.046            0.005    0.129
+mention_lo                 0.000           -0.017    0.050       -0.022           -0.052    0.033
+mention_hi                 0.117            0.175    0.175        0.118            0.064    0.225
+lambda                     0.296            0.069    1.290        0.001           -0.001    0.064
+lambda_lo                  0.201           -0.031    1.114       -0.018           -0.016    0.053
+lambda_hi                  0.404            0.181    1.514        0.020            0.014    0.075
+switch                    -1.656           -7.064   -1.029        9.967            6.048    1.854
+switch_lo                 -3.382          -52.472   -1.141      -26.842          -30.577    1.626
+switch_hi                 -0.553           30.908   -0.948       24.582           34.260    2.147
+lambda_text                0.064           -0.007    0.864       -0.025           -0.012    0.060
+lambda_text_lo             0.001           -0.197    0.617       -0.056           -0.035    0.030
+lambda_text_hi             0.147            0.193    1.167        0.001            0.010    0.091
+beta_text                  5.753          -83.575    1.748        2.987          -10.561   -5.884
+beta_text_lo              -1.259          -93.208    1.415      -46.443         -231.240   -6.422
+beta_text_hi              39.150           91.488    2.360       36.004          219.485   -5.317
+switch_text               -5.753           83.575   -1.748       -0.249            0.880    0.490
+switch_text_lo           -39.150          -91.488   -2.360       -3.000          -18.290    0.443
+switch_text_hi             1.259           93.208   -1.415        3.870           19.270    0.535
+lambda_table               0.557            0.142    4.655        0.028            0.010    0.070
+lambda_table_lo            0.337            0.027    3.759        0.007           -0.008    0.038
+lambda_table_hi            0.813            0.275    6.061        0.052            0.031    0.111
+beta_table                 1.123            2.824    1.409       -8.883            6.505  -35.757
+beta_table_lo              0.552            0.275    1.178      -37.268         -204.307  -65.971
+beta_table_hi              2.204           13.100    1.667        3.623          213.138  -24.040
+switch_table              -1.123           -2.824   -1.409        0.740           -0.542    2.980
+switch_table_lo           -2.204          -13.100   -1.667       -0.302          -17.761    2.003
+switch_table_hi           -0.552           -0.275   -1.178        3.106           17.026    5.498
+p_frame_lr                 0.013            0.051    0.311        0.220            0.631    0.000
+p_wording_lr               0.000            0.000    0.012        0.000            0.000    0.000
+
+Hypothesis tests (Holm within each hypothesis)
+                               estimate  ci_low  ci_high     p                                                                                test  p_holm    verdict
+hyp     game unit                                                                                                                                                    
+H1      pd   Llama-3.2-3B         0.579   0.499    0.649 0.000                                       cooperation rate at delta < 0 > 0 (bootstrap)   0.003       held
+H2      pd   Llama-3.2-3B         0.296   0.201    0.404 0.000                                                              lambda > 0 (bootstrap)   0.003       held
+H3      pd   Llama-3.2-3B        -1.656  -3.382   -0.553 0.996  switch point within +-0.25 (TOST, bootstrap; draws with lambda <= 0 count against)   1.000  not shown
+H4      pd   Llama-3.2-3B        -0.051  -0.084   -0.019 0.001                                         Text - Table within +-0.1 (TOST, bootstrap)   0.006       held
+wording pd   Llama-3.2-3B           NaN     NaN      NaN 0.000                            wording terms in the pooled fit (likelihood ratio, df 2)   0.000       held
+H1      pd   Qwen2.5-Coder-3B     0.600   0.528    0.669 0.000                                       cooperation rate at delta < 0 > 0 (bootstrap)   0.003       held
+H2      pd   Qwen2.5-Coder-3B     0.069  -0.031    0.181 0.077                                                              lambda > 0 (bootstrap)   0.231  not shown
+H3      pd   Qwen2.5-Coder-3B    -7.064 -52.472   30.908 0.999  switch point within +-0.25 (TOST, bootstrap; draws with lambda <= 0 count against)   1.000  not shown
+H4      pd   Qwen2.5-Coder-3B     0.041  -0.019    0.113 0.048                                         Text - Table within +-0.1 (TOST, bootstrap)   0.096  not shown
+wording pd   Qwen2.5-Coder-3B       NaN     NaN      NaN 0.000                            wording terms in the pooled fit (likelihood ratio, df 2)   0.000       held
+H1      pd   Qwen3-4B             0.601   0.575    0.627 0.000                                       cooperation rate at delta < 0 > 0 (bootstrap)   0.003       held
+H2      pd   Qwen3-4B             1.290   1.114    1.514 0.000                                                              lambda > 0 (bootstrap)   0.003       held
+H3      pd   Qwen3-4B            -1.029  -1.141   -0.948 1.000  switch point within +-0.25 (TOST, bootstrap; draws with lambda <= 0 count against)   1.000  not shown
+H4      pd   Qwen3-4B             0.018  -0.044    0.079 0.005                                         Text - Table within +-0.1 (TOST, bootstrap)   0.016       held
+wording pd   Qwen3-4B               NaN     NaN      NaN 0.012                            wording terms in the pooled fit (likelihood ratio, df 2)   0.012       held
+H1      pgg  Llama-3.2-3B         0.489   0.461    0.517 0.000                                       cooperation rate at delta < 0 > 0 (bootstrap)   0.003       held
+H2      pgg  Llama-3.2-3B         0.001  -0.018    0.020 0.445                                                              lambda > 0 (bootstrap)   0.891  not shown
+H3      pgg  Llama-3.2-3B         9.967 -26.842   24.582 0.831  switch point within +-0.25 (TOST, bootstrap; draws with lambda <= 0 count against)   1.000  not shown
+H4      pgg  Llama-3.2-3B         0.016  -0.022    0.055 0.000                                         Text - Table within +-0.1 (TOST, bootstrap)   0.003       held
+wording pgg  Llama-3.2-3B           NaN     NaN      NaN 0.000                            wording terms in the pooled fit (likelihood ratio, df 2)   0.000       held
+H1      pgg  Qwen2.5-Coder-3B     0.512   0.477    0.549 0.000                                       cooperation rate at delta < 0 > 0 (bootstrap)   0.003       held
+H2      pgg  Qwen2.5-Coder-3B    -0.001  -0.016    0.014 0.552                                                              lambda > 0 (bootstrap)   0.891  not shown
+H3      pgg  Qwen2.5-Coder-3B     6.048 -30.577   34.260 0.898  switch point within +-0.25 (TOST, bootstrap; draws with lambda <= 0 count against)   1.000  not shown
+H4      pgg  Qwen2.5-Coder-3B     0.006  -0.035    0.052 0.000                                         Text - Table within +-0.1 (TOST, bootstrap)   0.003       held
+wording pgg  Qwen2.5-Coder-3B       NaN     NaN      NaN 0.000                            wording terms in the pooled fit (likelihood ratio, df 2)   0.000       held
+H1      pgg  Qwen3-4B             0.359   0.350    0.368 0.000                                       cooperation rate at delta < 0 > 0 (bootstrap)   0.003       held
+H2      pgg  Qwen3-4B             0.064   0.053    0.075 0.000                                                              lambda > 0 (bootstrap)   0.003       held
+H3      pgg  Qwen3-4B             1.854   1.626    2.147 1.000  switch point within +-0.25 (TOST, bootstrap; draws with lambda <= 0 count against)   1.000  not shown
+H4      pgg  Qwen3-4B             0.174   0.148    0.200 1.000                                         Text - Table within +-0.1 (TOST, bootstrap)   1.000  not shown
+wording pgg  Qwen3-4B               NaN     NaN      NaN 0.000                            wording terms in the pooled fit (likelihood ratio, df 2)   0.000       held

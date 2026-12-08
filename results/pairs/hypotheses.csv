@@ -1,0 +1,55 @@
+hyp,game,unit,estimate,ci_low,ci_high,p,test,p_holm,verdict
+H5,pd,Llama-3.2-3B+Llama-3.2-3B,0.525,0.4166666666666667,0.6333333333333333,0.0004997501249375312,one-shot cooperation rate > 0 (bootstrap),0.005997001499250375,held
+wording,pd,Llama-3.2-3B+Llama-3.2-3B,,,,0.4768944901521866,"wording terms (likelihood ratio, df 2)",1.0,not shown
+H5,pd,Llama-3.2-3B+Qwen2.5-Coder-3B,0.475,0.375,0.575,0.0004997501249375312,one-shot cooperation rate > 0 (bootstrap),0.005997001499250375,held
+wording,pd,Llama-3.2-3B+Qwen2.5-Coder-3B,,,,0.6629869363694749,"wording terms (likelihood ratio, df 2)",1.0,not shown
+H5,pd,Llama-3.2-3B+Qwen3-4B,0.5,0.4,0.6083333333333333,0.0004997501249375312,one-shot cooperation rate > 0 (bootstrap),0.005997001499250375,held
+wording,pd,Llama-3.2-3B+Qwen3-4B,,,,0.4839775421232006,"wording terms (likelihood ratio, df 2)",1.0,not shown
+H5,pd,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,0.5,0.408125,0.5916666666666667,0.0004997501249375312,one-shot cooperation rate > 0 (bootstrap),0.005997001499250375,held
+wording,pd,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,,,,0.7395433166943067,"wording terms (likelihood ratio, df 2)",1.0,not shown
+H5,pd,Qwen2.5-Coder-3B+Qwen3-4B,0.525,0.44166666666666665,0.6083333333333333,0.0004997501249375312,one-shot cooperation rate > 0 (bootstrap),0.005997001499250375,held
+wording,pd,Qwen2.5-Coder-3B+Qwen3-4B,,,,0.6853174457715152,"wording terms (likelihood ratio, df 2)",1.0,not shown
+H5,pd,Qwen3-4B+Qwen3-4B,0.5,0.38333333333333336,0.6333333333333333,0.0004997501249375312,one-shot cooperation rate > 0 (bootstrap),0.005997001499250375,held
+wording,pd,Qwen3-4B+Qwen3-4B,,,,1.0,"wording terms (likelihood ratio, df 2)",1.0,not shown
+H7,pd,Llama-3.2-3B+Llama-3.2-3B,-0.05047964855657164,,,0.9999945163726807,"P(C|C) > P(C|D) per agent, exact sign test (2 of 22 agents positive, 14 agents without both cases)",1.0,not shown
+H6,pd,Llama-3.2-3B+Llama-3.2-3B,-0.050000000000000044,-0.2583333333333333,0.15854166666666558,0.6926536731634183,"first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.475, repeated all rounds 0.480",1.0,not shown
+H7,pd,Llama-3.2-3B+Qwen2.5-Coder-3B,0.01748876123876124,,,0.21217811107635498,"P(C|C) > P(C|D) per agent, exact sign test (15 of 25 agents positive, 8 agents without both cases)",1.0,not shown
+H6,pd,Llama-3.2-3B+Qwen2.5-Coder-3B,-0.07499999999999996,-0.22499999999999998,0.07500000000000001,0.8380809595202399,"first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.475, repeated all rounds 0.462",1.0,not shown
+H7,pd,Llama-3.2-3B+Qwen3-4B,-0.02398242782858168,,,0.8338470458984375,"P(C|C) > P(C|D) per agent, exact sign test (7 of 17 agents positive, 14 agents without both cases)",1.0,not shown
+H6,pd,Llama-3.2-3B+Qwen3-4B,-0.025000000000000022,-0.15833333333333338,0.10833333333333334,0.6541729135432284,"first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.500, repeated all rounds 0.312",1.0,not shown
+H7,pd,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,-0.01802128427128429,,,0.8785075229825452,"P(C|C) > P(C|D) per agent, exact sign test (15 of 36 agents positive, 0 agents without both cases)",1.0,not shown
+H6,pd,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,-0.04999999999999999,-0.241875,0.14999999999999997,0.711144427786107,"first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.525, repeated all rounds 0.518",1.0,not shown
+H7,pd,Qwen2.5-Coder-3B+Qwen3-4B,0.0029575837268144864,,,0.6285853206354659,"P(C|C) > P(C|D) per agent, exact sign test (18 of 37 agents positive, 1 agents without both cases)",1.0,not shown
+H6,pd,Qwen2.5-Coder-3B+Qwen3-4B,0.0,-0.1833333333333333,0.18333333333333335,0.5142428785607196,"first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.550, repeated all rounds 0.333",1.0,not shown
+H7,pd,Qwen3-4B+Qwen3-4B,0.02226252913752913,,,0.8659063744726154,"P(C|C) > P(C|D) per agent, exact sign test (17 of 40 agents positive, 0 agents without both cases)",1.0,not shown
+H6,pd,Qwen3-4B+Qwen3-4B,0.0,-0.26666666666666666,0.2337499999999978,0.5287356321839081,"first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.500, repeated all rounds 0.255",1.0,not shown
+H8,pd,Llama-3.2-3B,-0.014999999999999958,-0.2350000000000001,0.22337499999999977,0.45977011494252873,"repeated cooperation rate, cross-play - self-play < 0 (bootstrap)",1.0,not shown
+H8,pd,Qwen2.5-Coder-3B,-0.03500000000000003,-0.09000000000000002,0.020000000000000018,0.11094452773613193,"repeated cooperation rate, cross-play - self-play < 0 (bootstrap)",0.4472763618190905,not shown
+H8,pd,Qwen3-4B,-0.09666666666666673,-0.16166666666666665,-0.04000000000000006,0.0004997501249375312,"repeated cooperation rate, cross-play - self-play < 0 (bootstrap)",0.0029985007496251873,held
+H5,pgg,Llama-3.2-3B+Llama-3.2-3B,0.5425,0.4966666666666667,0.5883333333333333,0.0004997501249375312,one-shot cooperation rate > 0 (bootstrap),0.005997001499250375,held
+wording,pgg,Llama-3.2-3B+Llama-3.2-3B,,,,0.02974281049064407,"wording terms (likelihood ratio, df 2)",0.26768529441579664,not shown
+H5,pgg,Llama-3.2-3B+Qwen2.5-Coder-3B,0.4904166666666667,0.44165625,0.53625,0.0004997501249375312,one-shot cooperation rate > 0 (bootstrap),0.005997001499250375,held
+wording,pgg,Llama-3.2-3B+Qwen2.5-Coder-3B,,,,0.09250061837400553,"wording terms (likelihood ratio, df 2)",0.7400049469920442,not shown
+H5,pgg,Llama-3.2-3B+Qwen3-4B,0.3966666666666667,0.35290625,0.4425,0.0004997501249375312,one-shot cooperation rate > 0 (bootstrap),0.005997001499250375,held
+wording,pgg,Llama-3.2-3B+Qwen3-4B,,,,0.001644463443872935,"wording terms (likelihood ratio, df 2)",0.018089097882602285,held
+H5,pgg,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,0.49375,0.4541145833333333,0.5354166666666667,0.0004997501249375312,one-shot cooperation rate > 0 (bootstrap),0.005997001499250375,held
+wording,pgg,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,,,,0.3181985135966756,"wording terms (likelihood ratio, df 2)",1.0,not shown
+H5,pgg,Qwen2.5-Coder-3B+Qwen3-4B,0.4,0.36453125,0.4375,0.0004997501249375312,one-shot cooperation rate > 0 (bootstrap),0.005997001499250375,held
+wording,pgg,Qwen2.5-Coder-3B+Qwen3-4B,,,,0.008466842749512397,"wording terms (likelihood ratio, df 2)",0.08466842749512397,not shown
+H5,pgg,Qwen3-4B+Qwen3-4B,0.2875,0.22916666666666666,0.34177083333333275,0.0004997501249375312,one-shot cooperation rate > 0 (bootstrap),0.005997001499250375,held
+wording,pgg,Qwen3-4B+Qwen3-4B,,,,2.5181792425955557e-41,"wording terms (likelihood ratio, df 2)",3.0218150911146666e-40,held
+H7,pgg,Llama-3.2-3B+Llama-3.2-3B,0.06256042568542568,,,0.1683918175949657,"P(C|C) > P(C|D) per agent, exact sign test (23 of 39 agents positive, 0 agents without both cases)",1.0,not shown
+H6,pgg,Llama-3.2-3B+Llama-3.2-3B,-0.011249999999999982,-0.11960416666666665,0.0950208333333332,0.5892053973013494,"first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.455, repeated all rounds 0.488",1.0,not shown
+H7,pgg,Llama-3.2-3B+Qwen2.5-Coder-3B,0.06576732091437974,,,0.22103416919708252,"P(C|C) > P(C|D) per agent, exact sign test (16 of 27 agents positive, 6 agents without both cases)",1.0,not shown
+H6,pgg,Llama-3.2-3B+Qwen2.5-Coder-3B,-0.009166666666666712,-0.11042708333333333,0.09085416666666643,0.5602198900549725,"first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.412, repeated all rounds 0.536",1.0,not shown
+H7,pgg,Llama-3.2-3B+Qwen3-4B,0.020899470899470897,,,0.25,"P(C|C) > P(C|D) per agent, exact sign test (2 of 2 agents positive, 19 agents without both cases)",1.0,not shown
+H6,pgg,Llama-3.2-3B+Qwen3-4B,0.13458333333333328,0.055822916666666625,0.21167708333333332,0.0009995002498750624,"first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.369, repeated all rounds 0.481",0.010994502748625687,held
+H7,pgg,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,0.05453417550191746,,,0.9737606048583984,"P(C|C) > P(C|D) per agent, exact sign test (7 of 22 agents positive, 9 agents without both cases)",1.0,not shown
+H6,pgg,Qwen2.5-Coder-3B+Qwen2.5-Coder-3B,-0.09375,-0.1833333333333333,-0.014583333333333337,0.991504247876062,"first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.481, repeated all rounds 0.601",1.0,not shown
+H7,pgg,Qwen2.5-Coder-3B+Qwen3-4B,-0.013621794871794875,,,0.5,"P(C|C) > P(C|D) per agent, exact sign test (2 of 3 agents positive, 24 agents without both cases)",1.0,not shown
+H6,pgg,Qwen2.5-Coder-3B+Qwen3-4B,0.04999999999999999,-0.00833333333333336,0.1020833333333333,0.046476761619190406,"first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.438, repeated all rounds 0.527",0.46476761619190404,not shown
+H7,pgg,Qwen3-4B+Qwen3-4B,,,,1.0,"P(C|C) > P(C|D) per agent, exact sign test (0 of 0 agents positive, 40 agents without both cases)",1.0,not shown
+H6,pgg,Qwen3-4B+Qwen3-4B,0.2,0.1375,0.2625,0.0004997501249375312,"first-round cooperation, repeated - one-shot (bootstrap); one-shot wording 1 rate 0.362, repeated all rounds 0.487",0.005997001499250375,held
+H8,pgg,Llama-3.2-3B,-0.0030833333333333823,-0.033837499999999944,0.03033958333333345,0.41679160419790107,"repeated cooperation rate, cross-play - self-play < 0 (bootstrap)",1.0,not shown
+H8,pgg,Qwen2.5-Coder-3B,-0.018916666666666693,-0.04550208333333343,0.007752083333333354,0.08945527236381809,"repeated cooperation rate, cross-play - self-play < 0 (bootstrap)",0.4472763618190905,not shown
+H8,pgg,Qwen3-4B,-0.0091666666666666,-0.04583333333333339,0.027500000000000024,0.35332333833083457,"repeated cooperation rate, cross-play - self-play < 0 (bootstrap)",1.0,not shown

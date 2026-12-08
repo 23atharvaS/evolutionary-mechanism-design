@@ -1,0 +1,30 @@
+ollama version is 0.34.4
+== llama3.2:3b
+    architecture        llama     
+    parameters          3.2B      
+    context length      131072    
+    quantization        Q4_K_M    
+  Parameters
+== qwen2.5-coder:3b
+    architecture        qwen2     
+    parameters          3.1B      
+    context length      32768     
+    quantization        Q4_K_M    
+== qwen3:4b-instruct
+    architecture        qwen3     
+    parameters          4.0B      
+    context length      262144    
+    quantization        Q4_K_M    
+  Parameters
+== llama3.1:8b
+    architecture        llama     
+    parameters          8.0B      
+    context length      131072    
+    quantization        Q4_K_M    
+  Parameters
+== qwen3:8b
+    architecture        qwen3     
+    parameters          8.2B      
+    context length      40960     
+    quantization        Q4_K_M    
+  Parameters

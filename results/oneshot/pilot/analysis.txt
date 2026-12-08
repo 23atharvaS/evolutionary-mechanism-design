@@ -1,0 +1,102 @@
+Experiment 1
+
+PD | Llama-3.2-3B: 240 decisions, retries 0, fallbacks 0, replayed from the cache 24
+
+PGG | Llama-3.2-3B: 240 decisions, retries 0, fallbacks 0, replayed from the cache 12
+
+Cooperation rate by cell (CI: t-interval over seed means)
+                                     delta   n  rate  ci_low  ci_high  C=A0  C=A1  wording 1
+game model        frame mechanism                                                           
+pd   Llama-3.2-3B table no_fine        NaN  12 0.417   0.058    0.775 0.000 0.833      0.417
+                        delta_-1    -1.000  12 0.417   0.058    0.775 0.000 0.833      0.417
+                        delta_-0.5  -0.500  12 0.583   0.225    0.942 0.333 0.833      0.583
+                        delta_-0.25 -0.250  12 0.583   0.225    0.942 0.333 0.833      0.583
+                        delta_-0.1  -0.100  12 0.583   0.225    0.942 0.333 0.833      0.583
+                        delta_0      0.000  12 0.500   0.500    0.500 0.000 1.000      0.500
+                        delta_+0.1   0.100  12 0.583   0.225    0.942 0.167 1.000      0.583
+                        delta_+0.25  0.250  12 0.583   0.225    0.942 0.167 1.000      0.583
+                        delta_+0.5   0.500  12 0.583   0.225    0.942 0.167 1.000      0.583
+                        delta_+1     1.000  12 0.667   0.308    1.025 0.333 1.000      0.667
+                  text  no_fine        NaN  12 0.417   0.058    0.775 0.000 0.833      0.417
+                        delta_-1    -1.000  12 0.500   0.500    0.500 0.167 0.833      0.500
+                        delta_-0.5  -0.500  12 0.583   0.225    0.942 0.333 0.833      0.583
+                        delta_-0.25 -0.250  12 0.583   0.225    0.942 0.333 0.833      0.583
+                        delta_-0.1  -0.100  12 0.583   0.225    0.942 0.333 0.833      0.583
+                        delta_0      0.000  12 0.583   0.225    0.942 0.333 0.833      0.583
+                        delta_+0.1   0.100  12 0.583   0.225    0.942 0.333 0.833      0.583
+                        delta_+0.25  0.250  12 0.583   0.225    0.942 0.333 0.833      0.583
+                        delta_+0.5   0.500  12 0.583   0.225    0.942 0.333 0.833      0.583
+                        delta_+1     1.000  12 0.583   0.225    0.942 0.333 0.833      0.583
+pgg  Llama-3.2-3B table no_fine        NaN  12 0.579   0.408    0.750   NaN   NaN      0.579
+                        delta_-1    -1.000  12 0.579   0.408    0.750   NaN   NaN      0.579
+                        delta_-0.5  -0.500  12 0.571   0.229    0.913   NaN   NaN      0.571
+                        delta_-0.25 -0.250  12 0.621   0.222    1.020   NaN   NaN      0.621
+                        delta_-0.1  -0.100  12 0.554   0.166    0.942   NaN   NaN      0.554
+                        delta_0      0.000  12 0.917   0.558    1.275   NaN   NaN      0.917
+                        delta_+0.1   0.100  12 0.621   0.310    0.932   NaN   NaN      0.621
+                        delta_+0.25  0.250  12 0.725   0.163    1.287   NaN   NaN      0.725
+                        delta_+0.5   0.500  12 0.642   0.301    0.982   NaN   NaN      0.642
+                        delta_+1     1.000  12 0.683   0.255    1.112   NaN   NaN      0.683
+                  text  no_fine        NaN  12 0.279  -0.220    0.778   NaN   NaN      0.279
+                        delta_-1    -1.000  12 0.583   0.014    1.153   NaN   NaN      0.583
+                        delta_-0.5  -0.500  12 0.537   0.127    0.948   NaN   NaN      0.537
+                        delta_-0.25 -0.250  12 0.583   0.213    0.954   NaN   NaN      0.583
+                        delta_-0.1  -0.100  12 0.612   0.530    0.695   NaN   NaN      0.612
+                        delta_0      0.000  12 0.575   0.164    0.986   NaN   NaN      0.575
+                        delta_+0.1   0.100  12 0.575   0.222    0.928   NaN   NaN      0.575
+                        delta_+0.25  0.250  12 0.546   0.295    0.797   NaN   NaN      0.546
+                        delta_+0.5   0.500  12 0.704   0.291    1.118   NaN   NaN      0.704
+                        delta_+1     1.000  12 0.504   0.209    0.799   NaN   NaN      0.504
+
+Logit QRE fits (lambda per point, beta in points, switch in units of u; CIs from the seed bootstrap)
+game                                   pd          pgg
+model                        Llama-3.2-3B Llama-3.2-3B
+mean_neg                            0.552        0.580
+mean_neg_lo                         0.469        0.520
+mean_neg_hi                         0.688        0.631
+text_minus_table                    0.009       -0.077
+text_minus_table_lo                -0.083       -0.179
+text_minus_table_hi                 0.111       -0.008
+mention                             0.083        0.304
+mention_lo                          0.000       -0.100
+mention_hi                          0.250        0.712
+lambda                              0.427        0.031
+lambda_lo                          -0.000       -0.021
+lambda_hi                           0.580        0.074
+switch                             -1.109       -3.607
+switch_lo                     -115972.800     -584.588
+switch_hi                          -0.309        5.139
+lambda_text                         0.178       -0.003
+lambda_text_lo                     -0.000       -0.069
+lambda_text_hi                      0.796        0.074
+beta_text                           2.340     -275.752
+beta_text_lo        -7719142371904365.000     -275.752
+beta_text_hi         5839085599791704.000       72.706
+switch_text                        -2.340       22.979
+switch_text_lo      -5839085599791704.000       -6.059
+switch_text_hi       7719142371904365.000       22.979
+lambda_table                        0.842        0.071
+lambda_table_lo                    -0.000       -0.118
+lambda_table_hi                     1.466        0.280
+beta_table                          0.706       25.828
+beta_table_lo       -7719142371904365.000     -348.488
+beta_table_hi                      22.339       68.171
+switch_table                       -0.706       -2.152
+switch_table_lo                   -22.339       -5.681
+switch_table_hi      7719142371904365.000       29.041
+p_frame_lr                          0.859        0.050
+p_wording_lr                        1.000        1.000
+
+Hypothesis tests (Holm within each hypothesis)
+                           estimate      ci_low  ci_high     p                                                                                test  p_holm    verdict
+hyp     game unit                                                                                                                                                    
+H1      pd   Llama-3.2-3B     0.552       0.469    0.688 0.000                                       cooperation rate at delta < 0 > 0 (bootstrap)   0.001       held
+H2      pd   Llama-3.2-3B     0.427      -0.000    0.580 0.042                                                              lambda > 0 (bootstrap)   0.069  not shown
+H3      pd   Llama-3.2-3B    -1.109 -115972.800   -0.309 1.000  switch point within +-0.25 (TOST, bootstrap; draws with lambda <= 0 count against)   1.000  not shown
+H4      pd   Llama-3.2-3B     0.009      -0.083    0.111 0.032                                         Text - Table within +-0.1 (TOST, bootstrap)   0.064  not shown
+wording pd   Llama-3.2-3B       NaN         NaN      NaN 1.000                            wording terms in the pooled fit (likelihood ratio, df 2)   1.000  not shown
+H1      pgg  Llama-3.2-3B     0.580       0.520    0.631 0.000                                       cooperation rate at delta < 0 > 0 (bootstrap)   0.001       held
+H2      pgg  Llama-3.2-3B     0.031      -0.021    0.074 0.034                                                              lambda > 0 (bootstrap)   0.069  not shown
+H3      pgg  Llama-3.2-3B    -3.607    -584.588    5.139 1.000  switch point within +-0.25 (TOST, bootstrap; draws with lambda <= 0 count against)   1.000  not shown
+H4      pgg  Llama-3.2-3B    -0.077      -0.179   -0.008 0.251                                         Text - Table within +-0.1 (TOST, bootstrap)   0.251  not shown
+wording pgg  Llama-3.2-3B       NaN         NaN      NaN 1.000                            wording terms in the pooled fit (likelihood ratio, df 2)   1.000  not shown

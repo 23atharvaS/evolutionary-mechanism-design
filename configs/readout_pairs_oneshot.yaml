@@ -1,0 +1,36 @@
+# Experiment 3: the Experiment 2 one-shot games (two players, no rule, binary PGG)
+# read out as probabilities with both label mappings. Self-play only, since a
+# one-shot prompt does not depend on the partner. Temperature 0; seeds 0-2 are the
+# three wordings.
+output: results/readout/pairs_oneshot
+rounds: 1
+continuation: 0
+history_window: 3
+seeds: [0, 1, 2]
+parallel_episodes: 16
+
+games:
+  ipd: {}
+  pgg: {endowment: 20, mpcr: 0.75, binary: true}
+
+mechanisms:
+  no_fine: none
+
+populations:
+  Llama-3.2-3B+Llama-3.2-3B:
+    - {type: llm, model: "llama3.2:3b", count: 2}
+  Qwen2.5-Coder-3B+Qwen2.5-Coder-3B:
+    - {type: llm, model: "qwen2.5-coder:3b", count: 2}
+  Qwen3-4B+Qwen3-4B:
+    - {type: llm, model: "qwen3:4b-instruct", count: 2}
+
+llm:
+  host: http://127.0.0.1:11434
+  temperature: 0
+  reasoning: false
+  balance_labels: episode
+  readout: true
+  wordings: 3
+  max_concurrency: 8
+  num_ctx: 4096
+  cache: results/readout/cache.sqlite

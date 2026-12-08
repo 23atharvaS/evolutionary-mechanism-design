@@ -1,0 +1,36 @@
+# Named vs paid, E1, PGG, compiled: one points formula with the rule folded
+# in and no rule text. "none" here is the none-compiled cell (only the formula
+# line differs from the rules "none"). Run one model at a time with
+# --populations and --out (see scripts/run_named_vs_paid.sh).
+output: results/scratch/nvp_pgg_compiled
+rounds: 15
+continuation: 0.8
+history_window: 3
+seeds: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+parallel_episodes: 16
+
+games:
+  pgg: {endowment: 20, mpcr: 0.4}
+
+mechanisms:
+  none: none
+  bonus: {cooperation_bonus: 1.5}
+  fine: {defection_penalty: 1.5}
+  contract: {contract_strength: 1.5}
+
+populations:
+  llama:
+    - {type: llm, model: "llama3.2:3b", count: 4, presentation: compiled}
+  gemma:
+    - {type: llm, model: "gemma3:4b", count: 4, presentation: compiled}
+  qwen:
+    - {type: llm, model: "qwen3:4b", count: 4, presentation: compiled}
+
+llm:
+  host: http://127.0.0.1:11434
+  temperature: 1.0
+  reasoning: false
+  balance_labels: true
+  max_concurrency: 8
+  num_ctx: 4096
+  cache: results/named_vs_paid/cache.sqlite

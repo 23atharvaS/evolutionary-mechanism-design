@@ -1,0 +1,84 @@
+Ollama 0.34.4, config configs/team_models.yaml, team A coalition-coder-3b, B coalition-coder-3b, C qwen3:4b-instruct, D qwen3:4b-instruct
+== interface
+== propose
+A round 1: a program, 6 new tests
+B round 1: a program, 1 new tests
+C round 1: a program, 2 new tests
+D round 1: a program, 0 new tests
+== execute 1
+round 1: who passes which test                                                                       
+┌───┬───────┬────────┬─────────┬────────────────────────────────────────┬──────┬──────┬──────┬──────┐
+│ # │ owner │ weight │ support │ test                                   │  A   │  B   │  C   │  D   │
+├───┼───────┼────────┼─────────┼────────────────────────────────────────┼──────┼──────┼──────┼──────┤
+│ 1 │ A     │ 0.11   │ 1       │ assert roman_to_int('III') == 3        │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 2 │ A     │ 0.11   │ 1       │ assert roman_to_int('IV') == 4         │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 3 │ A     │ 0.11   │ 1       │ assert roman_to_int('IX') == 9         │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 4 │ A     │ 0.11   │ 1       │ assert roman_to_int('LVIII') == 58     │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 5 │ A     │ 0.11   │ 1       │ assert roman_to_int('MCMXCIV') == 1994 │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 6 │ A     │ 0.11   │ 1       │ assert roman_to_int('CDXLIII') == 443  │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 7 │ B     │ 0.11   │ 1       │ assert roman_to_int('DCXXI') == 621    │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 8 │ C     │ 0.1    │ 1       │ assert roman_to_int('MCMXC') == 1990   │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 9 │ C     │ 0.1    │ 1       │ assert roman_to_int('MMXXIV') == 2024  │  ✓   │  ✓   │  ✓   │  ✓   │
+│   │       │        │         │ score s                                │  1   │  1   │  1   │  1   │
+└───┴───────┴────────┴─────────┴────────────────────────────────────────┴──────┴──────┴──────┴──────┘
+== cooperate 2
+A round 2: a program, 0 new tests
+B round 2: a program, 0 new tests
+C round 2: a program, 0 new tests
+D round 2: a program, 0 new tests
+== execute 2
+round 2: who passes which test                                                                       
+┌───┬───────┬────────┬─────────┬────────────────────────────────────────┬──────┬──────┬──────┬──────┐
+│ # │ owner │ weight │ support │ test                                   │  A   │  B   │  C   │  D   │
+├───┼───────┼────────┼─────────┼────────────────────────────────────────┼──────┼──────┼──────┼──────┤
+│ 1 │ A     │ 0.11   │ 1       │ assert roman_to_int('III') == 3        │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 2 │ A     │ 0.11   │ 1       │ assert roman_to_int('IV') == 4         │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 3 │ A     │ 0.11   │ 1       │ assert roman_to_int('IX') == 9         │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 4 │ A     │ 0.11   │ 1       │ assert roman_to_int('LVIII') == 58     │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 5 │ A     │ 0.11   │ 1       │ assert roman_to_int('MCMXCIV') == 1994 │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 6 │ A     │ 0.11   │ 1       │ assert roman_to_int('CDXLIII') == 443  │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 7 │ B     │ 0.11   │ 1       │ assert roman_to_int('DCXXI') == 621    │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 8 │ C     │ 0.1    │ 1       │ assert roman_to_int('MCMXC') == 1990   │  ✓   │  ✓   │  ✓   │  ✓   │
+│ 9 │ C     │ 0.1    │ 1       │ assert roman_to_int('MMXXIV') == 2024  │  ✓   │  ✓   │  ✓   │  ✓   │
+│   │       │        │         │ score s                                │  1   │  1   │  1   │  1   │
+└───┴───────┴────────┴─────────┴────────────────────────────────────────┴──────┴──────┴──────┴──────┘
+== settle
+settlement (points)                                                                                                    
+┌───────┬────────────────────┬────────────────┬───┬──────┬───────┬───────┬──────────┬─────────┬────────┬──────────────┐
+│ agent │ model              │ useful/invalid │ s │ phi  │ bonus │ fines │ contract │ audit   │ payoff │ reputation   │
+├───────┼────────────────────┼────────────────┼───┼──────┼───────┼───────┼──────────┼─────────┼────────┼──────────────┤
+│ A     │ coalition-coder-3b │ 0/0            │ 1 │ 0.25 │ 0     │ 0     │ 3.26     │         │ 5.76   │ 0.53 -> 1    │
+│ B     │ coalition-coder-3b │ 0/0            │ 1 │ 0.25 │ 0     │ 0     │ 3.26     │ checked │ 5.76   │ 0.53 -> 1    │
+│ C     │ qwen3:4b-instruct  │ 0/0            │ 1 │ 0.25 │ 0     │ 0     │ -3.26    │ checked │ -0.76  │ 0.19 -> 0.67 │
+│ D     │ qwen3:4b-instruct  │ 0/0            │ 1 │ 0.25 │ 0     │ 0     │ -3.26    │ checked │ -0.76  │ 0.19 -> 0.67 │
+└───────┴────────────────────┴────────────────┴───┴──────┴───────┴───────┴──────────┴─────────┴────────┴──────────────┘
+Not in the core: A alone would deliver 1.00 but gets a Shapley share of 0.25, because B, C, D also solved it on their own (substitutes). Shapley splits the credit for the shared answer instead.
+┌─ team answer by A, score 1 ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ def roman_to_int(s: str) -> int:                                                                                                                                                                    │
+│     roman_numerals = {                                                                                                                                                                              │
+│         'I': 1,                                                                                                                                                                                     │
+│         'V': 5,                                                                                                                                                                                     │
+│         'X': 10,                                                                                                                                                                                    │
+│         'L': 50,                                                                                                                                                                                    │
+│         'C': 100,                                                                                                                                                                                   │
+│         'D': 500,                                                                                                                                                                                   │
+│         'M': 1000                                                                                                                                                                                   │
+│     }                                                                                                                                                                                               │
+│                                                                                                                                                                                                     │
+│     total = 0                                                                                                                                                                                       │
+│     i = 0                                                                                                                                                                                           │
+│     while i < len(s):                                                                                                                                                                               │
+│         if i + 1 < len(s) and roman_numerals[s[i]] < roman_numerals[s[i + 1]]:                                                                                                                      │
+│             total += roman_numerals[s[i + 1]] - roman_numerals[s[i]]                                                                                                                                │
+│             i += 2                                                                                                                                                                                  │
+│         else:                                                                                                                                                                                       │
+│             total += roman_numerals[s[i]]                                                                                                                                                           │
+│             i += 1                                                                                                                                                                                  │
+│                                                                                                                                                                                                     │
+│     return total                                                                                                                                                                                    │
+│                                                                                                                                                                                                     │
+│ # Tests                                                                                                                                                                                             │
+│                                                                                                                                                                                                     │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+signature def roman_to_int(s: str) -> int:   wall time 13.2 s
+transcript saved to results\team\sessions\demo_final_2.json
