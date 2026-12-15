@@ -56,7 +56,7 @@ In section 1.1 the contract strength is written κ to keep it apart from the cou
 Sources for this section:
 - IPD payoffs: `src/evomech/games.py`, class `PrisonersDilemma`.
 - PGG settings: `GAME_PARAMS` in `scripts/evolve.py` and `configs/team_calibrate.yaml` (endowment 20, MPCR 0.4).
-- δ = 0.8: `configs/team_calibrate.yaml` line 6 for the calibrate runs; the llama evolve runs never pass it (`evolve.py` `score`), so theirs is the `run_episode` default (`simulation.py:31`); agents are told it in `prompts.py` `state_lines`. `metrics.round_weights` scores round t with weight 0.8^(t-1), normalised over the 15 rounds.
+- δ = 0.8: `configs/team_calibrate.yaml` for the calibrate runs; the llama evolve runs never pass it (`evolve.py` `score`), so theirs is the `run_episode` default (`simulation.py`); agents are told it in `prompts.py` `state_lines`. `metrics.round_weights` scores round t with weight 0.8^(t-1), normalised over the 15 rounds.
 - Players: 4 (`team_calibrate.yaml` count 4; `evolve.py` plays groups of 4). IPD is played in pairs.
 - Evolved rules: chosen by `RULES` and `evolved_rule` in `scripts/coalition_collect.py` from `results/evolve_ipd/check.csv` (file line 26, pandas index 24) and `results/evolve_pgg/check.csv` (file line 12, pandas index 10).
 - Rule payments: `mechanism.settle`. Bonus, fine and strengths are multiplied by the incentive unit u from `game.unit()`.
@@ -147,7 +147,7 @@ A true 2-player PGG is not used, because 0.4 x 2 < 1 means it would not be a dil
 
 Repeated game: reading T = 44, R = 32, P = 20 from the reduced matrix, grim trigger needs δ >= (44-32)/(44-20) = 0.5. Since 0.8 >= 0.5, it holds (benchmark, see A3).
 
-**Evolved rule:** bonus b = 1.1321, fine p = 0.5573, reputation strength r = 0.7056, reputation decay d = 0.9468; visibility 0, no contract. x = c_i / 20 is the cooperation level. Reputation starts at 0.5 (A2) and is updated after every round as rep' = (1 - d) rep + d x (`mechanism.update_reputation`, called at `simulation.py:67`).
+**Evolved rule:** bonus b = 1.1321, fine p = 0.5573, reputation strength r = 0.7056, reputation decay d = 0.9468; visibility 0, no contract. x = c_i / 20 is the cooperation level. Reputation starts at 0.5 (A2) and is updated after every round as rep' = (1 - d) rep + d x (`mechanism.update_reputation`, called in `simulation.py`).
 
 ```
 bonus to a cooperator:   b * u * x       = 13.585
@@ -200,7 +200,7 @@ The llama rows use 5 check seeds, the default `--check-seeds` in `evolve.py`. Wi
 
 **Players:** N = 4 agents, named A, B, C and D in `configs/team_tuned.yaml` (names only, not the actions C and D). A and B run qwen2.5-coder:3b, C and D run qwen3:4b-instruct.
 
-**Actions:** each agent writes one program and some `assert` tests. The prompt asks for min(3, max_tests) to max_tests tests in round 1 (`team/agents.py:132`), and max_tests is 6 (`team_tuned.yaml`), so 3 to 6. Round 2 adds at most 3 new tests (`team/game.py:230`). A test string already in the pool is dropped.
+**Actions:** each agent writes one program and some `assert` tests. The prompt asks for min(3, max_tests) to max_tests tests in round 1 (`team/agents.py`), and max_tests is 6 (`team_tuned.yaml`), so 3 to 6. Round 2 adds at most 3 new tests (`team/game.py`). A test string already in the pool is dropped.
 
 **Timing and information** (`team/game.py` `play` and `settle`):
 0. **Round 0, interface:** the function signature is read with a regex. If that fails, agent A is asked for it at temperature 0.
@@ -381,7 +381,7 @@ In short: without rules, defection is the one-shot equilibrium in the IPD and PG
 - **One task, equal reputations.** Reputation carry-over across tasks (delta) is left out, and the main tables use equal reputations. With the real starting reputations (beta-prior means 0.527 vs 0.190, from config priors 0.532 / 0.128) the game is asymmetric, though its equilibria match (assumption 2 of section 2.3).
 - **Copy detection.** The contract only bites when `adoptions()` flags the copy (assumption 5 of 2.3). An undetected copy, for example of a one-line fix, removes the contract deterrent.
 - **Shared bug for D3.** The self-serving result depends on all defectors asserting the same wrong output (assumption 7). If their bugs differ, their tests disagree and consensus would no longer back them.
-- **Perfect audit.** We assume `hardcoded()` always catches a hardcoded program; this was only checked on the toy program. A real agent could hardcode in a form the check does not recognise, which would lower the expected fine below q * 3p. In particular `hardcoded()` ignores trivial literals and numbers with |x| < 10 (`execution.boring`, `execution.py:350-352`), so hardcoding on such inputs is never caught.
+- **Perfect audit.** We assume `hardcoded()` always catches a hardcoded program; this was only checked on the toy program. A real agent could hardcode in a form the check does not recognise, which would lower the expected fine below q * 3p. In particular `hardcoded()` ignores trivial literals and numbers with |x| < 10 (`execution.boring`), so hardcoding on such inputs is never caught.
 - **Fixed-partner repeated games.** The IPD threshold assumes a fixed, visible partner (A3), but the code re-pairs IPD partners randomly and anonymously. The PGG group is fixed (all players every round) and agents see the group total for their last 3 rounds, so the PGG threshold applies to a trigger on that total. Either way the δ >= 0.5 conditions are a benchmark only.
 - **Fixed horizon.** The code plays exactly 15 rounds; agents are only told an 80% continuation chance. With the true, known horizon the only SPE without rules is all-D; with the rules C is dominant every round, so nothing changes.
 - **Round-1 drafts and mixed defection.** In a real run an agent's round-1 draft can itself be the program someone copies, and an agent can mix the three defections. The model has neither.

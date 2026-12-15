@@ -9,7 +9,7 @@ from ..mechanism import OFF_BELOW
 from ..prompts import fmt
 from .agents import TeamAgent
 
-# Order matters: this is the genome layout NSGA-II will work on.
+# the order is the genome layout used by NSGA-II
 GENES = ("bonus", "fine", "contract", "reputation_strength", "reputation_decay", "visibility", "audit", "temperature")
 
 BOUNDS = {

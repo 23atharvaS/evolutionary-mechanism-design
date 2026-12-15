@@ -1,18 +1,15 @@
-"""Evolutionary mechanism design for the coding team.
+"""NSGA-II search over the team profile: rule strengths, visibility and sampling temperature.
 
-NSGA-II searches the team profile genome (rule strengths, visibility and the
-sampling temperature). A genome is scored by playing the tuning tasks in order
-as one repeated game: reputations start from the priors and carry from task to
-task (they are not saved). Objectives, all minimised:
+    python scripts/team_tune.py --dry       # 1 task, 2 genomes, a few minutes
+    python scripts/team_tune.py             # 8 tasks, population 8, 3 generations
+
+A genome is scored by playing the tuning tasks in order as one repeated game, with reputations carried
+from task to task. Objectives, all minimised:
   - minus the share of tasks whose team answer passes every hidden check
   - minus the cooperation index: (share of written tests that are useful + adoptions per agent) / 2
   - the designer cost per task (bonuses paid minus fines collected)
 
-Replies are cached and every evaluation is logged as it finishes, so a stopped
-run can be started again with the same command.
-
-    python scripts/team_tune.py --dry       # 1 task, 2 genomes, a few minutes
-    python scripts/team_tune.py             # 8 tasks, population 8, 3 generations
+Replies are cached and evaluations are logged, so a stopped run goes on with the same command.
 """
 
 import argparse
@@ -38,7 +35,7 @@ from evomech.team.profile import BOUNDS, GENES, SWITCHES, from_vector, load_prof
 TASKS = Path("data/audit_tasks.jsonl")
 SPLIT = Path("results/team/split.json")
 CACHE = Path("results/team/tune_cache.sqlite")
-# shortcut: like the audit game only the first 100 quality inputs are run (one process each), raise it for a final check
+# only the first 100 quality inputs are run, as in the audit game, because each one starts a process
 QUALITY_N = 100
 FIELDS = ["pass_share", "cooperation", "cost"]
 SHORT = {"reputation_strength": "rep", "reputation_decay": "decay", "visibility": "vis", "temperature": "temp"}

@@ -148,7 +148,7 @@ async def session(task, profile, client, args, console):
                   "profile": asdict(profile), **out.to_dict()}
     path.write_text(json.dumps(transcript, indent=2), encoding="utf-8")
     if not args.no_update:
-        # shortcut: reload so a session that ended meanwhile keeps its update; a lock file would close the last gap
+        # reload so a session that ended meanwhile keeps its update (there is no file lock)
         fresh = load_reputation(profile.reputation_file)
         fresh.update({n: out.reputation_after[n] for n in out.agents})
         save_reputation(profile.reputation_file, rescale(fresh))

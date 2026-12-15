@@ -1,12 +1,10 @@
-"""Visual demo of the rule search, in the same style as visual_demo.py.
-
-The page first replays the saved NSGA-II run on the Prisoner's Dilemma
-(results/evolve_ipd), generation by generation: which rule sets were tried and
-which were kept. Then the program picks a rule from the final set by itself,
-and four copies of a local model play it live, first without rules and then
-with the picked rule, like in visual_demo.py. The formulas are listed under it.
+"""Browser demo of the rule search, in the same style as visual_demo.py.
 
     python scripts/search_demo.py        then open http://localhost:8001
+
+The page replays the saved NSGA-II run on the Prisoner's Dilemma (results/evolve_ipd) generation by
+generation, picks a rule from the final set, and four copies of a local model play it live, first
+without rules and then with the picked rule.
 """
 
 import json
@@ -57,7 +55,7 @@ def final_set():
     s = pd.read_csv(RES / "summary.csv")
     rows = [dict(rule(r), source="hand-picked" if r.source != "evolved" else "evolved") for _, r in s.iterrows()]
     evolved = [r for r in rows if r["source"] == "evolved"]
-    # the program's pick: the most cooperative evolved rule that costs the designer nothing
+    # the pick is the most cooperative evolved rule that costs the designer nothing
     pick = max((r for r in evolved if r["cost"] <= 0), key=lambda r: r["coop"])
     return {"rows": rows, "pick": rows.index(pick)}
 

@@ -1,9 +1,9 @@
-# Audit game runs, in order: server and model check, S0, P0, E1 (C0-C3).
+# Audit game runs, in order: server and model check, speed test (S0), pilot (P0), main run (E1, C0-C3).
 # Run from any folder: .\scripts\run_audit_game.ps1
 # Close other apps that use the GPU first.
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path $PSScriptRoot)
-$ollama = "C:\Users\Atharva\tools\ollama\ollama.exe"
+$ollama = Join-Path $HOME "tools\ollama\ollama.exe"
 $py = ".venv\Scripts\python.exe"
 $model = "qwen2.5-coder:3b"
 New-Item -ItemType Directory -Force results\audit_game | Out-Null
@@ -24,7 +24,7 @@ Invoke-RestMethod http://127.0.0.1:11434/api/generate -Method Post -Body "{`"mod
 & $ollama show $model > results\audit_game\model.txt
 Read-Host "PROCESSOR above must say 100% GPU. Press Enter to go on, Ctrl+C to stop"
 
-# S0: speed
+# S0: speed test
 Step @("scripts\speed_code.py", "--model", $model)
 
 # P0: pilot, seeds 100-119, C0 and C2

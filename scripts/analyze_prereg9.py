@@ -1,6 +1,6 @@
 """Analysis of Experiment 9, as pre-registered in docs/research/preregistration_exp9.md (written before the run).
 
-    python scripts/analyze_prereg9.py   -> results/prereg9/analysis.txt, tests.csv, rmse.csv, predictions.csv, docs/figures/prereg9.png
+    python scripts/analyze_prereg9.py   -> results/prereg9/analysis.txt, tests.csv, rmse.csv, predictions.csv, fits.csv, docs/figures/prereg9.png
 
 Per model, one logit fit on the k = 1 cells (delta, intercept, presentation, wordings 8 and 9 against 7) predicts the
 k = 100 and 1000 cells, as the absolute model (slope times k) and as the per-unit model (same slope). H21 compares their

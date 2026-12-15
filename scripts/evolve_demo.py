@@ -1,25 +1,17 @@
-"""Small NSGA-II run on the Prisoner's Dilemma with llama3.2:3b players.
-
-A preview of the week 6-8 search, kept small enough to run in about ten minutes.
-Only the three payment rules are searched (bonus, fine, contract, each 0-2 u);
-reputation and visibility stay off. Two objectives:
-  - cooperation of 4 LLM players (maximise)
-  - rule size: bonus + fine + contract (minimise), a stand-in for cost and
-    simplicity, since without it the search just turns every rule up to 2
-Exploitability (what an always-defect player earns over 3 LLM players) is
-measured and reported for every rule but not optimised here.
-
-A rule below 0.1 u counts as switched off. In a first run the search found that
-fines of a few hundredths of a point already raised cooperation, so it was
-exploiting the wording rather than the payoffs (see configs/fine_sweep.yaml).
-
-The hand-picked baselines are scored the same way and put in the first
-population, so the search starts from them. At the end the final front and the
-baselines are played again on new seeds (--check-seeds), because two seeds per
-rule are noisy and the search favours lucky draws.
+"""Small NSGA-II run on the Prisoner's Dilemma with llama3.2:3b players, about ten minutes.
 
     python scripts/evolve_demo.py
     python scripts/evolve_demo.py --pop 12 --generations 6
+
+Only the three payment rules are searched (bonus, fine, contract, each 0-2 u). Two objectives:
+cooperation of 4 LLM players (maximised) and rule size, bonus + fine + contract (minimised), since
+without it the search turns every rule up to 2. Exploitability is reported but not optimised.
+
+A rule below 0.1 u counts as switched off: in a first run fines of a few hundredths of a point already
+raised cooperation, so the search was using the wording and not the payoffs (see configs/fine_sweep.yaml).
+
+The hand-picked baselines start in the first population. The final front and the baselines are played
+again on new seeds (--check-seeds), because two seeds per rule are noisy and favour lucky draws.
 """
 
 import argparse
@@ -126,7 +118,6 @@ def main(args):
     def evaluate(pop):
         results = evaluate_all([mechanism(x) for x in pop], args, args.seeds)
         seen.extend(zip(pop, results))
-        # NSGA-II minimises, so cooperation is negated
         return [(-c, sum(x)) for x, (c, e) in zip(pop, results)]
 
     def report(g, pop, objs):

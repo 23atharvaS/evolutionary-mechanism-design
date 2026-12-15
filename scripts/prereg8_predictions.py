@@ -10,7 +10,6 @@ scale arm (c = 0; analyze_scale.X and fit): P(C) = logistic(lambda * delta * k^g
 from pathlib import Path
 
 import analyze_scale as sc
-import numpy as np
 import pandas as pd
 from analyze_experiments import fit
 from analyze_readout import SUPPORT

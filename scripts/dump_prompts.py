@@ -1,13 +1,10 @@
 """Write the round-1 and round-3 prompts of every named-vs-paid cell to results/named_vs_paid/prompts.txt.
 
-No model is needed: a stand-in picks a random allowed reply. Every number a
-prompt states about points (table cell, formula term, rule amount, history
-amount, total so far) is checked against what settle pays, on every seed and
-round of each config. Cells with the same prompts as an earlier cell are
-listed once. A summary of "+0"/"-0", rounded numbers and unchecked lines is
-printed and added at the end of the file.
-
     python scripts/dump_prompts.py
+
+No model is needed: a stand-in picks a random allowed reply. Every number a prompt states about points
+is checked against what settle pays, on every seed and round of each config. A summary of "+0"/"-0",
+rounded numbers and unchecked lines is printed and added at the end of the file.
 """
 
 import argparse

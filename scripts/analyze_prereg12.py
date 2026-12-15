@@ -1,7 +1,7 @@
 """Analysis of Experiment 12, as pre-registered in docs/research/preregistration_exp12.md (written before the run).
 
     python scripts/analyze_prereg12.py   -> results/prereg12/analysis.txt, tests.csv, rmse.csv, fits.csv,
-                                            predictions.csv, exploratory.csv, docs/figures/prereg12.png
+                                            predictions.csv, pooled.csv, exploratory.csv, docs/figures/prereg12.png
 
 Binary PGG, six models, k = 1, 10, 100, 1000, wordings 7 to 12. Per model, H28: a fit on k = 1 predicts k = 100 and
 1000 (as Experiment 9); H29: a fit on k = 1000 predicts k = 1 and 10 (as Experiment 10); H30: slope ratio k = 1000 /

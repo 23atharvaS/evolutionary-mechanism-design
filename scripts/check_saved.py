@@ -1,4 +1,4 @@
-"""Checks the saved-data numbers in tasks/plan_games.md, with no new runs.
+"""Recomputes the planning numbers of the named vs paid experiment from saved data, with no new runs.
 
 - fine sweep (Llama IPD, 4 agents): none, fine 0.01 and fine 1, overall and per label half
 - the bonus step at the shown "1" in the IPD search

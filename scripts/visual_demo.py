@@ -1,10 +1,9 @@
-"""Visual live demo in the browser.
-
-Four copies of a local model play the Prisoner's Dilemma, first without rules
-and then with one, and the page shows every round slowly: pairs, each model's
-own short reason, its choice and the points. Decisions are real model calls.
+"""Live demo in the browser.
 
     python scripts/visual_demo.py        then open http://localhost:8000
+
+Four copies of a local model play the Prisoner's Dilemma, first without rules and then with one. The
+page shows the pairs, each model's short reason, its choice and the points. Decisions are real model calls.
 """
 
 import asyncio

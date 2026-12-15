@@ -103,7 +103,7 @@ def core(v, phi, n):
 
 
 def strip_code(code):
-    # shortcut: a '#' inside a string is cut too, fine for a similarity ratio
+    # a '#' inside a string is cut too, which is fine for a similarity ratio
     lines = (re.sub(r"#.*", "", line).rstrip() for line in code.splitlines())
     return "\n".join(line for line in lines if line.strip())
 

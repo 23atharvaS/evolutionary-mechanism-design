@@ -4,16 +4,9 @@
 
 With C shown as A1 in half the decisions and as A0 in the other half, the expected sampled
 cooperation rate is S(x, b) = 0.5 * (sigmoid(x + b) + sigmoid(x - b)), where x is the debiased
-C-logit and b the label bias (Experiment 3 read-out). The script
-0. checks that the sampled runs and the read-out runs sent the same messages and JSON schema: every
-   request is rebuilt with a stand-in client (no model), its cache key must be in the run's cache,
-   and the messages of matching cells are compared,
-1. compares S and sigmoid(x) with the sampled rates of Experiments 1 and 2 in the same PD cells,
-2. compares incentive effects, lambda and reciprocity measured three ways: sampled, S (what a
-   balanced sampled study would see in expectation) and debiased,
-3. lists hypotheses whose verdict or sign differs between the two read-outs,
-4. reports b per model and game with bootstrap CIs,
-5. draws S(x, b) against x with the observed cells on top.
+C-logit and b the label bias (Experiment 3 read-out). The script checks that the sampled and
+read-out runs used the same prompts, compares S and sigmoid(x) with the sampled rates of
+Experiments 1 and 2, and shows how much b shrinks the incentive effect, lambda and reciprocity.
 """
 
 import asyncio
@@ -83,8 +76,6 @@ def boot_mean(x, b=B, seed=0):
     return x.mean(), *np.percentile(draws, [2.5, 97.5]), draws
 
 
-# ---------- 0. same prompts ----------
-
 class Stand:
     """Records every request with the cache key OllamaClient.chat would use; answers a random allowed label."""
 
@@ -133,8 +124,6 @@ def prompt_check(lines):
         lines.append(f"   {sampled}: {hs} of {ts} requests in its cache; {readout}: {hr} of {tr}; "
                      f"cells with identical messages and schema: {same} of {sum(k in b for k in a)}")
 
-
-# ---------- data ----------
 
 def reads(d):
     """Per read-out decision: C probability under each mapping, x, b, S and sigmoid(x)."""
@@ -191,8 +180,6 @@ def matched():
     return m
 
 
-# ---------- 1. prediction ----------
-
 def prediction(m, lines):
     m = m[~m.dup]
     rows = []
@@ -212,8 +199,6 @@ def prediction(m, lines):
     lines.append(two.round(3).to_string())
     return t, two
 
-
-# ---------- 2. attenuation ----------
 
 def incentive(m, rc, lines):
     rows = []
@@ -290,8 +275,6 @@ def reciprocity(lines):
     return t
 
 
-# ---------- 3. verdict flips ----------
-
 def flips(lines):
     old = pd.concat([pd.read_csv(ROOT / "results" / "oneshot" / "hypotheses.csv"),
                      pd.read_csv(ROOT / "results" / "pairs" / "hypotheses.csv")])
@@ -313,8 +296,6 @@ def flips(lines):
     lines.append(f.round(3).to_string(index=False))
     return j
 
-
-# ---------- 4. label bias by size ----------
 
 def label_bias(lines):
     one = reads(pd.concat([ar.load("oneshot"), ar.load("oneshot_8b")]))
@@ -350,8 +331,6 @@ def label_bias(lines):
     lines.append(fam.round(2).to_string(index=False))
     return t, fam
 
-
-# ---------- 5. figure ----------
 
 def figure(m, path):
     fig, ax = plt.subplots(figsize=(6, 4))

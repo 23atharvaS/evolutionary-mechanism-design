@@ -1,14 +1,12 @@
 """Analysis of Experiments 3 and 4 (docs/research/plan.md): debiased read-out, reasoning, comprehension, stated points.
 
-    python scripts/analyze_readout.py   -> results/readout/analysis.txt, hypotheses.csv, cells.csv, fits.csv, by_model.csv, figures
+    python scripts/analyze_readout.py   -> results/readout/{analysis.txt,hypotheses.csv,cells.csv,fits.csv,by_model.csv}, docs/figures
 
-Every decision stores the C-logit read with C shown as A0 and as A1 (llm.read_out). The
-debiased P(C) is the logistic of their mean and the label bias is half their difference.
-One-shot cells are averaged over the agents (and seeds) that asked the same prompt pair,
-giving one point per delta, presentation and wording. The logit QRE is fitted to these
-points as a fractional logit (analyze_experiments.fit with t = P(C)); CIs and one-sided p
-come from a bootstrap over the points. Repeated games use the per-decision P(C), with a
-bootstrap over seeds and an exact sign test for reciprocity. Holm runs within each
+Every decision stores the C-logit read with C shown as A0 and as A1 (llm.read_out). The debiased
+P(C) is the logistic of their mean and the label bias is half their difference. One-shot cells are
+averaged over the agents that asked the same prompt pair, and the logit QRE is fitted to these
+points as a fractional logit, with a bootstrap over the points. Repeated games use the per-decision
+P(C), with a bootstrap over seeds and an exact sign test for reciprocity. Holm runs within each
 hypothesis and condition.
 """
 
@@ -48,7 +46,7 @@ def quality(d, name):
             f"{(d.bound_A0 | d.bound_A1)[read].mean():.3f} of read-outs")
 
 
-# ---------- one-shot ----------
+# One-shot games
 
 def points(d):
     d = d.copy()
@@ -162,7 +160,7 @@ def stated(d, lines):
     return p, pd.DataFrame(fits), finish(pd.DataFrame(rows).assign(condition="stated")), curves
 
 
-# ---------- two players ----------
+# Two-player games
 
 def histories(d):
     rows = []
@@ -224,8 +222,6 @@ def pairs(rep, one, condition, lines):
     return finish(pd.DataFrame(rows).assign(condition=condition)), tables
 
 
-# ---------- comprehension ----------
-
 def comprehension(p, lines):
     paths = [RES / f for f in ("comprehension.csv", "comprehension_8b.csv", "comprehension_stated.csv")]
     if not any(x.exists() for x in paths):
@@ -252,8 +248,6 @@ def comprehension(p, lines):
     lines.append(show(t))
     return c
 
-
-# ---------- figures ----------
 
 def curve(curves, conds, game, model, frame):
     return next((curves[(c, game, model, frame)] for c in conds if (c, game, model, frame) in curves), None)

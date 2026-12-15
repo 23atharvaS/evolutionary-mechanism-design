@@ -11,6 +11,6 @@ results/scratch/
 # downloaded and built task data
 data/
 
-# training env and downloaded model weights
+# training env and model files (built by scripts/coalition_train.py and scripts/team_build_models.py)
 .venv-train/
-models/hf/
+models/

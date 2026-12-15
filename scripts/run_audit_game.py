@@ -2,7 +2,7 @@
 
     python scripts/run_audit_game.py --pilot                      # P0: seeds 100-119, C0 and C2
     python scripts/run_audit_game.py --cells C0 C1 C2 C3          # E1: seeds 0-59
-    python scripts/run_audit_game.py --cells C2 --seeds 0-1 --out results/audit_game/smoke
+    python scripts/run_audit_game.py --cells C2 --seeds 0-1 --out results/audit_game/trial
 """
 
 import argparse

@@ -1,13 +1,11 @@
 """Analysis of Experiment 6 (docs/research/plan.md): column shifts that leave the PD strategically the same.
 
-    python scripts/analyze_column.py   -> results/column/analysis.txt, tests.csv, switch.csv, models.csv, docs/figures/column.png
+    python scripts/analyze_column.py   -> results/column/{analysis.txt,tests.csv,switch.csv,models.csv,cells.csv}, docs/figures/column.png
 
-Points are cell means of the debiased P(C) as in Experiment 5. ipd_aA adds A to R and T (the other plays C),
-ipd_b-2 subtracts 2 from S and P; u = 1 in all of them. H14 compares three logit models on the PD points of
-Experiments 5 and 6 together, each P(C) = logistic(lambda * x + b + presentation term):
-absolute x = delta * u (points), per u x = delta, range x = delta * u / (T - S).
-Added after seeing the Experiment 6 results (exploratory): K bias, logistic(lambda * delta + b1 * K + b0 + presentation
-term), which is scale-free and lets K move P(C) as a bias; and a leave-one-model-out check of a pooled b1.
+ipd_aA adds A to R and T (the other plays C), ipd_b-2 subtracts 2 from S and P; u = 1 in all of them.
+H14 compares P(C) = logistic(lambda * x + b + presentation term) with x = delta * u (absolute), delta (per u)
+or delta * u / (T - S) (range). Exploratory, added after seeing the results: K bias,
+logistic(lambda * delta + b1 * K + b0 + presentation term), and a leave-one-model-out check of a pooled b1.
 """
 
 from pathlib import Path

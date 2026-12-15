@@ -1,15 +1,13 @@
 """Held-out test: does the coalition beat its best member, a team with no rules and the plain models?
 
-Five conditions on the same eval tasks, in the same order every time:
-  - solo-base: every base agent alone, propose prompt with no rules and no team, one round
-  - solo-tuned: the same solo prompt with the fine-tuned base models
-  - team-no-rules: the base team with every rule switched off (same agents, rounds, temperature)
+Five conditions on the same eval tasks:
+  - solo-base: every base agent alone, no rules and no team, one round
+  - solo-tuned: the same with the fine-tuned base models
+  - team-no-rules: the base team with every rule switched off
   - team-rules: the base team with configs/team_tuned.yaml (or --profile)
   - coalition: the full system as the CLI runs it, configs/team_models.yaml (or --coalition)
-Each team plays the tasks as one repeated game per seed (reputations start from
-the priors and are not saved). A task counts when the answer passes every hidden
-check; the oracle counts it when any final program of the team passes. Seed 0
-replays the earlier run, so its replies come from the cache.
+Each team plays the tasks as one repeated game per seed, starting from the prior reputations. A task
+counts when the answer passes every hidden check; the oracle counts it when any final program passes.
 
     python scripts/team_eval.py --dry --seeds 0                 # 2 tasks
     python scripts/team_eval.py --tasks all --seeds 0,1         # 51 held-out tasks, two seeds

@@ -1,20 +1,15 @@
-"""Training data for payoff-filtered behaviour cloning (rejection-sampling fine-tuning).
+"""Collect fine-tuning data: the base models play, and replies that paid off under the game rules are kept.
 
-The base models play, and a reply is kept only when the game rules paid off for
-the agent that wrote it. Two sources:
-  A. the coding game on MBPP+ tasks with the tuned rules (configs/team_tuned.yaml
-     genes, configs/team.yaml agents). Kept: the program parsed, the agent's final
-     program passes every hidden check, its payoff is at least the session mean,
-     it wrote no invalid test and was not caught by the audit.
-  B. IPD and PGG episodes under the best evolved rules, 4 copies of one model.
-     Kept: the agent's payoff is at least the episode mean and the episode
-     cooperation rate is at least 0.5.
+  A. Coding game on MBPP+ tasks with the tuned rules. Kept: the reply has a program, the agent's final
+     program passes every hidden check, its payoff is at least the session mean, it wrote no invalid
+     test and was not caught by the audit.
+  B. IPD and PGG episodes under the best evolved rules, 4 copies of one model. Kept: the agent's payoff
+     is at least the episode mean and the episode cooperation rate is at least 0.5.
 
     python scripts/coalition_collect.py --dry           # 2 tasks, 1 game seed
     python scripts/coalition_collect.py                 # 150 tasks, 6 game seeds
 
-Rows are appended as each session or episode ends, and a rerun into the same
-folder skips what is already written.
+Writes results/team/train_data. A rerun into the same folder skips what is already written.
 """
 
 import argparse
@@ -103,7 +98,7 @@ def parse_row(row):
     inputs, entry, atol = None, None, None
     for node in tree.body:
         if isinstance(node, ast.FunctionDef) and node.name == "assertion":
-            # shortcut: tasks that compare as sets or by `is not None` are left out (10 of 378), the rest is exact
+            # tasks that compare as sets or by `is not None` are left out (10 of 378)
             src = ast.unparse(node)
             if "set(" in src or "is not None" in src:
                 return None
@@ -223,7 +218,7 @@ async def coding(n, client, out_dir):
                    **{f"payoff_{a}": t for a, t in zip(out.agents, totals)},
                    **{f"phi_{a}": float(p) for a, p in zip(out.agents, out.phi)},
                    **{f"pass_{a}": int(p) for a, p in zip(out.agents, final_pass)}, "reputation": json.dumps(rep)}
-        # shortcut: a kill between these two writes repeats this task's rows on the rerun, dedupe if that happens
+        # if the run is killed between these two writes, the rerun writes this task's rows twice
         append_jsonl(rows_path, rows)
         pd.DataFrame([session]).to_csv(sessions_path, mode="a", header=not sessions_path.exists(), index=False)
         played += 1
@@ -266,7 +261,7 @@ async def episode(game_name, mech, model, seed, client, path):
 
 async def games(seeds, models, client, out_dir):
     path = out_dir / "games.jsonl"
-    # shortcut: an episode counts as done once it wrote a row, one where every reply fell back is played again
+    # an episode counts as done once it wrote a row, so one where every reply fell back is played again
     done = {(r["source"], r["model"], r["seed"]) for r in read_jsonl(path)}
     for model in models:
         for game_name, (rules, want) in RULES.items():

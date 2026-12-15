@@ -1,17 +1,14 @@
-"""Tables and figures for the named vs paid experiment (the Analysis section of tasks/plan_games.md).
+"""Tables and figures for the named vs paid experiment.
 
     python scripts/analyze_named_vs_paid.py                                     -> results/named_vs_paid, docs/figures
-    python scripts/analyze_named_vs_paid.py --root results/named_vs_paid/smoke  (figures go in the root folder)
+    python scripts/analyze_named_vs_paid.py --root results/named_vs_paid  (figures go in the root folder)
 
-Reads episodes.csv, decisions.jsonl and run.json from <root>/<config>/<model>/ (or <root>/<config>/ for a
-smoke run) for every config that exists, so any subset of runs works. Cooperation is the 0.8^(t-1)
-weighted measure, overall and per label half (IPD only, the PGG prompt has no labels).
+Reads every run found under <root>/<config>/ and writes cell_means.csv, contrasts.csv and, if there are
+probe_<model>.csv files, probe.csv into the root. Cooperation is the 0.8^(t-1) weighted measure.
 
 Contrasts are paired by seed: p is the exact two-sided sign-flip p, the CI a paired t-interval. Holm runs
 over the 6 confirmatory tests (Llama naming, overall), a missing one counting as p = 1. The logit
-interaction and the naming shares are computed on cell means, with a bootstrap over seeds. The ceiling and
-floor rule is checked separately for each measure (overall and each label half).
-Writes cell_means.csv, contrasts.csv and (when probe_<model>.csv files exist) probe.csv into the root.
+interaction and the naming shares are computed on cell means, with a bootstrap over seeds.
 """
 
 import argparse

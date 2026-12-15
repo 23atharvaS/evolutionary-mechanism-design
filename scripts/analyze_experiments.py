@@ -1,16 +1,13 @@
 """Analysis of Experiments 1 and 2 (docs/research/plan.md).
 
-    python scripts/analyze_experiments.py
+    python scripts/analyze_experiments.py   -> analysis.txt and hypotheses.csv in results/oneshot and results/pairs, docs/figures
 
-Experiment 1 (results/oneshot/{pd,pgg}): a logit QRE fit per model, game and presentation,
-P(t) proportional to exp(t * (lambda * (delta * u + beta) + gamma * s)), where t is the share of
-C (0 or 1 in the PD, contribution / 20 in the PGG) and s = +-0.5 is the label half (PD only; the
-PGG prompt has no labels). The fit has a small ridge (1e-3) so it stays finite when a cell is
-all C or all D. CIs and one-sided p-values come from a bootstrap that resamples seeds (episodes)
-with all their cells. Experiment 2 (results/pairs/<game>_<horizon>): cooperation, reciprocity
-and strategy tables, the H5-H8 tests, and a sign test for reciprocity. Holm runs within each
-hypothesis. Writes analysis.txt and hypotheses.csv into both result folders and three figures
-into docs/figures.
+Experiment 1: a logit QRE fit per model, game and presentation, P(t) proportional to
+exp(t * (lambda * (delta * u + beta) + gamma * s)), where t is the share of C (0 or 1 in the PD,
+contribution / 20 in the PGG) and s = +-0.5 is the label half (PD only, the PGG prompt has no labels).
+CIs and one-sided p-values come from a bootstrap over seeds (episodes).
+Experiment 2: cooperation, reciprocity and strategy tables and the H5-H8 tests.
+Holm runs within each hypothesis.
 """
 
 import math
@@ -71,7 +68,7 @@ def expected(eta, support):
 
 
 def chi2_sf(x, df):
-    # exact for the two cases used here
+    # exact for df = 1 and df = 2, the only cases used here
     x = max(x, 0.0)
     return math.erfc(math.sqrt(x / 2)) if df == 1 else math.exp(-x / 2)
 
@@ -128,7 +125,7 @@ def load(folder):
     return d
 
 
-# ---------- Experiment 1 ----------
+# Experiment 1
 
 def oneshot_data(game):
     d = load(ONESHOT / game)
@@ -186,7 +183,6 @@ def experiment1(lines):
         for model, d in d_all.groupby("model", sort=False):
             lines.append(f"\n{GAMES[game]} | {model}: {len(d)} decisions, retries {int((d.attempts > 1).sum())}, "
                          f"fallbacks {int(d.fallback.sum())}, replayed from the cache {int(d.cached.sum())}")
-            # cell table with per-seed CIs
             for (mech, frame), c in d.groupby(["mechanism", "frame"]):
                 per_seed = c.groupby("seed")["level"].mean()
                 est, lo, hi = mean_ci(per_seed)
@@ -252,7 +248,7 @@ def experiment1(lines):
     return pd.DataFrame(rows), pd.DataFrame(cells), pd.DataFrame(fits), curves
 
 
-# ---------- Experiment 2 ----------
+# Experiment 2
 
 def pairs_data():
     out = {}
@@ -378,8 +374,6 @@ def finish(tests):
     tests["verdict"] = np.where(tests.p_holm < 0.05, "held", "not shown")
     return tests
 
-
-# ---------- figures ----------
 
 def oneshot_figure(cells, curves, game, path):
     c = cells[cells.game == game]

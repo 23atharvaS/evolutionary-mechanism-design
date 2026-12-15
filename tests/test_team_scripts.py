@@ -25,6 +25,7 @@ def test_split_is_fixed_and_disjoint():
     assert a["eval"] == [i for i in ids if i in a["eval"]]  # held-out tasks keep the file order
 
 
+@pytest.mark.skipif(not (ROOT / "data" / "audit_tasks.jsonl").exists(), reason="task data not built")
 def test_tasks_whose_first_def_is_a_helper_are_left_out():
     tasks = team_tune.load_tasks(ROOT / "data" / "audit_tasks.jsonl")
     assert len(tasks) == 59 and "HumanEval/10" not in tasks

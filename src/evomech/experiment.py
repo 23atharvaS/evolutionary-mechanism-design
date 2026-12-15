@@ -118,8 +118,7 @@ async def run_grid(cfg, out_dir, log=print):
         log(f"[{len(summaries)}/{len(jobs)}] {job['game']} {job['mechanism']} {job['population']} "
             f"seed={job['seed']} coop={summary['cooperation']:.2f} ({time.perf_counter() - started:.0f}s)")
 
-    # Ollama keeps one model in memory, so run jobs model by model
-    # instead of interleaving them and forcing constant reloads.
+    # Ollama keeps one model in memory, so run jobs model by model to avoid reloads
     def models_of(job):
         return tuple(sorted({e["model"] for e in job["population_spec"] if e["type"] == "llm"}))
 

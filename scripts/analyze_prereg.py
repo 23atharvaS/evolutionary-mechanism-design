@@ -1,6 +1,6 @@
 """Analysis of Experiment 7, as pre-registered in docs/research/preregistration.md (written before the run).
 
-    python scripts/analyze_prereg.py   -> results/prereg/analysis.txt, tests.csv, rmse.csv, cells.csv, docs/figures/prereg.png
+    python scripts/analyze_prereg.py   -> results/prereg/analysis.txt, tests.csv, rmse.csv, predictions.csv, cells.csv, docs/figures/prereg.png
 
 Cells are the mean debiased P(C) of their four agents after the pre-registered exclusions (no read-out, or a label
 digit outside the 10 most likely tokens). 7a: the frozen K-bias and per-u models (results/prereg/frozen_params.csv)

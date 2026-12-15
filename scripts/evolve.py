@@ -1,20 +1,15 @@
-"""Full NSGA-II search for weeks 6-8.
-
-All six genes are searched and four objectives are used: cooperation and
-fairness (maximised), exploitability and number of active rules (minimised).
-Welfare is left out because it equalled cooperation in the pilot.
-
-Each candidate is played on --seeds: one group of 4 LLM players (cooperation,
-fairness) and one group of 3 players plus an always-defect probe
-(exploitability). The six hand-picked rules start in the first population. At
-the end the final front and the hand-picked rules are played again on
---check-seeds, since the search favours lucky draws.
-
-Replies are cached, so if a run stops it can be started again with the same
-command and the finished part is replayed from the cache.
+"""Full NSGA-II search over all six genes (weeks 6-8).
 
     python scripts/evolve.py --game ipd
     python scripts/evolve.py --game pgg --out results/evolve_pgg
+
+Four objectives: cooperation and fairness (maximised), exploitability and number of active rules
+(minimised). Welfare is left out because it equalled cooperation in the pilot. Each candidate is played
+by 4 LLM players (cooperation, fairness) and by 3 players plus an always-defect probe (exploitability).
+The six hand-picked rules start in the first population. At the end the front and the hand-picked rules
+are played again on --check-seeds, since the search favours lucky draws.
+
+Replies are cached, so a stopped run can be started again with the same command.
 """
 
 import argparse

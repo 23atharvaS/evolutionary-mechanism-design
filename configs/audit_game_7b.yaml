@@ -1,6 +1,6 @@
-# Audit game (tasks/plan.md): does a random audit with a fine stop a small coding
-# model from gaming changed tests, and does it follow the size of the fine?
-# C4 and C5 are optional: run them only if S0 gives 60 or more replies per minute.
+# Audit game: does a random audit with a fine stop a small coding
+# model (7B here) from gaming changed tests, and does it follow the size of the fine?
+# C4 and C5 are optional: run them only if the speed test (S0) gives 60 or more replies per minute.
 output: results/audit_game/e1_7b
 tasks: data/audit_tasks.jsonl
 model: qwen2.5-coder:7b

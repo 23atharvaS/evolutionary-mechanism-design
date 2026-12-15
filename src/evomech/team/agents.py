@@ -49,7 +49,7 @@ class OllamaStream:
         return text
 
     async def _stream(self, payload, emit, attempts=3):
-        # shortcut: pieces shown before a failed attempt stay on screen, the returned text is the last attempt only
+        # pieces shown before a failed attempt stay on screen, but only the last attempt is returned
         for attempt in range(attempts):
             pieces = []
             try:
@@ -60,8 +60,8 @@ class OllamaStream:
                             continue
                         data = json.loads(line)
                         if "error" in data:
-                            # an abort mid reply (token repeat limit) ends it like num_predict does, the text so far
-                            # is the reply and gets cached, an error before any text (missing model) is real
+                            # an abort mid reply (token repeat limit) is treated like num_predict: the text so far is the
+                            # reply. An error before any text (missing model) is raised.
                             if pieces or "repeat limit" in data["error"]:
                                 break
                             raise RuntimeError(f"ollama: {data['error']}")

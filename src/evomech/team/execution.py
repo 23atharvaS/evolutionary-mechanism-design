@@ -311,7 +311,7 @@ def run_program(code, tests, timeout=10):
         except subprocess.TimeoutExpired:
             timed_out = True
             stop(p)
-        # shortcut: a process the program left behind can hold the pipe open, so wait at most 5 s more and
+        # a process the program left behind can hold the pipe open, so wait at most 5 s more and
         # keep what was read; the reader thread ends when that process does
         reader.join(5)
     finally:

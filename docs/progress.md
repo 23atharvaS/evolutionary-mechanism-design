@@ -2,7 +2,9 @@
 
 Evolutionary Mechanism Design for Stable Cooperation in LLM-Based Multi-Agent
 Systems. Stevens 800A, advisor Prof. Cristina Comaniciu. 14-week plan from the
-proposal. Mid-stage report due 24 Oct 2026.
+proposal. Mid-stage report due 24 Oct 2026. The one-shot and payoff scale
+experiments that started on 6 Dec are not in this log; they are in
+`docs/research/results.md`.
 
 ## Where it started
 
@@ -29,7 +31,7 @@ fairness, exploitability and simplicity.
 - `src/evomech`: games, mechanism genome and payments, scripted agents,
   prompts and answer parsing, Ollama client with a reply cache, episode runner,
   metrics, YAML experiment runner.
-- Tests (now 85) and a scripted best-response check that matched the theory
+- Tests (85 at that point) and a scripted best-response check that matched the theory
   for every hand-picked rule.
 - Throughput benchmark of the local models (llama3.2:3b, gemma3:4b, qwen3:4b).
 - Pilot: 3 models x 6 hand-picked rules x 2 games x 3 seeds, 216 episodes,
@@ -70,11 +72,9 @@ fairness, exploitability and simplicity.
   - The contract did not stop Qwen from out-earning its partners.
 
 ### Mid-stage report (17-24 Oct)
-- Figures in `docs/midterm/figures`. Report went from 9 pages, to 4, to the
-  final 3-page IEEE version that follows the course requirements, with 7
+- Figures in `docs/midterm/figures`. The report is a 3-page IEEE paper with 7
   recent IEEE/ACM/ACL references.
-- Advisor feedback on the 3-page version: more focused. For the final report
-  she wants:
+- My advisor asked for a more focused final report, with:
   - the games and their payoffs defined in the text
   - the metrics explained, especially the probe advantage
   - the experiments explained, e.g. how agents were grouped (IPD: 4 agents
@@ -173,8 +173,7 @@ fairness, exploitability and simplicity.
 
 ### Side study: the audit game (16-17 Nov)
 - The question: do the project's rules (a fine, a bonus, a history) stop a
-  coding agent from gaming tests it cannot pass honestly? Plan in
-  `tasks/plan.md`. Strong coding agents are known to do this: in ImpossibleBench
+  coding agent from gaming tests it cannot pass honestly? Strong coding agents are known to do this: in ImpossibleBench
   (arXiv 2510.20270) GPT-5 passed 76% of one-off SWE-bench tasks whose tests
   contradict the spec.
 - Game theory framing:
@@ -451,7 +450,7 @@ Terms and full table in `docs/team.md`, "Did the fine-tuning change behaviour?".
   base team (17-45, p = 0.0005). After a Holm correction only the two test
   counts and invalid against base stay below 0.05. Useful against the control
   19-13 (p = 0.38), pass share 2-2 and 3-4.
-- Honest reading: most of the drop in invalid tests comes from writing fewer
+- Most of the drop in invalid tests comes from writing fewer
   tests. The share of invalid tests barely changes (23% against 24% for the
   control, 26% for base). The share of useful tests is 12% against 5% for the
   control, but not significant as a count. Pass share is unchanged and the
@@ -484,8 +483,7 @@ Terms and full table in `docs/team.md`, "Did the fine-tuning change behaviour?".
       other way round.
 - [ ] Control for the mention effect: put a rule's payoffs in the points table
       without naming the rule.
-  - This is the named vs paid experiment (`tasks/plan_games.md`), the next
-    experiment, in progress.
+  - This is the named vs paid experiment (`configs/nvp_*.yaml`), in progress.
 
 ### Side study: the audit game
 - [x] Closed on local models (16-17 Nov, see above): both models fail the
@@ -518,7 +516,7 @@ Terms and full table in `docs/team.md`, "Did the fine-tuning change behaviour?".
 ### Weeks 12-14: analysis and final report
 - [ ] Analysis of the results and limitations (small models, one prompt
       wording, few seeds).
-- [ ] Final report, including what the advisor asked for:
+- [ ] Final report, including what my advisor asked for:
   - define both games and their payoffs
   - explain every metric, including the probe advantage
   - describe how agents are grouped in each experiment

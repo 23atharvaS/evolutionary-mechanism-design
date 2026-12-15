@@ -1,12 +1,10 @@
-"""Games -> type priors for the coding team.
-
-Reads the calibration episodes (configs/team_calibrate.yaml: each base model
-playing the prisoner's dilemma and the public goods game with no rule), takes
-the mean cooperation of each base model over both games and writes it into the
-priors of configs/team.yaml. A new agent starts with the Beta prior mean of
-that rate as its reputation.
+"""Set the starting reputations of the coding team from the games.
 
     python scripts/team_priors.py
+
+Takes the mean cooperation of each base model in the calibration episodes (configs/team_calibrate.yaml,
+PD and PGG with no rule) and writes it into the priors of configs/team.yaml. A new agent starts with the
+Beta prior mean of that rate as its reputation.
 """
 
 import argparse

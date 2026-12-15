@@ -1,13 +1,11 @@
 """Pilot tables for Experiments 1 and 2 (docs/research/plan.md).
 
-Experiment 1: cooperation rate by delta and presentation (text / table), per
-model, plus the two label halves in the PD. Experiment 2: cooperation rate,
-first-round cooperation, mutual cooperation, P(C | partner C last round),
-P(C | partner D last round), the share of rounds each strategy (ALLC, ALLD,
-TFT, Grim, WSLS) matches, and the delta-weighted payoff. In the PGG a
-contribution of at least half the endowment counts as C for the binary measures.
-
     python scripts/pilot_summary.py results/oneshot/pilot results/pairs/pilot
+
+Experiment 1: cooperation rate by delta, presentation and label half. Experiment 2: cooperation,
+reciprocity, the share of rounds each strategy (ALLC, ALLD, TFT, Grim, WSLS) matches, and the
+delta-weighted payoff. In the PGG a contribution of at least half the endowment counts as C.
+Writes summary.txt into both folders.
 """
 
 import argparse

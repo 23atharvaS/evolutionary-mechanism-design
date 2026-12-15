@@ -6,7 +6,6 @@ Prints the numbers each figure shows so they can be checked against the text.
 """
 
 import json
-import random
 from collections import defaultdict
 from pathlib import Path
 

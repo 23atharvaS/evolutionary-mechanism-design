@@ -1,12 +1,10 @@
 """Write example prompts of Experiments 1 and 2 to results/oneshot/prompts_example.txt.
 
-Prompts come from the real run path (build_agents + run_episode) with a stand-in
-model and the first population of each config. Experiment 1: every cell at seed 0
-(wording 1) for the agent that sees C as A0, the C = A1 prompt of one cell, and
-seeds 1 and 2 (wordings 2 and 3) of three cells. Experiment 2: seeds 0-2 of the
-one-shot configs and the first prompt of the repeated configs.
-
     python scripts/dump_oneshot_prompts.py
+
+Prompts come from the real run path (build_agents + run_episode) with a stand-in model, for the first
+model of each config. Every cell is shown at seed 0, plus some cells with the other label order and
+the other two wordings.
 """
 
 import asyncio

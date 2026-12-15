@@ -1,6 +1,5 @@
-"""Live demo: the same group of local models plays the same game twice, first
-with no mechanism and then with one, printing every round as it happens.
-Every decision is a fresh model call (no response cache).
+"""Live demo: the same group of local models plays the same game twice, first with no
+mechanism and then with one, printing every round. Every decision is a fresh model call.
 
     python scripts/live_demo.py
     python scripts/live_demo.py --mechanism contract

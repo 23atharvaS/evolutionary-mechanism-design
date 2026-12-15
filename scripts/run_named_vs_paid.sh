@@ -2,8 +2,8 @@
 # Named vs paid runs, one stage at a time, from Git Bash:
 #   bash scripts/run_named_vs_paid.sh check         # Ollama version and model IDs only
 #   bash scripts/run_named_vs_paid.sh llama         # E1, E1c, E1b and E2 on Llama (about 25 min)
-#   bash scripts/run_named_vs_paid.sh probe_llama   # comprehension probe on Llama (T3)
-#   bash scripts/run_named_vs_paid.sh others        # E1 on Gemma and Qwen, after Checkpoint B (about 75 min)
+#   bash scripts/run_named_vs_paid.sh probe_llama   # comprehension probe on Llama
+#   bash scripts/run_named_vs_paid.sh others        # E1 on Gemma and Qwen, after the Llama analysis (about 75 min)
 #   bash scripts/run_named_vs_paid.sh probe_others  # comprehension probe on Gemma and Qwen
 # Every stage starts with the model check and stops at the first error.
 # Each run writes its own folder results/named_vs_paid/<config>/<model>.

@@ -1,18 +1,13 @@
-"""Comprehension probe (E3 in tasks/plan_games.md): can the model work out its own points?
-
-The paid E1 cells (bonus, fine and contract at 1.5u) are shown as rules and as
-compiled, with the same text an agent sees in round 1, and one question is asked
-per outcome: the 4 action pairs in the IPD (for both label halves) and a
-contribution of 0, 10 or 20 with the other 3 players at 30 in total in the PGG
-(the PGG prompt has no labels, so it has no label halves). That is 48 + 18
-questions, each asked with seeds 0 to samples-1. An answer is correct when it is
-within 0.01 of the game payoff plus settle().
+"""Comprehension probe: can the model work out its own points?
 
     python scripts/comprehension_probe.py      -> results/named_vs_paid/probe_<model>.csv
-    python scripts/comprehension_probe.py --models llama3.2:3b --samples 2 --out results/named_vs_paid/smoke
+    python scripts/comprehension_probe.py --models llama3.2:3b --samples 2 --out results/named_vs_paid
 
-Requests use the game runs' settings (temperature 1, think off, 30 tokens, num_ctx 4096)
-and are cached in results/named_vs_paid/probe_cache.sqlite.
+The paid E1 cells (bonus, fine and contract at 1.5u) are shown as rules and as compiled, as in round 1,
+with one question per outcome: the 4 action pairs in the IPD (both label halves), and a contribution of
+0, 10 or 20 with 30 tokens from the other 3 players in the PGG. That is 48 + 18 questions per seed.
+An answer is correct when it is within 0.01 of the game payoff plus settle().
+Requests use the same settings as the game runs and are cached.
 """
 
 import argparse

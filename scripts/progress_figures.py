@@ -1,11 +1,9 @@
-"""Figures for the progress meeting after the mid-stage report: hand-picked
-rules against the rules from the full search, in both games.
+"""Figures comparing the hand-picked rules with the rules from the full search, in both games.
 
     python scripts/progress_figures.py      -> docs/figures/graph*.png
 
-All numbers come from results/evolve_*/summary.csv (rules played again on 5
-new runs) and results/evolve_*/evaluated.csv (every rule tried in the search).
-Run scripts/analyze_search.py first.
+All numbers come from results/evolve_*/summary.csv (rules played again on 5 new runs) and
+results/evolve_*/evaluated.csv (every rule tried). Run scripts/analyze_search.py first.
 """
 
 from pathlib import Path

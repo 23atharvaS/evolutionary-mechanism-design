@@ -4,9 +4,8 @@
 
 The main project asks whether rules found by evolutionary search can make LLM
 agents cooperate in social dilemmas (the prisoner's dilemma and the public
-goods game). `coalition` takes the same idea to a setting where
-cooperation is worth something real: several small local coding models work on
-one coding task at the same time. The name comes from game theory, where a
+goods game). `coalition` takes the same idea to coding:
+several small local coding models work on one coding task at the same time. The name comes from game theory, where a
 coalition is a group of players that agree to cooperate.
 
 A team of coders has the same dilemma as the games. Writing good tests and
@@ -22,8 +21,7 @@ a reputation from task to task.
 The strength of each rule is not picked by hand. It is searched with the
 project's NSGA-II (a genetic algorithm that trades off several goals at once) on
 HumanEval+ tasks (164 short Python function tasks with extra hidden test
-inputs), and the
-starting reputations come from how each base model played the project's games.
+inputs), and the starting reputations come from how each base model played the project's games.
 Later, the weights of the models were fine-tuned on their own replies that the
 rules paid well. A first result said the qwen3 fine-tune hurt, but that came
 from a bug in how the weights were converted for Ollama, not from the training.
@@ -67,14 +65,14 @@ with that variable set.
 `configs/team_tuned.yaml`, `configs/team.yaml` (or `--config`). Other options:
 `--rounds`, `--save`, `--no-update` (do not change reputations), `--seed`.
 
-Since late morning on 1 Dec 2026 `configs/team_models.yaml` is a copy of
+Since 1 Dec 2026 `configs/team_models.yaml` is a copy of
 `configs/team_coalition.yaml`: A and B run the fine-tuned coder
 (`coalition-coder`), C and D run the fine-tuned qwen3 (`coalition-qwen3`),
 both converted with the fixed pipeline, and the tuned rules are sent in the
 prompt, the same way the models saw them in training (`system_in_model: false`).
 See Results for why. Earlier defaults are kept: `configs/team_ft_coder.yaml`
-(fine-tuned coder A and B, base qwen3 C and D, the default from the early
-morning of 1 Dec) and `configs/team_models_baked.yaml` (fine-tuned models with
+(fine-tuned coder A and B, base qwen3 C and D, the default for part of
+1 Dec) and `configs/team_models_baked.yaml` (fine-tuned models with
 the rules baked into each model's system message).
 
 Tuning pipeline, in order:
@@ -235,8 +233,8 @@ temperature are chosen by evolutionary search. The chosen profile is then
 either sent in each prompt (the default) or baked into Ollama models (a
 Modelfile per agent with the temperature, context size and a system message,
 the fixed instruction a chat model reads before every prompt, holding the team
-rules; `configs/team_models_baked.yaml`). **In this step the model weights
-are not changed.** Models built on the same base share one loaded copy on the
+rules; `configs/team_models_baked.yaml`). In this step the model weights
+are not changed. Models built on the same base share one loaded copy on the
 GPU. Changing the weights is a separate, later step (next section). One naming
 exception: in the result tables `solo-tuned` means a fine-tuned model playing
 alone with no rules.
@@ -255,8 +253,8 @@ behaviour). Two sources: the coding game under the tuned rules, and the two
 games under the best rules from the earlier IPD and PGG searches
 (`results/evolve_ipd/check.csv`, `results/evolve_pgg/check.csv`):
 
-- the coding game on 150 MBPP+ tasks (a separate set of short Python tasks, not HumanEval, so no eval task is in the
-  training data), with 2 agents per model and 2 rounds, so 600 replies per
+- the coding game on 150 MBPP+ tasks (a separate set of short Python tasks, not
+  HumanEval, so no eval task is in the training data), with 2 agents per model and 2 rounds, so 600 replies per
   model. A reply was kept when the agent's final program passed every hidden
   check, its payoff was at least the session mean, it wrote no invalid test
   and it was not caught by the audit;
@@ -275,11 +273,11 @@ data.
 **Training** (`scripts/coalition_train.py`, `models/lora/*/train_log.json`).
 QLoRA: the base model is loaded in 4-bit and only small added matrices are
 trained (rank 16, under 1 percent of the weights). These added matrices are
-called a LoRA adapter. 2 epochs, learning rate
-1e-4, and the loss is counted only on the reply. `scripts/coalition_merge.py`
-then merges the added matrices into the base, writes a GGUF file (the weight
-format Ollama reads) quantized to Q4_K_M (about 4 bits per weight) and imports it into Ollama as `coalition-coder-3b` or
-`coalition-qwen3-4b`. Eval loss is the training loss on rows held out from
+called a LoRA adapter. 2 epochs, learning rate 1e-4, and the loss is counted
+only on the reply. `scripts/coalition_merge.py` then merges the added matrices
+into the base, writes a GGUF file (the weight format Ollama reads) quantized to
+Q4_K_M (about 4 bits per weight) and imports it into Ollama as
+`coalition-coder-3b` or `coalition-qwen3-4b`. Eval loss is the training loss on rows held out from
 training, lower is better.
 
 | model | train / eval rows | steps | train loss | eval loss before -> after |
@@ -332,12 +330,14 @@ fine-tunes. Against this control, the first, gentle and light qwen3 fine-tunes
 were neutral (11 won 13 lost, 9 won 12 lost, 6 won 6 lost, p 0.84, 0.66 and
 1.0). The cause was the quantization step. A Q4_K_M file stores most weight
 tensors in 4 bits (Q4_K) and some `attn_v` and `ffn_down` tensors (attention
-value and feed-forward output matrices) in 6 bits (Q6_K). Ollama's own blobs (the model files Ollama stores)
-choose a different set of layers for the 6 bits than `llama-quantize` (the llama.cpp tool that does the
-4-bit conversion) does by default. For qwen3, 16 of 398 tensors had a different type than in the base
+value and feed-forward output matrices) in 6 bits (Q6_K). Ollama's own blobs
+(the model files Ollama stores) choose a different set of layers for the 6 bits
+than `llama-quantize` (the llama.cpp tool that does the 4-bit conversion) does
+by default. For qwen3, 16 of 398 tensors had a different type than in the base
 blob (8 moved up to Q6_K, 8 moved down), and for the coder 30 of 434 (15 each
 way). The metadata, the tensor names and the dequantisation error (how far the
-stored weights are from the original ones) were the same, so nothing looked wrong until the control was played. The fix, in
+stored weights are from the original ones) were the same, so nothing looked
+wrong until the control was played. The fix, in
 `scripts/coalition_merge.py`: the type of every tensor is read from the base
 blob and passed to `llama-quantize` as a `--tensor-type-file`, and
 `--ollama-name` imports the result under a new name. The rebuilt models
@@ -347,7 +347,7 @@ base, and the two new controls now play like the base models (coder 8 won 7
 lost, qwen3 4 won 5 lost, both p = 1.0). So the "qwen3 fine-tune hurts" result
 above was a conversion artefact, the earlier coder results
 (`coalition-coder-3b`) were also on the old conversion, and the short training
-answers explain at most a small part of anything. Results has the numbers with
+answers explain at most a small part. Results has the numbers with
 the fixed conversion.
 
 ## Sandbox limits

@@ -1,13 +1,12 @@
 """Analysis of Experiment 5 (docs/research/plan.md): are payoffs read as absolute differences or as proportions?
 
-    python scripts/analyze_scale.py   -> results/scale/analysis.txt, tests.csv, switch.csv, docs/figures/scale.png
+    python scripts/analyze_scale.py   -> results/scale/{analysis.txt,tests.csv,switch.csv,cells.csv}, docs/figures/scale.png
 
-Points are the debiased P(C) of a cell (game variant, delta, presentation, wording), averaged over its 4
-agents. Scale arm (c = 0): P(C) = logistic(lambda * delta * k^gamma + b + presentation term), fitted as a
-fractional logit. gamma = 1 is the absolute model (lambda per point, bias in points), gamma = 0 the
-proportional one (lambda per unit u, bias in units of u); both have the same number of parameters, so
-AIC_abs - AIC_prop = 2 (ll(0) - ll(1)), positive when the proportional model fits better. gamma itself is
-profiled on a grid. Bootstraps resample points; Holm runs within each hypothesis.
+Points are the debiased P(C) of a cell (game variant, delta, presentation, wording). Scale arm (c = 0):
+P(C) = logistic(lambda * delta * k^gamma + b + presentation term), with gamma = 1 the absolute model
+(lambda per point) and gamma = 0 the proportional one (lambda per unit u). Both have the same number of
+parameters, so AIC_abs - AIC_prop = 2 (ll(0) - ll(1)), positive when the proportional model fits better.
+gamma itself is profiled on a grid. Bootstraps resample points; Holm runs within each hypothesis.
 """
 
 from pathlib import Path
@@ -15,7 +14,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from analyze_experiments import B, boot_p, ci, expected, finish, fit, show
+from analyze_experiments import B, boot_p, ci, finish, fit, show
 from analyze_readout import MODELS, SUPPORT, quality
 from matplotlib.lines import Line2D
 

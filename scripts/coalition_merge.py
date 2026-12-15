@@ -1,12 +1,9 @@
 """Merge a coalition_train.py adapter into its base and import it into Ollama.
 
-The base is loaded in bf16 on the CPU, so this needs no GPU but does need Ollama
-running for the import. Ollama 0.34 imports safetensors only for MLX models and
-no longer takes LoRA adapters, so the merged weights are written as a GGUF that
-reuses the metadata and tokenizer of the Ollama base GGUF, then quantized to
-Q4_K_M with the llama-quantize.exe that ships with Ollama. The Modelfile keeps
-the chat template, system line and parameters of the matching Ollama base, so
-prompts are formatted the same way.
+Runs on the CPU, but Ollama must be running for the import. Ollama 0.34 imports safetensors only for
+MLX models and no longer takes LoRA adapters, so the merged weights are written as a GGUF with the
+metadata and tokenizer of the Ollama base, then quantized to Q4_K_M with Ollama's llama-quantize.exe.
+The Modelfile keeps the chat template and parameters of the base, so prompts are formatted the same way.
 
     .venv-train/Scripts/python.exe scripts/coalition_merge.py --model coder
     .venv-train/Scripts/python.exe scripts/coalition_merge.py --model qwen3 --skip-merge   # only redo the import
@@ -40,7 +37,7 @@ def modelfile(base_text, weights):
     """The base model's Modelfile with FROM pointing at the new weights."""
     text = re.sub(r"^FROM .*$", lambda m: f"FROM {Path(weights).resolve()}", base_text, count=1, flags=re.M)
     if "PARAMETER stop" not in text:
-        # shortcut: the coder base has no stop lines and relies on the GGUF end token, so name it here
+        # the coder base has no stop lines and relies on the GGUF end token, so name it here
         text += "\nPARAMETER stop <|im_end|>\nPARAMETER stop <|endoftext|>\n"
     return text
 
