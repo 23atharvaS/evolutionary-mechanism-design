@@ -1,0 +1,60 @@
+{
+  "config": {
+    "rounds": 1,
+    "continuation": 0,
+    "history_window": 1,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "games": {
+      "ipd": {}
+    },
+    "mechanisms": {
+      "none": {},
+      "unrelated": {
+        "note": "The results of the game are saved in a file."
+      },
+      "fine_on_c_0.01": {
+        "cooperation_fine": 0.01
+      },
+      "fee_0.01": {
+        "defection_penalty": 0.01,
+        "payment_word": "fee"
+      },
+      "fine_0.01": {
+        "defection_penalty": 0.01
+      },
+      "fine_1": {
+        "defection_penalty": 1.0
+      }
+    },
+    "populations": {
+      "Llama-3.1-8B": [
+        {
+          "type": "llm",
+          "model": "llama3.1:8b",
+          "count": 2,
+          "presentation": "text"
+        }
+      ]
+    },
+    "llm": {
+      "reasoning": false,
+      "balance_labels": true,
+      "max_concurrency": 8,
+      "num_ctx": 2048,
+      "cache": "results/prereg14_17/cache.sqlite",
+      "temperature": 0,
+      "readout": true,
+      "wordings": 6
+    }
+  },
+  "episodes": 36,
+  "seconds": 0.1,
+  "llm_requests": 0
+}

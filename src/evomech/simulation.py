@@ -89,6 +89,10 @@ async def run_episode(game, mechanism, agents, rounds=15, continuation=0.8, seed
             played[i].append(actions[i])
             episode.rows.append({"agent_id": i, "agent": agents[i].name, "role": agents[i].role,
                                  **entry, **choices[i].info})
+        latest = {i: history[i][-1] for i in ids}
+        for i in ids:
+            co = [latest[j]["payoff"] for j in latest[i]["co_ids"]]
+            latest[i]["co_payoffs"] = episode.rows[i - len(ids)]["co_payoffs"] = co
         if on_round:
             on_round(t, groups, episode.rows[-len(ids):])
     return episode

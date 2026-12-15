@@ -39,6 +39,11 @@ class Mechanism:
     contract_strength: float = 0.0
     # not a gene: a fine for cooperating, used only as a reversed placebo
     cooperation_fine: float = 0.0
+    # not genes either, used in Experiments 14 to 16:
+    enforced: bool = True  # False: the fine is stated in the prompt but never taken
+    show_other_points: bool = False  # the history also shows the total points of the other player
+    payment_word: str = "fine"
+    note: str = ""  # an extra sentence that changes no points
 
     def __post_init__(self):
         for gene in GENES:
@@ -148,7 +153,8 @@ def settle(mechanism, game, groups, levels, reputation):
         for i in group:
             x = levels[i]
             out[i].bonus = mechanism.cooperation_bonus * u * x
-            out[i].penalty = mechanism.defection_penalty * u * (1 - x) + mechanism.cooperation_fine * u * x
+            if mechanism.enforced:
+                out[i].penalty = mechanism.defection_penalty * u * (1 - x) + mechanism.cooperation_fine * u * x
             if k and m > 1:
                 # CoopEval-style contract: a player receives k * x in total,
                 # drawn equally from the other members of its group

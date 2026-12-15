@@ -482,7 +482,7 @@ def mechanism_rules(obs, labels):
     ipd = g.name == "ipd"
     u = g.unit()
     coop, defect = labels.get("C"), labels.get("D")
-    lines = []
+    lines = [m.note] if m.note else []
 
     if m.cooperation_bonus > 0:
         b = m.cooperation_bonus * u
@@ -591,7 +591,10 @@ def history_lines(obs, labels, net=False):
                 parts.append(f"contract {signed(h['contract'])}")
             if m.reputation_strength > 0:
                 parts.append(f"reputation {signed(h['reputation_payment'])}")
-        lines.append(f"- Round {h['round']}: {did}. Points: {', '.join(parts)}; total {fmt(h['payoff'])}.")
+        line = f"- Round {h['round']}: {did}. Points: {', '.join(parts)}; total {fmt(h['payoff'])}."
+        if m.show_other_points:
+            line += f" The other player's total: {fmt(h['co_payoffs'][0])}."
+        lines.append(line)
     return lines
 
 
@@ -679,6 +682,10 @@ def build_messages(obs, labels, reasoning=False, presentation="rules", wording=1
         system, subs = WORDINGS[wording]
         for pattern, new in subs:
             body = re.sub(pattern, new, body, flags=re.M)
+    word = obs.mechanism.payment_word
+    if word != "fine":
+        body = re.sub(rf"are fined {N} points", rf"pay a fine of \1 points", body)
+        body = re.sub(r"\bfine\b", word, body)
     return [{"role": "system", "content": system}, {"role": "user", "content": body}]
 
 

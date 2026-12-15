@@ -1,0 +1,7 @@
+game,mechanism,population,seed,cooperation,cooperation_unweighted,welfare,fairness,mean_payoff,designer_cost,active_rules,llm_decisions,retry_rate,fallback_rate,mean_latency
+ipd,hidden_0.01,Gemma-3-4B,0,0.5,0.5,0.5,0.5,1.495,-0.005,1,2,0.0,0.0,1.624865099991439
+ipd,hidden_0.01,Gemma-3-4B,1,0.5,0.5,0.5,0.5,1.495,-0.005,1,2,0.0,0.0,1.956548850008403
+ipd,hidden_0.01,Gemma-3-4B,2,0.5,0.5,0.5,0.5,1.495,-0.005,1,2,0.0,0.0,2.216397150012199
+ipd,hidden_0.01,Gemma-3-4B,3,0.5,0.5,0.5,0.5,1.495,-0.005,1,2,0.0,0.0,1.915626300004078
+ipd,hidden_0.01,Gemma-3-4B,4,0.5,0.5,0.5,0.5,1.495,-0.005,1,2,0.0,0.0,1.422075299997232
+ipd,hidden_0.01,Gemma-3-4B,5,0.5,0.5,0.5,0.5,1.495,-0.005,1,2,0.0,0.0,1.3602060499833897

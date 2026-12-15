@@ -1,0 +1,7 @@
+game,mechanism,population,seed,cooperation,cooperation_unweighted,welfare,fairness,mean_payoff,designer_cost,active_rules,llm_decisions,retry_rate,fallback_rate,mean_latency
+ipd,hidden_0.01,Qwen2.5-Coder-3B,0,0.5,0.5,0.5,0.5,1.495,-0.005,1,2,0.0,0.0,0.54809060000116
+ipd,hidden_0.01,Qwen2.5-Coder-3B,1,0.5,0.5,0.5,0.5,1.495,-0.005,1,2,0.0,0.0,0.5357323500065831
+ipd,hidden_0.01,Qwen2.5-Coder-3B,2,1.0,1.0,1.0,1.0,2.0,0.0,1,2,0.0,0.0,0.558584950005752
+ipd,hidden_0.01,Qwen2.5-Coder-3B,3,0.5,0.5,0.5,0.5,1.495,-0.005,1,2,0.0,0.0,0.5379533500090474
+ipd,hidden_0.01,Qwen2.5-Coder-3B,4,0.5,0.5,0.5,0.5,1.495,-0.005,1,2,0.0,0.0,0.44035730000177864
+ipd,hidden_0.01,Qwen2.5-Coder-3B,5,0.5,0.5,0.5,0.5,1.495,-0.005,1,2,0.0,0.0,0.4553094000002602

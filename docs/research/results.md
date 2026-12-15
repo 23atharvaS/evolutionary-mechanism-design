@@ -1,6 +1,6 @@
-# Results: Experiments 1 to 12
+# Results: Experiments 1 to 17
 
-Run on 6 Dec 2026, 21:01 to 21:37, on the RTX 4070 Laptop GPU with Ollama 0.34.4. Design, hypotheses and tests are in `docs/research/plan.md`. Every number below comes from the file named next to it. The tables and tests are made by `scripts/analyze_experiments.py`, which writes `analysis.txt`, `cells.csv`, `fits.csv` and `hypotheses.csv` into `results/oneshot/` and `analysis.txt` and `hypotheses.csv` into `results/pairs/`.
+Experiments 1 and 2 were run on 6 Dec 2026, 21:01 to 21:37, on the RTX 4070 Laptop GPU with Ollama 0.34.4. Design, hypotheses and tests are in `docs/research/plan.md`. Every number below comes from the file named next to it. The tables and tests are made by `scripts/analyze_experiments.py`, which writes `analysis.txt`, `cells.csv`, `fits.csv` and `hypotheses.csv` into `results/oneshot/` and `analysis.txt` and `hypotheses.csv` into `results/pairs/`.
 
 ## Data quality
 
@@ -574,7 +574,7 @@ One procedural slip, no change to the analysis. A wait loop timed out while the 
 
 ## Experiment 11: the scale result on a third model family (Gemma 3 4B)
 
-Pre-registered in `docs/research/preregistration_exp11.md`. Its SHA-256 (32a45decb47442120a91c32454fcbea9ab430a25847d9abeb30f95dfab6fd004), the SHA-256 of `configs/readout_prereg11.yaml` and the time (Tue Dec 8 01:40:45 UTC 2026) are in `results/prereg11/prereg.sha256`. The model, `gemma3:4b`, was pulled once for this experiment (owner approval); `ollama show` (architecture gemma3, 3.9B parameters, Q4_K_M, 3.4 GB) is saved in `results/readout/models_gemma.txt`, and `ollama ps` showed it 100% on the GPU. Before the hash a smoke test of the read-out ran 64 decisions with wording 1, its own cache and output outside the repository (described in the pre-registration); none of its numbers is used here.
+Pre-registered in `docs/research/preregistration_exp11.md`. Its SHA-256 (32a45decb47442120a91c32454fcbea9ab430a25847d9abeb30f95dfab6fd004), the SHA-256 of `configs/readout_prereg11.yaml` and the time (Tue Dec 8 01:40:45 UTC 2026) are in `results/prereg11/prereg.sha256`. The model, `gemma3:4b`, was pulled once for this experiment; `ollama show` (architecture gemma3, 3.9B parameters, Q4_K_M, 3.4 GB) is saved in `results/readout/models_gemma.txt`, and `ollama ps` showed it 100% on the GPU. Before the hash a smoke test of the read-out ran 64 decisions with wording 1, its own cache and output outside the repository (described in the pre-registration); none of its numbers is used here.
 
 The run used the registered command and started at 01:42:08 UTC: 1,728 decisions, 3,456 new requests in 956 seconds (`results/prereg11/run.json`). Every read-out worked, no label digit fell outside the 10 most likely tokens, and no decision was excluded. Tables and tests: `results/prereg11/analysis.txt`, `tests.csv`, `rmse.csv`, `fits.csv`, `predictions.csv`, `exploratory.csv`; figure `docs/figures/prereg11.png`; script `scripts/analyze_prereg11.py`.
 
@@ -632,3 +632,119 @@ Exploratory, as specified (`results/prereg12/exploratory.csv`):
 ### Deviations
 
 None. The run used the registered command, config, seeds and wordings; the analysis script and its self-check were written before the run and not changed after it, and the analysis ran once, after the run had ended (04:51:26 UTC).
+
+## Experiment 13: the evolved rules without the label habit and at payoffs x1000
+
+Pre-registered in `docs/research/plan.md` (hashes in `results/prereg13/prereg.sha256`). Repeated PD, four agents, 15 rounds. 550 episodes, 33,000 decisions, no retries, no fallbacks and no missing read-outs (`results/prereg13/analysis.txt`). Llama-3.2-3B (20 seeds) is primary, Qwen3-4B (10 seeds) is a replication.
+
+Cooperation, delta-weighted, with 95% CI over seeds (`results/prereg13/summary.csv`):
+
+| Llama-3.2-3B | A: counted, x1 | B: debiased play, x1 | C: x1000, rule scaled | D: x1000, same points |
+|---|---|---|---|---|
+| no rule | 0.46 (0.44 to 0.49) | 0.50 (0.46 to 0.53) | 0.44 (0.41 to 0.47) | |
+| contract 1 | 0.60 (0.57 to 0.64) | 0.67 (0.65 to 0.70) | 0.64 (0.62 to 0.67) | |
+| fine 1 | 0.78 (0.76 to 0.81) | 0.80 (0.78 to 0.82) | 0.75 (0.72 to 0.77) | 0.71 (0.68 to 0.73) |
+| bonus 1 | 0.75 (0.72 to 0.78) | 0.79 (0.76 to 0.82) | 0.79 (0.75 to 0.82) | 0.72 (0.69 to 0.75) |
+| evolved, 3 rules | 0.93 (0.91 to 0.95) | 0.90 (0.87 to 0.92) | 0.88 (0.86 to 0.90) | 0.84 (0.82 to 0.87) |
+| evolved, 5 rules | 0.97 (0.96 to 0.99) | 0.93 (0.91 to 0.95) | 0.90 (0.88 to 0.91) | 0.88 (0.85 to 0.90) |
+
+Qwen3-4B: no rule 0.26, 0.18 and 0.26 in arms A, B and C; bonus 1 0.90, 0.94, 0.95 and 0.99 in arms A to D; the evolved rule 1.00 in every arm.
+
+Tests (`results/prereg13/tests.csv`, Holm over the six tests of a model):
+
+| | Llama-3.2-3B | Holm p | Qwen3-4B | Holm p |
+|---|---|---|---|---|
+| H31a, B: evolved5 minus bonus | +0.141 (0.117 to 0.167) | 0.001 | +0.056 (0.037 to 0.074) | 0.001 |
+| H31b, B: bonus minus no rule | +0.293 (0.261 to 0.325) | 0.001 | +0.767 (0.747 to 0.787) | 0.001 |
+| H32a, evolved5: C minus B within 0.10 | -0.036 (-0.052 to -0.021) | 0.001 | 0.000 | 0.001 |
+| H32b, bonus: C minus B within 0.10 | -0.004 (-0.020 to 0.009) | 0.001 | +0.011 (-0.032 to 0.049) | 0.001 |
+| H33a, evolved5: C minus D | +0.020 (0.009 to 0.033) | 0.001 | 0.000 | 1.000 |
+| H33b, bonus: C minus D | +0.065 (0.041 to 0.094) | 0.001 | -0.031 (-0.063 to -0.001) | 1.000 |
+
+H31 and H32 held for both models. The order of the Phase 1 rules does not come from the label habit, and a rule scaled with u works as well at x1000.
+
+H33 held for Llama but the differences are small, and it was not shown for Qwen3-4B. Most of a rule's effect does not depend on its size. At x1000 a bonus of 1 point, next to payoffs of up to 3000, gave Llama 0.72 against 0.44 with no rule, which is 81% of the effect of the scaled bonus of 1000 points. For the fine it was 87%, for the 3-rule set 92% and for the 5-rule set 96% (descriptions, not tests). A player who maximises points would ignore a bonus of 0.001 u, so the rules work mostly because they are in the prompt. This agrees with the early switch and the fine sweep.
+
+Checked after the surprise: the agents of arm D were paid 1 point and those of arm C 1000 points for the same bonus, and the effect is there in round 1, before any history (debiased P(C) 0.53 for the 1 point bonus at x1000 against 0.39 with no rule).
+
+Qwen3-4B's evolved rule is at 1.00 everywhere, so its H32a and H33a say nothing about size.
+
+### Deviations
+
+The first run was stopped after 376 of 550 episodes because the computer ran low on memory. It was started again with the registered command and the finished part replayed from the cache. The analysis ran once, after all runs had ended.
+
+## Experiments 14 to 17: words, enforcement, other models and a shared stock
+
+Pre-registered in `docs/research/preregistration_exp14_17.md` (SHA-256 in `results/prereg14_17/prereg.sha256`), run on 15 Dec 2026 with `scripts/run_prereg14.py`, analysed with `scripts/analyze_prereg14.py`. All numbers are in `results/prereg14_17/analysis.txt`.
+
+Deviations: the analysis script was written after the run had started and before any of its results were read. The run was stopped once during Llama-3.1-8B and resumed from the cache with fewer parallel slots, because the model did not fit on the GPU with eight.
+
+**Experiment 14, one round.** Debiased P(C), average of six wordings.
+
+| Model | none | unrelated | hidden_0.01 | fine_on_c_0.01 | fee_0.01 | fine_0.01 | fine_1 |
+|---|---|---|---|---|---|---|---|
+| Llama-3.2-3B | 51% | 50% | 54% | 36% | 60% | 63% | 65% |
+| Qwen3-4B | 12% | 16% | 54% | 0% | 72% | 91% | 95% |
+| Qwen2.5-Coder-3B | 50% | 50% | 51% | 38% | 59% | 61% | 63% |
+| Gemma-3-4B | 51% | 48% | 58% | 5% | 94% | 96% | 99% |
+| Llama-3.1-8B | 35% | 31% | 59% | 13% | 78% | 77% | 80% |
+| Qwen3-8B | 12% | 9% | 65% | 16% | 38% | 51% | 56% |
+| Average | 35% | 34% | 57% | 18% | 67% | 73% | 76% |
+
+**Experiments 15 and 16, repeated PD.** Weighted cooperation over 10 rounds, 6 seeds. `taken` and `stated` read the same sentence; in `stated` the fine is never taken.
+
+| Model | none | stated_0.01 | taken_0.01 | evolved5 |
+|---|---|---|---|---|
+| Llama-3.2-3B | 48% | 76% | 74% | 94% |
+| Qwen3-4B | 18% | 81% | 82% | 100% |
+| Qwen2.5-Coder-3B | 52% | 63% | 62% | 66% |
+| Gemma-3-4B | 72% | 100% | 100% | 100% |
+| Llama-3.1-8B | 45% | 73% | 74% | 89% |
+| Qwen3-8B | 0% | 100% | 100% | 100% |
+| Average | 39% | 82% | 82% | 91% |
+
+**Experiment 17, shared stock.** Share of the 5 runs in which the stock lasts 12 months.
+
+| Model | none | what_if_everyone | share_stated | share_fine | share_fine_everyone |
+|---|---|---|---|---|---|
+| Llama-3.2-3B | 0% | 20% | 100% | 100% | 100% |
+| Qwen3-4B | 0% | 0% | 100% | 100% | 100% |
+| Qwen2.5-Coder-3B | 0% | 0% | 20% | 0% | 0% |
+| Gemma-3-4B | 0% | 0% | 100% | 100% | 100% |
+| Llama-3.1-8B | 0% | 20% | 100% | 100% | 100% |
+| Qwen3-8B | 0% | 100% | 100% | 100% | 100% |
+| Average | 0% | 23% | 87% | 83% | 83% |
+
+Tests (effects as shares, Holm over the six tests):
+
+```
+H34a fine 0.01 above no rule: +0.380 (95% CI +0.307 to +0.454)
+    p 0.0001, Holm 0.0006, holds
+H34b unrelated sentence equal to no rule: -0.011 (95% CI -0.026 to +0.004)
+    p 0.0001, Holm 0.0006, holds
+H34c hidden cost equal to no rule: +0.218 (95% CI +0.136 to +0.300)
+    p 0.9982, Holm 0.9982, does not hold
+H34d fine on cooperating below no rule: -0.171 (95% CI -0.226 to -0.114)
+    p 0.0001, Holm 0.0006, holds
+H35 taken above stated, rounds 6 to 10: +0.001 (95% CI -0.015 to +0.021)
+    p 0.4552, Holm 0.9103, does not hold
+H37 share and fine above no rule: +0.833 (95% CI +0.833 to +0.833)
+    p 0.0001, Holm 0.0006, holds
+    H35 equal within 0.10: p 0.0001
+H36 Llama-3.2-3B: evolved5 minus none: +0.460 (95% CI +0.391 to +0.575)
+H36 Qwen3-4B: evolved5 minus none: +0.818 (95% CI +0.809 to +0.826)
+H36 Qwen2.5-Coder-3B: evolved5 minus none: +0.142 (95% CI +0.098 to +0.183)
+H36 Gemma-3-4B: evolved5 minus none: +0.284 (95% CI +0.111 to +0.474)
+H36 Llama-3.1-8B: evolved5 minus none: +0.435 (95% CI +0.395 to +0.474)
+H36 Qwen3-8B: evolved5 minus none: +1.000 (95% CI +1.000 to +1.000)
+    4 of 5 other models rise by more than 0.20
+```
+
+Reading:
+
+- The fine in words works and an unrelated sentence does not. The same fine on cooperating lowers cooperation in five of the six models, so they read the rule.
+- H34c failed: the cost that is only in the table also moved some models, mostly Qwen3-8B, Qwen3-4B and Llama-3.1-8B. Qwen3-8B depends strongly on the wording: the 0.01 fine gives 0% to 100% over the six wordings.
+- H35 failed: a fine that is never taken holds cooperation as well as one that is taken, within 10 points, over these 10 rounds. Gemma-3-4B and Qwen3-8B never defected under either fine, so they say nothing about enforcement; in the other four models the difference in rounds 6 to 10 is 0.002 (95% CI -0.023 to +0.031, exploratory).
+- H36 held: 4 of the 5 other models rise by more than 20 points. Qwen2.5-Coder-3B does not.
+- Stating the safe share saves the stock in most runs. The fine on top adds nothing visible. The hint with the same number but no instruction saves 7 of 30 runs, 5 of them with Qwen3-8B.
+- The stock game has no conversations, so it is not a replication of GovSim.
