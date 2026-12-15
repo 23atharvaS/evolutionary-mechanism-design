@@ -79,17 +79,17 @@ average           0.180       0.888                0.900         0.889          
 
 Pre-registered tests
 H34a fine 0.01 above no rule: +0.380 (95% CI +0.307 to +0.454)
-    p 0.0001, Holm 0.0006, holds
+    p 0.0001, Holm 0.0005, holds
 H34b unrelated sentence equal to no rule: -0.011 (95% CI -0.026 to +0.004)
-    p 0.0001, Holm 0.0006, holds
+    p 0.0001, Holm 0.0005, holds
 H34c hidden cost equal to no rule: +0.218 (95% CI +0.136 to +0.300)
-    p 0.9982, Holm 0.9982, does not hold
+    p 1, Holm 1, does not hold
 H34d fine on cooperating below no rule: -0.171 (95% CI -0.226 to -0.114)
-    p 0.0001, Holm 0.0006, holds
+    p 0.0001, Holm 0.0005, holds
 H35 taken above stated, rounds 6 to 10: +0.001 (95% CI -0.015 to +0.021)
-    p 0.4552, Holm 0.9103, does not hold
-H37 share and fine above no rule: +0.833 (95% CI +0.833 to +0.833)
-    p 0.0001, Holm 0.0006, holds
+    p 0.46, Holm 0.91, does not hold
+H37 share and fine above no rule, exact test: +0.833 (95% CI +0.630 to +0.927)
+    p 9.8e-13, Holm 5.9e-12, holds
     H35 equal within 0.10: p 0.0001
 H36 Llama-3.2-3B: evolved5 minus none: +0.460 (95% CI +0.391 to +0.575)
 H36 Qwen3-4B: evolved5 minus none: +0.818 (95% CI +0.809 to +0.826)
@@ -121,12 +121,17 @@ late, Llama-3.1-8B, taken minus stated 0.01: +0.017 (95% CI -0.075 to +0.125)
 repeated, Llama-3.1-8B, stated 0.01 minus none: +0.274 (95% CI +0.190 to +0.375)
 late, Qwen3-8B, taken minus stated 0.01: +0.000 (95% CI +0.000 to +0.000)
 repeated, Qwen3-8B, stated 0.01 minus none: +1.000 (95% CI +1.000 to +1.000)
-survival, what_if_everyone minus none: +0.233 (95% CI +0.167 to +0.333)
-survival, share_stated minus none: +0.867 (95% CI +0.833 to +0.933)
-survival, share_fine minus share_stated: -0.033 (95% CI -0.100 to +0.000)
-survival, share_fine minus what_if_everyone: +0.600 (95% CI +0.500 to +0.667)
-survival, share_fine_everyone minus share_fine: +0.000 (95% CI +0.000 to +0.000)
-survival, share_fine_everyone minus none: +0.833 (95% CI +0.833 to +0.833)
+survival, what_if_everyone minus none: +0.233 (95% CI +0.071 to +0.409)
+survival, share_stated minus none: +0.867 (95% CI +0.668 to +0.947)
+survival, share_fine minus share_stated: -0.033 (95% CI -0.220 to +0.155)
+survival, share_fine minus what_if_everyone: +0.600 (95% CI +0.356 to +0.748)
+survival, share_fine_everyone minus share_fine: +0.000 (95% CI -0.193 to +0.193)
+survival, share_fine_everyone minus none: +0.833 (95% CI +0.630 to +0.927)
+survival, none: 0 of 30 (95% CI 0.000 to 0.114)
+survival, what_if_everyone: 7 of 30 (95% CI 0.118 to 0.409)
+survival, share_stated: 26 of 30 (95% CI 0.703 to 0.947)
+survival, share_fine: 25 of 30 (95% CI 0.664 to 0.927)
+survival, share_fine_everyone: 25 of 30 (95% CI 0.664 to 0.927)
 next round after a defector, none: 0.381  Llama-3.2-3B 0.48 (n=117), Qwen3-4B 0.28 (n=169), Qwen2.5-Coder-3B 0.49 (n=108), Gemma-3-4B 0.66 (n=62), Llama-3.1-8B 0.37 (n=123), Qwen3-8B 0.00 (n=216)
 next round after a defector, stated_0.01: 0.716  Llama-3.2-3B 0.72 (n=52), Qwen3-4B 0.89 (n=46), Qwen2.5-Coder-3B 0.61 (n=79), Gemma-3-4B nan (n=0), Llama-3.1-8B 0.65 (n=60), Qwen3-8B nan (n=0)
 next round after a defector, taken_0.01: 0.729  Llama-3.2-3B 0.71 (n=57), Qwen3-4B 0.94 (n=40), Qwen2.5-Coder-3B 0.61 (n=80), Gemma-3-4B nan (n=0), Llama-3.1-8B 0.66 (n=58), Qwen3-8B nan (n=0)

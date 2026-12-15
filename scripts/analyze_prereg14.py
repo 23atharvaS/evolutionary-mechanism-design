@@ -3,9 +3,12 @@
     python scripts/analyze_prereg14.py   -> results/prereg14_17/analysis.txt, cells.csv
 
 Every bootstrap resamples cells, seeds or runs within each model (10,000 draws), then averages the models.
+Survival is a count of runs. When all runs of a model end the same way the bootstrap has no spread, which does not
+mean that there is no uncertainty, so survival uses Newcombe intervals and an exact test within models instead.
 """
 
 import json
+from math import comb, sqrt
 from pathlib import Path
 
 import numpy as np
@@ -37,6 +40,27 @@ def p_above(draws):
 
 def p_equal(draws):
     return (1 + max(np.sum(draws <= -MARGIN), np.sum(draws >= MARGIN))) / (len(draws) + 1)
+
+
+def wilson(k, n, z=1.96):
+    """95% Wilson interval of a proportion."""
+    mid, half = k + z * z / 2, z * sqrt(k * (n - k) / n + z * z / 4)
+    return (mid - half) / (n + z * z), (mid + half) / (n + z * z)
+
+
+def newcombe(k1, n1, k2, n2):
+    """Difference of two proportions with its 95% interval from the two Wilson intervals."""
+    p1, p2, (l1, u1), (l2, u2) = k1 / n1, k2 / n2, wilson(k1, n1), wilson(k2, n2)
+    return p1 - p2, p1 - p2 - sqrt((p1 - l1) ** 2 + (u2 - p2) ** 2), p1 - p2 + sqrt((u1 - p1) ** 2 + (p2 - l2) ** 2)
+
+
+def exact_p(first, second):
+    """One-sided p that the first arm has at least this many successes when arms are shuffled within models."""
+    dist = np.array([1.0])
+    for a, b in zip(first, second):
+        n, m, k = len(a), len(b), int(sum(a) + sum(b))
+        dist = np.convolve(dist, [comb(n, x) * comb(m, k - x) / comb(n + m, k) if x <= k else 0 for x in range(n + 1)])
+    return float(dist[int(sum(map(sum, first))):].sum())
 
 
 def lines_of(path):
@@ -113,16 +137,21 @@ def main():
     say("\nPre-registered tests")
     w = {a: contrast(cells, "words", a, "none", models) for a in ("fine_0.01", "unrelated", "hidden_0.01", "fine_on_c_0.01", "fee_0.01", "fine_1")}
     late = contrast(cells, "late", "taken_0.01", "stated_0.01", models)
-    stock = contrast(cells, "survived", "share_fine", "none", models)
+
+    def survival(a, b):
+        x, y = (np.concatenate(values(cells, "survived", arm, models)) for arm in (a, b))
+        return newcombe(x.sum(), len(x), y.sum(), len(y))
+    stock = survival("share_fine", "none")
+    stock_p = exact_p(values(cells, "survived", "share_fine", models), values(cells, "survived", "none", models))
     tests = [("H34a fine 0.01 above no rule", w["fine_0.01"], p_above(w["fine_0.01"][3])),
              ("H34b unrelated sentence equal to no rule", w["unrelated"], p_equal(w["unrelated"][3])),
              ("H34c hidden cost equal to no rule", w["hidden_0.01"], p_equal(w["hidden_0.01"][3])),
              ("H34d fine on cooperating below no rule", w["fine_on_c_0.01"], p_above(-w["fine_on_c_0.01"][3])),
              ("H35 taken above stated, rounds 6 to 10", late, p_above(late[3])),
-             ("H37 share and fine above no rule", stock, p_above(stock[3]))]
+             ("H37 share and fine above no rule, exact test", stock, stock_p)]
     for (name, e, p), q in zip(tests, holm([p for *_, p in tests])):
         show(name, e)
-        say(f"    p {p:.4f}, Holm {q:.4f}, {'holds' if q < 0.05 else 'does not hold'}")
+        say(f"    p {p:.2g}, Holm {q:.2g}, {'holds' if q < 0.05 else 'does not hold'}")
     say(f"    H35 equal within 0.10: p {p_equal(late[3]):.4f}")
     n = 0
     for m in models:
@@ -147,7 +176,11 @@ def main():
             show(f"late, {m}, taken minus stated 1", contrast(cells, "late", "taken_1", "stated_1", [m]))
     for a, b in (("what_if_everyone", "none"), ("share_stated", "none"), ("share_fine", "share_stated"),
                  ("share_fine", "what_if_everyone"), ("share_fine_everyone", "share_fine"), ("share_fine_everyone", "none")):
-        show(f"survival, {a} minus {b}", contrast(cells, "survived", a, b, models))
+        show(f"survival, {a} minus {b}", survival(a, b))
+    for arm in cfg["commons"]["arms"]:
+        x = np.concatenate(values(cells, "survived", arm, models))
+        lo, hi = wilson(x.sum(), len(x))
+        say(f"survival, {arm}: {int(x.sum())} of {len(x)} (95% CI {lo:.3f} to {hi:.3f})")
     for arm, per in after_defector(RES, models).items():
         say(f"next round after a defector, {arm}: {np.nanmean([x for x, _ in per]):.3f}  " + ", ".join(f"{m} {x:.2f} (n={k})" for m, (x, k) in zip(models, per)))
     f = pd.concat([pd.DataFrame(lines_of(RES / m / "repeated" / "decisions.jsonl")) for m in models])

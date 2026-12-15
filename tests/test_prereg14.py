@@ -68,3 +68,13 @@ def test_bootstrap_p_values():
     flat = analysis.effect([[0.01, -0.01, 0.0], [0.0, 0.02, -0.02]])
     assert analysis.p_above(up[3]) < 0.01 < 0.2 < analysis.p_above(flat[3])
     assert analysis.p_equal(flat[3]) < 0.01 and analysis.p_equal(up[3]) > 0.9
+
+
+def test_survival_statistics():
+    lo, hi = analysis.wilson(0, 30)
+    assert abs(lo) < 1e-9 and abs(hi - 0.1135) < 1e-3
+    d, lo, hi = analysis.newcombe(25, 30, 0, 30)
+    assert lo < d < hi < 1 and hi - lo > 0.1
+    # one model, 5 of 5 against 0 of 5: 1 of the 252 ways to split the ten runs
+    assert abs(analysis.exact_p([[1] * 5], [[0] * 5]) - 1 / 252) < 1e-12
+    assert analysis.exact_p([[0] * 5], [[0] * 5]) == 1

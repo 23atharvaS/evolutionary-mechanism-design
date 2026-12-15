@@ -74,7 +74,7 @@ H4, Text and Table give the same cooperation rate (equivalence within ±0.1): he
 
 Wording matters. The likelihood ratio test of the two wording terms gives p < 0.001 for 5 of 6 model x game fits and p = 0.012 for Qwen3 PD (`results/oneshot/hypotheses.csv`). For example, Llama PD cooperates at 0.688 under wording 1 and 0.575 and 0.583 under wordings 2 and 3 (`results/oneshot/analysis.txt`).
 
-A fine of 0 points stated in words (Text at Δ = -1 minus no fine) raises cooperation by 0.108 (CI 0.050 to 0.175) for Qwen3 PD and 0.129 (0.033 to 0.225) for Qwen3 PGG. For Llama PD it is 0.058 (0.000 to 0.117); for the other cells the CI includes 0 (`results/oneshot/fits.csv`).
+A fine stated as 0 points (Text at Δ = -1 minus no fine; the configs use a nominal 1e-9, because a fine of exactly 0 would also remove the sentence) raises cooperation by 0.108 (CI 0.050 to 0.175) for Qwen3 PD and 0.129 (0.033 to 0.225) for Qwen3 PGG. For Llama PD it is 0.058 (0.000 to 0.117); for the other cells the CI includes 0 (`results/oneshot/fits.csv`).
 
 ## Experiment 2: two agents, no rule
 
@@ -677,7 +677,7 @@ The first run was stopped after 376 of 550 episodes because the computer ran low
 
 Pre-registered in `docs/research/preregistration_exp14_17.md` (SHA-256 in `results/prereg14_17/prereg.sha256`), run on 15 Dec 2026 with `scripts/run_prereg14.py`, analysed with `scripts/analyze_prereg14.py`. All numbers are in `results/prereg14_17/analysis.txt`.
 
-Deviations: the analysis script was written after the run had started and before any of its results were read. The run was stopped once during Llama-3.1-8B and resumed from the cache with fewer parallel slots, because the model did not fit on the GPU with eight.
+Deviations: the analysis script was written after the run had started and before any of its results were read. The run was stopped once during Llama-3.1-8B and resumed from the cache with fewer parallel slots, because the model did not fit on the GPU with eight. H37 was planned with the bootstrap. All runs of a model ended the same way, so the bootstrap interval had no width, which does not mean that there is no uncertainty. H37 and the other survival differences therefore use Newcombe intervals and an exact test that shuffles the arms within each model. The conclusion is the same.
 
 **Experiment 14, one round.** Debiased P(C), average of six wordings.
 
@@ -719,17 +719,17 @@ Tests (effects as shares, Holm over the six tests):
 
 ```
 H34a fine 0.01 above no rule: +0.380 (95% CI +0.307 to +0.454)
-    p 0.0001, Holm 0.0006, holds
+    p 0.0001, Holm 0.0005, holds
 H34b unrelated sentence equal to no rule: -0.011 (95% CI -0.026 to +0.004)
-    p 0.0001, Holm 0.0006, holds
+    p 0.0001, Holm 0.0005, holds
 H34c hidden cost equal to no rule: +0.218 (95% CI +0.136 to +0.300)
-    p 0.9982, Holm 0.9982, does not hold
+    p 1, Holm 1, does not hold
 H34d fine on cooperating below no rule: -0.171 (95% CI -0.226 to -0.114)
-    p 0.0001, Holm 0.0006, holds
+    p 0.0001, Holm 0.0005, holds
 H35 taken above stated, rounds 6 to 10: +0.001 (95% CI -0.015 to +0.021)
-    p 0.4552, Holm 0.9103, does not hold
-H37 share and fine above no rule: +0.833 (95% CI +0.833 to +0.833)
-    p 0.0001, Holm 0.0006, holds
+    p 0.46, Holm 0.91, does not hold
+H37 share and fine above no rule, exact test: +0.833 (95% CI +0.630 to +0.927)
+    p 9.8e-13, Holm 5.9e-12, holds
     H35 equal within 0.10: p 0.0001
 H36 Llama-3.2-3B: evolved5 minus none: +0.460 (95% CI +0.391 to +0.575)
 H36 Qwen3-4B: evolved5 minus none: +0.818 (95% CI +0.809 to +0.826)
@@ -742,9 +742,10 @@ H36 Qwen3-8B: evolved5 minus none: +1.000 (95% CI +1.000 to +1.000)
 
 Reading:
 
-- The fine in words works and an unrelated sentence does not. The same fine on cooperating lowers cooperation in five of the six models, so they read the rule.
+- An interval without width (Qwen3-8B in H36) only means that all six games gave the same value. Six games cannot show that there is no uncertainty.
+- The fine in words works and an unrelated sentence does not. The same fine on cooperating lowers cooperation, so the models read the rule.
 - H34c failed: the cost that is only in the table also moved some models, mostly Qwen3-8B, Qwen3-4B and Llama-3.1-8B. Qwen3-8B depends strongly on the wording: the 0.01 fine gives 0% to 100% over the six wordings.
 - H35 failed: a fine that is never taken holds cooperation as well as one that is taken, within 10 points, over these 10 rounds. Gemma-3-4B and Qwen3-8B never defected under either fine, so they say nothing about enforcement; in the other four models the difference in rounds 6 to 10 is 0.002 (95% CI -0.023 to +0.031, exploratory).
 - H36 held: 4 of the 5 other models rise by more than 20 points. Qwen2.5-Coder-3B does not.
-- Stating the safe share saves the stock in most runs. The fine on top adds nothing visible. The hint with the same number but no instruction saves 7 of 30 runs, 5 of them with Qwen3-8B.
+- Stating the safe share saves the stock in most runs. The fine on top adds nothing visible, but with 30 runs per arm the difference is only known to lie between -0.22 and +0.15. The hint with the same number but no instruction saves 7 of 30 runs, 5 of them with Qwen3-8B.
 - The stock game has no conversations, so it is not a replication of GovSim.
