@@ -1,3 +1,10 @@
 docs/research/preregistration*.md -text
 results/prereg*/** -text
 configs/readout_prereg*.yaml -text
+configs/prereg14_17.yaml -text
+scripts/run_prereg14.py -text
+scripts/run_prereg13.py -text
+scripts/analyze_prereg13.py -text
+tests/test_analyze_prereg13.py -text
+src/evomech/commons.py -text
+src/evomech/llm.py -text

@@ -1,0 +1,65 @@
+{
+  "config": {
+    "rounds": 15,
+    "continuation": 0.8,
+    "history_window": 3,
+    "parallel_episodes": 16,
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "games": {
+      "ipd_k1": {
+        "game": "ipd",
+        "reward": 2,
+        "temptation": 3,
+        "sucker": 0,
+        "punishment": 1
+      }
+    },
+    "mechanisms": {
+      "none": {},
+      "bonus": {
+        "cooperation_bonus": 1.0
+      },
+      "evolved5": {
+        "cooperation_bonus": 1.9924580534433096,
+        "defection_penalty": 2.0,
+        "reputation_strength": 1.9135656726646395,
+        "reputation_decay": 0.9964284166722309,
+        "information_visibility": 1,
+        "contract_strength": 1.0217337272283957
+      }
+    },
+    "populations": {
+      "Qwen3-4B": [
+        {
+          "type": "llm",
+          "model": "qwen3:4b-instruct",
+          "count": 4
+        }
+      ]
+    },
+    "llm": {
+      "host": "http://127.0.0.1:11434",
+      "temperature": 1.0,
+      "reasoning": false,
+      "balance_labels": true,
+      "max_concurrency": 8,
+      "num_ctx": 4096,
+      "cache": "results/prereg13/cache.sqlite",
+      "readout": true
+    }
+  },
+  "episodes": 30,
+  "seconds": 454.3,
+  "llm_requests": 3600
+}

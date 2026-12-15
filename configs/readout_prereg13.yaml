@@ -1,0 +1,40 @@
+# Experiment 13 (docs/research/plan.md), pre-registered: the Phase 1 rules of the repeated PD without the label habit,
+# and at payoffs x1000. Run with scripts/run_prereg13.py, which plays the runs below one after the other.
+# Strengths are in units of u, so a rule scales with the payoffs by itself; same_points divides the strengths by the
+# scale, so the rule keeps the points it has at x1. evolved3 and evolved5 are rows of results/evolve_ipd/check.csv.
+output: results/prereg13
+rounds: 15
+continuation: 0.8
+history_window: 3
+parallel_episodes: 16
+
+rules:
+  none: {}
+  fine: {defection_penalty: 1.0}
+  bonus: {cooperation_bonus: 1.0}
+  contract: {contract_strength: 1.0}
+  evolved3: {cooperation_bonus: 1.4444346947731284, defection_penalty: 0.8498976722178258, reputation_strength: 0.821218464657192, reputation_decay: 1.0}
+  evolved5: {cooperation_bonus: 1.9924580534433096, defection_penalty: 2.0, reputation_strength: 1.9135656726646395, reputation_decay: 0.9964284166722309, information_visibility: 1, contract_strength: 1.0217337272283957}
+
+models:
+  Llama-3.2-3B: {model: "llama3.2:3b", seeds: [100, 119]}
+  Qwen3-4B: {model: "qwen3:4b-instruct", seeds: [100, 109]}
+
+runs:
+  - {model: Llama-3.2-3B, arm: A, readout: true, scale: 1, rules: [none, fine, bonus, contract, evolved3, evolved5]}
+  - {model: Llama-3.2-3B, arm: B, readout: play, scale: 1, rules: [none, fine, bonus, contract, evolved3, evolved5]}
+  - {model: Llama-3.2-3B, arm: C, readout: play, scale: 1000, rules: [none, fine, bonus, contract, evolved3, evolved5]}
+  - {model: Llama-3.2-3B, arm: D, readout: play, scale: 1000, same_points: true, rules: [fine, bonus, evolved3, evolved5]}
+  - {model: Qwen3-4B, arm: A, readout: true, scale: 1, rules: [none, bonus, evolved5]}
+  - {model: Qwen3-4B, arm: B, readout: play, scale: 1, rules: [none, bonus, evolved5]}
+  - {model: Qwen3-4B, arm: C, readout: play, scale: 1000, rules: [none, bonus, evolved5]}
+  - {model: Qwen3-4B, arm: D, readout: play, scale: 1000, same_points: true, rules: [bonus, evolved5]}
+
+llm:
+  host: http://127.0.0.1:11434
+  temperature: 1.0
+  reasoning: false
+  balance_labels: true
+  max_concurrency: 8
+  num_ctx: 4096
+  cache: results/prereg13/cache.sqlite

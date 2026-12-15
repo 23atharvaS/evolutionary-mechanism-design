@@ -210,6 +210,11 @@ class LLMAgent:
             if action is not None:
                 if self.readout and labels:
                     info.update(await self.read_out(obs, reply, call_seed, max_tokens))
+                if self.readout == "play" and "p_c" in info:
+                    # play the debiased choice; the draw depends only on seed, agent, round and attempt
+                    info["sampled_action"] = action
+                    coop = random.Random(call_seed).random() < info["p_c"]
+                    action = obs.game.full_cooperation if coop else obs.game.full_defection
                 return Choice(action, info)
         info["fallback"] = True
         return Choice(self.rng.choice(obs.game.actions), info)

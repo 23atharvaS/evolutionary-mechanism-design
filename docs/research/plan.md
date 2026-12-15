@@ -16,7 +16,7 @@ Earlier results this connects to:
 
 - In the repeated 4-agent IPD, Llama-3.2-3B cooperated at 0.492 with no fine, 0.656 with a fine of 0.01 points and 0.761 with a fine of 1 point (`results/fine_sweep/episodes.csv`, population `llama3.2-3b`, 5 seeds, weighted by 0.8^(t-1)). A fine that pays almost nothing did most of the work. Experiment 1 tests this in a one-shot game where the gain can be placed on both sides of the threshold.
 - Without rules, in repeated 4-agent games, Qwen2.5-Coder-3B cooperated at 0.491 (IPD) and 0.574 (PGG), Qwen3-4B at 0.256 and 0.000, Llama-3.2-3B at 0.456 and 0.517 (`docs/game_model.md`, section 1.3). Experiment 2 asks the same question with two players and a fixed partner.
-- The named-vs-paid plan (`tasks/plan_games.md`) splits a rule into stating it and paying it. The Llama runs of it are not finished (`results/named_vs_paid/llama.log` stops at episode 48 of 70), so no number from it is used here. Experiment 1 uses the same split, called Text and Table here (named and compiled there).
+- The named-vs-paid experiment (`configs/nvp_*.yaml`) splits a rule into stating it and paying it. The Llama runs of it are not finished (`results/named_vs_paid/llama.log` stops at episode 48 of 70), so no number from it is used here. Experiment 1 uses the same split, called Text and Table here (named and compiled there).
 
 Experiment 3 repeats Experiments 1 and 2 with a different measurement. Experiments 1 and 2 showed that the sampled answers mostly follow a preference for one label (A0 or A1), so they measure the label more than the game. Experiment 3 reads the probability of each label from the model and removes the label preference. It also adds a reasoning condition and a comprehension check.
 
@@ -266,6 +266,62 @@ GPU time at full N (estimate, from these rates):
 - Total about 35 min, call it under 1 hour with model swaps.
 - Actual full run (with 120 decisions per one-shot cell): 19,925 requests in 2,162 s, about 36 min (`run.json` in the six result folders; results in `docs/research/results.md`).
 
+## Experiment 13: the evolved rules without the label habit and at payoffs x1000
+
+Written on 14 Dec 2026, after Experiments 1 to 12 and before the Experiment 13 run. The SHA-256 of this section, of the config `configs/readout_prereg13.yaml`, of the scripts and the time are in `results/prereg13/prereg.sha256`. This section is not edited after that; deviations are reported in `docs/research/results.md`.
+
+### Why
+
+The search of Phase 1 (`scripts/evolve.py`, `results/evolve_ipd/check.csv`) reported, for four Llama-3.2-3B agents in the repeated PD, cooperation 0.46 with no rule, 0.80 with a bonus of 1 and 0.95 with the best evolved rule. Two things are open.
+
+- Those rates were counted from sampled A0 / A1 answers. Llama has a strong label habit (Experiment 3). Half the agents see C as A0 and half as A1, so a habit pulls every rate towards 0.5. The rates have to be measured again with the habit removed.
+- Experiments 5 and 7 to 12 say that the models react per unit of incentive u. If that carries over to whole rules, an evolved rule should work as well when every payoff is x1000 and its strengths grow with u, and worse when it keeps the same points. All of those experiments were one-shot games with a single fine, so this has not been tested on the evolved rules.
+
+### Design
+
+Repeated PD of Phase 1: four agents of one model, random partners every round, 15 rounds, 80% continuation told, the last 3 rounds shown, presentation rules, temperature 1, two agents per label order. Every decision is also asked with the labels swapped, as in the repeated games of Experiment 3.
+
+Debiased play is new (`readout: play` in `src/evomech/llm.py`). The agent still answers, but the action played is C with probability equal to the debiased P(C), with a random draw fixed by seed, agent and round. The other agents then see this action. The history is therefore free of the label habit too, which a read-out next to sampled play cannot give. All arms use the same draws, so contrasts are paired by seed.
+
+Six rules, strengths in units of u: none, fine 1, bonus 1, contract 1, evolved3 (bonus 1.44, fine 0.85, reputation 0.82 with decay 1) and evolved5 (bonus 1.99, fine 2.00, contract 1.02, reputation 1.91 with decay 0.996, visibility 1). The last two are rows of `check.csv` with their exact genes; evolved5 is the row with the highest cooperation (the first of two that are equal to 15 digits).
+
+| Arm | Play | Payoffs | Rules | Llama-3.2-3B | Qwen3-4B |
+|---|---|---|---|---|---|
+| A | sampled, with read-out | x1 | as in Phase 1 | all six | none, bonus, evolved5 |
+| B | debiased | x1 | as in Phase 1 | all six | none, bonus, evolved5 |
+| C | debiased | x1000 | scaled with u (bonus 1 is 1000 points) | all six | none, bonus, evolved5 |
+| D | debiased | x1000 | same points as at x1 (bonus 1 is 1 point) | fine, bonus, evolved3, evolved5 | bonus, evolved5 |
+
+x1000 means points 2000, 3000, 0 and 1000. In arm D the rule sentences are the same as in arm B, word for word (`tests/test_analyze_prereg13.py`). Llama-3.2-3B (the model of Phase 1) is the primary model with seeds 100 to 119; Qwen3-4B (`qwen3:4b-instruct`) is a second model with seeds 100 to 109. No PD run has used these seeds before. That is 550 episodes, 33,000 decisions and at most 66,000 requests.
+
+Run command, from the repository root, with the Ollama server started by `scripts/start_ollama.ps1`:
+
+    .venv/Scripts/python.exe scripts/run_prereg13.py > results/prereg13/run.log 2>&1
+
+Replies are stored in their own cache, `results/prereg13/cache.sqlite`. If the server or the run stops, it is restarted with the same command and the restart is reported.
+
+Smoke test before this was written: one throwaway seed (900), all runs, with a separate cache, to check the code, the prompts and the speed. Its cooperation values were seen, one episode per cell; on that seed Llama's arm D came out close to arm C. Seed 900 is not used in the analysis and nothing in the design, the hypotheses or the margins was changed after it.
+
+### Measure
+
+The outcome of an episode is the delta-weighted cooperation rate of `metrics.summarize`, one value per seed. Nothing is excluded: a decision without a read-out plays its sampled answer, a decision that fails parsing three times plays a random action, and both are counted and reported, as are read-outs with a label outside the 10 most likely tokens. In arm A the delta-weighted mean of the debiased P(C) is reported next to the counted rate.
+
+### Hypotheses and tests
+
+Primary, Llama-3.2-3B:
+
+- H31: with the label habit removed (arm B), evolved5 gives more cooperation than bonus 1 (H31a), and bonus 1 more than no rule (H31b).
+- H32: a rule scaled with u gives the same cooperation at x1000 as at x1. Arm C minus arm B lies within ±0.10, for evolved5 (H32a) and bonus 1 (H32b).
+- H33: at x1000 the rule with the same points as at x1 gives less cooperation than the rule scaled with u. Arm C minus arm D is above 0, for evolved5 (H33a) and bonus 1 (H33b).
+
+Each test uses the differences per seed and 10,000 bootstrap draws over seeds. H31 and H33 are one-sided; H32 is two one-sided tests (TOST), taking the larger p. Holm runs over the six tests, at 0.05. A hypothesis holds if both of its parts hold. The same six tests are run for Qwen3-4B with their own Holm correction, as a replication; with 10 seeds they have less power.
+
+Expectation: we expect H31 and H32 to hold. H33 may fail. An earlier sweep (`configs/fine_sweep.yaml`) suggested that very small fines already work through their wording, so a bonus of 1 point next to payoffs of 1000 may still raise cooperation.
+
+Descriptions without tests, each with a 95% CI: the counted rate of arm A against arm B for every rule, C minus B and C minus D for every rule, D minus B, and D against no rule at x1000, which shows how much of a rule is left when its points hardly matter.
+
+Analysis script: `scripts/analyze_prereg13.py`, self-check `tests/test_analyze_prereg13.py`, both written before the run. Anything else is labelled exploratory.
+
 ## Limitations
 
 Label bias. Llama picks A1 most of the time (pilot above). Balancing the labels keeps the mean fair, but it adds noise that does not depend on Δ, so the fit has a label-half term. In Experiment 2 both players share a mapping, so a label habit now makes pairs cooperate together or defect together on a seed. That inflates mutual cooperation and the correlation between partners, so H7 compares P(C | C) and P(C | D) within each agent's history, which a constant habit cannot fake.
@@ -288,7 +344,7 @@ Three small open models at temperature 1. The results say nothing about larger m
 - Andreoni, J. Warm-glow versus cold-prickle: the effects of positive and negative framing on cooperation in experiments. Quarterly Journal of Economics 110(1), 1-21, 1995.
 - Dal Bó, P., Fréchette, G. R. The evolution of cooperation in infinitely repeated games: experimental evidence. American Economic Review 101(1), 411-429, 2011.
 - Fehr, E., Gächter, S. Cooperation and punishment in public goods experiments, 2000 (`docs/literature_notes.md`).
-- Teo 2026, arXiv 2606.27845 (`tasks/plan_games.md`).
+- Teo 2026, arXiv 2606.27845.
 - McKelvey, R. D., Palfrey, T. R. Quantal response equilibria for normal form games. Games and Economic Behavior 10, 6-38, 1995.
 - Rapoport, A., Chammah, A. M. Prisoner's Dilemma: A Study in Conflict and Cooperation, 1965.
 - Tewolde et al. CoopEval, ICML 2026 (`docs/literature_notes.md`, [1]).

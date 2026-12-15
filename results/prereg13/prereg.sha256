@@ -1,0 +1,7 @@
+9fbf67a938c10ad4cbe2dad6cdc04cc62db4860f576c85239a7833a3a2b841a0 *docs/research/plan.md, section Experiment 13 (LF line ends, up to the line before ## Limitations)
+6cfd69e0d2bf83f59b02d8ad9838c40c04496d520b3eb5c1ad2f998c00c90887 *configs/readout_prereg13.yaml
+660291c4c920f047776c8f446b1293640656877c7cafefd3b5158810be19a068 *scripts/run_prereg13.py
+3a8edcdc722e73b26c1d95cc5dd686d12fcda4c43bd8bc182419e891396fc0a7 *scripts/analyze_prereg13.py
+063580abdea0a9a5e05dbf741c8d8174f0f47e18282faff8f8e3e29953a83265 *tests/test_analyze_prereg13.py
+03a8ecc80d9026504e79ecd9ad9297e17e16efc60f2c39528c6f5805d06c6a2c *src/evomech/llm.py
+Mon Dec 14 21:21:17 UTC 2026

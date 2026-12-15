@@ -77,6 +77,26 @@ def test_agent_read_out_removes_the_label_habit(game, coop):
     assert choice.action == (game.full_cooperation if coop == "A1" else game.full_defection)
 
 
+def test_play_uses_the_debiased_choice():
+    def play(readout, seed, t):
+        fake = FakeModel(t=t, b=5.0)
+        agent = LLMAgent(fake, "m", seed=seed, presentation="text", readout=readout)
+        o = Observation(agent_id=0, round=1, game=PrisonersDilemma(), mechanism=Mechanism(defection_penalty=0.5), n_agents=4,
+                        continuation=0, history_window=1, history=[], total_payoff=0.0, reputation=0.5, co_players=[CoPlayer()])
+        return asyncio.run(agent.act(o))
+
+    # C is A0 here and the model always says A1, so every sampled answer is D
+    sampled = [play(True, s, 0.8) for s in range(300)]
+    played = [play("play", s, 0.8) for s in range(300)]
+    assert {c.action for c in sampled} == {"D"} and "sampled_action" not in sampled[0].info
+    assert {c.info["sampled_action"] for c in played} == {"D"}
+    share = sum(c.action == "C" for c in played) / 300
+    assert share == pytest.approx(1 / (1 + math.exp(-0.8)), abs=0.08)
+    assert [c.action for c in played] == [play("play", s, 0.8).action for s in range(300)]
+    # apart from the extra field the log entry is the same as with readout: true
+    assert {k: v for k, v in played[0].info.items() if k != "sampled_action"} == sampled[0].info
+
+
 def test_logprobs_are_cached_with_the_reply(tmp_path):
     calls = []
 
